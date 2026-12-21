@@ -4,8 +4,8 @@ Living log for Kestrel Station. Update after every phase so a new session can re
 
 ## Current state
 
-- Phase: **4 — Typing test + progress dashboard** (done)
-- Next: Phase 5 — games (Hull Breach, Pulse Run, Dead Signal)
+- Phase: **5 — Games** (done)
+- Next: Phase 6 — story, voice, sound and animation
 
 ## Decisions
 
@@ -71,10 +71,15 @@ Living log for Kestrel Station. Update after every phase so a new session can re
 - Notes: test WPM uses the full test length; for custom text shorter than the clock the elapsed time is used. The 1-minute headless run was slow only because of software WebGL key dispatch; the typed result was still exact.
 
 ### Phase 5 — Games
-- [ ] shared game framework
-- [ ] Hull Breach (accuracy)
-- [ ] Pulse Run (speed)
-- [ ] Dead Signal (weak keys)
+- [x] Research: stop-on-error (blocked keys) is the right rule for accuracy drills; speed games need a visible per-word timer and forgiving flow mode; weak-key drills should use real feedback from the learner's own error log; first runs must feel fair (short targets, no Backspace traps).
+- [x] Games hub (`src/ui/screens/games.ts`): 3 emergency cards with skill, blurb, how-to, personal best and play count; weak-key strip showing the 6 keys Dead Signal will drill now.
+- [x] Shared game shell (`src/ui/screens/game.ts`): intro overlay (Start button, Enter or any letter starts), HUD slot, play area, result overlay (big score, detail, personal-best tag, Play again / All games / Progress), Restart button, Esc = abort to intro (hub when idle), key forwarding to the active controller; saves via `store.recordGame` (score + detail + key stats + practice time).
+- [x] **Hull Breach** (`src/ui/games/hull-breach.ts`, accuracy, strict): repair codes from `REPAIR_WORDS`, 12 breaches, integrity 100, each blocked wrong key −8 and `station.damage()`; seal all 12 to win, integrity 0 ends the run; HUD integrity bar, seals, wrong keys, accuracy, time; breach pips.
+- [x] **Pulse Run** (`src/ui/games/pulse-run.ts`, speed, flow): short words with a per-word burn timer (4.2 s falling to 1.7 s); burn timer starts when the word appears; clean word = +1; wrong letters (glitch) or timer expiry (burnout) cost one of 3 reactor cores; 12 clean words wins; live WPM / accuracy HUD; rAF timer bar.
+- [x] **Dead Signal** (`src/ui/games/dead-signal.ts`, weak keys, strict): tokens built from `store.focusWeakKeys(6)` via `makeWeakKeyToken` (4–6 chars); 14 tokens to win; blocked wrong key −8 signal, faded token −15; signal 0 ends the run; drilling chips shown in the play area; rAF static timer.
+- [x] 2D fallback: compact 2D keyboard inside each game (`mount2dKeyboard` in `src/ui/games/shared.ts`).
+- [x] Verified (headless Edge, 1440×900): hub in 3D high; Hull Breach blocked key → 92% integrity, seal 1 → new code, 13 wrong keys → RUN ENDED result, save written, Enter restarted, Esc → intro; Pulse Run clean word +1, burnout −1 core, glitch −1 core, 3 cores lost → result, Play again → 12 clean words → EMERGENCY CLEARED, best updated; Dead Signal clean token +1, wrong key 100 → 92, fade 92 → 77, 14 tokens → EMERGENCY CLEARED; hub and progress show all three bests; 3D low Hull Breach play renders; no console errors. Screenshots `docs/screenshots/phase-5-*.png`.
+- Notes: game HUD/result/records were tested in the 2D fallback (software WebGL makes long key sequences slow in headless Edge); 3D sync uses the same `app.feedback` path already verified in lessons and tests.
 
 ### Phase 6 — Story, voice, sound, animation
 - [ ] story chapters + unlock

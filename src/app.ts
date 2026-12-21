@@ -9,6 +9,8 @@ import { courseScreen } from './ui/screens/course'
 import { lessonScreen } from './ui/screens/lesson'
 import { testScreen } from './ui/screens/test'
 import { progressScreen } from './ui/screens/progress'
+import { gamesScreen } from './ui/screens/games'
+import { gameScreen } from './ui/screens/game'
 
 export interface ScreenContext {
   app: App
@@ -160,7 +162,8 @@ export class App {
       course: courseScreen,
       lesson: lessonScreen,
       test: testScreen,
-      games: placeholderScreen('Emergency Games', 'Hull Breach, Pulse Run and Dead Signal are built in Phase 5.'),
+      games: gamesScreen,
+      game: gameScreen,
       story: placeholderScreen('Station Log', 'The story chapters and Vela narration are built in Phase 6.'),
       progress: progressScreen,
       settings: placeholderScreen('Settings', 'Graphics, motion, sound and data controls are built in Phase 7.'),
@@ -319,8 +322,9 @@ export class App {
     const key = name === '' ? '' : name
     let factory = this.routes[key]
     let routeForNav = name || 'home'
-    if (!factory && name === 'games' && params[0]) {
-      factory = this.routes['games']
+    if (name === 'games' && params[0]) {
+      factory = this.routes['game']
+      routeForNav = 'games'
     }
     if (!factory) {
       factory = this.routes['']

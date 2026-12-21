@@ -1,3 +1,4 @@
+import {adjust} from './station'
 import {$,main,data,save,link} from './state'
 import {speak,silence,mix,keySound,fx} from './sound'
 export function settings(){
@@ -14,9 +15,9 @@ export function settings(){
  <button class="btn" id="preview">Preview voice</button></div></div>
  <small>Saved automatically in this browser</small>`
  const select=$<HTMLSelectElement>('select')
- select.onchange=()=>{data.graphics=select.value;save()}
- $('#motion').onchange=()=>{data.motion=!$<HTMLInputElement>('#motion').checked;document.body.classList.toggle('still',!data.motion);save()}
- $('#hands').onchange=()=>{data.hands=$<HTMLInputElement>('#hands').checked;save()}
+ select.onchange=()=>{data.graphics=select.value;adjust();save()}
+ $('#motion').onchange=()=>{data.motion=!$<HTMLInputElement>('#motion').checked;document.body.classList.toggle('still',!data.motion);adjust();save()}
+ $('#hands').onchange=()=>{data.hands=$<HTMLInputElement>('#hands').checked;adjust();save()}
  main.querySelectorAll<HTMLInputElement>('input[type=range]').forEach((b,i)=>{
    b.oninput=()=>{
      data.volume[i]=+b.value

@@ -1,3 +1,5 @@
+import {pageView} from './station'
+import './station.css'
 import {settings,credits} from './settings'
 import {story,world} from './story'
 import {gamesPage} from './games'
@@ -40,6 +42,7 @@ function route(){
  const name=page||'home'
  document.body.dataset.page=name
  document.body.classList.toggle('still',!data.motion)
+ pageView()
  header(name==='map'?'story':name)
  if(name==='course')return course()
  if(name==='test')return tests()

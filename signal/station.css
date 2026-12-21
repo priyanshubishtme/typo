@@ -1,0 +1,18 @@
+#station{position:fixed;width:100%;height:100%;inset:0;pointer-events:none;z-index:-2;visibility:hidden}
+.immersive #station{visibility:visible}
+body.immersive:before{background:#090a18a8}
+body.immersive[data-page=home]:before{background:linear-gradient(90deg,#080d20f5,#0a1024ba 30%,transparent 69%),linear-gradient(transparent 72%,#050a18e0)}
+body.immersive[data-view=operator]:before{background:linear-gradient(#060d20bb,transparent 55%)}
+.immersive #desk{visibility:hidden;height:36vh;margin:0}
+.immersive header{background:#081126ce}
+.immersive .crt{background:#071b22ec;border:1px solid #7ec2c381;box-shadow:0 8px 36px #02040f66;border-radius:12px;padding:12px 3%}
+.immersive .console>.row{background:#0b1323b5;padding:8px 16px;border-radius:8px}
+.immersive main:has(#desk){padding-top:2vh}
+.immersive #line{line-height:1.9}
+.immersive .hero h1{text-shadow:0 5px #513042,0 9px #161529}
+.immersive .panel,.immersive .tile{background:#0c182ae8;border-color:#97c8eb44}
+.immersive .tile:enabled:hover,.immersive a.tile:hover{background:#1f3147;border-color:var(--mint)}
+.immersive .btn:not(.hot){background:#1b273c}
+.immersive .hero{max-width:51vw}
+@media(max-width:820px){.immersive .hero{max-width:none;background:linear-gradient(transparent,#061222 35%)}}
+

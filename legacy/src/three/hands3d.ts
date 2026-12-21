@@ -86,35 +86,19 @@ export class Hands3D {
 
     // Rounded back of the hand: a smooth dome instead of a flat box.
     const palm = new Mesh(new SphereGeometry(0.07, 20, 14), glove)
-    palm.scale.set((span + 0.1) / 0.14, 0.5, 1.15)
-    palm.position.set(palmX - dir * 0.004, 0.186, 0.212)
+    palm.scale.set((span + 0.1) / 0.14, 0.69, 1.48)
+    palm.position.set(palmX - dir * 0.004, 0.15, 0.244)
     palm.rotation.x = -0.14
     hand.add(palm)
 
-    // Knuckle ridge along the finger bases.
-    const knuckles = new Mesh(new CapsuleGeometry(0.024, span - 0.028, 4, 12), pad)
-    knuckles.rotation.z = Math.PI / 2
-    knuckles.position.set(palmX, 0.196, 0.152)
-    hand.add(knuckles)
-
-    // Soft pad on the back of the hand, lit by the finger guide colours.
-    const padBack = new Mesh(new SphereGeometry(0.036, 14, 10), pad)
-    padBack.scale.set(span / 0.072 + 0.35, 0.28, 1.35)
-    padBack.position.set(palmX, 0.212, 0.214)
-    padBack.rotation.x = -0.14
-    hand.add(padBack)
-
-    // Wrist cuff and a short forearm that slopes down to the desk edge.
-    const cuff = new Mesh(new TorusGeometry(0.052, 0.013, 10, 24), gloveDark)
-    cuff.position.set(palmX + dir * 0.008, 0.166, 0.272)
-    cuff.rotation.x = Math.PI / 2 - 0.22
+    const cuff = new Mesh(new CapsuleGeometry(.052, .108, 5, 16), gloveDark)
+    cuff.rotation.z = Math.PI/2
+    cuff.position.set(palmX,.143,.338)
     hand.add(cuff)
-
-    const forearm = new Mesh(new CapsuleGeometry(0.044, 0.16, 4, 12), gloveDark)
-    forearm.position.set(palmX + dir * 0.03, 0.094, 0.36)
-    forearm.rotation.x = Math.PI / 2 + 0.38
-    forearm.rotation.y = dir * 0.16
-    hand.add(forearm)
+    const seam = new Mesh(new TorusGeometry(.049,.006,8,20),pad)
+    seam.scale.x=1.9
+    seam.position.set(palmX,.148,.31)
+    hand.add(seam)
 
     for (const slot of mainSlots) {
       const home = keyLocalPosition(HOME_KEY[slot])!
@@ -122,6 +106,13 @@ export class Hands3D {
     }
     this.buildFinger(hand, thumbSlot, 'th', dir * 0.16, true, dir)
 
+    hand.traverse(o=>{
+      if(o instanceof Mesh && [glove,pad].includes(o.material as MeshStandardMaterial)){
+        o.material.transparent=true
+        o.material.opacity=.36
+        o.material.depthWrite=false
+      }
+    })
     this.group.add(hand)
   }
 
@@ -135,13 +126,13 @@ export class Hands3D {
   ): void {
     const color = new Color(FINGERS[finger].color)
     const group = new Group()
-    const baseY = isThumb ? 0.142 : 0.176
-    const baseZ = isThumb ? 0.25 : 0.158
+    const baseY = isThumb ? 0.118 : 0.154
+    const baseZ = isThumb ? 0.28 : 0.18
     group.position.set(homeX, baseY, baseZ)
     group.rotation.x = isThumb ? -0.34 : -0.5
     if (isThumb) group.rotation.y = dir * 0.68
 
-    const skin = new MeshStandardMaterial({ color: FINGER, roughness: 0.46, metalness: 0.22 })
+    const skin = new MeshStandardMaterial({ color: FINGER, transparent:true, opacity:.38, depthWrite:false, roughness: 0.46, metalness: 0.22 })
     const r = isThumb ? 0.027 : 0.024
     const len = isThumb ? 1.08 : 1
 
@@ -173,6 +164,8 @@ export class Hands3D {
       emissive: tipColor.clone(),
       emissiveIntensity: 0.3,
     })
+    tipMat.transparent=true
+    tipMat.opacity=.56
     const tip = new Mesh(new SphereGeometry(r * 1.14, 12, 10), tipMat)
     tip.position.set(0, -0.046, -0.17 * len)
     group.add(tip)
@@ -258,6 +251,7 @@ export class Hands3D {
       )
 
       let glow = this.guideOn ? 0.28 : 0.06
+      state.tipMat.opacity=isExpected ? 1 : .4
       if (isExpected) glow += 0.85 + 0.25 * Math.sin(time * 5.2)
       const emissive = state.tipMat.emissive as Color
       if (state.flash > 0.02) {

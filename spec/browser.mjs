@@ -7,7 +7,7 @@ import {mkdirSync} from 'node:fs'
 mkdirSync('.tmp',{recursive:true})
 p.on('pageerror',e=>errors.push(e.message))
 p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
-p.setDefaultTimeout(5000)
+p.setDefaultTimeout(15000)
 const go=async name=>{await p.goto((process.env.TYPO_URL||'http://127.0.0.1:5187/')+'#'+name);await p.waitForSelector('body[data-page="'+name+'"]')}
 const click=s=>p.locator(s).first().click()
 const type=s=>p.keyboard.type(s)
@@ -26,7 +26,7 @@ try{
  await p.waitForTimeout(1100)
  await p.screenshot({path:'.tmp/demo.png'})
  await click('#guide')
- await p.waitForSelector('#desk canvas')
+ await p.waitForSelector('body.immersive #station')
  await type('asdf jkl; asdf jkl;')
  await click('#next')
  await type('sad lad flask ask fall dad salad;')

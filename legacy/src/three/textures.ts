@@ -120,12 +120,12 @@ function drawLegend(ctx: CanvasRenderingContext2D, key: KeyDef, x: number, y: nu
     const cx = x + (i + 0.5) * CELL
     // shift legend: top-left
     if (key.shift) {
-      ctx.fillStyle = '#9fb2d6'
+      ctx.fillStyle = '#394056'
       ctx.font = '600 17px "JetBrains Mono", Consolas, "Courier New", monospace'
       ctx.fillText(key.shift, cx - 16, y + 17)
     }
     // base legend: centre
-    ctx.fillStyle = '#eef3ff'
+    ctx.fillStyle = '#131721'
     const base = key.base === ' ' ? '' : key.base.length === 1 && key.base >= 'a' && key.base <= 'z' ? key.base.toUpperCase() : key.base
     ctx.font = '700 32px "JetBrains Mono", Consolas, "Courier New", monospace'
     ctx.fillText(base, cx + 2, y + 38)
@@ -148,72 +148,33 @@ export function getEarthTexture(): CanvasTexture {
   const [canvas, ctx] = canvas2d(1024, 512)
   const rand = mulberry32(20261221)
 
-  const ocean = ctx.createLinearGradient(0, 0, 0, 512)
-  ocean.addColorStop(0, '#0c2a52')
-  ocean.addColorStop(0.5, '#124a86')
-  ocean.addColorStop(1, '#0b2547')
-  ctx.fillStyle = ocean
-  ctx.fillRect(0, 0, 1024, 512)
-
-  // Continents: clusters of soft blobs.
-  const blobs = (cx: number, cy: number, count: number, spreadX: number, spreadY: number, tint: string) => {
-    for (let i = 0; i < count; i++) {
-      const px = cx + (rand() - 0.5) * spreadX
-      const py = cy + (rand() - 0.5) * spreadY
-      const r = 16 + rand() * 42
-      const g = ctx.createRadialGradient(px, py, 2, px, py, r)
-      g.addColorStop(0, tint)
-      g.addColorStop(0.75, tint)
-      g.addColorStop(1, 'rgba(0,0,0,0)')
-      ctx.fillStyle = g
-      ctx.beginPath()
-      ctx.ellipse(px, py, r * 1.25, r * 0.85, rand() * Math.PI, 0, Math.PI * 2)
-      ctx.fill()
+  // Periodic value noise keeps the longitude seam closed.
+  const field = Float32Array.from({length:65536},rand)
+  const noise=(x:number,y:number,n:number)=>{
+    const i=Math.floor(x),j=Math.floor(y)
+    const a=x-i,b=y-j
+    const u=a*a*(3-2*a),v=b*b*(3-2*b)
+    const k=(i&(n-1)),l=((i+1)&(n-1)),m=(j&255)*256,o=((j+1)&255)*256
+    return (field[m+k]*(1-u)+field[m+l]*u)*(1-v)+(field[o+k]*(1-u)+field[o+l]*u)*v
+  }
+  const pixels=ctx.createImageData(1024,512)
+  for(let y=0;y<512;y++)for(let x=0;x<1024;x++){
+    const u=x/1024,v=y/512
+    let h=0,cloud=0
+    const bend=Math.sin(30*u+v*15)*.1*Math.sin(u*Math.PI)
+    for(let f=8,w=.51;f<=256;f*=2,w*=.52){
+      h+=noise(u*f,v*f*.5,f)*w
+      cloud+=noise(u*f+20,(v+bend)*f*1.5+18,f)*w
     }
+    const land=h>.55
+    const mist=Math.min(1,Math.max(0,(cloud-.5)*5,Math.abs(.5-v)*12-4.6))
+    const p=(y*1024+x)*4
+    pixels.data[p]=(land?90:9)+mist*168
+    pixels.data[p+1]=(land?145:52+h*70)+mist*145
+    pixels.data[p+2]=(land?112:155+h*56)+mist*130
+    pixels.data[p+3]=255
   }
-
-  // Abstract land masses (not a real map).
-  blobs(190, 190, 26, 170, 130, '#3f7f52')
-  blobs(230, 330, 16, 90, 140, '#5d8c4c')
-  blobs(490, 180, 22, 150, 120, '#a58a4e')
-  blobs(520, 300, 22, 130, 160, '#3d7a4a')
-  blobs(760, 200, 30, 210, 150, '#4d8550')
-  blobs(820, 360, 12, 90, 70, '#8f7d48')
-  blobs(90, 140, 10, 70, 60, '#6c8f55')
-
-  // Deserts / highlands.
-  blobs(500, 200, 8, 80, 60, '#c9a35e')
-  blobs(780, 190, 8, 110, 70, '#b8955a')
-
-  // Polar caps.
-  const cap = (top: boolean) => {
-    const g = ctx.createLinearGradient(0, top ? 0 : 512, 0, top ? 70 : 442)
-    g.addColorStop(0, 'rgba(240, 248, 255, 0.95)')
-    g.addColorStop(1, 'rgba(240, 248, 255, 0)')
-    ctx.fillStyle = g
-    ctx.fillRect(0, top ? 0 : 442, 1024, 70)
-  }
-  cap(true)
-  cap(false)
-
-  // Cloud bands and swirls.
-  for (let i = 0; i < 70; i++) {
-    const px = rand() * 1024
-    const py = 40 + rand() * 432
-    const rx = 30 + rand() * 90
-    const ry = 6 + rand() * 16
-    ctx.save()
-    ctx.translate(px, py)
-    ctx.rotate((rand() - 0.5) * 0.6)
-    const g = ctx.createRadialGradient(0, 0, 1, 0, 0, rx)
-    g.addColorStop(0, 'rgba(255,255,255,0.55)')
-    g.addColorStop(1, 'rgba(255,255,255,0)')
-    ctx.fillStyle = g
-    ctx.beginPath()
-    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2)
-    ctx.fill()
-    ctx.restore()
-  }
+  ctx.putImageData(pixels,0,0)
 
   const texture = new CanvasTexture(canvas)
   texture.colorSpace = SRGBColorSpace

@@ -43,13 +43,13 @@ export function play(o:Round){
  let paused=false,offset=0,since=0,ended=false
  const now=()=> (paused?since:performance.now())-offset
  const elapsed=()=>run.started===null?0:Math.max(0,now()-run.started)
- function draw(k=''){
+ function draw(k='',ok=true){
    const pos=run.input.length
    const ch=o.text[pos]||''
    const left=Math.max(0,pos-windowChars)
    const prev=run.input.slice(left).split('').map((c,i)=>c===o.text[left+i]?esc(c):`<mark>${esc(o.text[left+i])}</mark>`).join('')
    line.innerHTML=`<span>${prev}</span><strong>${esc(ch)}</strong>${esc(o.text.slice(pos+1,pos+160))}`
-   const finger=guide(k,o.guide?ch:'')
+   const finger=guide(k,o.guide?ch:'',ok)
    hint.textContent=finger
    if(!k)return
    bar.value=Math.max(0,(pos-run.errors*.25)/o.text.length)
@@ -120,7 +120,7 @@ export function play(o:Round){
      $('#cue').textContent='Try '+(o.text[run.input.length]===' '?'Space':o.text[run.input.length])+' again · '+(o.stage||'')
    }else if(o.stage)$('#cue').textContent=o.stage
    keySound(ok||e.key==='Backspace')
-   draw(e.key)
+   draw(e.key,ok||e.key==='Backspace')
    if(run.input.length===o.text.length)finish()
  }
  const blur=()=>{if(run.hits&&!paused&&!o.name.startsWith('Test'))pause()}

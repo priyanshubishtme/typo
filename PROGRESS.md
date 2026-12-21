@@ -42,3 +42,4 @@ Research by phase
 - [Speech end](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesisUtterance/end_event) for speaking states and [animation frames](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) for independent character motion.
 - [Vite deployment](https://vite.dev/guide/static-deploy.html) for base-relative production hosting.
 - [x] Live raw, accuracy, consistency, error, character and weak-key feedback. Seven tests passed. Edge capture .tmp/phase1.png.
+- [x] Phase 2 - reconnect Threepipe station cameras mechanical board hands and Vela

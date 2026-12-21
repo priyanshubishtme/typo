@@ -58,9 +58,9 @@ interface ViewPreset {
 }
 
 const VIEWS: Record<StationView, ViewPreset> = {
-  operator: { pos: [0, 1.42, 1.62], target: [0, 0.95, -0.9], fov: 58 },
+  operator: { pos: [0, 1.70, 1.27], target: [0, 0.926, 0.33], fov: 56 },
   overview: { pos: [3.0, 2.35, 5.6], target: [0, 1.45, -1.9], fov: 50 },
-  home: { pos: [2.1, 2.1, 6.4], target: [-0.3, 1.65, -2.2], fov: 46 },
+  home: { pos: [1.55, 1.68, 2.15], target: [-1.47, 1.19, -0.59], fov: 46 },
   window: { pos: [0.2, 1.78, 1.5], target: [0.4, 2.55, -9], fov: 56 },
   story: { pos: [3.4, 2.3, 1.7], target: [4.1, 2.45, -4.5], fov: 38 },
 }
@@ -181,7 +181,7 @@ export class StationScene {
     this.setView(options.view ?? 'operator', true)
 
     const listener = (event: { deltaTime?: number; time?: number }) => {
-      this.update(event.deltaTime ?? 0.016, event.time ?? 0)
+      this.update(event.deltaTime ?? 0.016, this.reducedMotion ? 0 : event.time ?? 0)
     }
     this.viewer.addEventListener('preFrame' as never, listener as never)
     this.frameEvents = 1
@@ -240,6 +240,9 @@ export class StationScene {
     warm.position.set(0, 1.05, 1.1)
     this.viewer.scene.add(warm)
 
+    const deskLamp = new PointLight('#ffab64', 6.8, 4, 1.65)
+    deskLamp.position.set(-1.55,1.65,.6)
+    this.viewer.scene.add(deskLamp)
     const windowGlow = new PointLight('#4d8dff', 16, 13, 1.5)
     windowGlow.position.set(-1.2, 2.9, -4.0)
     this.viewer.scene.add(windowGlow)
@@ -406,13 +409,13 @@ export class StationScene {
       emissiveIntensity: 0.42,
     })
     const earth = new Mesh(new SphereGeometry(4.4, 48, 32), earthMat)
-    earth.position.set(-8.6, 3.5, -27)
+    earth.position.set(-10.8, 2.9, -27)
     earth.rotation.set(0.18, 1.1, 0.32)
     this.earth = earth
     space.add(earth)
 
     const atmo = new Mesh(
-      new SphereGeometry(4.68, 40, 24),
+      new SphereGeometry(4.49, 40, 24),
       new MeshBasicMaterial({ color: '#4ea6ff', transparent: true, opacity: 0.16, side: BackSide, blending: AdditiveBlending, depthWrite: false }),
     )
     atmo.position.copy(earth.position)
@@ -452,8 +455,9 @@ export class StationScene {
   // ----------------------------------------------------------------- console
 
   private buildVela(): void {
-    this.vela.group.position.set(KEYBOARD_POS.x - 0.86, 0.622, 0.08)
-    this.vela.group.rotation.y = 0.3
+    this.vela.group.position.set(KEYBOARD_POS.x - 0.79, 0.622, 0.19)
+    this.vela.group.rotation.y = 0.54
+    this.vela.group.scale.setScalar(1.2)
     this.viewer.scene.addObject(this.vela.group)
 
     // Wall sign above the window: KESTREL-9
@@ -972,7 +976,7 @@ export class StationScene {
     const finger = fingerForChar(ch)
     if (finger) this.hands.tap(finger, correct)
     this.vela.react(correct)
-    if (!correct) this.shake = Math.min(1, this.shake + 0.5)
+    if (!correct) this.shake = Math.min(1, this.shake + 0.04)
   }
 
   /** Highlight the next expected character (key, Shift key, finger). */
@@ -997,7 +1001,7 @@ export class StationScene {
     const finger = fingerForChar(typed)
     if (finger) this.hands.tap(finger, false)
     this.vela.react(false)
-    this.shake = Math.min(1, this.shake + 0.5)
+    this.shake = Math.min(1, this.shake + 0.04)
   }
 
   // ----------------------------------------------------------------- systems
@@ -1067,6 +1071,8 @@ export class StationScene {
     this.time = time
     this.keyboard.update(step, time)
     this.hands.update(step, time)
+    const size = this.currentView === 'operator' ? .59 : 1.28
+    this.vela.group.scale.setScalar(this.vela.group.scale.x + (size-this.vela.group.scale.x)*(this.reducedMotion ? 1 : 1-Math.exp(-step*6)))
     this.vela.setEnergy(this.velaEnergy)
     this.vela.update(step, time)
 
@@ -1079,7 +1085,7 @@ export class StationScene {
       if (state.flash > 0) state.flash = Math.max(0, state.flash - step * (this.reducedMotion ? 10 : 0.85))
       const pulse = this.reducedMotion ? 1 : 0.84 + 0.16 * Math.sin(time * 2.2 + state.level * 3)
       for (const entry of state.mats) {
-        const base = 0.022 + state.level * entry.base * pulse + state.flash * entry.base * 0.9
+        const base = 0.088 + state.level * entry.base * pulse + state.flash * entry.base * 0.9
         entry.mat.emissiveIntensity = base
       }
       for (const entry of state.lights) {
@@ -1090,7 +1096,7 @@ export class StationScene {
 
     const ratio = onlineCount / this.systems.size
     this.velaEnergy = ratio
-    if (this.hemiLight) this.hemiLight.intensity = 1.25 + ratio * 0.35
+    if (this.hemiLight) this.hemiLight.intensity = 1.85 + ratio * 0.35
     const power = 0.2 + ratio * 0.75
     for (const mat of this.ceilingLights) mat.color.setRGB(0.45 * power, 0.6 * power, 0.9 * power)
 
@@ -1116,9 +1122,9 @@ export class StationScene {
     const desiredFov = this.debugCam ? this.debugCam.fov : preset.fov
     if (!this.debugCam && !this.reducedMotion && (this.currentView === 'home' || this.currentView === 'overview')) {
       const amp = this.currentView === 'home' ? 1 : 0.6
-      desiredPos.x += Math.sin(time * 0.1) * 0.55 * amp
-      desiredPos.y += Math.sin(time * 0.07) * 0.14 * amp
-      desiredTarget.x += Math.sin(time * 0.08 + 1) * 0.18 * amp
+      desiredPos.x += Math.sin(time * 0.1) * 0.10 * amp
+      desiredPos.y += Math.sin(time * 0.07) * 0.025 * amp
+      desiredTarget.x += Math.sin(time * 0.08 + 1) * 0.035 * amp
     }
     const k = this.reducedMotion || this.debugCam ? 1 : 1 - Math.exp(-step * 3.0)
     this.camPos.lerp(desiredPos, k)

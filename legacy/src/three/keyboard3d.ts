@@ -107,7 +107,7 @@ export class Keyboard3D {
       const bodyGeo = new BoxGeometry(sx, KEY_HEIGHT, sz)
       const fingerColor = new Color(FINGERS[def.finger].color)
       const mat = new MeshStandardMaterial({
-        color: COL_KEY,
+        color: def.kind === 'char' ? '#ffeacf' : COL_KEY,
         roughness: 0.5,
         metalness: 0.28,
         emissive: fingerColor.clone(),
@@ -116,6 +116,11 @@ export class Keyboard3D {
       const body = new Mesh(bodyGeo, mat)
       const baseY = 0.004 + KEY_HEIGHT / 2
       body.position.set(pos.x, baseY, pos.z)
+      if (def.kind === 'char') {
+        const stripe = new Mesh(new BoxGeometry(sx*.44,.001,.004),new MeshBasicMaterial({color:fingerColor}))
+        stripe.position.set(0,KEY_HEIGHT/2+.001,sz*.44)
+        body.add(stripe)
+      }
       body.name = `key-${def.id}`
       this.group.add(body)
 
@@ -145,7 +150,7 @@ export class Keyboard3D {
         def,
         body,
         mat,
-        baseColor: COL_KEY.clone(),
+        baseColor: mat.color.clone(),
         fingerColor,
         baseY,
         press: 0,
@@ -212,7 +217,7 @@ export class Keyboard3D {
 
       // Emissive: finger guide + expected pulse + press flash.
       let guide = this.guideOn ? 0.03 * this.guideStrength : 0
-      if (isExpected) guide += isStrong ? 0.5 + 0.3 * pulse : 0.22 + 0.1 * pulse
+      if (isExpected) guide += isStrong ? 0.22 + 0.08 * pulse : 0.22 + 0.1 * pulse
       let emissive = guide
       const target = state.mat.emissive as Color
       if (state.flash > 0.01) {
@@ -222,6 +227,10 @@ export class Keyboard3D {
       } else {
         target.copy(state.fingerColor)
       }
+      state.mat.color.copy(state.baseColor)
+      if(isStrong) state.mat.color.set('#103933')
+      if(state.flash>.05) state.mat.color.copy(state.flashColor)
+      if(isStrong && state.flash < .05)target.set('#00ff9d')
       state.mat.emissiveIntensity = emissive
     }
   }

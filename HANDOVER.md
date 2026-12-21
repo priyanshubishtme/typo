@@ -23,3 +23,4 @@ Work on codex/last-signal in the Desktop typo repository. The redesign lives in 
 - Continue checkpointing at or before 500 authored lines with this handover and PROGRESS.md. Preserve unrelated local files.
 Phase 0 — continue the existing app. Reconnect legacy station components. Current brief explicitly selects Threepipe. Keep main unchanged.
 Phase 1 — seven engine tests pass. Next integrate station.
+Phase 2 - reconnect Threepipe station cameras mechanical board hands and Vela. Next — connect lessons to real systems. Active station files under legacy/src/three are shared with signal. Build warns on bundled Draco and chunk size. Edge desk and operator captures in .tmp

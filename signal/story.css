@@ -1,0 +1,18 @@
+.monitor,.island{background-image:url(/world.png);background-size:200% 325%;overflow:hidden;border-radius:10px;position:relative}
+.monitor{height:clamp(240px,44vh,500px);background-color:#130e20}
+.monitor canvas{display:block;position:absolute;inset:0}
+.dialogue{background:#21192e;border:2px solid #bc866d;border-radius:9px;padding:20px 28px;position:relative;margin:-16px 2% 0;box-shadow:0 5px #110915}
+.dialogue p{font:17px/1.6 var(--mono);min-height:3.2em;margin:10px 0;color:var(--cream)}
+#who{font:14px var(--pixel);color:var(--orange)}
+#map{margin-left:auto}
+.case{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.island{aspect-ratio:2.42}
+.island button{position:absolute;background:#24152d;border:2px solid var(--orange);color:var(--cream);height:34px;width:34px;border-radius:50%;justify-content:center}
+.island button:enabled:hover{transform:scale(1.2);background:#773c39}
+.board{display:grid;gap:8px;background:#542e27;padding:14px;border:5px solid #9e6440}
+.board button{padding:9px 14px;color:#331e2a;background:#ffe0a8;font:14px var(--mono)}
+.board button:nth-child(odd){transform:rotate(-1deg)}
+.board button:hover{background:white}
+[data-page=story] main{padding-top:2vh}
+[data-page=story] h2{font-size:clamp(21px,2vw,32px);margin:8px 0 14px}
+@media(max-width:800px){.case{display:block}.board{margin-top:16px}.island button{width:24px;height:24px}.monitor{height:auto;aspect-ratio:2.1}}

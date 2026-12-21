@@ -4,7 +4,7 @@
 - [x] Course and review
 - [x] Tests and progress
 - [x] Games
-- [ ] Story and audio
+- [x] Story and audio
 - [ ] Browser verification and polish
 
 ## Design study
@@ -21,3 +21,5 @@ The user's formulas define scoring here. Correct spaces belong to the preceding 
 - [x] Add four test durations five sources and interactive transition history
 
 - [x] Add five adaptive arcade games with animated canvas scenes
+
+- [x] Connect seven narrated chapters to a 3D radio room and rescue puzzle

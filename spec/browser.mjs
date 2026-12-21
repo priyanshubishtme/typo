@@ -67,5 +67,23 @@ try{
    await check('Typo Arcade')
  }
  console.log('Arcade OK')
+ await go('story')
+ const messages=['mira can you hear me','island island relay','take the last bus east','Two cups, one road.','06:00, 200 km.','link #2 @ 100%','Follow the light to the coast road. I am here.']
+ for(const [i,msg] of messages.entries()){
+   for(let j=0;j<[4,3,3,3,3,3,2][i];j++)await click('#advance')
+   if(i===6){
+     await click('.dialogue button')
+     await check('Try again')
+     await p.locator('.dialogue button').nth(1).click()
+   }
+   await type(msg)
+   await click('#next')
+ }
+ await check('Welcome home')
+ await go('map')
+ await p.reload()
+ await check('Rescue · Home')
+ assert.equal(await p.locator('.board button:enabled').count(),7)
+ console.log('Story OK')
  assert.deepEqual(errors,[])
 }finally{console.log(errors);await browser.close()}

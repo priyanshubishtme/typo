@@ -1,4 +1,4 @@
-import {power,SYSTEMS,pageView} from './station'
+import {power,SYSTEMS,pageView,station,stationView} from './station'
 import {speak} from './sound'
 import {Run,combine,analyze,type Result} from './engine'
 import {keyboard} from './keyboard'
@@ -81,6 +81,12 @@ export function play(o:Round){
    <div class="actions">${passed&&o.next?`<button class="btn hot" id="next">${o.button||'Continue'}</button>`:''}
    <button class="btn" id="restart">Try again</button>${link('progress','Progress')}
    <button id="back">Return</button></div></section>`
+   if(o.name.startsWith('Test')){
+     stationView('window')
+     station?.transmit()
+     $('h2').textContent='Transmission sent'
+     $('h3').textContent=`Earth received ${r.correct} correct characters. ${r.wpm===best?'Personal best for this mode.':''}`
+   }
    if(o.repair!==undefined&&passed){
      const system=SYSTEMS[o.repair]
      power(o.repair)

@@ -44,3 +44,4 @@ Research by phase
 - [x] Live raw, accuracy, consistency, error, character and weak-key feedback. Seven tests passed. Edge capture .tmp/phase1.png.
 - [x] Phase 2 - reconnect Threepipe station cameras mechanical board hands and Vela
 - [x] Phase 3 - route lesson completions to seven persistent station repairs
+- [x] Phase 4 - transmit tests to Earth and filter saved sessions by activity

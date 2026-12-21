@@ -12,3 +12,6 @@
 details{border-bottom:1px solid var(--line);padding:15px 0}
 summary{cursor:pointer}
 summary:hover{color:var(--mint)}
+.trend{display:flex;align-items:end;gap:4px;border-bottom:1px solid var(--line);height:96px;margin:10px 0 28px}
+.trend div{flex:1;background:linear-gradient(#72f8ca,#1e7869);max-width:54px;border-radius:4px 4px 0 0}
+.trend div:hover{background:var(--orange)}

@@ -17,7 +17,7 @@ const pick=(pool:string[])=>pool[Math.floor(Math.random()*pool.length)]
 export function tests(){
  const modes=['Words','Sentences','Paragraphs','Code','Custom']
  let mode=0,seconds=60
- main.innerHTML=`<small>RADIO LAB / 01</small><h2>Typing test</h2>
+ main.innerHTML=`<small>TRANSMISSION / EARTH</small><h2>Typing test</h2><p>Send a flight log to Earth. Complete each word to keep the link clear.</p>
  <section class="panel lab"><div class="row">${modes.map(m=>`<button class="btn mode">${m}</button>`).join('')}</div>
  <p>Duration</p><div class="row">${['15 sec','60 sec','3 min','5 min'].map(m=>`<button class="btn duration">${m}</button>`).join('')}</div>
  <textarea hidden maxlength="12000" aria-label="Custom text" placeholder="Paste your own text here"></textarea>
@@ -40,7 +40,7 @@ export function tests(){
  main.querySelectorAll<HTMLButtonElement>('.mode').forEach((b,i)=>b.onclick=()=>{mode=i;update()})
  main.querySelectorAll<HTMLButtonElement>('.duration').forEach((b,i)=>b.onclick=()=>{seconds=[15,60,180,300][i];update()})
  area.oninput=update
- $('#begin').onclick=()=>play({name,text,seconds})
+ $('#begin').onclick=()=>play({name,text,seconds,stage:'Earth link · Begin typing to transmit. Backspace repairs the last character.'})
  update()
 }
 export function progress(){
@@ -52,6 +52,8 @@ export function progress(){
  <div class="panel">
  <div class="numbers"><div><b>${best.toFixed(1)}</b>Best test WPM</div><div><b>${tests[0]?.accuracy.toFixed(1)??'—'}%</b>Last test</div>
  <div><b>${data.lesson}/7</b>Lessons</div><div><b>${data.chapter}/7</b>Chapters</div></div>
+ ${tests.length>1?`<small>TEST HISTORY · NET WPM · LAST ${Math.min(20,tests.length)}</small>
+ <div class="trend">${tests.slice(0,20).reverse().map(t=>`<div title="${esc(t.name)} · ${t.wpm.toFixed(1)} WPM" style="height:${Math.max(2,t.wpm*100/Math.max(best,1))}%"></div>`).join('')}</div>`:''}
  <h3>Fastest finger · ${fast?.name??'Keep typing'}</h3>
  <p>Estimated from US QWERTY assignments. We rank fingers after three clean transitions and ignore pauses over two seconds.</p>
  ${speed.map(f=>`<div class="meter">${f.name}<span style="background:${colors[fingers.indexOf(f.name)]};width:${Math.min(100,100*(speed[0].time||1)/(f.time||1))}%"></span>${f.time} ms</div>`).join('')}
@@ -64,6 +66,15 @@ export function progress(){
  ${link('course','Practice weak keys →')}</div>
  <h3>History · last 100 sessions</h3>
  ${data.history.map((h,i)=>`<details><summary>${new Date(h.date).toLocaleDateString()} · ${esc(h.name)} · ${h.wpm.toFixed(1)} WPM · ${h.accuracy.toFixed(1)}%</summary><div id="record${i}"></div></details>`).join('')||link('test','Take your first test','btn hot')}`
+ const filter=document.createElement('select')
+ filter.ariaLabel='Filter results'
+ for(const label of ['All sessions','Earth transmissions','Training','Emergencies','Story'])filter.add(new Option(label))
+ main.querySelector('details')?.before(filter)
+ filter.onchange=()=>main.querySelectorAll('details').forEach((d,i)=>{
+   const n=data.history[i].name
+   const group=n.startsWith('Test')?1:n.startsWith('Chapter')?4:n.includes('Lv ')?3:2
+   d.hidden=!!filter.selectedIndex&&filter.selectedIndex!==group
+ })
  main.querySelectorAll('details').forEach((d,i)=>d.ontoggle=()=>{$('#record'+i).innerHTML=d.open?summary(data.history[i]):''})
  main.querySelectorAll<HTMLButtonElement>('.matrix button').forEach((b,i)=>{
    const k=rows.join('')[i]

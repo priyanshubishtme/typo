@@ -1032,7 +1032,7 @@ export class StationScene {
     const comms = this.systems.get('comms')
     if (comms) {
       comms.flash = Math.max(comms.flash, 1)
-      if (comms.target === 0) comms.target = 1
+      // Transmission only pulses the dish. Repairs belong to course progress.
     }
     this.transmitFlash = 1
   }

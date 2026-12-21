@@ -43,3 +43,4 @@ Research by phase
 - [Vite deployment](https://vite.dev/guide/static-deploy.html) for base-relative production hosting.
 - [x] Live raw, accuracy, consistency, error, character and weak-key feedback. Seven tests passed. Edge capture .tmp/phase1.png.
 - [x] Phase 2 - reconnect Threepipe station cameras mechanical board hands and Vela
+- [x] Phase 3 - route lesson completions to seven persistent station repairs

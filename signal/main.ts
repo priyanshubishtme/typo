@@ -1,4 +1,4 @@
-import {pageView} from './station'
+import {pageView,SYSTEMS} from './station'
 import './station.css'
 import {settings,credits} from './settings'
 import {story,world} from './story'
@@ -29,9 +29,11 @@ function home(){
  main.innerHTML=`<section class="hero">
  <small>${icon(Radio)} INCOMING TRANSMISSION</small>
  <h1>The Last<br><em>Signal</em></h1>
- <p>A stranded astronaut. A fading signal.<br>Type to bring Mira home.</p>
+ <p>${data.lesson===7?'Station online.':(7-data.lesson)+' systems down.'} One voice in orbit.<br>Type to bring Mira home.</p>
  <div class="actions">${link('story',icon(Play)+(data.chapter?'Continue story':'Start story'),'btn hot')}
  ${link('test',icon(Keyboard)+'Typing test')}</div>
+ <div class="repairs">${link('course',`SYSTEMS ONLINE · ${data.lesson}/7 ↗`,'tag')}
+ <div>${SYSTEMS.map((s,i)=>`<a href="#course" aria-label="${s.name}" title="${s.name}" style="--system:${i<data.lesson?s.color:'#8294bb'}">${s.short}</a>`).join('')}</div></div>
  </section>
  <footer><span><i></i> Station online</span><a href="#map">CHAPTER ${pad(Math.min(7,data.chapter+1))} / 07 &nbsp; ↗</a>
  <a href="#credits">Credits</a></footer>`

@@ -24,3 +24,4 @@ Work on codex/last-signal in the Desktop typo repository. The redesign lives in 
 Phase 0 — continue the existing app. Reconnect legacy station components. Current brief explicitly selects Threepipe. Keep main unchanged.
 Phase 1 — seven engine tests pass. Next integrate station.
 Phase 2 - reconnect Threepipe station cameras mechanical board hands and Vela. Next — connect lessons to real systems. Active station files under legacy/src/three are shared with signal. Build warns on bundled Draco and chunk size. Edge desk and operator captures in .tmp
+Phase 3 - route lesson completions to seven persistent station repairs. Next — test transmissions and history. Life support camera checked in Edge. Push pending DNS recovery

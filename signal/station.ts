@@ -20,7 +20,8 @@ export function stationView(next:StationView){
  if(station){
    station.viewer.enabled=enabled
    if(!enabled)return
-   station.setGraphics(data.graphics as GraphicsLevel)
+   station.clearLookFrom()
+   if(station.getGraphics()!==data.graphics)station.setGraphics(data.graphics as GraphicsLevel)
    station.setReducedMotion(!data.motion)
    station.setHandsVisible(data.hands&&next==='operator')
    station.setView(next)
@@ -48,7 +49,13 @@ export function pageView(){
  const page=document.body.dataset.page
  stationView(page==='home'?'home':page==='test'?'window':'overview')
 }
+const targets:[number,number,number][]=[
+ [-2.75,1.1,-3.1],[3,4.55,-14.2],[-.95,1.35,-4.25],[0,2.4,-4.6],[3.5,1.95,-4],[4.05,1,-2.75],[6.6,2.2,-16.5]
+]
 export function power(i:number){
+ const [x,y,z]=targets[i]
+ const distance=i===1||i===6?7:3.7
+ station?.lookFrom([x,y+.35,z+distance],[x-distance*.24,y,z],48)
  station?.bringOnline(SYSTEMS[i].id)
  station?.celebrate()
 }

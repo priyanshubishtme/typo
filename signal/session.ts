@@ -1,10 +1,12 @@
+import {power,SYSTEMS,pageView} from './station'
+import {speak} from './sound'
 import {Run,combine,analyze,type Result} from './engine'
 import {keyboard} from './keyboard'
 import {fx,keySound,silence} from './sound'
 import {$,main,data,cleanups,clear,save,clock,esc,link} from './state'
 import './session.css'
 type Round={
- name:string,text:string,seconds?:number,strict?:boolean,guide?:boolean,stage?:string,
+ repair?:number,name:string,text:string,seconds?:number,strict?:boolean,guide?:boolean,stage?:string,
  pass?:(r:Result)=>boolean,after?:(r:Result,pass:boolean)=>string,next?:()=>void,
  button?:string,visual?:string,animate?:(run:Run,seconds:number)=>void,back?:string
 }
@@ -79,6 +81,16 @@ export function play(o:Round){
    <div class="actions">${passed&&o.next?`<button class="btn hot" id="next">${o.button||'Continue'}</button>`:''}
    <button class="btn" id="restart">Try again</button>${link('progress','Progress')}
    <button id="back">Return</button></div></section>`
+   if(o.repair!==undefined&&passed){
+     const system=SYSTEMS[o.repair]
+     power(o.repair)
+     const panel=$('.panel')
+     panel.classList.add('restored')
+     $('h2').textContent=system.name+' online'
+     $('h3').insertAdjacentHTML('beforebegin',`<p>${system.onlineLine}</p>`)
+     speak('Vela',system.onlineLine)
+     cleanups.add(()=>{silence();pageView()})
+   }
    if($('#next'))$('#next').onclick=o.next!
    $('#restart').onclick=()=>play(o)
    $('#back').onclick=()=>window.dispatchEvent(new Event('hashchange'))

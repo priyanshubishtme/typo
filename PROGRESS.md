@@ -123,11 +123,30 @@ Decisions for v2:
 - Story: 8 chapters become character scenes with a cast of 8 (`src/data/cast.ts`, original inline SVG portraits): Vela, You, Mara Okafor (life), Kenji Sato (comms), Tomas Brandt (reactor), Nadia Kern (shield), Captain Sol Arias (nav), Lila age 9 (archive letter). Chapter unlock rule stays the same.
 - UI: refresh tokens/components, nicer 2D keycaps, boot overlay, home welcome card from Vela.
 
-Done so far (not wired in yet):
-- [x] `src/three/vela.ts` — `Vela3D` hologram class (projector, light cone, figure, rings, motes, scan ring, blink, talk mouth, `react`, `setSpeaking`, `setEnergy`, `update`).
-- [x] `src/data/cast.ts` — `CAST`, `CAST_LIST`, `portraitSvg(id, size)`.
-- [x] `docs/V2-HANDOFF-PROMPT.md` — full context + remaining steps prompt.
-- [x] `npx tsc --noEmit` clean. Not imported by the app yet, so the running UI is unchanged.
+### Implemented
+- [x] Vela hologram integrated into the 3D station, with typing feedback, online-energy brightness, wall sign, floor lights and desk mug; operator camera retuned.
+- [x] Compact 3D gloves replace the long forearms.
+- [x] Eight original cast members and eight chapters retain their ids and unlock rule; story UI now has a crew strip, character stage, speaker highlighting, dialogue bubbles, narration, Play scene / Stop, click-to-read lines and read counter.
+- [x] Story styles support reduced motion and narrow screens; at 900×900 the page has no horizontal overflow (the crew strip and chapter rail scroll within their own containers).
+- [x] Typing layout leaves the lower scene visible in 3D lessons, with lighter adjustments for tests and games. The 2D fallback layout remains separate and unchanged.
+- [x] Shared UI refreshed with a glass topbar, active navigation pill, amber primary buttons, page entrance, larger gradient hero, card hover treatment, Vela welcome card, boot overlay and bevelled 2D keycaps.
+- [x] `README.md` and `docs/CREDITS.md` updated. Cast portraits and the Vela hologram are original code art; reference images are inspiration only.
 
-Next (see `docs/V2-HANDOFF-PROMPT.md`): wire Vela into `station.ts`; rebuild `hands3d.ts`; brighten room + camera; show the 3D scene on lesson/test screens; rewrite story data + story screen with dialogue; UI polish + boot overlay + home Vela card; verify with screenshots; commit.
+### Checked
+- [x] `npx tsc --noEmit`, `npm test` (46 tests), and `npm run build`.
+- [x] Headless Edge screenshots at 1440×900: home with 3D High, 3D lesson, 2D lesson, test, game, story prologue, unlocked Life Support scene, and boot overlay. Screenshots are in `docs/screenshots/v2-*.png`.
+- [x] Story interaction: eight lessons passed in browser automation to unlock Life Support; verified crew, six dialogue bubbles, Mara speaker highlighting, six still-locked chapters, and Play scene / Stop visibility.
+- [x] Typing interaction: 51 lesson characters accepted with 51 correct and zero incorrect; result appeared. This automated run is not a general performance guarantee.
+- [x] Lesson text remains HTML above the 3D scene. The 900×900 story page document width was 900px; no page-level horizontal overflow.
+
+### Not checked
+- [ ] Sound quality by ear; a human listening check is still needed.
+- [ ] Typing performance on physical devices and browsers beyond the automated browser run.
+- [ ] Deployment; no push was made.
+
+### Local commits
+- `587d8dc` — story character scene styling.
+- `c9b0ae2` — reveal the 3D practice scene.
+- `5088fa6` — shared UI polish and Vela home card.
+- Documentation and screenshot evidence are updated locally; nothing was pushed.
 

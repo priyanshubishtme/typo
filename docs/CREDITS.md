@@ -20,6 +20,7 @@ The fonts are bundled through `@fontsource` packages (font files and their OFL l
 | --- | --- | --- |
 | Station room, window, Earth texture, stars, systems | Generated in code (`src/three/`) | Original work |
 | 3D keyboard caps, key legends, hands | Generated in code (`src/three/`) | Original work |
+| Vela hologram, cast portraits, story character artwork | Generated from original code and inline SVG (`src/three/vela.ts`, `src/data/cast.ts`) | Original work |
 | Keyboard sounds, game effects, ambience | Synthesized with Web Audio API (`src/audio/sound.ts`) | Original work |
 | Narrator voice | Browser SpeechSynthesis API, voice chosen by the browser | No bundled audio |
 | Lesson texts, word lists, repair codes, story chapters | Written for this project (`src/data/`, `src/engine/words.ts`) | Original work |

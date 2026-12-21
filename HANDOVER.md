@@ -4,3 +4,4 @@ Engine passes three tests. Next build the Three.js cabinet and HTML shell, then 
 The old entry point is disconnected during this first checkpoint. Keep saves separate from Kestrel.
 Build the pixel cabin shell and Three.js practice desk. Next — wire course sessions and browser checks
 Model mechanical keycaps and hand guides and add four audio channels. Next — integrate Run into practice and games. Edge renders the revised keyboard with software GPU warnings
+Connect course stages placement and reviews to live typing and results. Next — test modes and progress. Run node spec/browser.mjs against port 5187

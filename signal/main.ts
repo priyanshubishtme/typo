@@ -1,3 +1,4 @@
+import {course} from './course'
 import '@fontsource/press-start-2p/latin.css'
 import '@fontsource/space-grotesk/latin-600.css'
 import '@fontsource/jetbrains-mono/latin-500.css'
@@ -35,9 +36,9 @@ function route(){
  document.body.dataset.page=name
  document.body.classList.toggle('still',!data.motion)
  header(name==='map'?'story':name)
+ if(name==='course')return course()
  void id
  home()
 }
 window.onhashchange=route
 route()
-

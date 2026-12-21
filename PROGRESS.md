@@ -1,7 +1,7 @@
 # Rebuild checklist
 - [x] Independent TypeScript engine with word scoring, correction history and timing aggregates
-- [ ] Three.js console, navigation, fallback
-- [ ] Course and review
+- [x] Three.js console, navigation, fallback
+- [x] Course and review
 - [ ] Tests and progress
 - [ ] Games
 - [ ] Story and audio
@@ -15,3 +15,5 @@ Selected a quiet typing line inside a playable radio cabinet, with a separate gu
 The user's formulas define scoring here. Correct spaces belong to the preceding word.
 - [x] Build the pixel cabin shell and Three.js practice desk
 - [x] Model mechanical keycaps and hand guides and add four audio channels
+
+- [x] Connect course stages placement and reviews to live typing and results

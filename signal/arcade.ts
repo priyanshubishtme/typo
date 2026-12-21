@@ -116,8 +116,8 @@ function panda():Field{
    R(g,150,10,180,9,'#0a1226');R(g,151,11,178*Math.max(0,1-eff),7,eff>.5?'#72f8ca':eff>.22?'#ffcf61':'#ff6a89')
    pix(g,'PANDA SIGNAL',150,8,'#b9c9f2',7)
    pix(g,'RIGHT KEYS PUSH IT DOWN  ·  MISSES LET IT RISE',240,134,'#b9c9f2',8,'center')
-   pix(g,'MISSES '+s.run.errors,470,24,'#ff9761',9,'right')
- }}
+   pix(g,'MISSES '+s.run.errors+'/8',470,24,'#ff9761',9,'right')
+ },stop:s=>s.run.errors>=8}
 }
 
 /* 2 — Balloon Post: cross the bay on three balloons. A wrong key or a late word pops one. */
@@ -279,7 +279,7 @@ function orbit(text:string):Field{
    }
    pix(g,'MISSES LEFT '+Math.max(0,3-s.run.errors),470,24,'#fff1d9',9,'right')
    pix(g,'ORBIT LOCK',10,44,'#b9c9f2',8)
- }}
+ },stop:s=>s.run.errors>=3}
 }
 
 /* 7 — Grid Lock: a 4x4 number grid with missing cells. Type each digit in reading order. */
@@ -349,7 +349,7 @@ function gridLock(board:Board):Field{
    R(g,300,74,160,7,'#1b2438');R(g,300,74,160*Math.min(1,pos/Math.max(1,len)),7,'#72f8ca')
    pix(g,'DOT BELIEVES IN YOU.',300,98,'#b9c9f2',8)
    pix(g,'GRID LOCK',470,18,'#b9c9f2',8,'right')
- }}
+ },stop:s=>s.run.errors>=3}
 }
 
 export function createField(id:number,text:string,lv:number,board?:Board):Field{

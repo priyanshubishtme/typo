@@ -1,3 +1,4 @@
+import {express} from './arcade/express'
 import {swarm} from './arcade/swarm'
 import {painter,type PixelStage} from './arcade/paint'
 import {cleanups} from './state'
@@ -21,10 +22,10 @@ const alarms=[
  ['Damaged circuits','Reconnect the keys that drop out most often.','Keyboard circuits restored.'],
  ['Docking alert','Enter the approach coordinates before the third miss.','Docking clamps engaged.']
 ]
-const stages:PixelStage[]=[swarm]
+const stages:PixelStage[]=[swarm,express]
 const samples=['star glow wave moon home sky','run fly go zip','the wind over the camp','fd jk ad dk','42.5 67:8']
 const paint=['#fdac6c','#81efdc','#b296fe','#f389bc','#fce382']
-function draw(canvas:HTMLCanvasElement,id:number,progress:number,t:number,errors:number,deadline:number){
+function draw(canvas:HTMLCanvasElement,id:number,progress:number,t:number,errors:number,_deadline:number){
  const g=canvas.getContext('2d')!
  const color=paint[id]
  const rect=(x:number,y:number,w:number,h:number,c:string)=>{
@@ -37,16 +38,7 @@ function draw(canvas:HTMLCanvasElement,id:number,progress:number,t:number,errors
      if(v!==' ')rect(x+2*j,y+2*i,2,2,v==='.'?'#fff6cc':v==='o'?'#18132a':c)
    }))
  }
- if(id===1){
-   for(let i=0;i<25;i++){
-     const y=8+i*i%26
-     rect(13*i,y,12,45,'#392954')
-     for(let j=y+3;j<42;j+=5)rect(13*i+4,j,4,2,'#fcaf66')
-   }
-   rect(0,45,320,15,'#0b0b20')
-   sprite([' ########### ','#..#..#..#..#','#..#..#..#..#','#############','.###########.',' oo       oo '],4+280*progress,38,color)
-   rect(5+280*deadline,53,24,2,'#f96866')
- }else if(id===2){
+ if(id===2){
    rect(0,43,320,17,'#2a514c')
    for(let i=0;i<22;i++)if(i<7||i>13){
      const x=i*15
@@ -103,12 +95,12 @@ export function game(i:number,mission?:Mission,level?:number){
  // Rehearse the actual transitions that took longest, then the individual missed keys.
  const slow=analyze(data.stats).pairs.filter(p=>/^[a-z]{2}$/.test(p.key)&&[...p.key].some(k=>weak.includes(k))).slice(0,4)
  const pick=(pool:string)=>pool[Math.floor(Math.random()*pool.length)]
- const list=['star glow wave moon home sky','run fly go zip','the wind blows over our camp and we keep the fire alive until dawn',
+ const list=['star glow wave moon home sky',['run fly go zip','skip past the bus','go now turn right','hold the next stop','switch to lane two','catch the last ride','sprint across town','take the bridge home','leave at midnight'][lv-1],'the wind blows over our camp and we keep the fire alive until dawn',
  Array.from({length:6},(_,j)=>j%2&&slow.length?slow[j%slow.length].key:weak[j%weak.length]+pick(weak)+pick(weak)).join(' '),
  Array.from({length:4},()=>pick('0123456789')+pick('.,:!?')+pick('0123456789')).join(' ')]
  const words=['nova star lane beam dusk slow play','amber glow lights cabin relay earth','drift near quiet waves after rain']
  const text=mission?.text||(i===0&&lv>1?Array.from({length:Math.ceil(lv/2)},(_,j)=>words[(lv+j)%words.length]).join(' '):Array.from({length:i===2?100:1+Math.floor(lv/3)},()=>list[i]).join(' '))
- const seconds=mission?(i===1?45:0):i===1?Math.ceil(text.length/(1.5+lv*.37)):i===2?30+lv*10:0
+ const seconds=mission?(i===1?45:0):i===1?Math.ceil(text.length/(1+lv*.39)):i===2?30+lv*10:0
  let damage=0
  let paintBoard:ReturnType<typeof painter>|undefined
  let hitAt=-1,clearedAt=-1,lastStep=0
@@ -158,12 +150,6 @@ export function game(i:number,mission?:Mission,level?:number){
      ctx.fillRect(6,6,90*fuel,4)
      ctx.fillStyle='#fff1dc'
      ctx.fillText(mission?'BEACON':r.input.length+' / '+required+' FUEL',50,19)
-   }
-   if(i===1){
-     const remaining=Math.max(0,seconds-Math.floor(t))
-     ctx.fillText(remaining+' s',295,10)
-     ctx.fillStyle='#ff965f'
-     ctx.fillRect(5,56,Math.min(310,310*t/seconds),2)
    }
 
  }

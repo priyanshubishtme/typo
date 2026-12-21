@@ -4,8 +4,8 @@ Living log for Kestrel Station. Update after every phase so a new session can re
 
 ## Current state
 
-- Phase: **1 — Typing engine** (done)
-- Next: Phase 2 — 3D station, keyboard, hands, camera, lighting
+- Phase: **2 — 3D station** (done)
+- Next: Phase 3 — app shell + course (in progress: course map, lesson runner, result card)
 
 ## Decisions
 
@@ -38,12 +38,15 @@ Living log for Kestrel Station. Update after every phase so a new session can re
 - [x] Vitest unit tests (`tests/*.test.ts`): 25 tests pass, typecheck clean
 
 ### Phase 2 — 3D station
-- [ ] Threepipe viewer, graphics presets, 2D fallback hook
-- [ ] station room, window, Earth, stars, lighting, camera views
-- [ ] 3D keyboard + legends + finger colours + press animation
-- [ ] 3D hands + finger highlight + tap animation
-- [ ] seven systems, dormant → online light-up
-- [ ] browser screenshots + tuning
+- [x] Threepipe viewer with webgi plugins (Bloom / SSR / SSAO / TAA), graphics presets High / Medium / Low
+- [x] station room, window, Earth (canvas texture), stars, lighting, 4 camera views (operator, overview, home, window)
+- [x] 3D keyboard with legend atlas, finger-colour guide, expected-key + Shift glow, press animation
+- [x] 3D hands (operator gloves): fingertip glow, finger lift + reach, tap animation
+- [x] seven systems: life support tanks, comms dish, reactor column, shield lattice, nav rings, archive rack, engine pod — dormant → online with flash
+- [x] `onKey`, `onBlockedKey`, `setExpectedChar`, `bringOnline`, `transmit`, `damage`, `settle` hooks for the UI
+- [x] browser screenshots at 1440×900 (operator / home / overview / window, medium + high) — see `docs/screenshots/`
+- Notes: High = Bloom + SSReflection + SSAO + TemporalAA + render scale up to 1.5; Medium = Bloom, scale 1; Low = no post, scale 0.75. Brain dump of tuning: hands moved behind the home row so the keys stay readable; comms dish, engine pod and Earth placed inside the operator window frame.
+- Dev harness: `/?stage=1&view=operator&g=medium&online=all` (`src/devStage.ts`) — replaced by the real app shell in Phase 3.
 
 ### Phase 3 — Course
 - [ ] 7 modules, 47 lessons, data tests

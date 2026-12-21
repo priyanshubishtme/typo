@@ -1,9 +1,99 @@
-/* Design tokens and base styles are filled in Phase 2. */
+/* Design tokens and base styles. Full UI styling lands with the app shell. */
 :root {
   color-scheme: dark;
+  --bg-0: #050912;
+  --bg-1: #0a1322;
+  --bg-2: #111d31;
+  --line: rgba(148, 180, 255, 0.14);
+  --text: #eaf1ff;
+  --muted: #8ea3c4;
+  --amber: #ffb454;
+  --ok: #7ef0b2;
+  --bad: #ff6b7a;
+  --font-ui: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
 }
-html, body {
+* {
+  box-sizing: border-box;
+}
+html,
+body {
   margin: 0;
-  background: #050912;
-  color: #eaf1ff;
+  height: 100%;
+  background: var(--bg-0);
+  color: var(--text);
+  font-family: var(--font-ui);
+}
+#app {
+  min-height: 100%;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Temporary Phase 2 stage harness */
+.dev-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+#stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.dev-hud {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 430px;
+  padding: 14px;
+  background: rgba(6, 12, 24, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+}
+.dev-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.dev-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.dev-row button {
+  background: rgba(20, 34, 58, 0.9);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 12px;
+}
+.dev-demo {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+.dev-demo .done {
+  color: var(--ok);
+}
+.dev-demo .cur {
+  background: var(--amber);
+  color: #10141f;
+  border-radius: 3px;
+}
+.dev-status {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0;
+  max-height: 190px;
+  overflow: hidden;
 }

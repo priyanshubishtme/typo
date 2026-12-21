@@ -4,8 +4,8 @@ Living log for Kestrel Station. Update after every phase so a new session can re
 
 ## Current state
 
-- Phase: **2 — 3D station** (done)
-- Next: Phase 3 — app shell + course (in progress: course map, lesson runner, result card)
+- Phase: **3 — Course + app shell** (done)
+- Next: Phase 4 — typing test + progress dashboard
 
 ## Decisions
 
@@ -48,9 +48,17 @@ Living log for Kestrel Station. Update after every phase so a new session can re
 - Notes: High = Bloom + SSReflection + SSAO + TemporalAA + render scale up to 1.5; Medium = Bloom, scale 1; Low = no post, scale 0.75. Brain dump of tuning: hands moved behind the home row so the keys stay readable; comms dish, engine pod and Earth placed inside the operator window frame.
 - Dev harness: `/?stage=1&view=operator&g=medium&online=all` (`src/devStage.ts`) — replaced by the real app shell in Phase 3.
 
-### Phase 3 — Course
-- [ ] 7 modules, 47 lessons, data tests
-- [ ] course map, lesson runner, result card, stars, unlocking
+### Phase 3 — Course + app shell
+- [x] App shell (`src/app.ts`): topbar, hash router (`#/`, `#/course`, `#/lesson/:id`, placeholders for `#/test`, `#/games`, `#/story`, `#/progress`, `#/settings`), lazy 3D load, runtime 2D fallback when WebGL fails, settings applied live (graphics, motion, colour guide, hands, text size, volumes)
+- [x] 7-module course map (`src/ui/screens/course.ts`): module cards, locked / next / passed lesson pills, stars, best WPM, system status
+- [x] Lesson runner (`src/ui/screens/lesson.ts`): strict mode, 3-line HTML text, focus-key chips with finger colours, live WPM / accuracy / consistency / time, Restart + Exit (Esc)
+- [x] Result card: pass/fail, stars, 6 stats, weak keys with miss rate, next lesson / retry / course
+- [x] Module complete → "System is online" modal, 3D system powers on, camera goes to overview, caption line (voice hook ready)
+- [x] Home screen: hero, resume CTA, status card, 7-system strip
+- [x] 2D fallback: CSS scene + interactive 2D keyboard with finger colours, expected-key glow and press feedback
+- [x] Design tokens + full stylesheet (`src/styles/main.css`, `src/styles/screens.css`), Space Grotesk + JetBrains Mono via `@fontsource` (both OFL)
+- [x] Tests: 46 unit tests pass, `tsc --noEmit` clean. Browser (headless Edge, 1440×900): lesson 1 typed with one blocked wrong key → 98% accuracy, 3 stars, save written; ls-01..07 passed → ls-08 typed → "Life Support is online" modal, caption, system chip ONLINE, Continue → `#/lesson/ca-01`; 2D fallback lesson shows 2D keyboard and expected key; low graphics home renders; screenshots `docs/screenshots/phase-3-*.png`. No console errors.
+- Notes: strict lessons count a blocked wrong key as an error (accuracy drops) and do not advance. Weak-key chips on the result card hide keys with a 0% miss rate.
 
 ### Phase 4 — Test + dashboard
 - [ ] 1/3/5-minute tests, custom text, result graph, history
@@ -78,5 +86,5 @@ Living log for Kestrel Station. Update after every phase so a new session can re
 1. Read this file and `docs/PHASE-0-RESEARCH.md`.
 2. Run `npm install`, `npm test`, `npm run build`.
 3. Start dev server: `npm run dev` (127.0.0.1:5173).
-4. Browser check: `node scripts/smoke.mjs` (needs Microsoft Edge or set `BROWSER_EXE`; screenshots go to `docs/screenshots/`).
+4. Browser check: `node scripts/dev-shot.mjs <url> <out.png> [waitMs] [w,h] [evalJs]` (needs Microsoft Edge or set `BROWSER_EXE`; screenshots go to `docs/screenshots/`).
 5. Work on the first unchecked item. Commit each phase with a clear message.

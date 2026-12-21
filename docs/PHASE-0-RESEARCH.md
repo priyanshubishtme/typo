@@ -90,7 +90,7 @@ Sources: threepipe.org getting started, threepipe.org/package/webgi-plugins, npm
 - Graphics: **High** (Bloom, SSR, SSAO, TAA, MSAA, full render scale), **Medium** (Bloom, MSAA, scale 1), **Low** (no post effects, scale 0.75). **2D fallback** replaces WebGL with a CSS scene and a 2D keyboard. **Reduced motion** removes drifting, pulses and burst effects.
 - Audio: three independent volume controls — keyboard, game effects, narrator voice. All can be muted.
 
-### 3.2 Course (7 modules, 47 lessons)
+### 3.2 Course (7 modules, 48 lessons)
 
 Each module is one station system. A lesson passes on accuracy. The next lesson unlocks only after a pass. Stars: 1 = pass, 2 = speed goal, 3 = stretch accuracy and speed goal.
 
@@ -141,7 +141,7 @@ Three games, each with an intro, 60-second run (or until integrity is zero), liv
 
 ```
 #/                     Home / Station overview
-#/course               Course map (7 modules, 47 lessons)
+#/course               Course map (7 modules, 48 lessons)
 #/lesson/:id           Lesson typing session → result
 #/test                 Test setup → running → result (in one screen)
 #/games                Game hub

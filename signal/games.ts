@@ -1,8 +1,10 @@
+import {lock} from './arcade/lock'
 import {keeper} from './arcade/keeper'
 import {camp} from './arcade/camp'
 import {express} from './arcade/express'
 import {swarm} from './arcade/swarm'
 import {painter,type PixelStage} from './arcade/paint'
+import {createElement,Bug,Bus,Flame,KeyRound,Orbit,Play} from 'lucide'
 import {cleanups} from './state'
 import {station} from './station'
 import {play} from './session'
@@ -24,56 +26,65 @@ const alarms=[
  ['Damaged circuits','Reconnect the keys that drop out most often.','Keyboard circuits restored.'],
  ['Docking alert','Enter the approach coordinates before the third miss.','Docking clamps engaged.']
 ]
-const stages:PixelStage[]=[swarm,express,camp,keeper]
+const stages:PixelStage[]=[swarm,express,camp,keeper,lock]
 const samples=['star glow wave moon home sky','run fly go zip','the wind over the camp','fdjklspa','42.5 67:8']
-const paint=['#fdac6c','#81efdc','#b296fe','#f389bc','#fce382']
-function draw(canvas:HTMLCanvasElement,id:number,progress:number,t:number,errors:number,_deadline:number){
- const g=canvas.getContext('2d')!
- const color=paint[id]
- const rect=(x:number,y:number,w:number,h:number,c:string)=>{
-   g.fillStyle=c;g.fillRect(Math.floor(x),Math.floor(y),w,h)
- }
- rect(0,0,320,60,['#271633','#151833','#152038','#231730','#130e24'][id])
- for(let j=1;j<64;j++)rect((j*917+Math.floor(t*3))%320,j*j%48,1,1,j%4?'#8c77aa':color)
- function sprite(rows:string[],x:number,y:number,c:string){
-   rows.forEach((s,i)=>[...s].forEach((v,j)=>{
-     if(v!==' ')rect(x+2*j,y+2*i,2,2,v==='.'?'#fff6cc':v==='o'?'#18132a':c)
-   }))
- }
- {
-   for(let y=-17;y<=17;y++){
-     const x=Math.sqrt(289-y*y)
-     rect(266-x,30+y,Math.ceil(x*2),1,y%7?'#bd6654':'#ffbf70')
-   }
-   sprite(['    #   ','  ####  ','.###..##','  ####  ','    #   '],15+226*progress,24+Math.sin(t)*4,color)
-   for(let j=0;j<3-errors;j++)rect(8+j*10,5,6,4,color)
- }
+const colors=['#fa956b','#89ddce','#fcc774','#efa2da','#93b6f5']
+const icons=[Bug,Bus,Flame,KeyRound,Orbit]
+function difficulty(i:number){
+ return data.arcade[games[i][0]]?.next??1
 }
 export function gamesPage(){
- main.innerHTML=`<small>EMERGENCY SIMULATOR / KESTREL-9</small><h2>Typo Arcade</h2><div class="grid">
- ${games.map(([title,skill,description],i)=>`<button class="tile cartridge" data-game="${i}">
- <canvas width="320" height="60"></canvas><small>0${i+1} · ${skill}</small><h3>${title}</h3><p><em>${alarms[i][0]}</em> · ${description}</p>
- <code>BEST ${Math.max(0,...data.history.filter(h=>h.name.startsWith(title)).map(h=>h.score))} PTS ▶</code></button>`).join('')}</div>`
- main.querySelectorAll<HTMLButtonElement>('.cartridge').forEach((b,i)=>{
-   const canvas=b.querySelector('canvas')!
-   if(stages[i]){
-     const p=painter(canvas)
-     const render=()=>stages[i](p,{energy:.9,text:samples[i],at:0,misses:0,progress:.35,clock:.5,time:0,t:data.motion?performance.now()/1000:0,hurt:1,burst:1,showcase:true,level:1})
-     render()
-     if(data.motion){
-       const id=setInterval(()=>{if(!document.hidden)render()},120)
-       cleanups.add(()=>clearInterval(id))
-     }
-   }else draw(canvas,i,.15,0,0,0)
-   b.onclick=()=>game(i)
+ let selected=0
+ main.innerHTML=`<small>KESTREL 09 / EMERGENCY SIMULATOR</small><h2>Typo Arcade</h2>
+ <section class="machine">
+ <div class="slots">${games.map(([title,skill],i)=>`<button class="cartridge" data-game="${i}" style="--rail:${colors[i]}">
+ ${createElement(icons[i]).outerHTML}<span>${title}<small>${skill}</small></span>
+ <code>LV ${pad(difficulty(i))}</code></button>`).join('')}</div>
+ <div class="cabinet">
+ <small class="screenTitle"></small>
+ <div class="inset"><canvas></canvas></div>
+ <div class="row"><h3></h3><code id="record"></code></div><p id="rules"></p>
+ <div class="row"><button class="btn hot" id="launch">${createElement(Play).outerHTML} Play</button>
+ <label>Level <select id="level">${Array.from({length:9},(_,i)=>`<option value="${i+1}">${pad(i+1)}</option>`).join('')}</select></label></div>
+ </div></section>`
+ const p=painter($<HTMLCanvasElement>('.inset canvas'))
+ const level=$<HTMLSelectElement>('#level')
+ const render=()=>stages[selected](p,{energy:.88,text:samples[selected],at:0,misses:0,progress:.35,clock:.5,time:0,t:data.motion?performance.now()/1000:0,hurt:1,burst:1,showcase:true,level:+level.value})
+ const controls=Array.from(main.querySelectorAll<HTMLButtonElement>('.cartridge'))
+ function select(i:number){
+   selected=i
+   const [title,,goal]=games[i]
+   const previous=data.history.filter(h=>h.name.startsWith(title))
+   const high=Math.max(data.arcade[title]?.best||0,...previous.map(h=>h.score))
+   $('.machine').style.setProperty('--accent',colors[i])
+   $('.screenTitle').textContent='0'+(i+1)+'  /  '+alarms[i][0].toUpperCase()
+   $('.cabinet h3').textContent=title
+   $('#rules').textContent=goal
+   $('#record').textContent='BEST  '+high+' PTS'
+   level.value=String(difficulty(i))
+   controls.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+   render()
+ }
+ controls.forEach((b,i)=>{
+   b.onpointerenter=b.onfocus=()=>{if(i!==selected)select(i)}
+   b.onclick=()=>game(i,undefined,i===selected?+level.value:difficulty(i))
+   b.onkeydown=e=>{
+     if(!['ArrowUp','ArrowDown'].includes(e.key))return
+     e.preventDefault()
+     controls[(i+(e.key==='ArrowUp'?4:1))%controls.length].focus()
+   }
  })
+ select(0)
+ $('#launch').onclick=()=>game(selected,undefined,+level.value)
+ if(data.motion){
+   const timer=setInterval(()=>{if(!document.hidden)render()},80)
+   cleanups.add(()=>clearInterval(timer))
+ }
 }
 type Mission={title:string,text:string,reward:string,complete:()=>void}
 export function game(i:number,mission?:Mission,level?:number){
  const [title,,goal]=games[i]
- const last=data.history.find(h=>h.name.startsWith(title))
- const prior=Number(last?.name.split('Lv ')[1]||1)
- const lv=level??Math.min(9,Math.max(1,prior+(last?(last.accuracy>=95&&last.wpm>15?1:-1):0)))
+ const lv=level??difficulty(i)
  const weak=analyze(data.stats).weak.filter(k=>k!==' ').slice(0,6).join('')||'fjdk'
  // Rehearse the actual transitions that took longest, then the individual missed keys.
  const slow=analyze(data.stats).pairs.filter(p=>/^[a-z]{2}$/.test(p.key)&&[...p.key].some(k=>weak.includes(k))).slice(0,4)
@@ -114,34 +125,25 @@ export function game(i:number,mission?:Mission,level?:number){
    lastStep=step
    const board=$<HTMLCanvasElement>('#playfield')
    $('#score').textContent=Math.max(0,r.input.length*10-r.errors*5)+' PTS · '+r.errors+' misses'
-   if(stages[i]){
+   {
      if(paintBoard?.canvas!==board)paintBoard=painter(board)
      stages[i](paintBoard,{energy,text,at:r.input.length,misses:r.errors,progress:fraction,
        clock:seconds?t/seconds:0,time:t,t:data.motion?t:0,
        hurt:data.motion?(t-hitAt)/.34:1,burst:data.motion?(t-clearedAt)/.55:1,showcase:false,level:lv})
-     return
    }
-   draw(board,i,fraction,data.motion?t:0,r.errors,seconds?t/seconds:0)
-   const ctx=board.getContext('2d')!
-   ctx.font='bold 7px monospace'
-   ctx.fillStyle='#ffffff'
-   ctx.textAlign='center'
-   if(i===4){
-     for(let j=0;j<3;j++){
-       const size=16-j*4
-       ctx.strokeStyle=j<r.errors?'#ff465b':'#83ffd6'
-       ctx.strokeRect(268-size,30-size,2*size,2*size)
-     }
-   }
-
  }
  play({name:mission?.title||title+' · Lv '+pad(lv),text,strict:true,seconds,guide:i===3||!!mission,
- visual:`<div class="alarm"><b>${mission?'SIGNAL LOSS':emergency[0]}</b> ${mission?title:emergency[1]}</div>`+'<canvas id="playfield" width="320" height="60"></canvas><small id="score"></small>',
+ visual:`<div class="alarm"><b>${mission?'SIGNAL LOSS':emergency[0]}</b> ${mission?title:emergency[1]}</div>`+'<canvas id="playfield" width="480" height="108"></canvas><small id="score"></small>',
  stage:mission?'Restore the signal · 90% accuracy':i===2?'Keep typing for '+seconds+'s · Each key feeds the fire · 90% accuracy':goal,animate,
  stop:(r,t)=>extinguished(r,t)||(!mission&&i===4&&r.errors>=3),
  pass:r=>mission?r.accuracy>=90&&r.correct===text.length:i===4?r.errors<=2:i===1?r.correct===text.length:i===2?energy>0&&r.ms>=seconds*1000&&r.accuracy>=90:r.accuracy>=(i===0?95:90),
- after:(r,ok)=>ok?(mission?.reward||emergency[2]+' · '+Math.max(0,r.correct*10-r.errors*5)+' points'):
- mission?'Mira is still listening. Try a little slower.':i===2?'Keep adding fuel throughout the shift. Each correct key adds heat. Aim for 90% accuracy.':goal,
+ after:(r,ok)=>{
+   if(!mission){
+     data.arcade[title]={best:Math.max(data.arcade[title]?.best||0,r.correct*10-r.errors*5),
+       next:Math.max(1,Math.min(9,lv+(!ok?-1:r.accuracy>=95&&r.wpm>=15?1:0)))}
+   }
+   return ok?(mission?.reward||emergency[2]+' · '+Math.max(0,r.correct*10-r.errors*5)+' points'):
+ mission?'Mira is still listening. Try a little slower.':i===2?'Keep adding fuel throughout the shift. Each correct key adds heat. Aim for 90% accuracy.':goal},
  button:mission?'Collect clue':lv===9?'Arcade':'Next level',
  next:mission?.complete||(()=>lv===9?gamesPage():game(i,undefined,lv+1))})
 }

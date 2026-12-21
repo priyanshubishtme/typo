@@ -1,0 +1,48 @@
+import {chromium} from 'playwright-core'
+import {mkdirSync} from 'node:fs'
+import assert from 'node:assert/strict'
+mkdirSync('.tmp',{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.BROWSER_EXE||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',args:['--enable-unsafe-swiftshader']})
+try{
+ const p=await browser.newPage({viewport:{width:1280,height:800}})
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+ const base=process.env.TYPO_URL||'http://127.0.0.1:5297/'
+ const click=selector=>p.locator(selector).first().click()
+ const enter=async()=>p.keyboard.type(await p.locator('#line').textContent())
+ const save=()=>p.evaluate(()=>JSON.parse(localStorage['typo.radio.1']))
+ const snap=name=>p.screenshot({path:'.tmp/'+name+'.png'})
+ await p.addInitScript(()=>{localStorage['typo.radio.1']??=JSON.stringify({graphics:'2D',mute:true,motion:false})})
+ p.setDefaultTimeout(8500)
+
+ await p.goto(base+'#games')
+ await p.locator('.cartridge').first().focus()
+ await p.keyboard.press('ArrowUp')
+ assert.equal(await p.innerText('.cabinet h3'),'Orbit lock')
+ await p.selectOption('#level','6')
+ await click('#launch')
+ await p.keyboard.type('aaa')
+ await p.waitForSelector('#back')
+ assert.equal((await save()).arcade['Orbit lock'].next,5)
+ await click('#restart')
+ await enter()
+ await click('#back')
+ assert.equal((await save()).arcade['Orbit lock'].next,7)
+ await p.locator('.cartridge').nth(3).focus()
+ await p.keyboard.press('Enter')
+ const text=await p.textContent('#line')
+ assert.match(text,/\d/)
+ await enter()
+ await click('#back')
+ await p.reload()
+ await click('[data-game="4"]')
+ assert.ok((await p.innerText('body')).includes('Lv 07'))
+ await click('.exit')
+ await p.locator('.cartridge').nth(1).click()
+ await p.keyboard.type('r')
+ await p.waitForSelector('#back',{timeout:14000})
+ assert.ok((await p.innerText('body')).includes('Almost there'))
+ console.log('Keyboard selection, missed digit review, docking failure, difficulty, race timeout and persistence passed')
+ assert.deepEqual(errors,[])
+}finally{await browser.close()}

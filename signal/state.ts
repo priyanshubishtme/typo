@@ -1,7 +1,7 @@
 import type {Stats,Result} from './engine'
 export type Entry=Result & {name:string,date:number,score:number}
 const defaults={
-  chapter:0,lesson:0,placement:'',stats:{} as Stats,history:[] as Entry[],best:{} as Record<string,number>,
+  medals:{} as Record<string,number>,chapter:0,lesson:0,placement:'',stats:{} as Stats,history:[] as Entry[],best:{} as Record<string,number>,
   graphics:'High',motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,
   hands:true,mute:false,volume:[28,38,12,75]
 }
@@ -25,4 +25,3 @@ export function clear(){
   main.replaceChildren()
   window.scrollTo(0,0)
 }
-

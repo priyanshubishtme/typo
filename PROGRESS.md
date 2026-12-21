@@ -22,3 +22,4 @@ Station → guided course or story → emergency arcade → transmission test �
 - [x] 01 - keep correction and word scoring constant time and add a real-clock soak
 - [x] 02a - model the walnut cabin CRT receiver and procedural sunset
 - [x] 02b - articulate ten fingers over beveled keys and guide opposite Shift
+- [x] 03 - teach 21 warm-ups and seven repair challenges with saved mastery

@@ -1,0 +1,9 @@
+/* Design tokens and base styles are filled in Phase 2. */
+:root {
+  color-scheme: dark;
+}
+html, body {
+  margin: 0;
+  background: #050912;
+  color: #eaf1ff;
+}

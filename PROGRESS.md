@@ -3,7 +3,7 @@
 - [x] Three.js console, navigation, fallback
 - [x] Course and review
 - [x] Tests and progress
-- [ ] Games
+- [x] Games
 - [ ] Story and audio
 - [ ] Browser verification and polish
 
@@ -19,3 +19,5 @@ The user's formulas define scoring here. Correct spaces belong to the preceding 
 - [x] Connect course stages placement and reviews to live typing and results
 
 - [x] Add four test durations five sources and interactive transition history
+
+- [x] Add five adaptive arcade games with animated canvas scenes

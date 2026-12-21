@@ -1,0 +1,108 @@
+import {play} from './session'
+import {analyze,type Run} from './engine'
+import {$,main,data,pad} from './state'
+import {fx} from './sound'
+import './arcade.css'
+const games=[
+ ['Static swarm','Accuracy','Clear the creatures with at least 95% accuracy.'],
+ ['Night express','Burst speed','Race the last bus. Finish before the clock runs out.'],
+ ['Camp relay','Endurance','Keep the campfire alive through a full shift at 90% accuracy.'],
+ ['Key keeper','Weak keys','Find the lost keys. Clear your weakest letters at 90% accuracy.'],
+ ['Orbit lock','Numbers & punctuation','Enter the coordinates. You can miss twice.']
+]
+const paint=['#fdac6c','#81efdc','#b296fe','#f389bc','#fce382']
+function draw(canvas:HTMLCanvasElement,id:number,progress:number,t:number,errors:number,deadline:number){
+ const g=canvas.getContext('2d')!
+ const color=paint[id]
+ const rect=(x:number,y:number,w:number,h:number,c:string)=>{
+   g.fillStyle=c;g.fillRect(Math.floor(x),Math.floor(y),w,h)
+ }
+ rect(0,0,320,60,['#271633','#151833','#152038','#231730','#130e24'][id])
+ for(let j=1;j<64;j++)rect((j*917+Math.floor(t*3))%320,j*j%48,1,1,j%4?'#8c77aa':color)
+ function sprite(rows:string[],x:number,y:number,c:string){
+   rows.forEach((s,i)=>[...s].forEach((v,j)=>{
+     if(v!==' ')rect(x+2*j,y+2*i,2,2,v==='.'?'#fff6cc':v==='o'?'#18132a':c)
+   }))
+ }
+ if(id===0){
+   for(let j=Math.floor(progress*8);j<8;j++){
+     const y=18+6*Math.sin(t*3+j)
+     sprite(['  ####  ',' ###### ','##....##','##.oo.##','##....##',' ###### ',' ##  ## '],12+j*39,y,paint[j%5])
+     rect(10+j*39,41,21,5,'#735786')
+   }
+ }else if(id===1){
+   for(let i=0;i<25;i++){
+     const y=8+i*i%26
+     rect(13*i,y,12,45,'#392954')
+     for(let j=y+3;j<42;j+=5)rect(13*i+4,j,4,2,'#fcaf66')
+   }
+   rect(0,45,320,15,'#0b0b20')
+   sprite([' ########### ','#..#..#..#..#','#..#..#..#..#','#############','.###########.',' oo       oo '],4+280*progress,38,color)
+   rect(5+280*deadline,53,24,2,'#f96866')
+ }else if(id===2){
+   rect(0,43,320,17,'#2a514c')
+   for(let i=0;i<22;i++)if(i<7||i>13){
+     const x=i*15
+     for(let y=0;y<28;y++)rect(x-y/3,14+y,1+Math.ceil(y*.66),1,'#387466')
+   }
+   for(let i=0;i<30;i++){
+     rect(125-i,15+i,2*i+1,1,'#f9a75b')
+     rect(125-i/2,15+i,i,1,'#46213d')
+   }
+   for(let i=0;i<15;i++)rect(162+i,42-Math.sin(t*8+i)*4-i%3,2,6,i%2?'#ff7347':'#ffdd79')
+   rect(0,56,Math.floor(320*progress),3,color)
+ }else if(id===3){
+   for(let j=0;j<9;j++){
+     const x=16+j*34
+     rect(x,22,20,20,j<progress*9?color:'#694877')
+     sprite([' ##  ','#..# ',' ##  ','  #  ','  ## ','  #  '],x+5,26,'#261734')
+   }
+   sprite(['#   #','#####','#.#.#',' ### '],18+272*progress,10,color)
+ }else{
+   for(let y=-17;y<=17;y++){
+     const x=Math.sqrt(289-y*y)
+     rect(266-x,30+y,Math.ceil(x*2),1,y%7?'#bd6654':'#ffbf70')
+   }
+   sprite(['    #   ','  ####  ','.###..##','  ####  ','    #   '],15+226*progress,24+Math.sin(t)*4,color)
+   for(let j=0;j<3-errors;j++)rect(8+j*10,5,6,4,color)
+ }
+}
+export function gamesPage(){
+ main.innerHTML=`<small>INSERT COIN · FREE PLAY</small><h2>Typo Arcade</h2><div class="grid">
+ ${games.map(([title,skill,description],i)=>`<button class="tile cartridge" data-game="${i}">
+ <canvas width="320" height="60"></canvas><small>0${i+1} · ${skill}</small><h3>${title}</h3><p>${description}</p>
+ <code>BEST ${Math.max(0,...data.history.filter(h=>h.name.startsWith(title)).map(h=>h.score))} PTS ▶</code></button>`).join('')}</div>`
+ main.querySelectorAll<HTMLButtonElement>('.cartridge').forEach((b,i)=>{
+   draw(b.querySelector('canvas')!,i,.15,0,0,0)
+   b.onclick=()=>game(i)
+ })
+}
+type Mission={title:string,text:string,reward:string,complete:()=>void}
+export function game(i:number,mission?:Mission,level?:number){
+ const [title,,goal]=games[i]
+ const last=data.history.find(h=>h.name.startsWith(title))
+ const prior=Number(last?.name.split('Lv ')[1]||1)
+ const lv=level??Math.min(9,Math.max(1,prior+(last?(last.accuracy>=95&&last.wpm>15?1:-1):0)))
+ const weak=analyze(data.stats).weak.filter(k=>k!==' ').slice(0,6).join('')||'fjdk'
+ const pick=(pool:string)=>pool[Math.floor(Math.random()*pool.length)]
+ const list=['star glow wave moon home sky','run fly go zip','the wind blows over our camp and we keep the fire alive until dawn',
+ Array.from({length:6},()=>pick(weak)+pick(weak)+pick(weak)).join(' '),
+ Array.from({length:4},()=>pick('0123456789')+pick('.,:!?')+pick('0123456789')).join(' ')]
+ const text=mission?.text||Array.from({length:i===2?15:1+Math.floor(lv/3)},()=>list[i]).join(' ')
+ const seconds=mission?0:i===1?Math.ceil(text.length/(1.5+lv*.37)):i===2?30+lv*10:0
+ let phase=0
+ const animate=(r:Run,t:number)=>{
+   const fraction=i===2&&seconds?t/seconds:r.input.length/text.length
+   if(Math.floor(fraction*8)>phase){phase=Math.floor(fraction*8);fx('hit')}
+   draw($('#playfield'),i,fraction,data.motion?t:0,r.errors,seconds?t/seconds:0)
+   $('#score').textContent=Math.max(0,r.input.length*10-r.errors*5)+' PTS · '+r.errors+' misses'
+ }
+ play({name:mission?.title||title+' · Lv '+pad(lv),text,strict:true,seconds,guide:i===3||!!mission,
+ visual:'<canvas id="playfield" width="320" height="60"></canvas><small id="score"></small>',
+ stage:mission?'Restore the signal · 90% accuracy':goal,animate,
+ pass:r=>mission?r.accuracy>=90:i===4?r.errors<=2:i===1?r.correct===text.length:i===2?r.accuracy>=90&&r.correct>=lv*4+10:r.accuracy>=(i===0?95:90),
+ after:(r,ok)=>ok?(mission?.reward||title+' · '+Math.round(Math.max(0,r.correct*10-r.errors*5)*r.accuracy/100)+' points'):
+ mission?'Mira is still listening. Try a little slower.':i===2?'Reach '+(lv*4+10)+' correct keys with 90% accuracy.':goal,
+ button:mission?'Collect clue':lv===9?'Arcade':'Next level',
+ next:mission?.complete||(()=>lv===9?gamesPage():game(i,undefined,lv+1))})
+}

@@ -52,5 +52,20 @@ try{
  await p.waitForSelector('.numbers',{timeout:18000})
  await check('15s')
  console.log('Tests OK')
+ for(let i=0;i<5;i++){
+   await go('games')
+   await p.locator('.cartridge').nth(i).click()
+   await p.waitForSelector('#playfield')
+   await type('x')
+   await click('#restart')
+   if(i===0){
+     await type('star glow wave moon home sky')
+     await click('#next')
+     await check('Lv 02')
+   }
+   await click('.exit')
+   await check('Typo Arcade')
+ }
+ console.log('Arcade OK')
  assert.deepEqual(errors,[])
 }finally{console.log(errors);await browser.close()}

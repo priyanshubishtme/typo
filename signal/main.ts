@@ -1,3 +1,4 @@
+import {gamesPage} from './games'
 import {tests,progress} from './tests'
 import './stats.css'
 import {course} from './course'
@@ -41,6 +42,7 @@ function route(){
  if(name==='course')return course()
  if(name==='test')return tests()
  if(name==='progress')return progress()
+ if(name==='games')return gamesPage()
  void id
  home()
 }

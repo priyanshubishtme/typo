@@ -44,3 +44,14 @@ it('exposes live totals and weak keys while preserving word credit after correct
  expect(run.result(60000)).toMatchObject({correct:5,incorrect:0,errors:1,wpm:1,raw:1.2})
  expect(analyze(run.stats).weak).toEqual(['c'])
 })
+it('rewinds word boundaries across multiple corrections',()=>{
+ const r=new Run('one two three')
+ let t=0
+ for(const k of [...'one tx','Backspace','Backspace','Backspace',...' two three'])r.key(k,t+=100)
+ expect(r.result(60000)).toMatchObject({correct:13,errors:1,wpm:2.6,raw:3.2,mistakes:[[0,1]]})
+})
+it('counts attempts and idle intervals for a full five minutes',()=>{
+ const r=new Run('wave '.repeat(300))
+ for(let i=0;i<1500;i++)r.key(r.target[i],i*200)
+ expect(r.result(300000)).toMatchObject({correct:1500,raw:60,wpm:60,consistency:100})
+})

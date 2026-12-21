@@ -19,3 +19,4 @@ Station → guided course or story → emergency arcade → transmission test �
 7. [Vite](https://vite.dev/guide/static-deploy.html) relative asset paths allow a separate preview. Check keyboard navigation, sustained input and frame time.
 
 - [x] 00 - select the radio cabin and record research and routes
+- [x] 01 - keep correction and word scoring constant time and add a real-clock soak

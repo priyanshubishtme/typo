@@ -2,3 +2,4 @@
 Work in the independent Documents checkout. Never change main, the other model’s worktree or the original preview root. Branch codex/nightshift. Keep a phase log and update this file every commit. npm ci, npm test, npm run build. Use ports 5297 and 4297 in this checkout.
 
 00 - select the radio cabin and record research and routes. Next — timing audit and independent browser soak
+01 - keep correction and word scoring constant time and add a real-clock soak. Next — redesign the world. Nine tests passed. Baseline .tmp/engine.png. Endurance began 19:53 UTC against 4297 in isolated Edge and follows new builds on reload

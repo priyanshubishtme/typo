@@ -38,7 +38,7 @@ export function play(o:Round){
  const guide=keyboard($('#desk'))
  const line=$('#line'),hint=$('#hint'),live=$('#live'),bar=$<HTMLProgressElement>('progress')
  let windowChars=20
- const measure=()=>{windowChars=Math.floor(line.clientWidth/parseFloat(getComputedStyle(line).fontSize)*.6)}
+ const measure=()=>{windowChars=Math.floor(line.clientWidth/parseFloat(getComputedStyle(line).fontSize)*.48)}
  measure()
  window.addEventListener('resize',measure)
  cleanups.add(()=>window.removeEventListener('resize',measure))
@@ -49,11 +49,14 @@ export function play(o:Round){
  function draw(k='',ok=true){
    const pos=run.input.length
    const ch=o.text[pos]||''
-   const left=Math.max(0,pos-windowChars)
+   // Move by complete chunks. Keep the typing line fixed between shifts.
+   const stride=Math.max(1,windowChars)
+   const left=pos<stride*2?0:(Math.floor(pos/stride)-1)*stride
    const prev=run.input.slice(left).split('').map((c,i)=>c===o.text[left+i]?esc(c):`<mark>${esc(o.text[left+i])}</mark>`).join('')
    line.innerHTML=`<span>${prev}</span><strong>${esc(ch)}</strong>${esc(o.text.slice(pos+1,pos+160))}`
    const finger=guide(k,o.guide?ch:'',ok)
    hint.textContent=finger
+   line.dataset.cursor=String(pos)
    if(!k)return
    bar.value=Math.max(0,(pos-run.errors*.25)/o.text.length)
    if(!o.stage)$('#cue').textContent='Backspace to correct · Esc to pause'

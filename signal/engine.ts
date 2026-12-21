@@ -49,6 +49,21 @@ export class Run {
   stats:Stats={}
   started:number|null=null
   bins:number[]=[]
+  errorBins:number[]=[]
+  // Prefix snapshots let corrections rewind the accepted text in constant time.
+  private prefix=[{correct:0,earned:0,word:0,clean:true}]
+  private push(k:string,ok:boolean){
+    const i=this.input.length
+    const prev=this.prefix[i]
+    const space=this.target[i]===' '
+    this.prefix[i+1]={
+      correct:prev.correct+Number(ok),
+      earned:prev.earned+(space&&prev.clean&&ok?prev.word+1:0),
+      word:space?0:prev.word+1,
+      clean:space||prev.clean&&ok
+    }
+    this.input+=k
+  }
   last=-1
   target:string
   constructor(text:string){this.target=text}
@@ -70,7 +85,8 @@ export class Run {
       this.errors++
       s.errors++
       this.last=-1
-      if(!strict)this.input+=k
+      this.errorBins[bucket]=(this.errorBins[bucket]||0)+1
+      if(!strict)this.push(k,false)
       return false
     }
     const before=this.input.at(-1)
@@ -80,30 +96,19 @@ export class Run {
       pair[1]++
     }
     this.last=t
-    this.input+=k
+    this.push(k,true)
     return true
   }
   result(ms:number){
-    let correct=0,earned=0,word=0,clean=true
-    for(let i=0;i<this.input.length;i++){
-      const ok=this.input[i]===this.target[i]
-      if(ok)correct++
-      if(this.target[i]===' '){
-        if(clean && ok)earned+=word+1
-        word=0
-        clean=true
-      }else{
-        clean &&= ok
-        word++
-      }
-    }
+    let {correct,earned,word,clean}=this.prefix[this.input.length]
     if(clean && (!this.target[this.input.length]||this.target[this.input.length]===' '))earned+=word
     const series=Array.from({length:Math.ceil(ms/1000)},(_,i)=>(this.bins[i]||0)*12)
     const samples=series.slice(0,Math.floor(ms/1000))
     const mean=samples.reduce((s,n)=>s+n,0)/samples.length
     const c=mean?Math.sqrt(samples.reduce((s,n)=>s+(n-mean)**2,0)/samples.length)/mean:0
     const rate=(n:number)=>ms>0?12000*n/ms:0
-    return {correct,incorrect:this.input.length-correct,errors:this.errors,ms,series,
+    const mistakes=Object.keys(this.errorBins).map(i=>[+i,this.errorBins[+i]])
+    return {mistakes,correct,incorrect:this.input.length-correct,errors:this.errors,ms,series,
       accuracy:this.hits?100*(this.hits-this.errors)/this.hits:100,
       consistency:100*(1-Math.tanh(c+c**3/3+c**5/5)),wpm:rate(earned),raw:rate(this.hits)}
   }

@@ -15,3 +15,4 @@ Work in the independent Documents checkout. Never change main, the other model�
 06a - animate seven Earth memories on the cabin CRT with a physical cast. Next — All seven 3D story shots rendered in Edge. Rework dialogue, puzzles, persistence and speaker cues.
 06b - solve a six-clue radio mystery with transcripts and Earth replies. Next — Full Edge flow passed through ending and mobile. Verify unobscured 3D lesson demo and finish the audio pass.
 06c - synthesize switch impacts game cues and a voice-aware score. Next — Edge reports local speech start and end, mixer zeroing and distinct key sounds. Profile production frames next.
+07a - remove the unused artwork sheets and retired renderers from the build. Next — Edge 24-key sample p95 handler 1.8 ms and next frame 35.1 ms. Test sustained 3D operation and resize.

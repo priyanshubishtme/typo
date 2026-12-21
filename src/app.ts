@@ -106,7 +106,7 @@ export class App {
         </div>
         <div class="stage-vignette" aria-hidden="true"></div>
       </div>
-      <div class="boot" id="boot" aria-hidden="true"><span class="boot-ring"></span><p>WAKING THE STATION</p></div>
+      <div class="boot" id="boot" aria-hidden="true"><span class="boot-ring"></span><p>WAKING THE STATION…</p></div>
       <div class="ui" id="ui">
         <button class="skip-link" type="button" data-skip>Skip to main content</button>
         <header class="topbar">

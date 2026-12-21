@@ -15,6 +15,7 @@
   --dim: #61759a;
   --amber: #ffb454;
   --amber-soft: #ffd08a;
+  --cyan: #5ce1e6;
   --ok: #7ef0b2;
   --bad: #ff6b7a;
   --skip: #c4a1ff;
@@ -263,6 +264,62 @@ body.reduced-motion .bg-2d-stars {
   flex-direction: column;
 }
 
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(12, 36, 57, 0.94), rgba(4, 8, 16, 0.98) 66%),
+    var(--bg-0);
+  color: #b6f7f4;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s ease, visibility 0.28s linear;
+}
+
+body.station-loading .boot {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+body.station-ready .boot,
+body.fallback-2d .boot {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.boot-ring {
+  width: 44px;
+  height: 44px;
+  border: 2px solid rgba(92, 225, 230, 0.2);
+  border-top-color: var(--cyan);
+  border-right-color: rgba(255, 180, 84, 0.72);
+  border-radius: 50%;
+  box-shadow: 0 0 26px rgba(92, 225, 230, 0.16);
+  animation: bootSpin 1.15s linear infinite;
+}
+
+.boot p {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  text-align: center;
+}
+
+@keyframes bootSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .topbar {
   position: sticky;
   top: 0;
@@ -272,10 +329,13 @@ body.reduced-motion .bg-2d-stars {
   align-items: center;
   gap: 18px;
   padding: 0 24px;
-  background: linear-gradient(180deg, rgba(5, 9, 18, 0.9), rgba(5, 9, 18, 0.62));
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background:
+    linear-gradient(180deg, rgba(7, 14, 26, 0.86), rgba(6, 12, 23, 0.67)),
+    radial-gradient(ellipse at 50% 0, rgba(92, 225, 230, 0.1), transparent 68%);
+  border-bottom: 1px solid rgba(174, 202, 255, 0.18);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
 }
 
 .brand {
@@ -329,7 +389,8 @@ body.reduced-motion .bg-2d-stars {
 
 .nav-link {
   padding: 8px 13px;
-  border-radius: 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
   color: var(--muted);
   font-weight: 500;
   font-size: 14px;
@@ -344,8 +405,9 @@ body.reduced-motion .bg-2d-stars {
 
 .nav-link.active {
   color: #fff;
-  background: rgba(255, 180, 84, 0.12);
-  box-shadow: inset 0 0 0 1px rgba(255, 180, 84, 0.32);
+  border-color: rgba(255, 180, 84, 0.33);
+  background: linear-gradient(145deg, rgba(255, 180, 84, 0.19), rgba(255, 180, 84, 0.075));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 3px 14px rgba(255, 180, 84, 0.08);
 }
 
 .top-right {
@@ -416,6 +478,21 @@ body.fallback-2d .gfx-badge .dot {
   margin: 0 auto;
   padding: 26px 24px 48px;
   outline: none;
+}
+
+.screen > * {
+  animation: pageEnter 0.3s ease both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ----------------------------------------------------------- shared pieces */
@@ -501,13 +578,15 @@ body.fallback-2d .gfx-badge .dot {
 }
 
 .btn-primary {
-  background: linear-gradient(180deg, #ffc470, #ffab45);
+  border-color: rgba(255, 255, 255, 0.28);
+  background: linear-gradient(135deg, #ffe0a6 0%, #ffb85b 48%, #ff9a4c 100%);
   color: #151b27;
-  box-shadow: 0 10px 26px rgba(255, 170, 70, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  box-shadow: 0 10px 26px rgba(255, 170, 70, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.48), inset 0 -2px 0 rgba(130, 69, 13, 0.12);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(180deg, #ffd28e, #ffb95e);
+  background: linear-gradient(135deg, #ffebc1 0%, #ffc879 48%, #ffad63 100%);
+  box-shadow: 0 13px 30px rgba(255, 170, 70, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.52), inset 0 -2px 0 rgba(130, 69, 13, 0.1);
 }
 
 .btn-ghost {
@@ -1200,9 +1279,10 @@ body.fallback-2d .kbd-2d-holder {
   position: relative;
   height: 44px;
   border-radius: 8px;
-  background: rgba(148, 180, 255, 0.07);
-  border: 1px solid rgba(148, 180, 255, 0.12);
+  background: linear-gradient(180deg, rgba(177, 201, 239, 0.16), rgba(82, 102, 137, 0.11) 48%, rgba(12, 21, 39, 0.74));
+  border: 1px solid rgba(183, 205, 241, 0.2);
   border-bottom-width: 3px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -3px 0 rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.16);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1245,13 +1325,13 @@ body.fallback-2d .kbd-2d-holder {
 }
 
 .k2d:not(.no-guide) .k2d-key.char {
-  box-shadow: inset 0 -12px 14px -12px var(--finger);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -12px 14px -12px var(--finger), inset 0 -3px 0 rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0, 0, 0, 0.16);
 }
 
 .k2d-key.expected {
   background: color-mix(in srgb, var(--finger) 26%, rgba(10, 18, 34, 0.92));
   border-color: var(--finger);
-  box-shadow: 0 0 0 1px var(--finger), 0 0 20px color-mix(in srgb, var(--finger) 55%, transparent);
+  box-shadow: 0 0 0 1px var(--finger), 0 0 20px color-mix(in srgb, var(--finger) 55%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -3px 0 rgba(0, 0, 0, 0.2);
   color: #ffffff;
   transform: translateY(-1px);
 }
@@ -1259,18 +1339,21 @@ body.fallback-2d .kbd-2d-holder {
 .k2d-key.expected-soft {
   background: color-mix(in srgb, #ffb454 20%, rgba(10, 18, 34, 0.92));
   border-color: rgba(255, 180, 84, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -3px 0 rgba(0, 0, 0, 0.2), 0 0 10px rgba(255, 180, 84, 0.12);
   color: #ffe1b3;
 }
 
 .k2d-key.hit-ok {
-  background: rgba(126, 240, 178, 0.35);
+  background: linear-gradient(180deg, rgba(183, 255, 216, 0.52), rgba(64, 183, 122, 0.34));
   border-color: var(--ok);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(0, 0, 0, 0.16);
   transform: translateY(2px);
 }
 
 .k2d-key.hit-bad {
-  background: rgba(255, 107, 122, 0.35);
+  background: linear-gradient(180deg, rgba(255, 187, 193, 0.5), rgba(196, 57, 78, 0.36));
   border-color: var(--bad);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -3px 0 rgba(0, 0, 0, 0.16);
   transform: translateY(2px);
 }
 
@@ -1444,6 +1527,15 @@ body.fallback-2d .kbd-2d-holder {
   display: none !important;
 }
 
+body.reduced-motion .screen > *,
+body.reduced-motion .boot-ring {
+  animation: none !important;
+}
+
+body.reduced-motion .boot {
+  transition: none;
+}
+
 /* --------------------------------------------- dev stage harness (phase 2) */
 
 .dev-stage {
@@ -1523,7 +1615,11 @@ body:not(.dev) .dev-stage {
   }
   .result-holder,
   .modal,
-  .modal-backdrop {
+  .modal-backdrop,
+  .screen > *,
+  .boot-ring,
+  .boot {
     animation: none !important;
+    transition: none !important;
   }
 }

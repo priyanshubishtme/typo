@@ -67,6 +67,12 @@
   grid-template-columns: 5px 1fr;
   overflow: hidden;
   border-color: color-mix(in srgb, var(--g) 26%, var(--line));
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--g) 54%, var(--line));
 }
 
 .gc-spine {
@@ -578,4 +584,21 @@ body.reduced-motion .breach-pips i.current {
     min-width: 88px;
     flex: 1 1 88px;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card {
+    transition: none;
+  }
+  .game-card:hover {
+    transform: none;
+  }
+}
+
+body.reduced-motion .game-card {
+  transition: none;
+}
+
+body.reduced-motion .game-card:hover {
+  transform: none;
 }

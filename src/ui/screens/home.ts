@@ -1,4 +1,5 @@
 import type { ScreenContext, ScreenInstance } from '../../app'
+import { CAST, portraitSvg } from '../../data/cast'
 import { ALL_LESSONS, TOTAL_LESSONS, getLesson } from '../../data/course'
 import { SYSTEMS } from '../../data/systems'
 import { ICONS, esc, starsHtml } from '../dom'
@@ -16,6 +17,7 @@ export function homeScreen(ctx: ScreenContext): ScreenInstance {
     const tests = store.testSummary()
     const nextRec = next ? store.lessonRecord(next.lesson.id) : null
     const allDone = passed >= TOTAL_LESSONS
+    const vela = CAST.vela
 
     const systemChips = SYSTEMS.map((sys) => {
       const isOn = online.includes(sys.id)
@@ -33,6 +35,14 @@ export function homeScreen(ctx: ScreenContext): ScreenInstance {
           <p class="eyebrow">ORBITAL RELAY KESTREL-9 · OPERATOR 07</p>
           <h1>The station has gone <span class="accent">quiet</span>.</h1>
           <p class="hero-sub">A solar storm took every system offline. You are the only operator on board. Every lesson you pass repairs one part of Kestrel and lights it up around you.</p>
+          <aside class="glass vela-welcome" aria-label="Welcome from ${esc(vela.name)}">
+            <span class="vela-welcome-portrait">${portraitSvg(vela.id, 58)}</span>
+            <span class="vela-welcome-copy">
+              <span class="eyebrow">${esc(vela.name)} · ${esc(vela.role)}</span>
+              <span class="vela-welcome-line">Welcome back, Operator. I kept one light on for you.</span>
+              <a href="#/story">Meet the crew ${ICONS.arrow}</a>
+            </span>
+          </aside>
           <div class="hero-cta">
             ${
               next

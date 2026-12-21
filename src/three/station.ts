@@ -35,9 +35,10 @@ import { SYSTEM_BY_ID, SYSTEMS, type SystemId } from '../data/systems'
 import { Hands3D } from './hands3d'
 import { Keyboard3D, keyLocalPosition } from './keyboard3d'
 import { Vela3D } from './vela'
+import { StoryDisplay3D } from './story-display'
 import { getEarthTexture, getPanelTexture, makeScreenTexture, mulberry32 } from './textures'
 
-export type StationView = 'operator' | 'overview' | 'home' | 'window'
+export type StationView = 'operator' | 'overview' | 'home' | 'window' | 'story'
 export type GraphicsLevel = 'high' | 'medium' | 'low'
 
 export interface StationOptions {
@@ -61,6 +62,7 @@ const VIEWS: Record<StationView, ViewPreset> = {
   overview: { pos: [3.0, 2.35, 5.6], target: [0, 1.45, -1.9], fov: 50 },
   home: { pos: [2.1, 2.1, 6.4], target: [-0.3, 1.65, -2.2], fov: 46 },
   window: { pos: [0.2, 1.78, 1.5], target: [0.4, 2.55, -9], fov: 56 },
+  story: { pos: [3.4, 2.3, 1.7], target: [4.1, 2.45, -4.5], fov: 38 },
 }
 
 const KEYBOARD_POS = { x: 0, y: 0.652, z: 0.44 }
@@ -88,6 +90,7 @@ export class StationScene {
   readonly keyboard = new Keyboard3D()
   readonly hands = new Hands3D()
   readonly vela = new Vela3D()
+  readonly storyDisplay = new StoryDisplay3D()
 
   private camera!: PerspectiveCamera2
   private readonly systems = new Map<SystemId, SystemState>()
@@ -161,6 +164,7 @@ export class StationScene {
     this.buildSpace()
     this.buildConsole()
     this.buildVela()
+    this.viewer.scene.addObject(this.storyDisplay.group)
     this.buildSystems()
 
     const online = new Set<SystemId>(options.online ?? [])
@@ -909,6 +913,12 @@ export class StationScene {
     this.vela.setSpeaking(on)
   }
 
+  /** Show the current pixel-art story scene on the station's wall display. */
+  setStoryCanvas(canvas: HTMLCanvasElement | null): void {
+    this.storyDisplay.setCanvas(canvas)
+    this.viewer.setDirty()
+  }
+
   // ------------------------------------------------------------------ camera
 
   setView(view: StationView, instant = false): void {
@@ -1139,6 +1149,7 @@ export class StationScene {
   }
 
   dispose(): void {
+    this.storyDisplay.dispose()
     this.viewer.dispose()
   }
 }

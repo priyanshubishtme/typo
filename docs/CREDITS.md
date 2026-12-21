@@ -1,6 +1,6 @@
 # Credits and Asset Licences
 
-All art, text, lessons, story, games and sounds in Kestrel Station are original and made for this project, unless listed below.
+All artwork, UI copy, lessons, games and sounds in Kestrel Station are original and made for this project, unless listed below. The Last Signal plot and character source were supplied by the project owner.
 
 ## Runtime libraries
 
@@ -14,16 +14,19 @@ All art, text, lessons, story, games and sounds in Kestrel Station are original 
 
 The fonts are bundled through `@fontsource` packages (font files and their OFL licence text are in `node_modules/@fontsource/*`).
 
+Kabir, Mira, Vela, the diner cook, the desk cat and the friendly keyboard static are from the owner-provided story. Their portraits are original inline SVG; scene artwork is drawn in Canvas 2D and shown on the story page and Threepipe wall display. User-provided reference images were reviewed for mood and layout only; no reference artwork, logos or text were copied.
+
 ## Runtime assets
 
 | Asset | Source | Licence |
 | --- | --- | --- |
 | Station room, window, Earth texture, stars, systems | Generated in code (`src/three/`) | Original work |
 | 3D keyboard caps, key legends, hands | Generated in code (`src/three/`) | Original work |
-| Vela hologram, cast portraits, story character artwork | Generated from original code and inline SVG (`src/three/vela.ts`, `src/data/cast.ts`) | Original work |
+| Vela hologram, character portraits, pixel-art story scenes and 3D story display | Generated from original code, inline SVG and Canvas 2D (`src/three/vela.ts`, `src/data/cast.ts`, `src/data/lastSignalCast.ts`, `src/data/storyArtwork.ts`, `src/three/story-display.ts`) | Original work |
 | Keyboard sounds, game effects, ambience | Synthesized with Web Audio API (`src/audio/sound.ts`) | Original work |
 | Narrator voice | Browser SpeechSynthesis API, voice chosen by the browser | No bundled audio |
-| Lesson texts, word lists, repair codes, story chapters | Written for this project (`src/data/`, `src/engine/words.ts`) | Original work |
+| Lesson texts, word lists, repair codes | Written for this project (`src/data/`, `src/engine/words.ts`) | Original work |
+| The Last Signal plot and character source | Supplied in `STORY.md` by the project owner | Owner-provided |
 | UI icons, charts, heat map, 2D keyboard | Generated in code (`src/ui/`) | Original work |
 
 ## Development tools (not shipped to users)

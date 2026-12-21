@@ -76,6 +76,7 @@ export interface SaveData {
   games: Partial<Record<GameId, GameRecord>>
   keyStats: Record<string, KeyStat>
   chaptersRead: Record<string, boolean>
+  chapterMissions: Record<string, boolean>
   /** Local day key (YYYY-MM-DD) → milliseconds practised. */
   days: Record<string, number>
 }
@@ -109,6 +110,7 @@ export function createDefaultSave(): SaveData {
     games: {},
     keyStats: {},
     chaptersRead: {},
+    chapterMissions: {},
     days: {},
   }
 }
@@ -202,6 +204,7 @@ export function normalizeSave(raw: unknown): SaveData {
     games: r.games && typeof r.games === 'object' ? { ...r.games } : {},
     keyStats: r.keyStats && typeof r.keyStats === 'object' ? { ...r.keyStats } : {},
     chaptersRead: r.chaptersRead && typeof r.chaptersRead === 'object' ? { ...r.chaptersRead } : {},
+    chapterMissions: r.chapterMissions && typeof r.chapterMissions === 'object' ? { ...r.chapterMissions } : {},
     days: r.days && typeof r.days === 'object' ? { ...r.days } : {},
   }
 }
@@ -469,6 +472,22 @@ export class Store {
 
   markChapterRead(chapterId: string): void {
     this.data.chaptersRead[chapterId] = true
+    this.commit()
+  }
+
+  chapterMissionComplete(chapterId: string): boolean {
+    return this.data.chapterMissions[chapterId] === true
+  }
+
+  recordStoryMissionAttempt(
+    chapterId: string,
+    passed: boolean,
+    keyStats: Record<string, KeyStat>,
+    durationMs: number,
+  ): void {
+    this.mergeKeyStats(keyStats)
+    this.addPracticeTime(durationMs)
+    if (passed) this.data.chapterMissions[chapterId] = true
     this.commit()
   }
 

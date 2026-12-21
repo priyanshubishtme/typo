@@ -8,6 +8,7 @@ import {
   nextLessonInCourse,
 } from '../src/data/course'
 import { SYSTEMS } from '../src/data/systems'
+import { STORY } from '../src/data/story'
 import { fingerForChar } from '../src/engine/keyboard'
 
 describe('course structure', () => {
@@ -25,7 +26,7 @@ describe('course structure', () => {
   it('uses unique titles and sensible accuracy gates', () => {
     expect(new Set(ALL_LESSONS.map((l) => l.title)).size).toBe(48)
     for (const l of ALL_LESSONS) {
-      expect(l.passAccuracy).toBeGreaterThanOrEqual(90)
+      expect(l.passAccuracy).toBeGreaterThanOrEqual(95)
       expect(l.passAccuracy).toBeLessThanOrEqual(97)
       expect(l.goalWpm).toBeGreaterThan(0)
       expect(l.text.length).toBeGreaterThan(20)
@@ -44,6 +45,15 @@ describe('course structure', () => {
     }
   })
 
+  it('keeps each story typing mission within the keys taught by its module', () => {
+    for (const chapter of STORY) {
+      const allowed = allowedCharsForModule(chapter.moduleId)
+      for (const ch of chapter.mission.target) {
+        expect(allowed.has(ch), `${chapter.id} mission uses untaught character "${ch}"`).toBe(true)
+      }
+    }
+  })
+
   it('teaches the full keyboard by the end of the archive module', () => {
     const archive = allowedCharsForModule('archive')
     for (const ch of 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789') {
@@ -52,14 +62,14 @@ describe('course structure', () => {
     }
   })
 
-  it('gates accuracy upward inside each module and ends every module at 93% or higher', () => {
-    expect(ALL_LESSONS[0].passAccuracy).toBe(90)
+  it('requires at least 95% accuracy and keeps gates increasing within each module', () => {
+    expect(ALL_LESSONS[0].passAccuracy).toBe(95)
     expect(ALL_LESSONS[ALL_LESSONS.length - 1].passAccuracy).toBeGreaterThanOrEqual(95)
     for (const module of MODULES) {
       for (let i = 1; i < module.lessons.length; i++) {
         expect(module.lessons[i].passAccuracy).toBeGreaterThanOrEqual(module.lessons[i - 1].passAccuracy)
       }
-      expect(module.lessons[module.lessons.length - 1].passAccuracy).toBeGreaterThanOrEqual(93)
+      expect(module.lessons[module.lessons.length - 1].passAccuracy).toBeGreaterThanOrEqual(95)
     }
   })
 

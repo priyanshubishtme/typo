@@ -31,12 +31,12 @@ const T0 = new Date(2026, 11, 21, 10, 0, 0).getTime()
 
 describe('stars and lesson unlock rules', () => {
   it('needs accuracy to pass; speed alone does not pass a lesson', () => {
-    const first = ALL_LESSONS[0] // pass 90, goal 14
-    expect(starsForAttempt(first.id, 89.9, 60)).toEqual({ passed: false, stars: 0 })
-    expect(starsForAttempt(first.id, 90, 5)).toEqual({ passed: true, stars: 1 })
-    expect(starsForAttempt(first.id, 90, 14)).toEqual({ passed: true, stars: 2 })
-    expect(starsForAttempt(first.id, 94, 14)).toEqual({ passed: true, stars: 3 })
-    // stretch accuracy without the speed goal earns only the pass + speed stars
+    const first = ALL_LESSONS[0] // minimum accuracy is 95, goal 14
+    expect(starsForAttempt(first.id, 94.9, 60)).toEqual({ passed: false, stars: 0 })
+    expect(starsForAttempt(first.id, 95, 5)).toEqual({ passed: true, stars: 1 })
+    expect(starsForAttempt(first.id, 95, 14)).toEqual({ passed: true, stars: 2 })
+    expect(starsForAttempt(first.id, 99, 14)).toEqual({ passed: true, stars: 3 })
+    // Stretch accuracy without the speed goal earns only the pass star.
     expect(starsForAttempt(first.id, 99, 5)).toEqual({ passed: true, stars: 1 })
     expect(starsForAttempt('missing', 100, 100)).toEqual({ passed: false, stars: 0 })
   })
@@ -54,9 +54,9 @@ describe('stars and lesson unlock rules', () => {
     expect(store.isLessonUnlocked('ls-02')).toBe(false)
 
     // Pass: next unlocks
-    const pass = store.recordLessonAttempt('ls-01', 95, 15)
+    const pass = store.recordLessonAttempt('ls-01', 99, 15)
     expect(pass.passed).toBe(true)
-    // 95% accuracy and 15 WPM clears the pass, the speed goal and the stretch accuracy
+    // At 99% accuracy and 15 WPM this clears the pass, speed goal and stretch accuracy.
     expect(pass.stars).toBe(3)
     expect(pass.unlockedNext).toBe('ls-02')
     expect(store.isLessonUnlocked('ls-02')).toBe(true)
@@ -122,6 +122,12 @@ describe('save data, tests, games and stats', () => {
     expect(save.settings.fallback2d).toBe(true)
     expect(save.lessons['ls-01'].passed).toBe(true)
     expect(normalizeSave(null)).toEqual(createDefaultSave())
+  })
+
+  it('loads older v2 saves without story mission state', () => {
+    const migrated = normalizeSave({ version: 2, chaptersRead: { 'home-row': true } })
+    expect(migrated.chaptersRead).toEqual({ 'home-row': true })
+    expect(migrated.chapterMissions).toEqual({})
   })
 
   it('records tests, computes the summary and merges key stats', () => {
@@ -210,5 +216,20 @@ describe('save data, tests, games and stats', () => {
     expect(other.settings.graphics).toBe('low')
     other.resetAll()
     expect(other.settings.graphics).toBe('high')
+  })
+
+  it('records story practice stats and only completes a passing mission', () => {
+    const store = new Store(memoryStorage(), () => T0)
+    const attemptStats = { a: { attempts: 4, misses: 1 } }
+
+    store.recordStoryMissionAttempt('home-row', false, attemptStats, 1200)
+    expect(store.chapterMissionComplete('home-row')).toBe(false)
+    expect(store.keyStats.a).toEqual(attemptStats.a)
+    expect(store.totalPracticeMs()).toBe(1200)
+
+    store.recordStoryMissionAttempt('home-row', true, attemptStats, 800)
+    expect(store.chapterMissionComplete('home-row')).toBe(true)
+    expect(store.keyStats.a).toEqual({ attempts: 8, misses: 2 })
+    expect(store.totalPracticeMs()).toBe(2000)
   })
 })

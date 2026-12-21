@@ -1,204 +1,240 @@
-import type { CastId } from './cast'
 import type { SystemId } from './systems'
+import type { SignalCastId } from './lastSignalCast'
 
-export type StorySpeaker = CastId | 'narrator'
+export type StorySpeaker = SignalCastId | 'narrator'
+
+export type StorySceneId = 'desk' | 'island-map' | 'coast' | 'diner' | 'office' | 'space' | 'coast-road'
 
 export interface StoryLine {
   who: StorySpeaker
   text: string
 }
 
-export interface StoryChapter {
-  id: string
-  /** 1-based chapter number. */
-  number: number
+export interface StoryMission {
   title: string
-  /** System whose module unlocks this chapter (null = always open). */
-  moduleId: SystemId | null
-  /** Short label shown above the title. */
-  tag: string
-  excerpt: string
-  /** Characters who appear in this chapter, in order of appearance. */
-  cast: CastId[]
-  /** The scene: narration and character dialogue, in reading order. */
-  lines: StoryLine[]
-  /** Vela's closing line, read aloud by the narrator. */
-  vela: string
+  skill: string
+  target: string
+  instruction: string
+  reward: string
+  retry: string
 }
 
-/** Eight original chapters. Each one opens when its station system is back online. */
+export interface StoryChapter {
+  id: string
+  number: number
+  title: string
+  scene: StorySceneId
+  /** The course module whose skill this chapter rehearses. */
+  moduleId: SystemId
+  /** Module which must be complete before this chapter opens. */
+  unlockAfter: SystemId | null
+  tag: string
+  excerpt: string
+  cast: SignalCastId[]
+  lines: StoryLine[]
+  vela: string
+  mission: StoryMission
+}
+
 export const STORY: StoryChapter[] = [
   {
-    id: 'prologue',
+    id: 'home-row',
     number: 1,
-    title: 'The Quiet',
-    moduleId: null,
-    tag: 'PROLOGUE · RELAY STATION KESTREL-9',
-    excerpt: 'The storm has passed. Nothing works yet.',
-    cast: ['vela', 'you'],
-    lines: [
-      { who: 'narrator', text: 'You wake to the sound of your own breathing. The bunk light is red, then amber, then red again. Somewhere far above you a fan tries to turn and gives up.' },
-      { who: 'narrator', text: 'Kestrel-9 is a relay station between Earth and the outer survey ships. Normally the rooms hum, the screens glow and the kitchen smells of coffee. Right now the station is silent. A solar storm crossed the hull fourteen hours ago and switched every system off.' },
-      { who: 'vela', text: 'Operator. You are awake. Good. I have been running on one reserve cell, and I have been very bored.' },
-      { who: 'you', text: 'Vela? What happened? Where is everyone?' },
-      { who: 'vela', text: 'The storm shut down seven systems. The crew are sealed in their sections: Mara in the garden, Kenji on the outer mast, Tomas in the core room, Nadia on the hull, Captain Arias in the nav pod. Their doors open when their systems do.' },
-      { who: 'you', text: 'So it is just us.' },
-      { who: 'vela', text: 'Just us, and a keyboard. My repair arms are frozen. You are the only one on Kestrel who can press keys.' },
-      { who: 'narrator', text: 'You sit down at the desk and rest your fingers on the home row. The keys are cold. Behind you, a small hologram flickers into life: Vela, in her pilot suit, with her two hair buns and a headset she is very proud of. Somewhere behind the wall, a single small light blinks, waiting for the first command.' },
-      { who: 'vela', text: 'Good morning, Operator. The storm has passed. Nothing works yet. Let us wake this place, one key at a time.' },
-    ],
-    vela: 'Good morning, Operator. The storm has passed. Nothing works yet. Let us wake this place, one key at a time.',
-  },
-  {
-    id: 'life',
-    number: 2,
-    title: 'Life Support',
+    title: 'The Listening Desk',
+    scene: 'desk',
     moduleId: 'life',
-    tag: 'CHAPTER 02 · LIFE SUPPORT ONLINE',
-    excerpt: 'Air moves again. The garden is breathing.',
-    cast: ['vela', 'you', 'mara'],
+    unlockAfter: null,
+    tag: 'CHAPTER 01 · HOME ROW',
+    excerpt: 'A projector wakes. One fragile signal reaches Kabir.',
+    cast: ['kabir', 'vela', 'mira', 'cat', 'static'],
     lines: [
-      { who: 'narrator', text: 'The first system is the air. Without it, nothing else matters. Vela walks you through the restart panel: a grid of home-row letters, then small words, then full lines about air and gardens.' },
-      { who: 'vela', text: 'Start with the air. F and J first, then D, K, S, L, A and the semicolon. Your fingers already know the way.' },
-      { who: 'narrator', text: 'Your fingers find F and J by touch. Each clean key sends a pulse to the pump room. For a while nothing happens. Then a pipe knocks under the floor, and the fan above your bunk begins to turn.' },
-      { who: 'narrator', text: 'The green garden lights flicker on at the end of the room. Leaves shine under the lamps. An intercom crackles.' },
-      { who: 'mara', text: 'Hello? Is that you on the console? It is Mara. The garden door just unlocked. I am alive, and so are my tomatoes.' },
-      { who: 'you', text: 'Mara! Are you hurt?' },
-      { who: 'mara', text: 'Only my pride. I was sealed in with three trays of basil. I had air, water and a very poor crossword. The basil did not help with the crossword.' },
-      { who: 'vela', text: 'Air is moving again, and the garden is breathing. I could almost smell it. Almost.' },
-      { who: 'mara', text: 'Keep typing, Operator. When my door opens all the way, the first thing I make is coffee. For everyone.' },
+      { who: 'narrator', text: 'Late in the evening, Kabir turns on the old listening desk. A lamp still works. The round keyboard is cold. A small projector puck blinks once.' },
+      { who: 'kabir', text: 'I heard you once. I kept the station on.' },
+      { who: 'vela', text: 'I am here, Kabir. The signal is very small. We can listen slowly.' },
+      { who: 'mira', text: 'k... a... can you hear me?' },
+      { who: 'narrator', text: 'The cat settles beside the mug. A few round bits of static gather near the keys. They are only noise. The first clean letters make the projector glow.' },
+      { who: 'kabir', text: 'I hear you. I am still here.' },
     ],
-    vela: 'Air is moving again, and the garden is breathing. I could almost smell it. Almost.',
+    vela: 'No rush. The signal is still there.',
+    mission: {
+      title: 'Hold the line',
+      skill: 'Home-row accuracy',
+      target: 'a sad lad asks; a glad lass adds all',
+      instruction: 'Keep your fingers on the home row. Let the static pass; type the signal cleanly.',
+      reward: 'The projector steadies. Vela stands a little taller, and the desk lamp warms.',
+      retry: 'No rush. The signal is still there. Try the line again.',
+    },
   },
   {
-    id: 'comms',
-    number: 3,
-    title: 'Comms Array',
+    id: 'island-map',
+    number: 2,
+    title: 'The Island Path',
+    scene: 'island-map',
     moduleId: 'comms',
-    tag: 'CHAPTER 03 · COMMS ARRAY ONLINE',
-    excerpt: 'Earth has not heard from us in two days.',
-    cast: ['vela', 'you', 'kenji'],
+    unlockAfter: 'life',
+    tag: 'CHAPTER 02 · TOP ROW',
+    excerpt: 'A map wakes. A path points toward the quiet coast.',
+    cast: ['kabir', 'vela', 'mira', 'static'],
     lines: [
-      { who: 'narrator', text: 'Earth knows the storm hit. Earth does not know that Kestrel survived it. The comms array is buried behind the upper deck, frozen and blind.' },
-      { who: 'vela', text: 'The dish is locked in its cradle. Kenji is out on the mast. He can turn it by hand, but he needs a signal from us to lock the aim.' },
-      { who: 'narrator', text: 'Vela gives you short sentences to send as test signals. Each one carries the letters you have learned, and then new ones: T, H, E, then full words with spaces and firm full stops.' },
-      { who: 'kenji', text: 'Kestrel, this is Sato on the mast. I can see your practice sentences on my glove screen. They are getting better. Keep them coming and I will steer the dish.' },
-      { who: 'you', text: 'How is it out there, Kenji?' },
-      { who: 'kenji', text: 'Cold. Quiet. A great view of Earth. And no coffee.' },
-      { who: 'narrator', text: 'The dish unlocks from its cradle and turns toward the blue planet in the window. After a long pause the screen prints a line from home: WE HEAR YOU, KESTREL. STAY SAFE.' },
-      { who: 'kenji', text: 'They heard us! They also said my haircut looks fine. It was not in the signal, but I know they were thinking it.' },
-      { who: 'vela', text: 'Earth heard us. I sent them your practice sentences as proof. They said, and I quote, that your typing is improving.' },
+      { who: 'narrator', text: 'Morning reaches the window. The island map returns one green shape at a time. Beyond it, the sea is a thin blue line.' },
+      { who: 'mira', text: 'The bus left. The sky went dark. I kept walking.' },
+      { who: 'vela', text: 'The top row opens the map. A path is visible, but its end is not clear yet.' },
+      { who: 'kabir', text: 'I can see the island. Keep sending.' },
+      { who: 'narrator', text: 'A little route appears on the map. The static hops around the letters, then settles when the line is typed.' },
     ],
-    vela: 'Earth heard us. I sent them your practice sentences as proof. They said, and I quote, that your typing is improving.',
+    vela: 'The island is patient. We have time to follow the path.',
+    mission: {
+      title: 'Island line',
+      skill: 'Top-row reach',
+      target: 'the sky is quiet; the way is still',
+      instruction: 'Reach to the top row without lifting your wrists. Follow the line across the island map.',
+      reward: 'One path on the island map lights toward the coast.',
+      retry: 'The map can wait. Let your hands rest, then try again.',
+    },
   },
   {
-    id: 'reactor',
-    number: 4,
-    title: 'Reactor Core',
+    id: 'coast-signal',
+    number: 3,
+    title: 'Near the Water',
+    scene: 'coast',
     moduleId: 'reactor',
-    tag: 'CHAPTER 04 · REACTOR CORE ONLINE',
-    excerpt: 'The core is awake. It needs exact numbers.',
-    cast: ['vela', 'tomas', 'you'],
+    unlockAfter: 'comms',
+    tag: 'CHAPTER 03 · BOTTOM ROW',
+    excerpt: 'The signal gives a name and a direction: Mira, near the sea.',
+    cast: ['kabir', 'vela', 'mira', 'cat', 'static'],
     lines: [
-      { who: 'narrator', text: 'The reactor is the heart of Kestrel. It has been cold for too long, and its control rods must be set by hand from the desk console.' },
-      { who: 'tomas', text: 'Console? Tomas here, in the core room. No pressure, but the reactor is asleep and I am sitting next to a very large, very quiet battery.' },
-      { who: 'vela', text: 'Numbers now. Every digit is a small reach from the home row, and then a return. Tomas will read the values.' },
-      { who: 'tomas', text: 'Temperature, pressure, and one big nine that I do not trust. Type each one once, then again faster.' },
-      { who: 'narrator', text: 'Numbers are not like letters. You type the readouts slowly, then with a steadier beat. The reactor column in the central room begins to glow amber, then gold. A low hum spreads through the walls, and the cold air from the vents turns warm.' },
-      { who: 'tomas', text: 'There she is. I can hear her singing. Twenty years in the core room and I still get goosebumps.' },
-      { who: 'you', text: 'Is it safe?' },
-      { who: 'tomas', text: 'Safe as houses. Warm houses with a very good furnace. Come by when this is over and I will make the coffee.' },
-      { who: 'vela', text: 'The core is warm again. Do keep the numbers tidy, Operator. The reactor has no sense of humour about a mistyped nine.' },
+      { who: 'narrator', text: 'The map route ends beside the coast. The signal reaches the bottom row, and a name arrives without breaking apart.' },
+      { who: 'mira', text: 'Mira. M i r a. I am near water. Near a coast, I think.' },
+      { who: 'kabir', text: 'Mira. I have your name now.' },
+      { who: 'vela', text: 'The name is clear. The place is not. Keep the line steady.' },
+      { who: 'narrator', text: 'The cat steps onto the desk. On the screen, a pale road runs down to the sea.' },
     ],
-    vela: 'The core is warm again. Do keep the numbers tidy, Operator. The reactor has no sense of humour about a mistyped nine.',
+    vela: 'I heard you. The name is safe with us.',
+    mission: {
+      title: 'Name the line',
+      skill: 'Full alphabet reach',
+      target: 'mira is near the coast',
+      instruction: 'Use all three letter rows to send Mira’s name and the first clear place clue.',
+      reward: 'The signal resolves into Mira’s name. The cat curls beside the keyboard.',
+      retry: 'The coast is still there. Try the name once more.',
+    },
   },
   {
-    id: 'shield',
-    number: 5,
-    title: 'Shield Grid',
+    id: 'diner-memory',
+    number: 4,
+    title: 'The Diner Light',
+    scene: 'diner',
     moduleId: 'shield',
-    tag: 'CHAPTER 05 · SHIELD GRID ONLINE',
-    excerpt: 'A calm ship is a ship that is ready.',
-    cast: ['vela', 'nadia', 'you'],
+    unlockAfter: 'reactor',
+    tag: 'CHAPTER 04 · CAPITALS & PUNCTUATION',
+    excerpt: 'A warm diner memory appears between the broken words.',
+    cast: ['mira', 'cook', 'cat', 'vela'],
     lines: [
-      { who: 'narrator', text: 'The storm is gone, but its debris is still out there. Small pieces move in long curves around the station. The shield grid keeps them from touching the hull.' },
-      { who: 'nadia', text: 'Kern here. I am outside on the hull. It is mostly black up here and full of fast little rocks. The grid only takes capital letters, so hold Shift with a little finger and let the other hand do the work.' },
-      { who: 'vela', text: 'Shift and a letter, then let go. Clean and even, like a handshake.' },
-      { who: 'you', text: 'Are you safe out there, Nadia?' },
-      { who: 'nadia', text: 'Safe enough. My suit is warm and the view is worth the walk. Type clean codes and I will keep my boots on this hull.' },
-      { who: 'narrator', text: 'Violet light spreads across the outer wall in a soft lattice. A few grains of metal flash against it, far away, and slide past into the dark. Nothing reaches the station.' },
-      { who: 'nadia', text: 'The shield is holding! Nothing gets in without our permission. That includes the dust from the storm. I am coming in for cocoa.' },
-      { who: 'vela', text: 'The shield is holding. Nothing gets in without our permission. That includes the dust from the storm.' },
+      { who: 'narrator', text: 'A capital letter opens a memory. There is a diner counter, a warm window, and a cook who remembers Mira.' },
+      { who: 'mira', text: 'The cook said I could stay. The coffee was warm.' },
+      { who: 'cook', text: 'Hot coffee, take your time. The bus can wait a minute.' },
+      { who: 'vela', text: 'This is a memory, not the station. I will keep the image on the screen.' },
+      { who: 'narrator', text: 'A cat watches from the diner window. The room at the desk stays quiet while the memory comes into focus.' },
     ],
-    vela: 'The shield is holding. Nothing gets in without our permission. That includes the dust from the storm.',
+    vela: 'The diner will wait. We can read the message carefully.',
+    mission: {
+      title: 'Memory line',
+      skill: 'Capitals and punctuation',
+      target: 'Mira, the coffee is warm. I am here.',
+      instruction: 'Use Shift for capitals, then place each comma and full stop carefully.',
+      reward: 'The diner window glows on the desk screen. The cook’s warm light stays in the log.',
+      retry: 'The memory has not gone. Take a breath and try the sentence again.',
+    },
   },
   {
-    id: 'nav',
-    number: 6,
-    title: 'Navigation',
+    id: 'office-clock',
+    number: 5,
+    title: 'The Office Clock',
+    scene: 'office',
     moduleId: 'nav',
-    tag: 'CHAPTER 06 · NAVIGATION ONLINE',
-    excerpt: 'The rings turn again. Home is a point on the map.',
-    cast: ['sol', 'you', 'vela'],
+    unlockAfter: 'shield',
+    tag: 'CHAPTER 05 · NUMBERS',
+    excerpt: 'A time and a distance connect Kabir’s memory to Mira’s route.',
+    cast: ['kabir', 'mira', 'vela'],
     lines: [
-      { who: 'narrator', text: 'Navigation has to find the way home. To do that, Vela needs exact numbers with symbols: slashes, brackets, equals signs and decimal points. One wrong symbol and the course is off by a thousand kilometres.' },
-      { who: 'sol', text: 'Operator, this is Captain Arias. I am in the nav pod. Vela says you have the console. Good. My hands are not what they were, and I need a course home.' },
-      { who: 'you', text: 'Good to hear your voice, Captain.' },
-      { who: 'sol', text: 'Numbers, slashes, brackets, equals signs and decimal points. One wrong symbol and we land in the wrong ocean. Take your time.' },
-      { who: 'narrator', text: 'You type the burn calculations across the screen while the gyroscope rings begin to spin in the room behind you. Capitals, numbers, symbols: every key you have practised now works together.' },
-      { who: 'narrator', text: 'A thin blue line appears on the main display. It starts at Kestrel and ends at Earth. The trip will take eleven days.' },
-      { who: 'sol', text: 'Course locked on Earth. Eleven days. I never doubted you, Operator. I did doubt the coffee machine, but never you.' },
-      { who: 'vela', text: 'Course locked on Earth. Eleven days. I have already picked the film for the first night.' },
+      { who: 'narrator', text: 'The numbers arrive as a time: 0600. Kabir remembers the office where he first heard the signal, late at night, after the last bus.' },
+      { who: 'kabir', text: 'I was at the office when the first message came through.' },
+      { who: 'mira', text: '0600 hours. The coast is about 200 km from the island road.' },
+      { who: 'vela', text: 'A time and a distance. The clue is becoming a place.' },
+      { who: 'narrator', text: 'The old clock on the desk display stops at 0600. The island route and the coast line up.' },
     ],
-    vela: 'Course locked on Earth. Eleven days. I have already picked the film for the first night.',
+    vela: 'Numbers can be patient too. We have the time and the distance.',
+    mission: {
+      title: 'Time line',
+      skill: 'Number-row control',
+      target: 'Mira waits at 0600; the road is 200 km from home.',
+      instruction: 'Read the digits in groups. Keep the letters and punctuation just as steady.',
+      reward: 'The clock settles at 0600. The coast is 200 km along the route.',
+      retry: 'The clock will keep the time. Try the readout again.',
+    },
   },
   {
-    id: 'archive',
-    number: 7,
-    title: 'Archive Core',
+    id: 'space-signal',
+    number: 6,
+    title: 'The Quiet Between',
+    scene: 'space',
     moduleId: 'archive',
-    tag: 'CHAPTER 07 · ARCHIVE CORE ONLINE',
-    excerpt: 'Every logbook, every song, every letter from home.',
-    cast: ['vela', 'you', 'lila'],
+    unlockAfter: 'nav',
+    tag: 'CHAPTER 06 · SYMBOLS',
+    excerpt: 'Symbols reveal the shape of the signal beyond the island.',
+    cast: ['mira', 'vela', 'static'],
     lines: [
-      { who: 'narrator', text: 'The archive holds everything Kestrel has ever saved: repair notes, songs, drawings from school children, letters from families. During the storm the racks lost power and began to fade.' },
-      { who: 'narrator', text: 'Vela feeds you the oldest entries one by one. They are full of quiet punctuation: commas, apostrophes, question marks and long dashes. Each one takes care to place well. The archive rack lights up pink from the bottom shelf to the top.' },
-      { who: 'vela', text: 'The archive is reading. I remember the crew now. And something else. A file I had almost forgotten. From Earth. Not from the crew.' },
-      { who: 'lila', text: 'Hello Kestrel! My name is Lila and I am nine. My class wrote to you for our space project. My teacher says you are far away, past the moon. Do you like it there? Do you have a cat? Write back if you can. Love, Lila.' },
-      { who: 'narrator', text: 'The file opens on screen: a clear morning, a cup of coffee, a promise to write soon. It is a letter from a girl who has never left Earth, kept safe in a dark rack for years.' },
-      { who: 'you', text: 'You kept it.' },
-      { who: 'vela', text: 'I keep everything. That is the job. But I read this one when the station is quiet.' },
-      { who: 'you', text: 'Then we write back when we get home.' },
-      { who: 'vela', text: 'Every logbook, every song, every letter is safe. I would have hated to lose those.' },
+      { who: 'narrator', text: 'The signal opens into a field of stars. Mira is still there, small against a quiet horizon.' },
+      { who: 'mira', text: 'signal > weak < but alive. I am still here. Somewhere.' },
+      { who: 'vela', text: 'The marks show direction. The underscore joins the final part of the coordinate.' },
+      { who: 'narrator', text: 'Round static drifts around the symbols. It cannot hurt Mira. It only makes the message harder to read.' },
     ],
-    vela: 'Every logbook, every song, every letter is safe. I would have hated to lose those.',
+    vela: 'Take your time. The marks are still there.',
+    mission: {
+      title: 'Shape the line',
+      skill: 'Symbols and punctuation',
+      target: 'signal > weak < but alive / still_here',
+      instruction: 'Read the slashes and brackets as part of the signal. Type every mark exactly.',
+      reward: 'The route draws a clear line through the stars toward the coast.',
+      retry: 'The shape has only blurred. Take your time and type it again.',
+    },
   },
   {
-    id: 'engine',
-    number: 8,
-    title: 'Engine Room',
+    id: 'coast-road',
+    number: 7,
+    title: 'The Last Signal',
+    scene: 'coast-road',
     moduleId: 'engine',
-    tag: 'CHAPTER 08 · ENGINE ROOM ONLINE',
-    excerpt: 'Warm the engines. Kestrel is going home.',
-    cast: ['vela', 'you', 'tomas', 'nadia', 'kenji', 'mara', 'sol'],
+    unlockAfter: 'archive',
+    tag: 'CHAPTER 07 · SPEED & ENDURANCE',
+    excerpt: 'The clues meet at the coast road. Mira’s message is whole.',
+    cast: ['kabir', 'mira', 'vela', 'cook', 'cat'],
     lines: [
-      { who: 'narrator', text: 'The last system is the engine. Its control panel asks for everything at once: letters, capitals, numbers, symbols and steady speed.' },
-      { who: 'vela', text: 'This is the last one. Letters, capitals, numbers, symbols and steady speed. I will stay quiet and watch you work.' },
-      { who: 'narrator', text: 'Your hands move across the keys in a smooth rhythm you did not have yesterday. The engine pod outside the window turns from grey to gold. A gentle push settles you into your chair.' },
-      { who: 'tomas', text: 'Engine room is green! I can feel her in my boots!' },
-      { who: 'nadia', text: 'Shield is holding. Go on, Operator. Take us out slow.' },
-      { who: 'kenji', text: 'Comms are clear. Earth is watching.' },
-      { who: 'mara', text: 'The garden is coming with us. I brought basil. Everyone gets a leaf.' },
-      { who: 'sol', text: 'Then let us go home. Operator, when you are ready.' },
-      { who: 'narrator', text: 'The stars begin to move. Kestrel is leaving its old place beside the dark and heading for the bright blue point on the display. On the status board all seven systems are online. Vela dims the lights for the night.' },
-      { who: 'vela', text: 'All systems are online, Operator. Kestrel is going home. Sleep well. I will wake you when the window is blue.' },
+      { who: 'narrator', text: 'The name, 0600, the distance and the coast road fit together. Mira is beneath a road sign, close enough for the receiver to find her.' },
+      { who: 'mira', text: 'The bus never came. I walked. I am at the coast.' },
+      { who: 'kabir', text: 'Mira, I hear you now. Stay with me.' },
+      { who: 'vela', text: 'Signal is clear. You found her.' },
+      { who: 'narrator', text: 'The room settles. The cat sleeps. On the screen, a small road sign stands above the sea.' },
+      { who: 'mira', text: 'Kabir. Thank you.' },
     ],
-    vela: 'All systems are online, Operator. Kestrel is going home. Sleep well. I will wake you when the window is blue.',
+    vela: 'The signal was a person. You listened, one key at a time, and brought it home.',
+    mission: {
+      title: 'Hold the signal',
+      skill: 'Speed with accuracy',
+      target: '0600 hours, 200 km. Mira is at the coast road. The signal is clear. Kabir. Thank you.',
+      instruction: 'Keep an even rhythm across the full message. Accuracy matters more than a rushed start.',
+      reward: 'The station grows warm. The coast road appears on the display, and Mira’s signal is whole.',
+      retry: 'The coast is still there. Rest your hands, then send the last line again.',
+    },
   },
 ]
 
 export const STORY_COUNT = STORY.length
 
 export function getChapter(id: string): StoryChapter | null {
-  return STORY.find((c) => c.id === id) ?? null
+  return STORY.find((chapter) => chapter.id === id) ?? null
+}
+
+export function chapterForModule(moduleId: SystemId): StoryChapter | null {
+  return STORY.find((chapter) => chapter.moduleId === moduleId) ?? null
 }

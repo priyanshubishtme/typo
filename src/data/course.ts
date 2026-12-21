@@ -26,6 +26,8 @@ export interface Lesson {
   goalWpm: number
 }
 
+export const MIN_PASS_ACCURACY = 95
+
 const lesson = (
   id: string,
   moduleId: SystemId,
@@ -35,7 +37,7 @@ const lesson = (
   text: string,
   passAccuracy: number,
   goalWpm: number,
-): Lesson => ({ id, moduleId, title, focus, hint, text, passAccuracy, goalWpm })
+): Lesson => ({ id, moduleId, title, focus, hint, text, passAccuracy: Math.max(MIN_PASS_ACCURACY, passAccuracy), goalWpm })
 
 export const MODULES: Module[] = [
   {

@@ -21,3 +21,4 @@ Station → guided course or story → emergency arcade → transmission test �
 - [x] 00 - select the radio cabin and record research and routes
 - [x] 01 - keep correction and word scoring constant time and add a real-clock soak
 - [x] 02a - model the walnut cabin CRT receiver and procedural sunset
+- [x] 02b - articulate ten fingers over beveled keys and guide opposite Shift

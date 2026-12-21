@@ -4,3 +4,4 @@ Work in the independent Documents checkout. Never change main, the other model�
 00 - select the radio cabin and record research and routes. Next — timing audit and independent browser soak
 01 - keep correction and word scoring constant time and add a real-clock soak. Next — redesign the world. Nine tests passed. Baseline .tmp/engine.png. Endurance began 19:53 UTC against 4297 in isolated Edge and follows new builds on reload
 02a - model the walnut cabin CRT receiver and procedural sunset. Next — rebuild key geometry and articulated finger guides. Verified desk via .tmp/home2.png. The scope and astronaut are dynamic textures
+02b - articulate ten fingers over beveled keys and guide opposite Shift. Next — Build the system syllabus and individual guided drills. Edge checks in spec/reach.mjs cover both Shift keys, Space and 5.

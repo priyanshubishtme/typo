@@ -32,7 +32,7 @@ import {
 import { BloomPlugin, SSReflectionPlugin, TemporalAAPlugin } from '@threepipe/webgi-plugins'
 import { fingerForChar, keyIdForChar } from '../engine/keyboard'
 import { SYSTEM_BY_ID, SYSTEMS, type SystemId } from '../data/systems'
-import { Hands3D } from './hands3d'
+import { Hands3D } from '../../../signal/hands'
 import { Keyboard3D, keyLocalPosition } from './keyboard3d'
 import { Vela3D } from './vela'
 import { StoryDisplay3D } from './story-display'
@@ -974,7 +974,7 @@ export class StationScene {
       for (const id of expectedKey) this.keyboard.pressKey(id, false)
     }
     const finger = fingerForChar(ch)
-    if (finger) this.hands.tap(finger, correct)
+    if (finger) this.hands.tap(finger, correct,hit?.key)
     this.vela.react(correct)
     if (!correct) this.shake = Math.min(1, this.shake + 0.04)
   }
@@ -989,7 +989,7 @@ export class StationScene {
     const finger = fingerForChar(ch)
     const hit = keyIdForChar(ch)
     const pos = hit ? keyLocalPosition(hit.key) : null
-    this.hands.setExpectedFinger(finger, pos ? { x: pos.x, z: pos.z } : null)
+    this.hands.setExpectedFinger(finger, pos ? { x: pos.x, z: pos.z } : null,ch)
   }
 
   /** A wrong key in strict mode (no character typed). */
@@ -999,7 +999,7 @@ export class StationScene {
     const expHit = keyIdForChar(expected)
     if (expHit) this.keyboard.pressKey(expHit.key, false)
     const finger = fingerForChar(typed)
-    if (finger) this.hands.tap(finger, false)
+    if (finger) this.hands.tap(finger, false,hit?.key)
     this.vela.react(false)
     this.shake = Math.min(1, this.shake + 0.04)
   }
@@ -1070,7 +1070,7 @@ export class StationScene {
     const step = Math.min(0.1, Math.max(0, dt))
     this.time = time
     this.keyboard.update(step, time)
-    this.hands.update(step, time)
+    this.hands.update(step)
     const size = this.currentView === 'operator' ? .59 : this.currentView === 'story' ? 1.04 : 1.28
     this.vela.group.scale.setScalar(this.vela.group.scale.x + (size-this.vela.group.scale.x)*(this.reducedMotion ? 1 : 1-Math.exp(-step*6)))
     this.vela.setEnergy(this.velaEnergy)

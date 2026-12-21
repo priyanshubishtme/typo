@@ -72,3 +72,15 @@ body.immersive[data-view=operator]:before{background:linear-gradient(#06100eaa,t
  .repairs div a{font-size:11px;padding:5px;gap:4px}
 }
 
+body[data-page=home]:not(.immersive):before{background:#080e0b}
+.fallbackVista{position:absolute;inset:72px 0 0 auto;height:calc(100svh - 72px);width:68%;object-fit:cover;image-rendering:pixelated;mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.immersive .fallbackVista{display:none}
+.hero,footer{position:relative}
+#desk kbd{background:#eee4cf;color:#190f0c;box-shadow:0 3px #120f0c;border-radius:5px;font:600 clamp(10px,1.3vw,18px) var(--mono)}
+#desk kbd.dark,#desk kbd:first-child:last-child{background:#322e32;color:#fff6e3}
+#desk>div:nth-child(4) kbd:is(:first-child,:last-child){width:min(10vw,10vh)}
+#desk kbd.lit{background:#8bee83;color:#0b140a;box-shadow:0 0 15px #83ff8b91;transform:translateY(2px)}
+@media(max-width:820px){
+ .fallbackVista{top:105px;height:39vh;width:100%;mask-image:linear-gradient(#000 70%,transparent)}
+ #desk kbd{margin:1px}
+}

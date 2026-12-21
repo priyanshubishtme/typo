@@ -21,7 +21,7 @@ export function course(){
  ${weak.length?`<button class="btn" id="review">Review ${esc(weak.join(' '))}</button>`:''}</div></section>
  <div class="grid">${lessons.map(([name,demo],i)=>`<button class="tile" data-l="${i}" ${i>data.lesson?'disabled':''}>
  <small>${pad(i+1)} / ${i<data.lesson?'PASSED':i===data.lesson?'READY':'LOCKED'}</small><h3>${name}</h3><span class="system" style="color:${SYSTEMS[i].color}">${SYSTEMS[i].name}</span><code>${demo}</code></button>`).join('')}</div>`
- $('#place').onclick=()=>play({name:'Placement',text:'Ask Mira to send 5 short waves, then wait for a reply.',
+ $('#place').onclick=()=>play({name:'Placement',guide:true,text:'Ask Mira to send 5 short waves, then wait for a reply.',
  after:r=>{
    const level=r.accuracy<95?'Accuracy first':r.wpm<30?'Foundation':r.wpm<60?'Steady':'Fluent'
    data.placement=`${level} · ${r.wpm.toFixed(1)} WPM. ${r.accuracy<95?'Start slowly and review missed keys.':'Keep this rhythm through your next challenge.'}`

@@ -1,3 +1,5 @@
+import {vista} from './landscape'
+import {cleanups} from './state'
 import {pageView,SYSTEMS} from './station'
 import './station.css'
 import {settings,credits} from './settings'
@@ -35,10 +37,20 @@ function home(){
  <div class="actions">${link('story',icon(Play)+(data.chapter?'Continue story':'Start story'),'btn hot')}
  ${link('course',icon(GraduationCap)+(data.lesson?'Resume course':'Learn to type'))}</div>
  <div class="repairs">${link('course',`SYSTEMS ONLINE · ${data.lesson}/7 ↗`,'tag')}
- <div>${SYSTEMS.map((s,i)=>`<a href="#course" aria-label="${s.name}" title="${s.name}" style="--system:${i<data.lesson?s.color:'#676b5a'}">${s.short}</a>`).join('')}</div></div>
+ <div>${SYSTEMS.map((s,i)=>`<a href="#course/${i+1}" aria-label="${s.name}" title="${s.name}" style="--system:${i<data.lesson?s.color:'#676b5a'}">${s.short}</a>`).join('')}</div></div>
  </section>
  <footer><span><i></i> Local save</span><a href="#map">ISLAND CHART · ${pad(data.chapter)}/07 &nbsp; ↗</a>
  <a href="#credits">Credits</a></footer>`
+ const art=vista()
+ art.canvas.className='fallbackVista'
+ art.canvas.ariaHidden='true'
+ main.prepend(art.canvas)
+ if(data.motion){
+   const task=setInterval(()=>{
+     if(!document.hidden&&!document.body.classList.contains('immersive'))art.render(performance.now()/1000)
+   },83)
+   cleanups.add(()=>clearInterval(task))
+ }
 }
 function route(){
  silence();clear()

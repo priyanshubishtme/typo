@@ -1,5 +1,5 @@
 import {
-  BoxGeometry,
+  BoxGeometry, Shape, ExtrudeGeometry,
   Color,
   Group,
   Mesh,
@@ -50,7 +50,7 @@ interface KeyState {
   flashColor: Color
 }
 
-const COL_KEY = new Color('#1c2740')
+const COL_KEY = new Color('#262729')
 const COL_FLASH_OK = new Color('#a9ffd6')
 const COL_FLASH_BAD = new Color('#ff5d6c')
 
@@ -70,7 +70,7 @@ export class Keyboard3D {
   }
 
   private buildPlate(): void {
-    const plateMat = new MeshStandardMaterial({ color: '#0c1526', roughness: 0.42, metalness: 0.55 })
+    const plateMat = new MeshStandardMaterial({ color: '#887763', roughness: 0.42, metalness: 0.55 })
     const plate = new Mesh(new BoxGeometry(KEYBOARD_WIDTH + 0.07, 0.024, KEYBOARD_DEPTH + 0.06), plateMat)
     plate.position.set(0, -0.008, 0)
     plate.name = 'keyboard-plate'
@@ -104,10 +104,15 @@ export class Keyboard3D {
       if (!pos) continue
       const sx = def.width * KEY_UNIT - KEY_GAP
       const sz = KEY_UNIT - KEY_GAP
-      const bodyGeo = new BoxGeometry(sx, KEY_HEIGHT, sz)
+      const s = new Shape(), x=sx/2-.006,y=sz/2-.006,r=.005
+      s.moveTo(-x+r,-y); s.lineTo(x-r,-y); s.quadraticCurveTo(x,-y,x,-y+r)
+      s.lineTo(x,y-r); s.quadraticCurveTo(x,y,x-r,y); s.lineTo(-x+r,y)
+      s.quadraticCurveTo(-x,y,-x,y-r); s.lineTo(-x,-y+r); s.quadraticCurveTo(-x,-y,-x+r,-y)
+      const bodyGeo = new ExtrudeGeometry(s,{depth:KEY_HEIGHT-.012,bevelSegments:2,bevelThickness:.006,bevelSize:.0055,curveSegments:3})
+      bodyGeo.center().rotateX(-Math.PI/2)
       const fingerColor = new Color(FINGERS[def.finger].color)
       const mat = new MeshStandardMaterial({
-        color: def.kind === 'char' ? '#ffeacf' : COL_KEY,
+        color: def.kind === 'char' ? '#ead9bb' : def.label==='enter'?'#cd522a':COL_KEY,
         roughness: 0.5,
         metalness: 0.28,
         emissive: fingerColor.clone(),

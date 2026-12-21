@@ -27,3 +27,6 @@ body.immersive[data-view=operator]:before{background:linear-gradient(#060d20bb,t
 .immersive .restored h3{font-size:17px}
 .immersive:has(.restored):before{background:linear-gradient(90deg,#071427a6,transparent)}
 @media(max-width:820px){.immersive .restored{width:100%}.repairs{margin-top:20px}}
+
+.tags{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:9px}
+.repairs .tag{margin-bottom:0}

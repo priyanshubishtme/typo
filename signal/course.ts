@@ -5,7 +5,7 @@ import {$,main,data,save,pad,clear,cleanups,esc} from './state'
 import {keyboard} from './keyboard'
 import {speak} from './sound'
 const lessons=[
- ['Home row','asdf jkl;','sad lad flask ask fall dad salad;','Feel the bumps on F and J. Keep both index fingers there between reaches.'],
+ ['Home row','asdfg hjkl;','sad lad had a flask; all fall; a glad dad;','Feel the bumps on F and J. Keep both index fingers there between reaches.'],
  ['Top row','qwer tyui op','quiet water pretty tower power play','Reach up with one finger, then return it to the home row.'],
  ['Bottom row','zxcv bnm','mix velvet boxes zoom back calm','Curl your fingers toward your palms. Keep your wrists level.'],
  ['Capitals & punctuation','Aa Jj , . ? !','Mira, can you hear me? Yes, Kabir!','Hold Shift with the hand opposite the letter.'],

@@ -26,13 +26,14 @@ function header(page:string){
  $('#mute').onclick=()=>{data.mute=!data.mute;silence();mix();save();header(page)}
 }
 function home(){
+ const bestTest=Math.max(0,...Object.entries(data.best).filter(([k])=>k.startsWith('Test')).map(([,v])=>v))
  main.innerHTML=`<section class="hero">
  <small>${icon(Radio)} INCOMING TRANSMISSION</small>
  <h1>The Last<br><em>Signal</em></h1>
  <p>${data.lesson===7?'Station online.':(7-data.lesson)+' systems down.'} One voice in orbit.<br>Type to bring Mira home.</p>
  <div class="actions">${link('story',icon(Play)+(data.chapter?'Continue story':'Start story'),'btn hot')}
  ${link('test',icon(Keyboard)+'Typing test')}</div>
- <div class="repairs">${link('course',`SYSTEMS ONLINE · ${data.lesson}/7 ↗`,'tag')}
+ <div class="repairs"><div class="tags">${link('course',`SYSTEMS ONLINE · ${data.lesson}/7 ↗`,'tag')}${bestTest?`<a class="tag" href="#test">BEST TEST · ${bestTest.toFixed(1)} WPM ↗</a>`:''}</div>
  <div>${SYSTEMS.map((s,i)=>`<a href="#course" aria-label="${s.name}" title="${s.name}" style="--system:${i<data.lesson?s.color:'#8294bb'}">${s.short}</a>`).join('')}</div></div>
  </section>
  <footer><span><i></i> Station online</span><a href="#map">CHAPTER ${pad(Math.min(7,data.chapter+1))} / 07 &nbsp; ↗</a>

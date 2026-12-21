@@ -10,6 +10,7 @@ import './styles/screens.css'
 import './styles/dashboard.css'
 import './styles/games.css'
 import './styles/story.css'
+import './styles/settings.css'
 import { App } from './app'
 import { sfx, voice } from './audio/sound'
 

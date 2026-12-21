@@ -4,8 +4,8 @@ Living log for Kestrel Station. Update after every phase so a new session can re
 
 ## Current state
 
-- Phase: **6 — Story, voice, sound and animation** (done)
-- Next: Phase 7 — settings, speed, accessibility, bug fixing and deployment prep
+- Phase: **7 — Settings, speed, accessibility, fixes, deployment prep** (done — v1 complete)
+- Next: none required. Optional follow-ups: human listen test of sound balance, deploy `dist/` with owner credentials, push to GitHub when the owner asks.
 
 ## Decisions
 
@@ -92,9 +92,19 @@ Living log for Kestrel Station. Update after every phase so a new session can re
 - Notes: headless Edge has no audio output device, so sounds were checked for synthesis (no errors, counts, context running) but not by ear. Volume balance still needs a human listen.
 
 ### Phase 7 — Speed, accessibility, fixes, deployment prep
-- [ ] performance pass, accessibility pass, regression test in browser
-- [ ] production build check, deploy notes
-- [ ] final README
+- [x] Settings screen (`src/ui/screens/settings.ts`, `src/styles/settings.css`, route `#/settings` replaces the last placeholder; the unused `placeholderScreen` helper was removed):
+  - Display: graphics High / Medium / Low (with live description and a 3D-unavailable note), 2D view toggle, reduced motion System / On / Off (shows the current state and what the system asks for), finger colour guide, 3D hands, typing text Normal / Large.
+  - Sound and voice: keyboard, effects and narrator volume sliders with live % labels and Test buttons (key click, effect chime, spoken Vela line with caption), narrator on/off, read-Vela's-lines-aloud toggle, voice status note (ready + voice name / silent / automatic lines off / no speech voice). Test voice is disabled when the voice is off or unsupported.
+  - Data: Export backup (downloads `kestrel-save-YYYY-MM-DD.json`), Import backup (file picker → confirm modal → `store.importJson`, with clear success/error toast), Reset progress (keeps settings) and Reset everything (default settings) with confirm modals; summary line of what is saved.
+  - Controls & about: key help (Esc, Enter, Backspace, Tab) and credits line.
+- [x] Accessibility pass: skip link ("Skip to main content", visible on keyboard focus, focuses `#screen` without changing the hash), toggle switches are real checkboxes with `aria-label` and visible focus ring, segmented controls expose `aria-pressed`, locked story chapters no longer use `aria-disabled` (they open the lock screen and now carry an `aria-label` / `title` explaining the lock), captions and toasts use `role="status" aria-live="polite"`, decorative canvas/backgrounds are `aria-hidden`, nav marks the current page with `aria-current`.
+- [x] Speed pass: typing stays on HTML over the canvas; `TypingView` batches scrolling to one layout read per animation frame; sound calls fail safe and never block keys; production build splits the 3D engine into its own chunk (`three-engine` 2.56 MB raw / 669 kB gzip; app `index` 146 kB raw / 45 kB gzip; `station` 30 kB raw / 11 kB gzip). The 2D view loads without the station rendering cost.
+- [x] Bugs fixed: locked story button blocked Playwright/AT (`aria-disabled` removed), settings switch click target (input given z-index), duplicate "Vela:" prefix in captions removed, unused `placeholderScreen` removed, `Settings` screen voice note distinguishes off / silent / manual.
+- [x] Verified (headless Edge, 1440×900, dev + production preview): settings e2e — graphics high/medium/low change store + top badge; 2D toggle adds `fallback-2d` and `LOW · 2D` badge; motion On/Off/System sets `reduced-motion` body class and store value; colour guide, hands, text scale; sliders update store + labels; narrator volume 0 → silent note and Test voice toast; voice off disables Test; test buttons synthesize sounds (+3 plays) and Test voice shows the caption; export downloads `kestrel-save-2026-12-21.json` (version 2, lessons, settings); import shows confirm modal and replaces progress + settings; reset progress clears lessons and keeps settings; reset everything restores defaults (high, 60%, 80% narrator); invalid JSON import shows an error toast and changes nothing. No console errors.
+- [x] Final screenshots from the production preview (`docs/screenshots/final-*.png`): home (3D High, 6/7 systems online), home Low graphics, home 2D fallback, lesson in 2D fallback with keyboard guide, course, progress (full page), story, games hub, test room, settings (full page).
+- [x] Production build: `npm run build` passes (only a harmless `eval` warning from threepipe's bundled Draco decoder); `npm run preview` serves `dist/` and all routes render with zero console errors.
+- [x] Docs: README rewritten (features, run, routes, controls, deploy notes), `docs/CREDITS.md` updated (sound path, research list, font/OFL note). `PROGRESS.md` (this file) closed out.
+- Notes: deployment needs the owner's host credentials and was not done. Git history is local only; nothing was pushed. `.tmp/` scratch files were removed.
 
 ## How to resume
 

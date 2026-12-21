@@ -12,6 +12,7 @@ import { progressScreen } from './ui/screens/progress'
 import { gamesScreen } from './ui/screens/games'
 import { gameScreen } from './ui/screens/game'
 import { storyScreen } from './ui/screens/story'
+import { settingsScreen } from './ui/screens/settings'
 
 export interface ScreenContext {
   app: App
@@ -106,6 +107,7 @@ export class App {
         <div class="stage-vignette" aria-hidden="true"></div>
       </div>
       <div class="ui" id="ui">
+        <button class="skip-link" type="button" data-skip>Skip to main content</button>
         <header class="topbar">
           <a class="brand" href="#/" aria-label="Kestrel Station home">
             <span class="brand-mark" aria-hidden="true"></span>
@@ -138,6 +140,10 @@ export class App {
     this.captionText = root.querySelector('#caption-text') as HTMLElement
     this.gfxLabel = root.querySelector('#gfx-label') as HTMLElement
     this.navLinks = root.querySelectorAll<HTMLAnchorElement>('.nav-link')
+    root.querySelector<HTMLButtonElement>('[data-skip]')?.addEventListener('click', () => {
+      this.screenEl.focus()
+      this.screenEl.scrollIntoView({ block: 'start' })
+    })
 
     this.routes = {
       '': homeScreen,
@@ -147,6 +153,7 @@ export class App {
       games: gamesScreen,
       game: gameScreen,
       story: storyScreen,
+      settings: settingsScreen,
       progress: progressScreen,
     }
   }

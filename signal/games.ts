@@ -1,3 +1,4 @@
+import {camp} from './arcade/camp'
 import {express} from './arcade/express'
 import {swarm} from './arcade/swarm'
 import {painter,type PixelStage} from './arcade/paint'
@@ -11,7 +12,7 @@ import './arcade.css'
 const games=[
  ['Static swarm','Accuracy','Clear the creatures with at least 95% accuracy.'],
  ['Night express','Burst speed','Race the last bus. Finish before the clock runs out.'],
- ['Camp relay','Endurance','Keep the campfire alive through a full shift at 90% accuracy.'],
+ ['Camp relay','Endurance','Keep the fire lit. Type steadily at 90% accuracy.'],
  ['Key keeper','Weak keys','Find the lost keys. Clear your weakest letters at 90% accuracy.'],
  ['Orbit lock','Numbers & punctuation','Enter the coordinates. You can miss twice.']
 ]
@@ -22,7 +23,7 @@ const alarms=[
  ['Damaged circuits','Reconnect the keys that drop out most often.','Keyboard circuits restored.'],
  ['Docking alert','Enter the approach coordinates before the third miss.','Docking clamps engaged.']
 ]
-const stages:PixelStage[]=[swarm,express]
+const stages:PixelStage[]=[swarm,express,camp]
 const samples=['star glow wave moon home sky','run fly go zip','the wind over the camp','fd jk ad dk','42.5 67:8']
 const paint=['#fdac6c','#81efdc','#b296fe','#f389bc','#fce382']
 function draw(canvas:HTMLCanvasElement,id:number,progress:number,t:number,errors:number,_deadline:number){
@@ -38,19 +39,7 @@ function draw(canvas:HTMLCanvasElement,id:number,progress:number,t:number,errors
      if(v!==' ')rect(x+2*j,y+2*i,2,2,v==='.'?'#fff6cc':v==='o'?'#18132a':c)
    }))
  }
- if(id===2){
-   rect(0,43,320,17,'#2a514c')
-   for(let i=0;i<22;i++)if(i<7||i>13){
-     const x=i*15
-     for(let y=0;y<28;y++)rect(x-y/3,14+y,1+Math.ceil(y*.66),1,'#387466')
-   }
-   for(let i=0;i<30;i++){
-     rect(125-i,15+i,2*i+1,1,'#f9a75b')
-     rect(125-i/2,15+i,i,1,'#46213d')
-   }
-   for(let i=0;i<15;i++)rect(162+i,42-Math.sin(t*8+i)*4-i%3,2,6,i%2?'#ff7347':'#ffdd79')
-   rect(0,56,Math.floor(320*progress),3,color)
- }else if(id===3){
+ if(id===3){
    for(let j=0;j<9;j++){
      const x=16+j*34
      rect(x,22,20,20,j<progress*9?color:'#694877')
@@ -75,7 +64,7 @@ export function gamesPage(){
    const canvas=b.querySelector('canvas')!
    if(stages[i]){
      const p=painter(canvas)
-     const render=()=>stages[i](p,{text:samples[i],at:0,misses:0,progress:.35,clock:.5,time:0,t:data.motion?performance.now()/1000:0,hurt:1,burst:1,showcase:true,level:1})
+     const render=()=>stages[i](p,{energy:.9,text:samples[i],at:0,misses:0,progress:.35,clock:.5,time:0,t:data.motion?performance.now()/1000:0,hurt:1,burst:1,showcase:true,level:1})
      render()
      if(data.motion){
        const id=setInterval(()=>{if(!document.hidden)render()},120)
@@ -101,6 +90,19 @@ export function game(i:number,mission?:Mission,level?:number){
  const words=['nova star lane beam dusk slow play','amber glow lights cabin relay earth','drift near quiet waves after rain']
  const text=mission?.text||(i===0&&lv>1?Array.from({length:Math.ceil(lv/2)},(_,j)=>words[(lv+j)%words.length]).join(' '):Array.from({length:i===2?100:1+Math.floor(lv/3)},()=>list[i]).join(' '))
  const seconds=mission?(i===1?45:0):i===1?Math.ceil(text.length/(1+lv*.39)):i===2?30+lv*10:0
+ let energy=1,fireUntil=12,lastFuel=0
+ const needsFuel=i===2&&!mission
+ function extinguished(r:Run,t:number){
+   if(!needsFuel)return false
+   if(!r.hits){energy=1;fireUntil=12;lastFuel=0}
+   if(t>=fireUntil){energy=0;return true}
+   if(r.input.length>lastFuel){
+     fireUntil=Math.min(t+12,fireUntil+1.65/(1+lv*.18))
+     lastFuel=r.input.length
+   }
+   energy=(fireUntil-t)/12
+   return false
+ }
  let damage=0
  let paintBoard:ReturnType<typeof painter>|undefined
  let hitAt=-1,clearedAt=-1,lastStep=0
@@ -120,7 +122,7 @@ export function game(i:number,mission?:Mission,level?:number){
    $('#score').textContent=Math.max(0,r.input.length*10-r.errors*5)+' PTS · '+r.errors+' misses'
    if(stages[i]){
      if(paintBoard?.canvas!==board)paintBoard=painter(board)
-     stages[i](paintBoard,{text,at:r.input.length,misses:r.errors,progress:fraction,
+     stages[i](paintBoard,{energy,text,at:r.input.length,misses:r.errors,progress:fraction,
        clock:seconds?t/seconds:0,time:t,t:data.motion?t:0,
        hurt:data.motion?(t-hitAt)/.34:1,burst:data.motion?(t-clearedAt)/.55:1,showcase:false,level:lv})
      return
@@ -143,23 +145,15 @@ export function game(i:number,mission?:Mission,level?:number){
        if(k)ctx.fillText(k.toUpperCase(),26+34*j,52)
      }
    }
-   if(i===2){
-     const required=lv*4+10
-     const fuel=mission?fraction:Math.min(1,r.input.length/required)
-     ctx.fillStyle='#ffac57'
-     ctx.fillRect(6,6,90*fuel,4)
-     ctx.fillStyle='#fff1dc'
-     ctx.fillText(mission?'BEACON':r.input.length+' / '+required+' FUEL',50,19)
-   }
 
  }
  play({name:mission?.title||title+' · Lv '+pad(lv),text,strict:true,seconds,guide:i===3||!!mission,
  visual:`<div class="alarm"><b>${mission?'SIGNAL LOSS':emergency[0]}</b> ${mission?title:emergency[1]}</div>`+'<canvas id="playfield" width="320" height="60"></canvas><small id="score"></small>',
- stage:mission?'Restore the signal · 90% accuracy':i===2?'Hold for '+seconds+'s · '+(lv*4+10)+' correct keys · 90% accuracy':goal,animate,
- stop:r=>!mission&&i===4&&r.errors>=3,
- pass:r=>mission?r.accuracy>=90&&r.correct===text.length:i===4?r.errors<=2:i===1?r.correct===text.length:i===2?r.accuracy>=90&&r.correct>=lv*4+10:r.accuracy>=(i===0?95:90),
+ stage:mission?'Restore the signal · 90% accuracy':i===2?'Keep typing for '+seconds+'s · Each key feeds the fire · 90% accuracy':goal,animate,
+ stop:(r,t)=>extinguished(r,t)||(!mission&&i===4&&r.errors>=3),
+ pass:r=>mission?r.accuracy>=90&&r.correct===text.length:i===4?r.errors<=2:i===1?r.correct===text.length:i===2?energy>0&&r.ms>=seconds*1000&&r.accuracy>=90:r.accuracy>=(i===0?95:90),
  after:(r,ok)=>ok?(mission?.reward||emergency[2]+' · '+Math.max(0,r.correct*10-r.errors*5)+' points'):
- mission?'Mira is still listening. Try a little slower.':i===2?'Reach '+(lv*4+10)+' correct keys with 90% accuracy.':goal,
+ mission?'Mira is still listening. Try a little slower.':i===2?'Keep adding fuel throughout the shift. Each correct key adds heat. Aim for 90% accuracy.':goal,
  button:mission?'Collect clue':lv===9?'Arcade':'Next level',
  next:mission?.complete||(()=>lv===9?gamesPage():game(i,undefined,lv+1))})
 }

@@ -8,7 +8,7 @@ import './session.css'
 type Round={
  repair?:number,name:string,text:string,seconds?:number,strict?:boolean,guide?:boolean,stage?:string,
  pass?:(r:Result)=>boolean,after?:(r:Result,pass:boolean)=>string,next?:()=>void,
- stop?:(run:Run)=>boolean,button?:string,visual?:string,animate?:(run:Run,seconds:number)=>void,back?:string
+ stop?:(run:Run,seconds:number)=>boolean,button?:string,visual?:string,animate?:(run:Run,seconds:number)=>void,back?:string
 }
 export function graph(r:Result){
  const pace=r.pace||[]
@@ -129,7 +129,7 @@ export function play(o:Round){
  function tick(){
    if(ended||paused)return
    const ms=elapsed()
-   if(limit&&ms>=limit)return finish()
+   if(limit&&ms>=limit||o.stop?.(run,ms/1000))return finish()
    const r=run.result(ms)
    live.textContent=clock(limit?Math.ceil((limit-ms)/1000):Math.floor(ms/1000))+'  ·  '+(ms<1000?'—':Math.round(r.wpm))+' WPM  ·  '+r.accuracy.toFixed(1)+'%'
    const misses=weakKeys(run.stats).slice(0,3).map(k=>k===' '?'Space':k).join(' ')
@@ -165,7 +165,7 @@ export function play(o:Round){
    }else if(o.stage)$('#cue').textContent=o.stage
    keySound(ok||e.key==='Backspace')
    draw(e.key,ok||e.key==='Backspace')
-   if(run.input.length===o.text.length||o.stop?.(run))finish()
+   if(run.input.length===o.text.length||o.stop?.(run,elapsed()/1000))finish()
    else if(o.animate&&!animation)animation=requestAnimationFrame(()=>{
      animation=0
      if(!ended&&!paused)o.animate?.(run,elapsed()/1000)

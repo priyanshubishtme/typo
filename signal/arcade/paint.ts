@@ -1,6 +1,6 @@
 import {surface} from '../landscape'
 export type Frame={
- text:string,at:number,misses:number,progress:number,clock:number,
+ energy:number,text:string,at:number,misses:number,progress:number,clock:number,
  time:number,t:number,hurt:number,burst:number,showcase:boolean,level:number
 }
 export type PixelStage=(p:ReturnType<typeof painter>,f:Frame)=>void

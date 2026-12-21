@@ -26,3 +26,4 @@ Station → guided course or story → emergency arcade → transmission test �
 - [x] 04 - chart transmissions and turn finger and pair timing into targeted practice
 - [x] 05a - clear typed words from a living creature keyboard
 - [x] 05b - chase a rival bus through a scrolling night skyline
+- [x] 05c - sustain a pixel campfire through a timed endurance shift

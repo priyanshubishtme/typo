@@ -9,3 +9,4 @@ Work in the independent Documents checkout. Never change main, the other model�
 04 - chart transmissions and turn finger and pair timing into targeted practice. Next — Ten engine tests and spec/uplink.mjs pass. Build and verify distinct arcade mechanics next.
 05a - clear typed words from a living creature keyboard. Next — Edge retested transmission, restart and first emergency. Add the bus race.
 05b - chase a rival bus through a scrolling night skyline. Next — Two games and uplink exercised in Edge. Build and test the camp relay and fuel curve next.
+05c - sustain a pixel campfire through a timed endurance shift. Next — Edge verified capped fuel, pause, timeout and a full steady shift. Build the key keeper next.

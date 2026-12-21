@@ -5,3 +5,4 @@ The old entry point is disconnected during this first checkpoint. Keep saves sep
 Build the pixel cabin shell and Three.js practice desk. Next — wire course sessions and browser checks
 Model mechanical keycaps and hand guides and add four audio channels. Next — integrate Run into practice and games. Edge renders the revised keyboard with software GPU warnings
 Connect course stages placement and reviews to live typing and results. Next — test modes and progress. Run node spec/browser.mjs against port 5187
+Add four test durations five sources and interactive transition history. Next — arcade. Edge passed 15 second clock and custom correction tests

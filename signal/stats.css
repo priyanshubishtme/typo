@@ -1,0 +1,14 @@
+[data-page=test]:before{background:linear-gradient(120deg,#0c1a20da,#0d0f1a),repeating-linear-gradient(90deg,#377575 0 1px,transparent 1px 32px),repeating-linear-gradient(#377575 0 1px,#07101a 1px 32px)}
+.lab{border:5px solid #766056;background:#14221fee;box-shadow:0 0 0 6px #352739,inset 0 0 30px #0006}
+#sample{font:20px/1.8 var(--mono);color:var(--mint);margin:34px 0;overflow-wrap:anywhere}
+.meter{display:grid;grid-template-columns:120px 1fr 72px;align-items:center;font:14px/2 var(--mono)}
+.meter span{height:10px;border-radius:2px}
+.matrix{margin:20px 0}
+.matrix>div{display:flex;gap:4px;justify-content:center;margin-top:4px}
+.matrix button{background:#100e1c;justify-content:center;width:min(5vw,55px);aspect-ratio:1;border-radius:4px;font:16px var(--mono)}
+.matrix button:only-child{width:26%;aspect-ratio:5}
+.matrix .miss{color:var(--orange);border:1px solid}
+.matrix .selected,.matrix button:hover{background:var(--mint);color:#14121f}
+details{border-bottom:1px solid var(--line);padding:15px 0}
+summary{cursor:pointer}
+summary:hover{color:var(--mint)}

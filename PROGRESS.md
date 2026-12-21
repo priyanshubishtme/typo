@@ -2,7 +2,7 @@
 - [x] Independent TypeScript engine with word scoring, correction history and timing aggregates
 - [x] Three.js console, navigation, fallback
 - [x] Course and review
-- [ ] Tests and progress
+- [x] Tests and progress
 - [ ] Games
 - [ ] Story and audio
 - [ ] Browser verification and polish
@@ -17,3 +17,5 @@ The user's formulas define scoring here. Correct spaces belong to the preceding 
 - [x] Model mechanical keycaps and hand guides and add four audio channels
 
 - [x] Connect course stages placement and reviews to live typing and results
+
+- [x] Add four test durations five sources and interactive transition history

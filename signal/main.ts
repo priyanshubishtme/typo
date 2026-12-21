@@ -1,3 +1,5 @@
+import {tests,progress} from './tests'
+import './stats.css'
 import {course} from './course'
 import '@fontsource/press-start-2p/latin.css'
 import '@fontsource/space-grotesk/latin-600.css'
@@ -37,6 +39,8 @@ function route(){
  document.body.classList.toggle('still',!data.motion)
  header(name==='map'?'story':name)
  if(name==='course')return course()
+ if(name==='test')return tests()
+ if(name==='progress')return progress()
  void id
  home()
 }

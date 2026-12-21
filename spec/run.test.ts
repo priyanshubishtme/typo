@@ -38,3 +38,9 @@ it('uses the requested consistency curve and population variance',()=>{
  const c=.5
  expect(run.result(2000).consistency).toBeCloseTo(100*(1-Math.tanh(c+c**3/3+c**5/5)))
 })
+it('exposes live totals and weak keys while preserving word credit after correction',()=>{
+ const run=new Run('a cat')
+ ;['a',' ','x','Backspace','c','a','t'].forEach((key,i)=>run.key(key,i*150))
+ expect(run.result(60000)).toMatchObject({correct:5,incorrect:0,errors:1,wpm:1,raw:1.2})
+ expect(analyze(run.stats).weak).toEqual(['c'])
+})

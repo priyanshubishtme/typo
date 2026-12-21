@@ -27,3 +27,4 @@ kbd.lit{background:var(--mint);color:#140d24}
 [data-page=course] .tile:enabled{border-color:#ffac7e99}
 [data-page=course] .tile:disabled{background:repeating-linear-gradient(-45deg,#1c172b 0 8px,#211932 8px 10px)}
 @media(max-height:800px){main:has(.console){padding-top:16px}.console:has(#playfield) #desk{height:28vh}.console>.row{margin-bottom:10px}}
+.telemetry{font:13px/1.6 var(--mono);color:#b8cad4;margin-top:8px;white-space:pre-wrap}

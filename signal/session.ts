@@ -29,7 +29,7 @@ export function play(o:Round){
  ${link(o.back||location.hash.slice(1),'Exit','exit')}</div>
  ${o.visual||''}
  <div class="crt"><div class="row"><span id="live"></span><span id="hint"></span></div>
- <div id="line" aria-label="Typing prompt"></div><progress max="1" value="0"></progress>
+ <div class="telemetry" id="metrics"></div><div id="line" aria-label="Typing prompt"></div><progress max="1" value="0"></progress>
  <div id="cue">${o.stage||'Type to begin'}</div></div>
  <div id="desk"></div></section>`
  $('.exit').onclick=()=>{if(!o.back)window.dispatchEvent(new Event('hashchange'))}
@@ -89,6 +89,8 @@ export function play(o:Round){
    if(limit&&ms>=limit)return finish()
    const r=run.result(ms)
    live.textContent=clock(limit?Math.ceil((limit-ms)/1000):Math.floor(ms/1000))+'  ·  '+(ms<1000?'—':Math.round(r.wpm))+' WPM  ·  '+r.accuracy.toFixed(1)+'%'
+   const misses=analyze(run.stats).weak.slice(0,3).map(k=>k===' '?'Space':k).join(' ')
+   $('#metrics').textContent=`Raw ${ms<1000?'—':Math.round(r.raw)} WPM   ·   Consistency ${Math.round(r.consistency)}%   ·   Characters ${r.correct}✓ ${r.incorrect}✗   ·   Errors ${r.errors}   ·   Weak keys ${misses||'—'}`
    if(limit&&!o.strict)bar.value=ms/limit
    o.animate?.(run,ms/1000)
  }

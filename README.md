@@ -9,7 +9,8 @@ Use Node 24 or newer.
 ```bash
 npm ci
 npm run dev        # http://127.0.0.1:5173
-npm test           # engine, story and pool checks
+npm test           # engine, pool, arcade and story checks
+npm run e2e        # browser regression; needs a dev server (see spec/e2e.mjs)
 npm run build      # typecheck + production build in dist/
 npm run preview    # http://127.0.0.1:4173
 ```
@@ -22,9 +23,9 @@ For a portable copy, put `scripts/serve.mjs` next to `dist/index.html` and run `
 - **Story — The Last Signal** — seven chapters. Each chapter has a place, a scene, dialogue, a key-safe practice line, one game, a reward and a kind retry. Clues build the mystery; the ending answers it. See `STORY.md`.
 - **Course** — placement test, then seven lessons: home row, top row, bottom row, capitals and punctuation, numbers, symbols, speed. Each lesson has a demo, guided practice and a 95% challenge that restores one station system.
 - **Typing test** — Words, Sentences, Paragraphs, Quotes, Code or your own text. Soft, Easy and Hard levels. 15 s, 30 s, 60 s, 3 min or 5 min. Live WPM, raw WPM, accuracy, consistency, errors, weak keys and slow pairs. A per-second graph and saved history.
-- **Arcade** — eight typing games with pixel-art scenes: Static Swarm, Static Panda, Balloon Post, Night Express, Diner Rush, Key Keeper, Orbit Lock and Grid Lock (a 4×4 number grid solved by typing).
+- **Arcade** — eight typing games with adaptive levels, win and fail rules with pixel-art scenes: Static Swarm, Static Panda, Balloon Post, Night Express, Diner Rush, Key Keeper, Orbit Lock and Grid Lock (a 4×4 number grid solved by typing).
 - **Progress** — bests, trend chart, finger speeds, key transition matrix, filterable history.
-- **Settings** — graphics level, 2D fallback, reduced motion, hand guides, text size, four audio channels, export / import / reset.
+- **Settings** — graphics level (High, Medium, Low, 2D), reduced motion, 3D hand guides, four audio channels with preview, export, import and reset.
 
 ## Routes
 
@@ -38,12 +39,13 @@ signal/          app code (TypeScript, no framework)
   engine.ts      typing engine: words, accuracy, consistency, weak keys, pairs
   session.ts     shared typing view (prompt, live metrics, results)
   pools.ts       test content for each mode and level
-  story.ts       story data and scene flow
+  chapters.ts    story data: seven key-safe chapters, clues, key check
+  story.ts       story flow: dialogue, practice, mission, reward, ending
   arcade.ts      eight games: logic + pixel scenes
   world/         3D station, Vela hologram, camera views, system data
   cast.ts        3D desk actors and story sets
   style/css       design tokens and page styles
-spec/            unit tests (Vitest) and browser checks (Playwright, headless Edge)
+spec/            unit tests (Vitest) and one browser regression (spec/e2e.mjs)
 public/          world.png scene sheet, cabin.png, licence notices
 docs/            CREDITS.md, RESEARCH.md, PROGRESS.md
 STORY.md         the full story document

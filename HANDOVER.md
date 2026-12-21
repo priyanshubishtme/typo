@@ -1,11 +1,23 @@
-# Typo rebuild • codex/last-signal
-Use signal/ and spec/. Do not bundle legacy/ or the private reference folder.
-Engine passes three tests. Next build the Three.js cabinet and HTML shell, then follow PROGRESS.md.
-The old entry point is disconnected during this first checkpoint. Keep saves separate from Kestrel.
-Build the pixel cabin shell and Three.js practice desk. Next — wire course sessions and browser checks
-Model mechanical keycaps and hand guides and add four audio channels. Next — integrate Run into practice and games. Edge renders the revised keyboard with software GPU warnings
-Connect course stages placement and reviews to live typing and results. Next — test modes and progress. Run node spec/browser.mjs against port 5187
-Add four test durations five sources and interactive transition history. Next — arcade. Edge passed 15 second clock and custom correction tests
-Add five adaptive arcade games with animated canvas scenes. Next — story CRT and clue case. Browser launched all games and cleared Static swarm
-Connect seven narrated chapters to a 3D radio room and rescue puzzle. Next — settings credits and polish. Edge passed all chapters in 2D including wrong choice and reload
-Add accessible audio and graphics controls credits and full browser regression. Next — polish room and verify production. All lessons games story settings mobile and timers passed on Edge. Longer tests use simulated time
+# Typo • The Last Signal
+## Current state
+Work on codex/last-signal in the Desktop typo repository. The redesign lives in signal/, spec/ and public/. The previous implementation is archived in legacy/. Historical docs and screenshots describe that implementation. The owner's local STORY.md and ui-design/ are reference material and are intentionally untracked.
+
+## Run and verify
+- Use Node 24 or newer and npm ci. On Windows use npm.cmd when shell scripts are blocked.
+- npm run dev -- --port 5187 starts the local site. npm test runs six engine checks. npm run build checks types and produces dist/.
+- With the server running use node spec/browser.mjs. It launches headless Edge with a clean profile. BROWSER_EXE overrides the Edge path and TYPO_URL sets the base URL including trailing slash.
+- Run npm run preview -- --port 4191 and set TYPO_URL to http://127.0.0.1:4191/ to test production assets.
+- The branch is pushed. No hosted deployment or merge has been made.
+
+## Code map
+- main.ts owns navigation. state.ts provides local save typo.radio.1, active-view cleanup and shared helpers. No accounts. Never upload the owner's image references.
+- engine.ts keeps submitted text separate from all keypresses. Timing uses only adjacent clean transitions within two seconds. Finger timing assumes US QWERTY. History keeps 100 results and WPM bests separately. No custom text is stored as a passage.
+- session.ts owns pause, restart, key handling and the HTML typing prompt. keyboard.ts starts in 2D. desk.ts and room.ts are dynamically loaded Three.js modules. receiver.ts draws Vela. sound.ts uses browser audio and speech synthesis.
+- course.ts, tests.ts, games.ts and story.ts share the session component. Story advances when the player collects a clue. It can be played independently from the 95% course gates.
+
+## Remaining checks and improvements
+- Profile hardware keyboard latency and GPU frame times on real devices. Software WebGL reported ReadPixels warnings during screenshot capture. No hardware frame budget has been verified.
+- Listen to narrator voice and effects on Windows, macOS and mobile. Speech varies by installed voices. The printed dialogue works without speech. Current browser tests exercise controls but do not judge audio quality.
+- Typing is designed for a physical keyboard. Test additional layouts and add touch/IME input if expanding beyond the current English layout.
+- The translucent hand guides are simplified geometry. Refine joint animation and deepen the individual arcade mechanics if continuing the art pass.
+- Continue checkpointing at or before 500 authored lines with this handover and PROGRESS.md. Preserve unrelated local files.

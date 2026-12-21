@@ -1,6 +1,11 @@
 import {data} from './state'
 let ctx:AudioContext|undefined
 let beat=0
+const channels:GainNode[]=[]
+export function mix(){
+ if(!ctx)return
+ channels.forEach((gain,i)=>gain.gain.setTargetAtTime(data.mute?0:data.volume[i]/100,ctx!.currentTime,.02))
+}
 let speech=0
 function note(hz:number,duration:number,channel:number,at=0,wave:OscillatorType='sine',end=hz){
  if(!ctx||data.mute||!data.volume[channel])return
@@ -10,15 +15,23 @@ function note(hz:number,duration:number,channel:number,at=0,wave:OscillatorType=
  o.frequency.setValueAtTime(hz,t)
  o.frequency.exponentialRampToValueAtTime(end,t+duration)
  g.gain.setValueAtTime(.0001,t)
- g.gain.linearRampToValueAtTime(data.volume[channel]*(channel===2?.0006:.002),t+.005)
+ g.gain.linearRampToValueAtTime(channel===2?.06:.2,t+.005)
  g.gain.exponentialRampToValueAtTime(.0001,t+duration)
- o.connect(g).connect(ctx.destination)
+ o.connect(g).connect(channels[channel])
  o.start(t)
  o.stop(t+duration)
 }
 export function wake(){
  if(!window.AudioContext)return
- ctx??=new AudioContext()
+ if(!ctx){
+   ctx=new AudioContext()
+   for(let i=0;i<3;i++){
+     const gain=ctx.createGain()
+     gain.connect(ctx.destination)
+     channels.push(gain)
+   }
+   mix()
+ }
  if(ctx.state==='suspended')void ctx.resume()
 }
 window.addEventListener('pointerdown',wake)

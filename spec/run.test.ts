@@ -18,3 +18,23 @@ it('counts idle seconds and rejects partial words',()=>{
  expect(r.result(2000).consistency).toBeLessThan(20)
  expect(r.result(2000).wpm).toBe(0)
 })
+it('does not advance past a wrong guided key',()=>{
+ const run=new Run('ab')
+ run.key('a',0,true)
+ run.key('z',300,true)
+ expect(run.input).toBe('a')
+ run.key('b',400,true)
+ expect(run.result(1000)).toMatchObject({correct:2,incorrect:0,errors:1,raw:36,wpm:24})
+})
+it('separates clean pairs from pauses and keeps the previous key',()=>{
+ const run=new Run('abac')
+ ;[0,250,500,4000].forEach((time,i)=>run.key('abac'[i],time))
+ expect(analyze(run.stats).pairs.map(p=>p.key).sort()).toEqual(['ab','ba'])
+ expect(analyze(run.stats).weak).toEqual([])
+})
+it('uses the requested consistency curve and population variance',()=>{
+ const run=new Run('abcd')
+ ;[0,300,400,1200].forEach((time,i)=>run.key('abcd'[i],time))
+ const c=.5
+ expect(run.result(2000).consistency).toBeCloseTo(100*(1-Math.tanh(c+c**3/3+c**5/5)))
+})

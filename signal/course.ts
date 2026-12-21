@@ -44,9 +44,9 @@ function lesson(i:number){
    $('code').textContent=(k===' '?'Space':k)+' · '+fingers[finger(k)]
  }
  show()
- const timer=setInterval(show,900)
+ const timer=setInterval(show,data.placement.startsWith('Fluent')?520:data.placement.startsWith('Steady')?760:1100)
  cleanups.add(()=>clearInterval(timer))
- $('#guide').onclick=()=>play({name:name+' · Guided',text:demo+' '+demo,guide:true,strict:true,
+ $('#guide').onclick=()=>play({name:name+' · Guided',text:Array(data.placement.startsWith('Accuracy')?3:2).fill(demo).join(' '),guide:true,strict:true,
  stage:'Follow the highlighted key. Mistakes wait for you.',button:'Take challenge',
  next:()=>play({name:name+' · Challenge',text:target,stage:'Reach 95% accuracy to pass.',
  pass:r=>r.accuracy>=95,after:(_,pass)=>{

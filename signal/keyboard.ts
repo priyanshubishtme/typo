@@ -8,7 +8,8 @@ export function keyboard(el:HTMLElement){
     for(const k of row){
       const key=document.createElement('kbd')
       key.textContent=k===' '?'Space':k.toUpperCase()
-      key.style.background=colors[finger(k)]
+      key.style.borderBottomColor=colors[finger(k)]
+      if(row===rows[0])key.className='dark'
       line.append(key)
       keys.set(k,key)
     }
@@ -29,7 +30,7 @@ export function keyboard(el:HTMLElement){
     want=ch
     scene?.update(key,ch)
     for(const [k,cap] of keys)cap.classList.toggle('lit',k===base(ch))
-    if(data.motion)keys.get(base(key))?.animate([{transform:'translateY(4px)',filter:'brightness(2)'},{}],160)
+    if(!scene&&data.motion)keys.get(base(key))?.animate([{transform:'translateY(4px)',filter:'brightness(2)'},{}],160)
     return ch?(base(ch)!==ch?'Shift + ':'')+fingers[finger(ch)]+' · '+(ch===' '?'Space':ch):''
   }
 }

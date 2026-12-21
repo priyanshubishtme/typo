@@ -18,3 +18,12 @@ kbd:last-child:first-child{width:32vw;aspect-ratio:9}
 .graph{color:var(--mint);height:88px;width:100%;background:repeating-linear-gradient(#ffffff10 0 1px,transparent 1px 22px)}
 @media(max-width:600px){.numbers{grid-template-columns:1fr 1fr}.console small{width:100%}.crt .row{font-size:13px}}
 
+kbd{background:#f8eee0;color:#211a26;font:clamp(11px,2vh,20px) var(--mono)}
+kbd.dark{background:#373447;color:#fff2df}
+kbd.lit{background:var(--mint);color:#140d24}
+#line{font-variant-ligatures:none}
+[data-page=course]:before{background:radial-gradient(circle at 10% 12%,#552a3a,transparent 54%),linear-gradient(140deg,#1b1020,#121129)}
+[data-page=course] .tile code{letter-spacing:3px;color:#ffcb97;font:16px var(--mono)}
+[data-page=course] .tile:enabled{border-color:#ffac7e99}
+[data-page=course] .tile:disabled{background:repeating-linear-gradient(-45deg,#1c172b 0 8px,#211932 8px 10px)}
+@media(max-height:800px){main:has(.console){padding-top:16px}.console:has(#playfield) #desk{height:28vh}.console>.row{margin-bottom:10px}}

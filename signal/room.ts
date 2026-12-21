@@ -1,3 +1,4 @@
+import {receiver} from './receiver'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {data} from './state'
@@ -31,15 +32,15 @@ export function room(el:HTMLElement,frame:number){
  box(0,-1.67,0,5,.4,2,'#473040')
  box(0,0,-.3,6.9,3.24,2,'#dfaf82',.21)
  box(-.36,.06,.71,5.72,2.79,.21,'#382136',.12)
- const tex=new T.TextureLoader().load(frame<0?'./cabin.png':'./world.png')
+ const display=frame<0?receiver():null
+ const tex=display?new T.CanvasTexture(display.canvas):new T.TextureLoader().load('./world.png')
  tex.colorSpace=T.SRGBColorSpace
  tex.magFilter=T.NearestFilter
  if(frame>=0){
    tex.repeat.set(.49,.295)
    tex.offset.set(frame%2*.5+.005,[.688,.382,.025][Math.floor(frame/2)])
  }else{
-   tex.repeat.set(.65,.77)
-   tex.offset.set(.35,.1)
+   tex.magFilter=T.NearestFilter
  }
  const screen=new T.Mesh(new T.PlaneGeometry(5.48,2.54),new T.MeshBasicMaterial({map:tex}))
  screen.position.set(-.36,.06,.823)
@@ -58,9 +59,41 @@ export function room(el:HTMLElement,frame:number){
    box(side*5.9,.8,-2.6,.26,9,.6,'#643d48')
    for(let i=0;i<4;i++)box(side*4.45,-1.72+i*.26,.1,1.52,.23,1.7,['#663a53','#91664d','#393658','#82433b'][i]).rotation.y=i*.1
  }
+ // The shelf lamp and the cup give the panel a physical scale.
+ function cylinder(x:number,y:number,z:number,top:number,bottom:number,h:number,color:string){
+   const m=new T.Mesh(new T.CylinderGeometry(top,bottom,h,32),new T.MeshStandardMaterial({color}))
+   m.position.set(x,y,z)
+   scene.add(m)
+   return m
+ }
+ cylinder(-4.5,-.68,.2,.47,.56,.12,'#32223b')
+ cylinder(-4.6,.04,.2,.055,.055,1.4,'#d98a43')
+ const shade=cylinder(-4.5,.89,.2,.24,.61,.58,'#b44335')
+ shade.rotation.z=.16
+ cylinder(-4.46,.59,.2,.42,.48,.07,'#ffc278').material.emissive.set('#ff9744')
+ const bulb=new T.PointLight('#ffb349',3,3)
+ bulb.position.set(-4.35,.44,.48)
+ scene.add(bulb)
+ cylinder(4.35,-.3,.22,.37,.31,.83,'#fff0ca')
+ cylinder(4.35,.124,.22,.32,.32,.02,'#321b24')
+ cylinder(4.35,-.41,.22,.35,.34,.09,'#c24532')
+ const handle=new T.Mesh(new T.TorusGeometry(.23,.06,10,30),new T.MeshStandardMaterial({color:'#fff1da'}))
+ handle.position.set(4.72,-.23,.22)
+ scene.add(handle)
+ for(const side of [-1,1]){
+   for(let j=0;j<4;j++)box(side*4.45,-1.72+j*.26,.98,1.36,.117,.035,'#dfbb8f')
+   for(let j=0;j<3;j++)box(side*6.1,j*.6-.8,-2.5,.12,.18,.1,'#ff9156').material.emissive.set('#fe7f23')
+ }
  const planet=new T.Mesh(new T.SphereGeometry(7,48,32),new T.MeshStandardMaterial({color:'#a05ec0',emissive:'#482150'}))
  planet.position.set(-10,-4,-9)
  scene.add(planet)
+ const rings=new T.Mesh(new T.RingGeometry(7.55,8.5,96),new T.MeshBasicMaterial({color:'#ffa28c',side:T.DoubleSide,transparent:true,opacity:.65}))
+ rings.position.copy(planet.position)
+ rings.rotation.set(1,.3,.35)
+ scene.add(rings)
+ const band=new T.Mesh(new T.TorusGeometry(7.04,.045,8,100),new T.MeshBasicMaterial({color:'#ffa483'}))
+ band.position.copy(planet.position)
+ scene.add(band)
  const stars=new T.BufferGeometry()
  stars.setAttribute('position',new T.Float32BufferAttribute(Array.from({length:1800},()=>Math.random()*40-20),3))
  const sky=new T.Points(stars,new T.PointsMaterial({size:.065,color:'#ffe1a7'}))
@@ -74,7 +107,7 @@ export function room(el:HTMLElement,frame:number){
  }
  let live=true
  const start=performance.now()
- tex.onUpdate=()=>{if(live&&!el.firstChild)el.append(renderer.domElement)}
+ tex.onUpdate=()=>{if(live&&renderer.domElement.parentNode!==el)el.replaceChildren(renderer.domElement)}
  renderer.setAnimationLoop(()=>{
    const t=data.motion?(performance.now()-start)/1000:10
    const intro=Math.max(0,1-t/1.2)**3
@@ -86,6 +119,10 @@ export function room(el:HTMLElement,frame:number){
    camera.lookAt(0,-.07,0)
    sky.rotation.z=t*.008
    led.material.emissiveIntensity=.8+.4*Math.sin(t*4)
+   if(display&&data.motion){
+     display.render(t)
+     tex.needsUpdate=true
+   }
    renderer.render(scene,camera)
  })
  return ()=>{

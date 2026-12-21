@@ -16,3 +16,4 @@
 [data-page=story] main{padding-top:2vh}
 [data-page=story] h2{font-size:clamp(21px,2vw,32px);margin:8px 0 14px}
 @media(max-width:800px){.case{display:block}.board{margin-top:16px}.island button{width:24px;height:24px}.monitor{height:auto;aspect-ratio:2.1}}
+.monitor canvas[width="288"]{width:100%;height:100%;image-rendering:pixelated;object-fit:contain}

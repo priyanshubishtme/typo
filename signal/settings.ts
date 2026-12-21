@@ -1,5 +1,5 @@
 import {$,main,data,save,link} from './state'
-import {speak,silence,keySound,fx} from './sound'
+import {speak,silence,mix,keySound,fx} from './sound'
 export function settings(){
  main.innerHTML=`<small>STATION CONTROL</small><h2>Settings</h2>
  <div class="grid"><div class="panel"><h3>Picture</h3>
@@ -21,7 +21,7 @@ export function settings(){
    b.oninput=()=>{
      data.volume[i]=+b.value
      b.nextElementSibling!.textContent=+b.value?b.value:'Off'
-     if(i===3)silence()
+     mix();if(i===3)silence()
      save()
    }
    b.onchange=()=>{if(i===0)keySound(true);if(i===1)fx('win')}

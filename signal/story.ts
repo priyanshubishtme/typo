@@ -1,3 +1,4 @@
+import {receiver} from './receiver'
 import {main,$,data,link,pad,save,clear,cleanups} from './state'
 import {speak,fx,silence} from './sound'
 import {game} from './games'
@@ -34,13 +35,21 @@ const chapters=[
 ]
 function screen(frame:number){
  const el=$('.monitor')
+ if(frame<0){
+   const {canvas,render}=receiver()
+   el.append(canvas)
+   if(data.motion){
+     const timer=setInterval(()=>{if(canvas.isConnected)render(performance.now()/1000)},80)
+     cleanups.add(()=>clearInterval(timer))
+   }
+ }
  if(data.graphics==='2D')return
  let active=true
  cleanups.add(()=>{active=false})
  import('./room').then(({room})=>{if(active)cleanups.add(room(el,frame))})
 }
 function still(frame:number){
- return frame===-1?'background-image:url(./cabin.png);background-position:right center;background-size:cover':
+ return frame===-1?'background:#071b21':
  `background-position:${frame%2*100}% ${[0,48,100][Math.floor(frame/2)]}%`
 }
 export function world(){

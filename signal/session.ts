@@ -8,7 +8,8 @@ import './session.css'
 type Round={
  repair?:number,name:string,text:string,seconds?:number,strict?:boolean,guide?:boolean,stage?:string,
  pass?:(r:Result)=>boolean,after?:(r:Result,pass:boolean)=>string,next?:()=>void,
- stop?:(run:Run)=>boolean,button?:string,visual?:string,animate?:(run:Run,seconds:number)=>void,back?:string
+ stop?:(run:Run)=>boolean,button?:string,visual?:string,animate?:(run:Run,seconds:number,now:number)=>void,back?:string,
+ onKey?:(run:Run,ok:boolean,key:string)=>void,again?:{label:string,go:()=>void}
 }
 export function graph(r:Result){
  const peak=Math.max(10,...r.series)
@@ -80,6 +81,7 @@ export function play(o:Round){
    <h3>${msg}</h3>${summary(r)}
    <p>Weak keys · ${esc(weak.slice(0,6).join(' · ').replaceAll(' ','␣')||'No misses')} &nbsp; Slow pairs · ${esc(pairs.slice(0,4).map(p=>p.key.replaceAll(' ','␣')+' '+p.time+'ms').join(' / ')||'—')}</p>
    <div class="actions">${passed&&o.next?`<button class="btn hot" id="next">${o.button||'Continue'}</button>`:''}
+   ${o.again?`<button class="btn" id="again">${esc(o.again.label)}</button>`:''}
    <button class="btn" id="restart">Try again</button>${link('progress','Progress')}
    <button id="back">Return</button></div></section>`
    if(o.name.startsWith('Test')){
@@ -99,6 +101,7 @@ export function play(o:Round){
      cleanups.add(()=>{silence();pageView()})
    }
    if($('#next'))$('#next').onclick=o.next!
+   if(o.again&&$('#again'))$('#again').onclick=o.again.go
    $('#restart').onclick=()=>play(o)
    $('#back').onclick=()=>window.dispatchEvent(new Event('hashchange'))
  }
@@ -111,7 +114,7 @@ export function play(o:Round){
    const misses=weakKeys(run.stats).slice(0,3).map(k=>k===' '?'Space':k).join(' ')
    $('#metrics').textContent=`Raw ${ms<1000?'—':Math.round(r.raw)} WPM   ·   Consistency ${Math.round(r.consistency)}%   ·   Characters ${r.correct}✓ ${r.incorrect}✗   ·   Errors ${r.errors}   ·   Weak keys ${misses||'—'}`
    if(limit&&!o.strict)bar.value=ms/limit
-   o.animate?.(run,ms/1000)
+   o.animate?.(run,ms/1000,now())
  }
  function pause(){
    if(paused)offset+=performance.now()-since
@@ -140,10 +143,11 @@ export function play(o:Round){
    }else if(o.stage)$('#cue').textContent=o.stage
    keySound(ok||e.key==='Backspace')
    draw(e.key,ok||e.key==='Backspace')
+   o.onKey?.(run,ok||e.key==='Backspace',e.key)
    if(run.input.length===o.text.length||o.stop?.(run))finish()
    else if(o.animate&&!animation)animation=requestAnimationFrame(()=>{
      animation=0
-     if(!ended&&!paused)o.animate?.(run,elapsed()/1000)
+     if(!ended&&!paused)o.animate?.(run,elapsed()/1000,now())
    })
  }
  const blur=()=>{if(run.hits&&!paused&&!o.name.startsWith('Test'))pause()}

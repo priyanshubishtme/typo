@@ -2,6 +2,7 @@ import type {Stats,Result} from './engine'
 export type Entry=Result & {name:string,date:number,score:number}
 const defaults={
   chapter:0,lesson:0,placement:'',stats:{} as Stats,history:[] as Entry[],best:{} as Record<string,number>,
+  test:{mode:'Words',level:'Easy',seconds:60},
   graphics:'High',motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,
   hands:true,mute:false,volume:[28,38,12,75]
 }

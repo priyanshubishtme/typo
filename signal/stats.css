@@ -15,3 +15,23 @@ summary:hover{color:var(--mint)}
 .trend{display:flex;align-items:end;gap:4px;border-bottom:1px solid var(--line);height:96px;margin:10px 0 28px}
 .trend div{flex:1;background:linear-gradient(#72f8ca,#1e7869);max-width:54px;border-radius:4px 4px 0 0}
 .trend div:hover{background:var(--orange)}
+
+/* Typing test setup: mode, level and time rows plus the personal-best table. */
+.labrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0;border-bottom:1px dashed #ffffff24}
+.labrow small{min-width:58px;color:var(--mint)}
+.labrow .btn{padding:8px 14px;font-size:14px;background:#1b2b30;box-shadow:0 3px #0b1519}
+.labrow .btn.hot{background:var(--orange);color:#220f20}
+#note{font:13px/1.6 var(--mono);color:#c3d3d6;margin:14px 0 0;min-height:1.6em}
+.guide{margin:16px 0;padding:0 22px}
+.guide summary{padding:16px 0;font:14px var(--mono);color:var(--mint);letter-spacing:1px}
+.metric-help{display:grid;grid-template-columns:110px 1fr;gap:8px 16px;font-size:15px;padding-bottom:18px}
+.metric-help dt{font:14px var(--mono);color:var(--orange)}
+.metric-help dd{margin:0;color:#d2c5dc}
+.bests{width:100%;border-collapse:collapse;font:13px var(--mono);margin-bottom:12px}
+.bests th{padding:6px 4px;color:#b9c9d3;font-weight:500;text-align:center}
+.bests tbody th{text-align:left;color:var(--orange)}
+.bests td{padding:3px}
+.bests td button{width:100%;padding:7px 0;background:#132229;border:1px solid #ffffff1f;border-radius:5px;justify-content:center;color:#e6f4f1}
+.bests td button:hover{background:#23414a;color:#fff}
+.bests td button.on{background:var(--mint);color:#10201f;border-color:var(--mint)}
+@media(max-width:600px){.metric-help{grid-template-columns:1fr}.metric-help dd{margin-bottom:8px}.labrow small{width:100%}}

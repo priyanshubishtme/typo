@@ -83,6 +83,21 @@ export class Run {
     this.input+=k
     return true
   }
+  // A timed-out chance in a game counts like a wrong key, without adding text.
+  miss(t:number){
+    const want=this.target[this.input.length]
+    if(!want)return false
+    this.started??=t
+    const bucket=Math.floor((t-this.started)/1000)
+    this.bins[bucket]=(this.bins[bucket]||0)+1
+    this.hits++
+    this.errors++
+    const s=this.stats[base(want)]??={hits:0,errors:0,pairs:{}}
+    s.hits++
+    s.errors++
+    this.last=-1
+    return false
+  }
   result(ms:number){
     let correct=0,earned=0,word=0,clean=true
     for(let i=0;i<this.input.length;i++){

@@ -115,6 +115,7 @@ export function play(o:Round){
    $('#metrics').textContent=`Raw ${ms<1000?'—':Math.round(r.raw)} WPM   ·   Consistency ${Math.round(r.consistency)}%   ·   Characters ${r.correct}✓ ${r.incorrect}✗   ·   Errors ${r.errors}   ·   Weak keys ${misses||'—'}`
    if(limit&&!o.strict)bar.value=ms/limit
    o.animate?.(run,ms/1000,now())
+   if(o.stop?.(run))return finish()
  }
  function pause(){
    if(paused)offset+=performance.now()-since

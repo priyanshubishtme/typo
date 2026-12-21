@@ -1,162 +1,98 @@
 import {station} from './station'
 import {play} from './session'
-import {analyze,type Run} from './engine'
-import {$,main,data,pad} from './state'
+import {analyze,type Run,type Result} from './engine'
+import {$,main,data,pad,esc} from './state'
 import {fx} from './sound'
+import {POOLS} from './pools'
+import {createField,drawPreview,makeGrid,FIELD_W,FIELD_H,type Board} from './arcade'
 import './arcade.css'
-const games=[
- ['Static swarm','Accuracy','Clear the creatures with at least 95% accuracy.'],
- ['Night express','Burst speed','Race the last bus. Finish before the clock runs out.'],
- ['Camp relay','Endurance','Keep the campfire alive through a full shift at 90% accuracy.'],
- ['Key keeper','Weak keys','Find the lost keys. Clear your weakest letters at 90% accuracy.'],
- ['Orbit lock','Numbers & punctuation','Enter the coordinates. You can miss twice.']
+
+export type Mission={title:string,text:string,reward:string,complete:()=>void,fail?:string}
+
+type GameDef={title:string,skill:string,alarm:string,emergency:string,blurb:string,win:string,lose:string}
+const games:GameDef[]=[
+ {title:'Static swarm',skill:'Accuracy',alarm:'Static creatures',emergency:'Round creatures are scrambling the line. Clear a word to pop one.',blurb:'Eight round creatures scramble the line. Clear a word to pop one. Reach 95% accuracy.',win:'Air pressure steady.',lose:'Reach 95% accuracy. Slow down a little and the creatures clear.'},
+ {title:'Static panda',skill:'Boss fight',alarm:'Panda block',emergency:'A giant panda made of keys sits on the channel. Right keys push it down.',blurb:'A giant panda made of keys blocks the channel. Right keys push it down. Misses let it rise.',win:'The panda sinks. Channel clear.',lose:'The panda bounced back. Eight misses is its limit; try again.'},
+ {title:'Balloon post',skill:'Balance',alarm:'Bay crossing',emergency:'Carry the signal across the bay on three balloons.',blurb:'Cross the bay on three balloons. A wrong key or a late word pops one.',win:'You reach the coast with a balloon to spare.',lose:'All three balloons popped. Take a breath and try again.'},
+ {title:'Night express',skill:'Burst speed',alarm:'Last bus',emergency:'The last bus east leaves at 18:00. Finish the line before the clock runs out.',blurb:'Race the last bus east. Finish the line before the clock runs out.',win:'The bus reaches the depot on time.',lose:'The bus left without you. Short words, quick hands.'},
+ {title:'Diner rush',skill:'Endurance',alarm:'Breakfast rush',emergency:'Keep the griddle hot until the plate is full.',blurb:'Keep the griddle hot through the rush at 90% accuracy or better.',win:'The griddle is hot and the rush is over.',lose:'The griddle cooled. Try again with a steadier hand.'},
+ {title:'Key keeper',skill:'Weak keys',alarm:'Damaged keys',emergency:'Reconnect the keys that slip most in your own typing.',blurb:'Reconnect the keys that slip most in your own typing.',win:'Keyboard circuits restored.',lose:'Aim for 90% accuracy on your weak keys.'},
+ {title:'Orbit lock',skill:'Numbers & symbols',alarm:'Docking alert',emergency:'Enter the approach code before the third miss.',blurb:'Enter the approach codes. You can miss twice.',win:'Docking clamps engaged.',lose:'Enter the code exactly. You can miss twice.'},
+ {title:'Grid lock',skill:'Sudoku & numbers',alarm:'Number grid',emergency:'Fill the missing cells: 1 to 4, once per row, column and box.',blurb:'A 4x4 grid has missing cells. Each row, column and box uses 1-4 once. Type the missing digits.',win:'Grid solved. Number sense sharp.',lose:'Three misses ends the grid. Check the row and column again.'}
 ]
-const alarms=[
- ['Oxygen leak','Static has crossed the air sensors. Break each cluster with a clean word.','Air pressure steady.'],
- ['Evacuation','Send the departure order before the warning light reaches the gate.','All passengers accounted for.'],
- ['Power failure','Keep the ground relay burning until sunrise.','Backup power is stable.'],
- ['Damaged circuits','Reconnect the keys that drop out most often.','Keyboard circuits restored.'],
- ['Docking alert','Enter the approach coordinates before the third miss.','Docking clamps engaged.']
-]
-const paint=['#fdac6c','#81efdc','#b296fe','#f389bc','#fce382']
-function draw(canvas:HTMLCanvasElement,id:number,progress:number,t:number,errors:number,deadline:number){
- const g=canvas.getContext('2d')!
- const color=paint[id]
- const rect=(x:number,y:number,w:number,h:number,c:string)=>{
-   g.fillStyle=c;g.fillRect(Math.floor(x),Math.floor(y),w,h)
- }
- rect(0,0,320,60,['#271633','#151833','#152038','#231730','#130e24'][id])
- for(let j=1;j<64;j++)rect((j*917+Math.floor(t*3))%320,j*j%48,1,1,j%4?'#8c77aa':color)
- function sprite(rows:string[],x:number,y:number,c:string){
-   rows.forEach((s,i)=>[...s].forEach((v,j)=>{
-     if(v!==' ')rect(x+2*j,y+2*i,2,2,v==='.'?'#fff6cc':v==='o'?'#18132a':c)
-   }))
- }
- if(id===0){
-   for(let j=Math.floor(progress*8);j<8;j++){
-     const y=18+6*Math.sin(t*3+j)
-     sprite(['  ####  ',' ###### ','##....##','##.oo.##','##....##',' ###### ',' ##  ## '],12+j*39,y,paint[j%5])
-     rect(10+j*39,41,21,5,'#735786')
-   }
- }else if(id===1){
-   for(let i=0;i<25;i++){
-     const y=8+i*i%26
-     rect(13*i,y,12,45,'#392954')
-     for(let j=y+3;j<42;j+=5)rect(13*i+4,j,4,2,'#fcaf66')
-   }
-   rect(0,45,320,15,'#0b0b20')
-   sprite([' ########### ','#..#..#..#..#','#..#..#..#..#','#############','.###########.',' oo       oo '],4+280*progress,38,color)
-   rect(5+280*deadline,53,24,2,'#f96866')
- }else if(id===2){
-   rect(0,43,320,17,'#2a514c')
-   for(let i=0;i<22;i++)if(i<7||i>13){
-     const x=i*15
-     for(let y=0;y<28;y++)rect(x-y/3,14+y,1+Math.ceil(y*.66),1,'#387466')
-   }
-   for(let i=0;i<30;i++){
-     rect(125-i,15+i,2*i+1,1,'#f9a75b')
-     rect(125-i/2,15+i,i,1,'#46213d')
-   }
-   for(let i=0;i<15;i++)rect(162+i,42-Math.sin(t*8+i)*4-i%3,2,6,i%2?'#ff7347':'#ffdd79')
-   rect(0,56,Math.floor(320*progress),3,color)
- }else if(id===3){
-   for(let j=0;j<9;j++){
-     const x=16+j*34
-     rect(x,22,20,20,j<progress*9?color:'#694877')
-     sprite([' ##  ','#..# ',' ##  ','  #  ','  ## ','  #  '],x+5,26,'#261734')
-   }
-   sprite(['#   #','#####','#.#.#',' ### '],18+272*progress,10,color)
- }else{
-   for(let y=-17;y<=17;y++){
-     const x=Math.sqrt(289-y*y)
-     rect(266-x,30+y,Math.ceil(x*2),1,y%7?'#bd6654':'#ffbf70')
-   }
-   sprite(['    #   ','  ####  ','.###..##','  ####  ','    #   '],15+226*progress,24+Math.sin(t)*4,color)
-   for(let j=0;j<3-errors;j++)rect(8+j*10,5,6,4,color)
+export const GAME_TITLES=games.map(g=>g.title)
+const pick=(pool:string[])=>pool[Math.floor(Math.random()*pool.length)]
+const pickChar=(chars:string)=>chars[Math.floor(Math.random()*chars.length)]
+const dinerLines=['two eggs and toast','one coffee and a warm bun','hot tea and a stack of cakes','a bowl of soup and fresh bread']
+
+function textFor(i:number,lv:number,weak:string,slow:string[]){
+ const short=lv<=4?POOLS.Words.Soft:POOLS.Words.Easy
+ switch(i){
+   case 0:return Array.from({length:6+Math.min(6,lv)},()=>pick(lv>=7?POOLS.Words.Easy:POOLS.Words.Soft)).join(' ')
+   case 1:return Array.from({length:5+Math.min(5,lv)},()=>pick(lv>=8?POOLS.Words.Hard:short)).join(' ')
+   case 2:return Array.from({length:5+Math.ceil(lv/2)},()=>pick(POOLS.Words.Soft)).join(' ')
+   case 3:return Array.from({length:5+Math.ceil(lv/2)},()=>pick(POOLS.Words.Soft)).join(' ')
+   case 4:return Array.from({length:lv>=6?26:22},()=>pick(dinerLines)).join(' ')
+   case 5:return Array.from({length:6},(_,j)=>j%2&&slow.length?slow[j%slow.length]:weak[j%weak.length]+pickChar(weak)+pickChar(weak)).join(' ')
+   default:return Array.from({length:4},()=>pickChar('0123456789')+pickChar(lv>=6?'.,:!?#$%&@':'.,:!?')+pickChar('0123456789')).join(' ')
  }
 }
+
 export function gamesPage(){
- main.innerHTML=`<small>EMERGENCY SIMULATOR / KESTREL-9</small><h2>Typo Arcade</h2><div class="grid">
- ${games.map(([title,skill,description],i)=>`<button class="tile cartridge" data-game="${i}">
- <canvas width="320" height="60"></canvas><small>0${i+1} · ${skill}</small><h3>${title}</h3><p><em>${alarms[i][0]}</em> · ${description}</p>
- <code>BEST ${Math.max(0,...data.history.filter(h=>h.name.startsWith(title)).map(h=>h.score))} PTS ▶</code></button>`).join('')}</div>`
+ main.innerHTML=`<small>EMERGENCY SIMULATOR / KESTREL-9</small><h2>Typo Arcade</h2>
+ <p>Eight games. Each one needs only your keyboard. Pause with Esc, restart any time, and retry as often as you like.</p>
+ <div class="grid arcade">${games.map((g,i)=>`<button class="tile cartridge" data-game="${i}" title="${esc(g.blurb)}">
+ <canvas width="${FIELD_W}" height="${FIELD_H}" aria-hidden="true"></canvas><small>0${i+1} · ${g.skill}</small><h3>${g.title}</h3><p><em>${g.alarm}</em> · ${g.blurb}</p>
+ <code>BEST ${Math.max(0,...data.history.filter(h=>h.name.startsWith(g.title)).map(h=>h.score))} PTS ▶</code></button>`).join('')}</div>`
  main.querySelectorAll<HTMLButtonElement>('.cartridge').forEach((b,i)=>{
-   draw(b.querySelector('canvas')!,i,.15,0,0,0)
+   drawPreview(b.querySelector('canvas')!.getContext('2d')!,i)
    b.onclick=()=>game(i)
  })
 }
-type Mission={title:string,text:string,reward:string,complete:()=>void}
+
 export function game(i:number,mission?:Mission,level?:number){
- const [title,,goal]=games[i]
- const last=data.history.find(h=>h.name.startsWith(title))
+ const def=games[i]
+ const last=data.history.find(h=>h.name.startsWith(def.title))
  const prior=Number(last?.name.split('Lv ')[1]||1)
  const lv=level??Math.min(9,Math.max(1,prior+(last?(last.accuracy>=95&&last.wpm>15?1:-1):0)))
  const weak=analyze(data.stats).weak.filter(k=>k!==' ').slice(0,6).join('')||'fjdk'
- // Rehearse the actual transitions that took longest, then the individual missed keys.
- const slow=analyze(data.stats).pairs.filter(p=>/^[a-z]{2}$/.test(p.key)&&[...p.key].some(k=>weak.includes(k))).slice(0,4)
- const pick=(pool:string)=>pool[Math.floor(Math.random()*pool.length)]
- const list=['star glow wave moon home sky','run fly go zip','the wind blows over our camp and we keep the fire alive until dawn',
- Array.from({length:6},(_,j)=>j%2&&slow.length?slow[j%slow.length].key:weak[j%weak.length]+pick(weak)+pick(weak)).join(' '),
- Array.from({length:4},()=>pick('0123456789')+pick('.,:!?')+pick('0123456789')).join(' ')]
- const text=mission?.text||Array.from({length:i===2?100:1+Math.floor(lv/3)},()=>list[i]).join(' ')
- const seconds=mission?(i===1?45:0):i===1?Math.ceil(text.length/(1.5+lv*.37)):i===2?30+lv*10:0
- let phase=0,damage=0
- const emergency=alarms[i]
- const animate=(r:Run,t:number)=>{
-   if(!r.hits){phase=0;damage=0}
-   if(r.errors>damage){
-     station?.damage(.2)
-     damage=r.errors
-   }
-   const fraction=i===2&&seconds?t/seconds:r.input.length/text.length
-   if(Math.floor(fraction*8)>phase){phase=Math.floor(fraction*8);fx('hit')}
-   const board=$<HTMLCanvasElement>('#playfield')
-   draw(board,i,fraction,data.motion?t:0,r.errors,seconds?t/seconds:0)
-   const ctx=board.getContext('2d')!
-   ctx.font='bold 7px monospace'
-   ctx.fillStyle='#ffffff'
-   ctx.textAlign='center'
-   if(i===4){
-     for(let j=0;j<3;j++){
-       const size=16-j*4
-       ctx.strokeStyle=j<r.errors?'#ff465b':'#83ffd6'
-       ctx.strokeRect(268-size,30-size,2*size,2*size)
-     }
-   }
-   if(i===3){
-     for(let j=0;j<9;j++){
-       const k=r.target.slice(r.input.length).replaceAll(' ','')[j]
-       if(k)ctx.fillText(k.toUpperCase(),26+34*j,52)
-     }
-   }
-   if(i===2){
-     const required=lv*4+10
-     const fuel=mission?fraction:Math.min(1,r.input.length/required)
-     ctx.fillStyle='#ffac57'
-     ctx.fillRect(6,6,90*fuel,4)
-     ctx.fillStyle='#fff1dc'
-     ctx.fillText(mission?'BEACON':r.input.length+' / '+required+' FUEL',50,19)
-   }
-   if(i===1){
-     const remaining=Math.max(0,seconds-Math.floor(t))
-     ctx.fillText(remaining+' s',295,10)
-     ctx.fillStyle='#ff965f'
-     ctx.fillRect(5,56,Math.min(310,310*t/seconds),2)
-   }
-   if(i===0){
-     const remaining=r.target.slice(r.input.length).trim().split(' ')
-     const cleared=Math.floor(fraction*8)
-     remaining.slice(0,8-cleared).forEach((word,j)=>ctx.fillText(word,22+(cleared+j)*39,53,35))
-   }
-   $('#score').textContent=Math.max(0,r.input.length*10-r.errors*5)+' PTS · '+r.errors+' misses'
+ const slow=analyze(data.stats).pairs.filter(p=>/^[a-z]{2}$/.test(p.key)&&[...p.key].some(k=>weak.includes(k))).slice(0,4).map(p=>p.key)
+ const board:Board|undefined=i===7?makeGrid(lv):undefined
+ const text=mission?.text??(board?board.text:textFor(i,lv,weak,slow))
+ const seconds=mission?(i===3?50:0):i===3?Math.ceil(text.length/(1.55+lv*.36))+3:i===4?26+lv*9:0
+ const required=mission?text.length:i===4?lv*4+10:text.length
+ const need=mission?90:i===0?95:90
+ const field=createField(i,text,lv,board)
+ let phase=-1,damage=0,lastNow=0
+ const animate=(r:Run,t:number,now:number)=>{
+   if(r.errors>damage){station?.damage(.2);damage=r.errors}
+   const canvas=$<HTMLCanvasElement>('#playfield')
+   if(!canvas)return
+   const dt=lastNow?Math.min(200,now-lastNow):16
+   lastNow=now
+   field.draw(canvas.getContext('2d')!,{t:data.motion?t:1.4,dt,now,elapsed:t,run:r,lvl:lv,limit:seconds,mission:!!mission,required})
+   const step=Math.floor((r.input.length/Math.max(1,text.length))*8)
+   if(step>phase&&!mission){phase=step;fx('hit')}
+   $('#score').textContent=`${Math.max(0,r.input.length*10-r.errors*5)} PTS · ${r.errors} ${i===2||i===6||i===7?'misses left: '+Math.max(0,3-r.errors):'misses'}`
  }
- play({name:mission?.title||title+' · Lv '+pad(lv),text,strict:true,seconds,guide:i===3||!!mission,
- visual:`<div class="alarm"><b>${mission?'SIGNAL LOSS':emergency[0]}</b> ${mission?title:emergency[1]}</div>`+'<canvas id="playfield" width="320" height="60"></canvas><small id="score"></small>',
- stage:mission?'Restore the signal · 90% accuracy':i===2?'Hold for '+seconds+'s · '+(lv*4+10)+' correct keys · 90% accuracy':goal,animate,
- stop:r=>!mission&&i===4&&r.errors>=3,
- pass:r=>mission?r.accuracy>=90&&r.correct===text.length:i===4?r.errors<=2:i===1?r.correct===text.length:i===2?r.accuracy>=90&&r.correct>=lv*4+10:r.accuracy>=(i===0?95:90),
- after:(r,ok)=>ok?(mission?.reward||emergency[2]+' · '+Math.max(0,r.correct*10-r.errors*5)+' points'):
- mission?'Mira is still listening. Try a little slower.':i===2?'Reach '+(lv*4+10)+' correct keys with 90% accuracy.':goal,
- button:mission?'Collect clue':lv===9?'Arcade':'Next level',
- next:mission?.complete||(()=>lv===9?gamesPage():game(i,undefined,lv+1))})
+ const pass=(r:Result)=>r.accuracy>=need&&r.correct>=(i===4?required:text.length)
+ play({
+   name:mission?.title||def.title+' · Lv '+pad(lv),text,strict:true,seconds,guide:i===5||!!mission,
+   visual:`<div class="alarm"><b>${mission?'Signal loss':def.alarm}</b> ${mission?'The signal is breaking up. Clear the line to bring it back.':esc(def.emergency)}</div><canvas id="playfield" width="${FIELD_W}" height="${FIELD_H}"></canvas><small id="score"></small>`,
+   stage:mission?'Restore the signal · 90% accuracy · Mistakes wait for you'
+    :i===2?'Type each word before its timer runs dry · Three balloons · Esc to pause'
+    :i===3?'Reach the depot before the clock runs out'
+    :i===4?'Fill the griddle heat to '+required+' keys · Keep accuracy at 90% or better'
+    :i===7?'Type the missing digit for the orange cell · Three misses ends the run'
+    :i===0?'Reach 95% accuracy · Each word pops one creature'
+    :i===1?'Right keys push the panda down · Eight misses and it wins'
+    :i===6?'Type the code exactly · Three misses ends the run'
+    :'Clear your weak keys · Reach 90% accuracy',
+   animate,onKey:(_run,ok,key)=>{if(key==='Backspace')return;if(!ok&&data.motion&&$('#playfield'))$('.console')?.animate([{transform:'translateX(-3px)'},{}],110)},
+   stop:run=>!!field.stop&&field.stop({t:0,dt:0,now:0,elapsed:0,run,lvl:lv,limit:seconds,mission:!!mission,required}),
+   pass,
+   after:(r,ok)=>ok?(mission?.reward??`${def.win} · ${Math.max(0,r.correct*10-r.errors*5)} points`):(mission?.fail??def.lose),
+   button:mission?'Collect clue':lv===9?'Arcade':'Next level',
+   next:mission?.complete??(()=>lv===9?gamesPage():game(i,undefined,lv+1))
+ })
 }

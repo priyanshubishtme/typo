@@ -1,17 +1,23 @@
 [data-page=games]:before{background:linear-gradient(transparent,#140e25ba),repeating-linear-gradient(90deg,#36264f 0 1px,transparent 1px 38px),repeating-linear-gradient(#36264f 0 1px,#18112f 1px 38px)}
-.cartridge{border:3px solid #745790;box-shadow:4px 6px #0a0718;background:#221637}
+.arcade{gap:20px}
+.cartridge{border:3px solid #745790;box-shadow:4px 6px #0a0718;background:#221637;padding:14px 14px 18px}
 .cartridge:hover{transform:translateY(-4px)}
 .cartridge code{color:#ffb868}
-.cartridge canvas,#playfield{width:100%;image-rendering:pixelated;border-radius:5px;margin-bottom:12px}
-#playfield{display:block;max-height:16vh}
-#score{margin-bottom:8px}
-.console:has(#playfield) #desk{height:31vh}
-.cartridge p{min-height:78px}
+.cartridge canvas{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:6px;margin-bottom:10px;background:#0d0f1e}
+.cartridge h3{font-size:21px;margin:4px 0}
+.cartridge p{min-height:70px;font-size:15px;margin:6px 0 12px}
+.cartridge small{color:#ffcf61}
 
-.alarm{display:flex;align-items:center;gap:16px;background:#101b2c;padding:8px 14px;font-size:15px}
-.alarm b{color:#ffa676;font:14px var(--mono);text-transform:uppercase}
-.immersive #playfield{max-height:13vh;margin-bottom:2px}
-.immersive .console:has(#playfield) .crt{padding:6px 20px}
-.immersive .console:has(#playfield) #line{line-height:1.5}
-.immersive .console:has(#playfield) #score{background:#0e1726;padding-left:14px}
-@media(max-height:780px){body:has(.console) header{height:58px}.alarm{font-size:13px;padding:3px 12px}}
+.alarm{display:flex;align-items:center;gap:14px;background:#101b2c;padding:6px 14px;font-size:14px;border-radius:8px 8px 0 0}
+.alarm b{color:#ffa676;font:12px var(--mono);text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+#playfield{display:block;width:min(100%,calc(27vh * 480 / 140));height:auto;aspect-ratio:480/140;image-rendering:pixelated;background:#090b1e;border:2px solid #2b2a4a;border-radius:8px;margin:0 auto 6px}
+#score{display:block;margin-bottom:6px;color:#ffcf61;text-align:center}
+.console:has(#playfield) .crt{margin-top:8px;padding:10px 3%}
+.console:has(#playfield) #line{line-height:1.7}
+.immersive .console:has(#playfield) .crt{padding:8px 22px}
+@media(max-height:820px){
+  #playfield{width:min(100%,calc(24vh * 480 / 140))}
+  body:has(.console) header{height:60px}
+  .console>.row{margin-bottom:8px}
+  .alarm{padding:3px 12px;font-size:13px}
+}

@@ -706,6 +706,100 @@ body.fallback-2d .gfx-badge .dot {
   padding: 24px 30px 20px;
 }
 
+body[data-route='lesson']:not(.fallback-2d) .screen {
+  padding-top: 14px;
+  padding-bottom: 36px;
+}
+
+body[data-route='lesson']:not(.fallback-2d) .session {
+  max-width: 860px;
+}
+
+body[data-route='lesson']:not(.fallback-2d) .session-head {
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+body[data-route='lesson']:not(.fallback-2d) .session-head h2 {
+  font-size: 24px;
+}
+
+body[data-route='lesson']:not(.fallback-2d) .session-hint {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+body[data-route='lesson']:not(.fallback-2d) .focus-row {
+  margin-bottom: 8px;
+}
+
+body[data-route='lesson']:not(.fallback-2d) .focus-chip {
+  padding: 4px 8px;
+}
+
+body[data-route='lesson']:not(.fallback-2d) .typing-panel {
+  padding: 15px 20px 14px;
+}
+
+body[data-route='test']:not(.fallback-2d) .screen {
+  padding-top: 14px;
+}
+
+body[data-route='test']:not(.fallback-2d) .test-page {
+  max-width: 980px;
+}
+
+body[data-route='test']:not(.fallback-2d) .test-page .page-head {
+  margin-bottom: 12px;
+}
+
+body[data-route='test']:not(.fallback-2d) .test-page .page-head h1 {
+  font-size: clamp(30px, 3vw, 36px);
+}
+
+body[data-route='test']:not(.fallback-2d) .test-page .lead {
+  margin-top: 7px;
+  font-size: 14.5px;
+}
+
+body[data-route='test']:not(.fallback-2d) .test-config {
+  gap: 10px 20px;
+  margin-bottom: 9px;
+  padding: 10px 14px;
+}
+
+body[data-route='test']:not(.fallback-2d) .test-panel {
+  padding: 12px 20px 14px;
+}
+
+body[data-route='test']:not(.fallback-2d) .test-panel .test-hint {
+  margin: 0 0 5px;
+}
+
+body[data-route='test']:not(.fallback-2d) .test-page .history-card {
+  margin-top: max(24px, 30vh);
+}
+
+body[data-route='games']:not(.fallback-2d) .game-page {
+  max-width: 1000px;
+}
+
+body[data-route='games']:not(.fallback-2d) .game-page .page-head {
+  margin-bottom: 14px;
+}
+
+body[data-route='games']:not(.fallback-2d) .game-page .game-stage {
+  min-height: 300px;
+}
+
+body[data-route='games']:not(.fallback-2d) .game-page .game-play-host.idle {
+  min-height: 320px;
+}
+
+body[data-route='games']:not(.fallback-2d) .game-page .game-play {
+  padding: 18px 24px 16px;
+}
+
 .typing-progress {
   position: absolute;
   left: 0;

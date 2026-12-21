@@ -7,12 +7,12 @@ export function settings(){
  <label>Graphics <select>${['High','Medium','Low','2D'].map(g=>`<option ${g===data.graphics?'selected':''}>${g}</option>`).join('')}</select></label>
  <label>Reduce motion <input type="checkbox" id="motion" ${data.motion?'':'checked'}></label>
  <label>3D hand guides <input type="checkbox" id="hands" ${data.hands?'checked':''}></label>
- <p>2D uses a flat keyboard and illustrated story panels. Reduce motion stops camera drift and prints dialogue instantly.</p>
+ <p>2D uses a flat keyboard and animated pixel scenes. Reduce motion stops camera drift and prints dialogue instantly.</p>
  ${link('credits','Credits ↗')}</div>
  <div class="panel"><h3>Audio mixer</h3><p>Use the speaker in the header to mute everything.</p>
  ${['Key clicks','Game effects','Music','Narrator'].map((s,i)=>`<label>${s} <input type="range" value="${data.volume[i]}" min="0" max="100"><output>${data.volume[i]||'Off'}</output></label>`).join('')}
  <p>Drag to zero to turn a channel off. Voice availability depends on your browser.</p>
- <button class="btn" id="preview">Preview voice</button></div></div>
+ <button class="btn" id="preview">Preview voice</button><small id="voiceState" role="status"></small></div></div>
  <small>Saved automatically in this browser</small>`
  const select=$<HTMLSelectElement>('select')
  select.onchange=()=>{data.graphics=select.value;adjust();save()}
@@ -32,7 +32,7 @@ export function settings(){
 export function credits(){
  main.innerHTML=`<small>TYPO / THE LAST SIGNAL</small><h2>Credits</h2>
  <section class="panel"><h3>Story & artwork</h3>
- <p>Based on the original Typo story brief. New pixel illustrations made with OpenAI image generation. Cabinet, keyboard, character sprites and arcade scenes built in code.</p>
+ <p>Based on the original Typo story brief. The walnut cabin, keyboard, hands and cast use 3D geometry. The broadcast, island chart and arcade scenes are drawn live in code.</p>
  <h3>Sound</h3><p>Procedural Web Audio effects and music. Narration uses your browser’s speech synthesizer.</p>
  <h3>Tools & type</h3><p>Threepipe and WebGi plugins (Apache 2.0) · Three.js (MIT) · Lucide (ISC) · Press Start 2P, Space Grotesk and JetBrains Mono (SIL Open Font License).</p>
  <p><a href="./licenses.txt">Third-party license notices ↗</a></p>${link('home','Return home','btn hot')}</section>`

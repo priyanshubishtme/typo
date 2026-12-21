@@ -14,3 +14,4 @@ Work in the independent Documents checkout. Never change main, the other model�
 05e - fly through docking rings and choose adaptive arcade levels. Next — Five stages, keyboard selection, difficulty, timeout and review tested. Next unify story scenes with the new cabin.
 06a - animate seven Earth memories on the cabin CRT with a physical cast. Next — All seven 3D story shots rendered in Edge. Rework dialogue, puzzles, persistence and speaker cues.
 06b - solve a six-clue radio mystery with transcripts and Earth replies. Next — Full Edge flow passed through ending and mobile. Verify unobscured 3D lesson demo and finish the audio pass.
+06c - synthesize switch impacts game cues and a voice-aware score. Next — Edge reports local speech start and end, mixer zeroing and distinct key sounds. Profile production frames next.

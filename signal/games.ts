@@ -10,7 +10,7 @@ import {station} from './station'
 import {play} from './session'
 import {analyze,type Run} from './engine'
 import {$,main,data,pad} from './state'
-import {fx} from './sound'
+import {cue} from './sound'
 import './arcade.css'
 const games=[
  ['Static swarm','Accuracy','Clear the creatures with at least 95% accuracy.'],
@@ -121,7 +121,7 @@ export function game(i:number,mission?:Mission,level?:number){
    }
    const fraction=i===2&&seconds?t/seconds:r.input.length/text.length
    const step=r.input.split(' ').length-1
-   if(step>lastStep){clearedAt=t;fx('hit')}
+   if(step>lastStep){clearedAt=t;cue(i)}
    lastStep=step
    const board=$<HTMLCanvasElement>('#playfield')
    $('#score').textContent=Math.max(0,r.input.length*10-r.errors*5)+' PTS · '+r.errors+' misses'+(mission?' · SIGNAL '+Math.round(Math.max(0,fraction*100-r.errors*2))+'%':'')

@@ -165,7 +165,7 @@ export function play(o:Round){
      if(data.motion)line.animate([{transform:'translateX(-5px)',color:'#ff6a89'},{}],140)
      $('#cue').textContent='Try '+(o.text[run.input.length]===' '?'Space':o.text[run.input.length])+' again · '+(o.stage||'')
    }else if(o.stage)$('#cue').textContent=o.stage
-   keySound(ok||e.key==='Backspace')
+   keySound(ok||e.key==='Backspace',e.key)
    draw(e.key,ok||e.key==='Backspace')
    if(run.input.length===o.text.length||o.stop?.(run,elapsed()/1000))finish()
    else if(o.animate&&!animation)animation=requestAnimationFrame(()=>{

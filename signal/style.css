@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 :root{color-scheme:dark;--orange:#ff9761;--cream:#fff1d9;--mint:#72f8ca;--line:#ffffff30;--mono:'JetBrains Mono',monospace;--pixel:'Press Start 2P',monospace}
 body{margin:0;background:#130e22;color:var(--cream);font:600 17px/1.55 'Space Grotesk',sans-serif}
-body:before{content:'';position:fixed;inset:0;background:linear-gradient(#110921be,#110921ec),url(/cabin.png) center/cover;z-index:-1}
+body:before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 75% 0%,#38234c,transparent 65%),linear-gradient(#150d24,#0f0d1a);z-index:-1}
 body[data-page=home]:before{background:linear-gradient(180deg,#10082190,transparent 21%,transparent 77%,#10071ed9),linear-gradient(90deg,#12081fa3,#12081f73 38%,transparent 58%),url(/cabin.png) 58% center/cover}
 header,nav,a,button,.tools,.actions,footer,small,.row{display:flex;align-items:center;gap:10px}
 header,footer{justify-content:space-between;padding:0 5vw}
@@ -55,4 +55,5 @@ textarea{width:100%;min-height:125px;margin:15px 0}
  footer{font-size:10px}
  .btn{padding:11px 14px;font-size:14px}
 }
+
 

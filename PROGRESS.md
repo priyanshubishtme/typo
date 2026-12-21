@@ -14,3 +14,4 @@
 Selected a quiet typing line inside a playable radio cabinet, with a separate guided keyboard and duration selector.
 The user's formulas define scoring here. Correct spaces belong to the preceding word.
 - [x] Build the pixel cabin shell and Three.js practice desk
+- [x] Model mechanical keycaps and hand guides and add four audio channels

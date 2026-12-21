@@ -2,6 +2,7 @@ import '@fontsource/press-start-2p/latin.css'
 import '@fontsource/space-grotesk/latin-600.css'
 import '@fontsource/jetbrains-mono/latin-500.css'
 import './style.css'
+import {silence} from './sound'
 import {createElement,Settings,Volume2,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,Orbit,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
 import {$,main,data,clear,link,save,pad} from './state'
 const icon=(i:typeof Settings)=>createElement(i).outerHTML
@@ -14,7 +15,7 @@ function header(page:string){
  <nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,page===id?'active':'')).join('')}</nav>
  <div class="tools"><button aria-label="Toggle sound" title="Toggle sound" id="mute">${icon(data.mute?VolumeX:Volume2)}</button>
  <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`
- $('#mute').onclick=()=>{data.mute=!data.mute;save();header(page)}
+ $('#mute').onclick=()=>{data.mute=!data.mute;silence();save();header(page)}
 }
 function home(){
  main.innerHTML=`<section class="hero">
@@ -28,7 +29,7 @@ function home(){
  <a href="#credits">Credits</a></footer>`
 }
 function route(){
- clear()
+ silence();clear()
  const [page='home',id]=location.hash.slice(1).split('/')
  const name=page||'home'
  document.body.dataset.page=name
@@ -39,3 +40,4 @@ function route(){
 }
 window.onhashchange=route
 route()
+

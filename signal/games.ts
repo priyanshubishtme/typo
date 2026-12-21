@@ -89,9 +89,10 @@ export function game(i:number,mission?:Mission,level?:number){
  Array.from({length:6},()=>pick(weak)+pick(weak)+pick(weak)).join(' '),
  Array.from({length:4},()=>pick('0123456789')+pick('.,:!?')+pick('0123456789')).join(' ')]
  const text=mission?.text||Array.from({length:i===2?15:1+Math.floor(lv/3)},()=>list[i]).join(' ')
- const seconds=mission?0:i===1?Math.ceil(text.length/(1.5+lv*.37)):i===2?30+lv*10:0
+ const seconds=mission?(i===1?45:0):i===1?Math.ceil(text.length/(1.5+lv*.37)):i===2?30+lv*10:0
  let phase=0
  const animate=(r:Run,t:number)=>{
+   if(!t)phase=0
    const fraction=i===2&&seconds?t/seconds:r.input.length/text.length
    if(Math.floor(fraction*8)>phase){phase=Math.floor(fraction*8);fx('hit')}
    draw($('#playfield'),i,fraction,data.motion?t:0,r.errors,seconds?t/seconds:0)
@@ -99,9 +100,9 @@ export function game(i:number,mission?:Mission,level?:number){
  }
  play({name:mission?.title||title+' · Lv '+pad(lv),text,strict:true,seconds,guide:i===3||!!mission,
  visual:'<canvas id="playfield" width="320" height="60"></canvas><small id="score"></small>',
- stage:mission?'Restore the signal · 90% accuracy':goal,animate,
- pass:r=>mission?r.accuracy>=90:i===4?r.errors<=2:i===1?r.correct===text.length:i===2?r.accuracy>=90&&r.correct>=lv*4+10:r.accuracy>=(i===0?95:90),
- after:(r,ok)=>ok?(mission?.reward||title+' · '+Math.round(Math.max(0,r.correct*10-r.errors*5)*r.accuracy/100)+' points'):
+ stage:mission?'Restore the signal · 90% accuracy':i===2?'Hold for '+seconds+'s · '+(lv*4+10)+' correct keys · 90% accuracy':goal,animate,
+ pass:r=>mission?r.accuracy>=90&&r.correct===text.length:i===4?r.errors<=2:i===1?r.correct===text.length:i===2?r.accuracy>=90&&r.correct>=lv*4+10:r.accuracy>=(i===0?95:90),
+ after:(r,ok)=>ok?(mission?.reward||title+' · '+Math.max(0,r.correct*10-r.errors*5)+' points'):
  mission?'Mira is still listening. Try a little slower.':i===2?'Reach '+(lv*4+10)+' correct keys with 90% accuracy.':goal,
  button:mission?'Collect clue':lv===9?'Arcade':'Next level',
  next:mission?.complete||(()=>lv===9?gamesPage():game(i,undefined,lv+1))})

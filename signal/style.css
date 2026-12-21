@@ -57,3 +57,19 @@ textarea{width:100%;min-height:125px;margin:15px 0}
 }
 
 
+label{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:55px;border-bottom:1px solid var(--line)}
+label input[type=range]{flex:1;min-width:50px;width:35%}
+input[type=checkbox]{width:22px;height:22px}
+output{min-width:38px;font:14px var(--mono);color:var(--mint)}
+@media(max-width:480px){
+ nav{gap:5px;font-size:clamp(10px,3vw,14px)}
+ .hero p{font-size:4.25vw}
+ .hero .actions{gap:8px}
+ .hero .btn{padding:12px 10px;font-size:13px}
+ small,footer{letter-spacing:.3px}
+}
+@media(min-width:821px) and (max-width:1040px){header{padding:0 3vw}nav{font-size:14px;gap:14px}}
+@keyframes incoming{50%{filter:drop-shadow(0 0 8px #70f5ce);opacity:.72}}
+.hero small svg,footer i{animation:incoming 2s infinite}
+@keyframes wake{from{transform:translateY(6px);opacity:.6}}
+main>section,.grid,.dialogue{animation:wake .25s ease-out}

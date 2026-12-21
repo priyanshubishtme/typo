@@ -8,3 +8,4 @@ Connect course stages placement and reviews to live typing and results. Next —
 Add four test durations five sources and interactive transition history. Next — arcade. Edge passed 15 second clock and custom correction tests
 Add five adaptive arcade games with animated canvas scenes. Next — story CRT and clue case. Browser launched all games and cleared Static swarm
 Connect seven narrated chapters to a 3D radio room and rescue puzzle. Next — settings credits and polish. Edge passed all chapters in 2D including wrong choice and reload
+Add accessible audio and graphics controls credits and full browser regression. Next — polish room and verify production. All lessons games story settings mobile and timers passed on Edge. Longer tests use simulated time

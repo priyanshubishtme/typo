@@ -35,13 +35,18 @@ export function play(o:Round){
  $('.exit').onclick=()=>{if(!o.back)window.dispatchEvent(new Event('hashchange'))}
  const guide=keyboard($('#desk'))
  const line=$('#line'),hint=$('#hint'),live=$('#live'),bar=$<HTMLProgressElement>('progress')
+ let windowChars=20
+ const measure=()=>{windowChars=Math.floor(line.clientWidth/parseFloat(getComputedStyle(line).fontSize)*.6)}
+ measure()
+ window.addEventListener('resize',measure)
+ cleanups.add(()=>window.removeEventListener('resize',measure))
  let paused=false,offset=0,since=0,ended=false
  const now=()=> (paused?since:performance.now())-offset
  const elapsed=()=>run.started===null?0:Math.max(0,now()-run.started)
  function draw(k=''){
    const pos=run.input.length
    const ch=o.text[pos]||''
-   const left=Math.max(0,pos-Math.floor(line.clientWidth/parseFloat(getComputedStyle(line).fontSize)*.6))
+   const left=Math.max(0,pos-windowChars)
    const prev=run.input.slice(left).split('').map((c,i)=>c===o.text[left+i]?esc(c):`<mark>${esc(o.text[left+i])}</mark>`).join('')
    line.innerHTML=`<span>${prev}</span><strong>${esc(ch)}</strong>${esc(o.text.slice(pos+1,pos+160))}`
    const finger=guide(k,o.guide?ch:'')
@@ -56,7 +61,7 @@ export function play(o:Round){
    const ms=Math.max(1,limit?Math.min(limit,elapsed()):elapsed())
    const r=run.result(ms)
    const passed=o.pass?.(r)??true
-   const score=Math.round(Math.max(0,r.correct*10-r.errors*5)*r.accuracy/100)
+   const score=Math.max(0,r.correct*10-r.errors*5)
    const msg=o.after?.(r,passed)??''
    combine(data.stats,run.stats)
    data.history.unshift({...r,name:o.name,date:Date.now(),score})
@@ -100,12 +105,18 @@ export function play(o:Round){
  $('#pause').onclick=pause
  $('#restart').onclick=()=>play(o)
  function key(e:KeyboardEvent){
-   if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.repeat)return
+   if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return
+   if(e.repeat){e.preventDefault();return}
    if(e.key==='Escape')return pause()
    if(paused||(e.key.length!==1&&e.key!=='Backspace'))return
    e.preventDefault()
    if(limit&&elapsed()>=limit)return finish()
-   const ok=run.key(e.key,now(),o.strict)
+   const t=now()
+   const ok=run.key(e.key,t,o.strict)
+   if(o.strict&&!ok&&e.key!=='Backspace'){
+     if(data.motion)line.animate([{transform:'translateX(-5px)',color:'#ff6a89'},{}],140)
+     $('#cue').textContent='Try '+(o.text[run.input.length]===' '?'Space':o.text[run.input.length])+' again · '+(o.stage||'')
+   }else if(o.stage)$('#cue').textContent=o.stage
    keySound(ok||e.key==='Backspace')
    draw(e.key)
    if(run.input.length===o.text.length)finish()

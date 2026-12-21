@@ -1,3 +1,4 @@
+import {settings,credits} from './settings'
 import {story,world} from './story'
 import {gamesPage} from './games'
 import {tests,progress} from './tests'
@@ -46,6 +47,8 @@ function route(){
  if(name==='games')return gamesPage()
  if(name==='story')return story()
  if(name==='map')return world()
+ if(name==='credits')return credits()
+ if(name==='settings')return settings()
  void id
  home()
 }

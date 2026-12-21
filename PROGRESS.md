@@ -5,7 +5,7 @@
 - [x] Tests and progress
 - [x] Games
 - [x] Story and audio
-- [ ] Browser verification and polish
+- [x] Browser verification and polish
 
 ## Design study
 [TypingClub](https://www.typingclub.com/) emphasizes hand guidance and repetition.
@@ -23,3 +23,5 @@ The user's formulas define scoring here. Correct spaces belong to the preceding 
 - [x] Add five adaptive arcade games with animated canvas scenes
 
 - [x] Connect seven narrated chapters to a 3D radio room and rescue puzzle
+
+- [x] Add accessible audio and graphics controls credits and full browser regression

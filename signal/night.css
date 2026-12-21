@@ -155,3 +155,6 @@ body[data-page=systems] main{padding-top:11vh}
  .console .alarm #score{font-size:11px}
 }
 :focus-visible{outline:3px solid #ffcc6c;outline-offset:4px}
+.pointing main{cursor:pointer}
+.hotspot{position:fixed;z-index:4;pointer-events:none;padding:8px 14px;border-radius:4px;font:13px var(--mono);color:#112213;background:#c1f39c;box-shadow:0 2px 8px #060e0ae6}
+body:not(.immersive) .hotspot{display:none}

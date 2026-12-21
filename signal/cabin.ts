@@ -1,5 +1,6 @@
 import {Group,Mesh,BoxGeometry,CylinderGeometry,SphereGeometry,TorusGeometry,MeshStandardMaterial,MeshBasicMaterial,
  CanvasTexture,PlaneGeometry,SRGBColorSpace,NearestFilter,PointLight,ExtrudeGeometry,Shape,Color} from 'threepipe'
+import {instrumentDesk} from './interactions'
 import {broadcast} from './memories'
 import {grain,vista,nebula,surface} from './landscape'
 import type {StationScene} from '../legacy/src/three/station'
@@ -150,6 +151,13 @@ export function cabin(scene:StationScene){
  const screenLight=new PointLight('#fc764f',.32,1.6,1.4)
  screenLight.position.set(0,1.23,.31);parent.add(screenLight)
  scene.viewer.scene.addObject(parent)
+ instrumentDesk(scene,[
+   {page:'story',label:'The Last Signal',body:crt},
+   {page:'settings',label:'Audio mixer',body:radio},
+   {page:'test',label:'Typing test',body:scene.keyboard.group},
+   {page:'games',label:'Arcade break',body:mug},
+   {page:'progress',label:'Flight log',body:books}
+ ])
  let tick=-1,lastPower=-1,feed:HTMLCanvasElement|undefined
  return (show:boolean,t:number,power:number)=>{
    parent.visible=show

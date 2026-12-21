@@ -105,6 +105,12 @@ export class StationScene {
   private damageFlash = 0
   private transmitFlash = 0
   private frameEvents: number | null = null
+  private leanX=0
+  private leanY=0
+  lean(x:number,y:number){
+    this.leanX=x
+    this.leanY=y
+  }
   private debugCam: { pos: Vector3; target: Vector3; fov: number } | null = null
   private velaEnergy = 0.6
 
@@ -1127,6 +1133,12 @@ export class StationScene {
     const desiredTarget = this.debugCam ? this.debugCam.target.clone() : new Vector3(...preset.target)
     const desiredFov = this.debugCam ? this.debugCam.fov : preset.fov
     if (!this.debugCam && !this.reducedMotion && (this.currentView === 'home' || this.currentView === 'overview')) {
+      if(this.currentView==='home'){
+        desiredPos.x+=this.leanX*.19
+        desiredPos.y-=this.leanY*.16
+        desiredTarget.x+=this.leanX*.055
+        desiredTarget.y-=this.leanY*.05
+      }
       const amp = this.currentView === 'home' ? 1 : 0.6
       desiredPos.x += Math.sin(time * 0.1) * 0.032 * amp
       desiredPos.y += Math.sin(time * 0.07) * 0.025 * amp

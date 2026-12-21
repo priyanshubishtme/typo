@@ -35,3 +35,4 @@ Station → guided course or story → emergency arcade → transmission test �
 - [x] 07a - remove the unused artwork sheets and retired renderers from the build
 - [x] 07b - open a seven-stop 3D tour and rebuild the station hardware
 - [x] 07c - fit the arcade HUD above the number row on laptop screens
+- [x] 07d - make desk objects clickable with camera-aware ray picking

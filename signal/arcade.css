@@ -8,3 +8,10 @@
 .console:has(#playfield) #desk{height:31vh}
 .cartridge p{min-height:78px}
 
+.alarm{display:flex;align-items:center;gap:16px;background:#101b2c;padding:8px 14px;font-size:15px}
+.alarm b{color:#ffa676;font:14px var(--mono);text-transform:uppercase}
+.immersive #playfield{max-height:13vh;margin-bottom:2px}
+.immersive .console:has(#playfield) .crt{padding:6px 20px}
+.immersive .console:has(#playfield) #line{line-height:1.5}
+.immersive .console:has(#playfield) #score{background:#0e1726;padding-left:14px}
+@media(max-height:780px){body:has(.console) header{height:58px}.alarm{font-size:13px;padding:3px 12px}}

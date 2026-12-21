@@ -8,7 +8,7 @@ import './session.css'
 type Round={
  repair?:number,name:string,text:string,seconds?:number,strict?:boolean,guide?:boolean,stage?:string,
  pass?:(r:Result)=>boolean,after?:(r:Result,pass:boolean)=>string,next?:()=>void,
- button?:string,visual?:string,animate?:(run:Run,seconds:number)=>void,back?:string
+ stop?:(run:Run)=>boolean,button?:string,visual?:string,animate?:(run:Run,seconds:number)=>void,back?:string
 }
 export function graph(r:Result){
  const peak=Math.max(10,...r.series)
@@ -139,7 +139,8 @@ export function play(o:Round){
    }else if(o.stage)$('#cue').textContent=o.stage
    keySound(ok||e.key==='Backspace')
    draw(e.key,ok||e.key==='Backspace')
-   if(run.input.length===o.text.length)finish()
+   if(run.input.length===o.text.length||o.stop?.(run))finish()
+   else if(o.animate)requestAnimationFrame(()=>{if(!ended&&!paused)o.animate?.(run,elapsed()/1000)})
  }
  const blur=()=>{if(run.hits&&!paused&&!o.name.startsWith('Test'))pause()}
  window.addEventListener('blur',blur)

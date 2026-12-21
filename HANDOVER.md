@@ -26,3 +26,4 @@ Phase 1 — seven engine tests pass. Next integrate station.
 Phase 2 - reconnect Threepipe station cameras mechanical board hands and Vela. Next — connect lessons to real systems. Active station files under legacy/src/three are shared with signal. Build warns on bundled Draco and chunk size. Edge desk and operator captures in .tmp
 Phase 3 - route lesson completions to seven persistent station repairs. Next — test transmissions and history. Life support camera checked in Edge. Push pending DNS recovery
 Phase 4 - transmit tests to Earth and filter saved sessions by activity. Next — emergency responses. Edge verified the test result and history graph with spec/phases.mjs
+Phase 5 - add five emergency scenarios and targeted weak-pair practice. Next — build speaking characters. Each emergency launched and restarted with Edge screenshots in .tmp. Retest final scores with browser suite

@@ -10,16 +10,17 @@ import '@fontsource/press-start-2p/latin.css'
 import '@fontsource/space-grotesk/latin-600.css'
 import '@fontsource/jetbrains-mono/latin-500.css'
 import './style.css'
+import './night.css'
 import {silence,mix} from './sound'
-import {createElement,Settings,Volume2,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,Orbit,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
+import {createElement,Settings,Volume2,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,MonitorDot,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
 import {$,main,data,clear,link,save,pad} from './state'
 const icon=(i:typeof Settings)=>createElement(i).outerHTML
 const nav=[
- ['home','Home',House],['story','Story',BookOpen],['course','Course',GraduationCap],
- ['test','Typing test',Keyboard],['games','Arcade',Gamepad2],['progress','Progress',ChartNoAxesColumn]
+ ['home','Station',House],['story','Story',BookOpen],['course','Course',GraduationCap],
+ ['test','Typing test',Keyboard],['games','Arcade',Gamepad2],['progress','Flight log',ChartNoAxesColumn]
 ] as const
 function header(page:string){
- $('header').innerHTML=`<a class="brand" href="#home">${icon(Orbit)}typo</a>
+ $('header').innerHTML=`<a class="brand" href="#home">${icon(MonitorDot)}typo</a>
  <nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,page===id?'active':'')).join('')}</nav>
  <div class="tools"><button aria-label="Toggle sound" aria-pressed="${data.mute}" title="Toggle sound" id="mute">${icon(data.mute?VolumeX:Volume2)}</button>
  <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`
@@ -27,15 +28,16 @@ function header(page:string){
 }
 function home(){
  main.innerHTML=`<section class="hero">
- <small>${icon(Radio)} INCOMING TRANSMISSION</small>
- <h1>The Last<br><em>Signal</em></h1>
- <p>${data.lesson===7?'Station online.':(7-data.lesson)+' systems down.'} One voice in orbit.<br>Type to bring Mira home.</p>
+ <small>${icon(Radio)} KESTREL 09 / NIGHT SHIFT</small>
+ <h1 class="title">TYPO<span>THE LAST SIGNAL</span></h1>
+ <div class="spectrum" aria-hidden="true">${['#ef6641','#ffa348','#f2d073','#9acc73','#53b8a9'].map(c=>`<b style="background:${c}"></b>`).join('')}</div>
+ <p class="pitch">${data.chapter===7?'Mira is home. Keep the link alive.':'A voice cuts through the static.<br>Type to bring Mira home.'}</p>
  <div class="actions">${link('story',icon(Play)+(data.chapter?'Continue story':'Start story'),'btn hot')}
- ${link('test',icon(Keyboard)+'Typing test')}</div>
+ ${link('course',icon(GraduationCap)+(data.lesson?'Resume course':'Learn to type'))}</div>
  <div class="repairs">${link('course',`SYSTEMS ONLINE · ${data.lesson}/7 ↗`,'tag')}
- <div>${SYSTEMS.map((s,i)=>`<a href="#course" aria-label="${s.name}" title="${s.name}" style="--system:${i<data.lesson?s.color:'#8294bb'}">${s.short}</a>`).join('')}</div></div>
+ <div>${SYSTEMS.map((s,i)=>`<a href="#course" aria-label="${s.name}" title="${s.name}" style="--system:${i<data.lesson?s.color:'#676b5a'}">${s.short}</a>`).join('')}</div></div>
  </section>
- <footer><span><i></i> Station online</span><a href="#map">CHAPTER ${pad(Math.min(7,data.chapter+1))} / 07 &nbsp; ↗</a>
+ <footer><span><i></i> Local save</span><a href="#map">ISLAND CHART · ${pad(data.chapter)}/07 &nbsp; ↗</a>
  <a href="#credits">Credits</a></footer>`
 }
 function route(){

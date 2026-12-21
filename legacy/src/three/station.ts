@@ -59,8 +59,8 @@ interface ViewPreset {
 
 const VIEWS: Record<StationView, ViewPreset> = {
   operator: { pos: [0, 1.70, 1.27], target: [0, 0.926, 0.33], fov: 56 },
-  overview: { pos: [3.0, 2.35, 5.6], target: [0, 1.45, -1.9], fov: 50 },
-  home: { pos: [1.55, 1.68, 2.15], target: [-1.47, 1.19, -0.59], fov: 46 },
+  overview: { pos: [1.02, 1.94, 2.43], target: [.05, 1.15, -.2], fov: 47 },
+  home: { pos: [-.6, 1.82, 3.24], target: [-.685, 1.11, 0], fov: 42 },
   window: { pos: [0.2, 1.78, 1.5], target: [0.4, 2.55, -9], fov: 56 },
   story: { pos: [-.04, 1.13, 2.22], target: [-.06, .93, 0], fov: 43 },
 }
@@ -191,7 +191,7 @@ export class StationScene {
     const bloom = this.viewer.getPlugin(BloomPlugin)
     const bp = bloom?.pass
     if (bp) {
-      bp.intensity = 0.42
+      bp.intensity = 0.15
       bp.threshold = 1.0
       bp.bloomIterations = 4
       bp.radius = 0.55
@@ -224,7 +224,7 @@ export class StationScene {
     this.hemiLight = hemi
     this.viewer.scene.add(hemi)
 
-    const key = new DirectionalLight('#dce8ff', 2.2)
+    const key = new DirectionalLight('#fff0cd', 1.55)
     key.position.set(-4, 6.5, 5)
     this.viewer.scene.add(key)
 
@@ -236,11 +236,11 @@ export class StationScene {
     front.position.set(0, 2.2, 6)
     this.viewer.scene.add(front)
 
-    const warm = new PointLight('#ffb454', 5.5, 6, 1.6)
+    const warm = new PointLight('#ffb454', .65, 6, 1.6)
     warm.position.set(0, 1.05, 1.1)
     this.viewer.scene.add(warm)
 
-    const deskLamp = new PointLight('#ffab64', 6.8, 4, 1.65)
+    const deskLamp = new PointLight('#ffab64', .85, 4, 1.65)
     deskLamp.position.set(-1.55,1.65,.6)
     this.viewer.scene.add(deskLamp)
     const windowGlow = new PointLight('#4d8dff', 16, 13, 1.5)
@@ -1122,9 +1122,9 @@ export class StationScene {
     const desiredFov = this.debugCam ? this.debugCam.fov : preset.fov
     if (!this.debugCam && !this.reducedMotion && (this.currentView === 'home' || this.currentView === 'overview')) {
       const amp = this.currentView === 'home' ? 1 : 0.6
-      desiredPos.x += Math.sin(time * 0.1) * 0.10 * amp
+      desiredPos.x += Math.sin(time * 0.1) * 0.032 * amp
       desiredPos.y += Math.sin(time * 0.07) * 0.025 * amp
-      desiredTarget.x += Math.sin(time * 0.08 + 1) * 0.035 * amp
+      desiredTarget.x += Math.sin(time * 0.08 + 1) * 0.012 * amp
     }
     const k = this.reducedMotion || this.debugCam ? 1 : 1 - Math.exp(-step * 3.0)
     this.camPos.lerp(desiredPos, k)

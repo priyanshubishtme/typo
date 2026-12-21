@@ -52,10 +52,17 @@ export function stationView(next:StationView){
    station.setExpectedChar(expected)
  }else if(enabled&&!pending){
    pending=true
-   Promise.all([import('../legacy/src/three/station'),import('./cast')]).then(async([{StationScene},{cast}])=>{
+   Promise.all([import('../legacy/src/three/station'),import('./cast'),import('./cabin')]).then(async([{StationScene},{cast},{cabin}])=>{
      if(!stage.getContext('webgl2',{antialias:true}))throw Error('WebGL2 unavailable')
      station=await StationScene.create({canvas:stage,view,graphics:data.graphics.toLowerCase() as GraphicsLevel,
        online:SYSTEMS.slice(0,data.lesson).map(s=>s.id),reducedMotion:!data.motion})
+     const current=station
+     const render=cabin(current)
+     current.viewer.addEventListener('preFrame' as never,(()=>{
+       const show=view==='home'||view==='operator'||view==='overview'
+       render(show,data.motion?performance.now()/1000:0,data.lesson)
+       current.vela.group.visible=view==='story'
+     }) as never)
      characters=cast(station)
      characters.show(chapter)
      characters.speak(voice,speaking)
@@ -82,6 +89,7 @@ const targets:[number,number,number][]=[
 export function power(i:number){
  const [x,y,z]=targets[i]
  const distance=i===1||i===6?7:3.7
+ stationView('window')
  station?.lookFrom([x,y+.35,z+distance],[x-distance*.24,y,z],48)
  station?.bringOnline(SYSTEMS[i].id)
  station?.celebrate()

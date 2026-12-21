@@ -1,0 +1,74 @@
+/* Night watch • enamel hardware, phosphor and paper */
+:root{--ink:#091410;--mint:#b0f291;--orange:#ff9758;--cream:#fbefd3;--line:#b7d2ad40;--surface:#121f19;--type:#c5ceb9}
+body{background:#0b120f;font:600 17px/1.52 'Space Grotesk',sans-serif}
+header,.immersive header{height:72px;background:#08120ff7;border-bottom:1px solid #bbcc9e40;backdrop-filter:none}
+.brand{font-size:21px;gap:11px;letter-spacing:-1.5px;color:var(--cream)}
+.brand svg{color:var(--mint);stroke-width:2.15;width:32px;height:32px}
+.tools>*{border:1px solid #c8dfac38;background:#151f19;border-radius:5px;color:#e6e3ce;padding:9px}
+nav{color:#bac6b9}
+.active{color:var(--mint)}
+nav a.active:after{bottom:-12px;height:2px}
+body:before,body[data-page=test]:before,body[data-page=games]:before,
+body[data-page=course]:before{background:radial-gradient(ellipse at 55% 0%,#25332a,transparent 76%),#070f0d}
+body.immersive:before{background:linear-gradient(120deg,#030d09f5 4%,#09120fc4 68%,#0c140e99)}
+body.immersive[data-page=home]:before{background:linear-gradient(90deg,#030b09f5 2%,#04100dee 21%,#060e0ac9 29%,transparent 52%),linear-gradient(#070d0b60,transparent 24%,transparent 75%,#070d0ae0)}
+[data-page=home] main{min-height:calc(100svh - 72px)}
+[data-page=home] .hero{padding:4vh 0 3vh 7vw;margin:auto 0;width:min(49vw,680px)}
+.hero small{font-size:12px;color:var(--mint);letter-spacing:2px}
+.hero .title{font:clamp(39px,min(5.4vw,9.2vh),110px)/1 var(--pixel);margin:3.8vh 0 2.2vh;letter-spacing:-.085em;color:var(--cream);text-shadow:0 5px #a76536,0 8px #32191a}
+.title span{display:block;font:500 clamp(14px,1.48vw,22px) var(--mono);letter-spacing:.27em;text-shadow:none;color:#ecad78;margin-top:19px}
+.spectrum{display:flex;gap:3px;width:clamp(192px,23vw,398px)}
+.spectrum b{height:5px;flex:1}
+.hero .pitch{margin:2.6vh 0 3vh;font:500 clamp(14px,1.19vw,20px)/1.7 var(--mono);color:#d9dbca}
+.actions{gap:12px}
+.btn,.immersive .btn:not(.hot){border:1px solid #9ea99172;border-radius:5px;background:#1b2a22;color:var(--cream);box-shadow:0 3px #030b08;padding:11px 20px;font-size:15px}
+.hot,.hot:hover{background:var(--mint);color:#112416;border-color:#cfffac;box-shadow:0 4px #54834c}
+.btn:hover,.immersive .btn:not(.hot):hover{background:#314735;transform:none;color:white;border-color:var(--mint)}
+.hot:hover{background:#c8ffa4;color:var(--ink)}
+.btn:active{transform:translateY(2px)}
+.hero .actions .btn{min-height:49px}
+.hero .actions svg{width:17px}
+.repairs{margin-top:5vh}
+.repairs .tag{color:#b7c2a9;letter-spacing:1.3px;font-size:11px}
+.repairs div a{background:#0c1814;border:1px solid #78887654;color:#c6d1bf;border-radius:3px;padding:7px 9px;gap:7px}
+.repairs div a:before{content:'';width:5px;height:5px;border-radius:50%;background:var(--system)}
+.repairs div a:hover{background:#253629}
+footer{background:#07110e95;padding:14px 5vw;border-top:1px solid #d5c9a523;color:#c3cab7;font:12px var(--mono)}
+footer span{color:var(--mint)}
+footer a:hover{color:white}
+main{width:min(1100px,90%);padding:4vh 0 50px}
+body .panel,body .tile,body.immersive .panel,body.immersive .tile{background:linear-gradient(120deg,#18261efc,#0f1b16fc);border:1px solid #a6c59342;border-radius:8px;box-shadow:0 4px 0 #050c09}
+body .tile:enabled:hover,body.immersive .tile:enabled:hover{background:#21382a;border-color:var(--mint);transform:translateY(-2px)}
+code,p{color:#c6d1c5}
+h2{font-size:clamp(20px,2.45vw,35px)}
+input,select,textarea{background:#0b150f;border-color:#82977980}
+body.immersive[data-view=operator]:before{background:linear-gradient(#06100eaa,transparent 53%)}
+.immersive .console>.row,.console>.row{background:#0a160fe6;border-radius:4px;padding:8px 15px;font:14px var(--mono);margin-bottom:8px}
+.immersive .crt,.crt{background:linear-gradient(105deg,#0a1910fa,#0b180ffa);border:1px solid #95ce897d;box-shadow:0 0 0 5px #080f0a95,inset 0 0 40px #0004;border-radius:9px;padding:15px 3%}
+#line{color:#f9f2d6;font-size:clamp(21px,2.32vw,38px)}
+#line span{color:#91ca81}
+#hint{color:#ffbf85}
+#cue,.telemetry{color:#afc6b6}
+#cue{margin-top:5px}
+.console button:hover,.exit:hover{color:var(--mint)}
+.immersive .console:has(#playfield) .crt{border-radius:5px}
+.immersive #desk{pointer-events:none}
+.meter span{border-radius:0}
+@media(min-width:821px) and (max-height:740px){
+ header,.immersive header{height:60px}
+ nav a.active:after{bottom:-5px}
+ .repairs{margin-top:4vh}
+ [data-page=home] main{min-height:calc(100svh - 60px)}
+}
+@media(max-width:820px){
+ header,.immersive header{height:105px}
+ nav a.active:after{bottom:0}
+ [data-page=home] main{min-height:calc(100svh - 105px)}
+ [data-page=home] .hero{margin:31vh 0 3vh;padding:20px 6vw;width:100%;background:linear-gradient(transparent,#080e0b 25%)}
+ .hero .title{font-size:14vw}
+ .hero .pitch{font-size:14px}
+ .hero .actions .btn{padding:11px;font-size:14px}
+ footer{font-size:10px}
+ .repairs div a{font-size:11px;padding:5px;gap:4px}
+}
+

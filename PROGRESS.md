@@ -47,3 +47,11 @@ Research by phase
 - [x] Phase 4 - transmit tests to Earth and filter saved sessions by activity
 - [x] Phase 5 - add five emergency scenarios and targeted weak-pair practice
 - [x] Phase 6 - stage seven story scenes with speaking 3D actors and animated props
+
+## Production regression
+- [x] Seven engine checks, typecheck, production build. Threepipe bundles produce chunk size and Draco direct eval warnings.
+- [x] Edge with software WebGL ran the station and guided typing. The rest of the end-to-end suite used 2D for all seven course challenges, five emergency levels, chapter rescue, settings, mobile width and timers. No JS errors in the regression.
+- [x] Low graphics rendered the seven chapter sets separately. .tmp/actor0.png through actor6.png are browser captures.
+- [x] Synthetic 24-character check in Edge at 1280×800 measured 0.4 ms median synchronous dispatch and 15.7 ms median to the next animation callback in one run. This does not measure real keyboard-to-display latency.
+- [ ] Public URL and hardware audio / performance verification.
+- [x] Phase 7 - tune typing updates graphics fallback and accessible controls and package preview

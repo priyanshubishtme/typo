@@ -24,17 +24,28 @@ const stage=document.createElement('canvas')
 stage.id='station'
 stage.ariaHidden='true'
 document.body.prepend(stage)
+stage.addEventListener('webglcontextlost',()=>{
+ unavailable=true
+ stationView(view)
+})
+stage.addEventListener('webglcontextrestored',()=>{
+ unavailable=false
+ stationView(view)
+})
+const narrow=matchMedia('(max-width: 760px)')
+narrow.addEventListener('change',()=>stationView(view))
 
 export function stationView(next:StationView){
  view=next
- const enabled=data.graphics!=='2D'&&!unavailable
+ const enabled=data.graphics!=='2D'&&!unavailable&&!narrow.matches
  document.body.dataset.view=next
  document.body.classList.toggle('immersive',enabled&&!!station)
  if(station){
    station.viewer.enabled=enabled
    if(!enabled)return
    station.clearLookFrom()
-   if(station.getGraphics()!==data.graphics)station.setGraphics(data.graphics as GraphicsLevel)
+   const quality=next==='operator'&&data.graphics==='High'?'medium':data.graphics.toLowerCase() as GraphicsLevel
+   if(station.getGraphics()!==quality)station.setGraphics(quality)
    station.setReducedMotion(!data.motion)
    station.setHandsVisible(data.hands&&next==='operator')
    station.setView(next)
@@ -43,7 +54,7 @@ export function stationView(next:StationView){
    pending=true
    Promise.all([import('../legacy/src/three/station'),import('./cast')]).then(async([{StationScene},{cast}])=>{
      if(!stage.getContext('webgl2',{antialias:true}))throw Error('WebGL2 unavailable')
-     station=await StationScene.create({canvas:stage,view,graphics:data.graphics as GraphicsLevel,
+     station=await StationScene.create({canvas:stage,view,graphics:data.graphics.toLowerCase() as GraphicsLevel,
        online:SYSTEMS.slice(0,data.lesson).map(s=>s.id),reducedMotion:!data.motion})
      characters=cast(station)
      characters.show(chapter)

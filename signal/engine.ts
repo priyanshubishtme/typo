@@ -23,6 +23,10 @@ export function combine(to:Stats,from:Stats){
     }
   }
 }
+export function weakKeys(stats:Stats){
+ return Object.keys(stats).filter(k=>stats[k].errors).sort((a,b)=>
+    stats[b].errors/stats[b].hits-stats[a].errors/stats[a].hits)
+}
 export function analyze(stats:Stats){
   const speed=fingers.map(name=>({name,ms:0,count:0}))
   const pairs=[]
@@ -34,8 +38,7 @@ export function analyze(stats:Stats){
       pairs.push({key:prev+key,time:Math.round(ms/n),n})
     }
   }
-  const weak=Object.keys(stats).filter(k=>stats[k].errors).sort((a,b)=>
-    stats[b].errors/stats[b].hits-stats[a].errors/stats[a].hits)
+  const weak=weakKeys(stats)
   return {weak,pairs:pairs.sort((a,b)=>b.time-a.time),speed:speed.filter(f=>f.count)
     .map(f=>({...f,time:Math.round(f.ms/f.count)})).sort((a,b)=>a.time-b.time)}
 }

@@ -21,7 +21,7 @@ const nav=[
 function header(page:string){
  $('header').innerHTML=`<a class="brand" href="#home">${icon(Orbit)}typo</a>
  <nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,page===id?'active':'')).join('')}</nav>
- <div class="tools"><button aria-label="Toggle sound" title="Toggle sound" id="mute">${icon(data.mute?VolumeX:Volume2)}</button>
+ <div class="tools"><button aria-label="Toggle sound" aria-pressed="${data.mute}" title="Toggle sound" id="mute">${icon(data.mute?VolumeX:Volume2)}</button>
  <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`
  $('#mute').onclick=()=>{data.mute=!data.mute;silence();mix();save();header(page)}
 }

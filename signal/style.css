@@ -73,3 +73,6 @@ output{min-width:38px;font:14px var(--mono);color:var(--mint)}
 .hero small svg,footer i{animation:incoming 2s infinite}
 @keyframes wake{from{transform:translateY(6px);opacity:.6}}
 main>section,.grid,.dialogue{animation:wake .25s ease-out}
+:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+@media(max-width:760px){body:has(.console) header{height:118px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}

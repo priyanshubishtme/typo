@@ -1,6 +1,6 @@
 import {power,SYSTEMS,pageView,station,stationView} from './station'
 import {speak} from './sound'
-import {Run,combine,analyze,type Result} from './engine'
+import {Run,weakKeys,combine,analyze,type Result} from './engine'
 import {keyboard} from './keyboard'
 import {fx,keySound,silence} from './sound'
 import {$,main,data,cleanups,clear,save,clock,esc,link} from './state'
@@ -31,7 +31,7 @@ export function play(o:Round){
  ${link(o.back||location.hash.slice(1),'Exit','exit')}</div>
  ${o.visual||''}
  <div class="crt"><div class="row"><span id="live"></span><span id="hint"></span></div>
- <div class="telemetry" id="metrics"></div><div id="line" aria-label="Typing prompt"></div><progress max="1" value="0"></progress>
+ <div class="telemetry" id="metrics"></div><div id="line" aria-label="Typing prompt"></div><progress aria-label="Session progress" max="1" value="0"></progress>
  <div id="cue">${o.stage||'Type to begin'}</div></div>
  <div id="desk"></div></section>`
  $('.exit').onclick=()=>{if(!o.back)window.dispatchEvent(new Event('hashchange'))}
@@ -42,6 +42,7 @@ export function play(o:Round){
  measure()
  window.addEventListener('resize',measure)
  cleanups.add(()=>window.removeEventListener('resize',measure))
+ let animation=0
  let paused=false,offset=0,since=0,ended=false
  const now=()=> (paused?since:performance.now())-offset
  const elapsed=()=>run.started===null?0:Math.max(0,now()-run.started)
@@ -107,7 +108,7 @@ export function play(o:Round){
    if(limit&&ms>=limit)return finish()
    const r=run.result(ms)
    live.textContent=clock(limit?Math.ceil((limit-ms)/1000):Math.floor(ms/1000))+'  ·  '+(ms<1000?'—':Math.round(r.wpm))+' WPM  ·  '+r.accuracy.toFixed(1)+'%'
-   const misses=analyze(run.stats).weak.slice(0,3).map(k=>k===' '?'Space':k).join(' ')
+   const misses=weakKeys(run.stats).slice(0,3).map(k=>k===' '?'Space':k).join(' ')
    $('#metrics').textContent=`Raw ${ms<1000?'—':Math.round(r.raw)} WPM   ·   Consistency ${Math.round(r.consistency)}%   ·   Characters ${r.correct}✓ ${r.incorrect}✗   ·   Errors ${r.errors}   ·   Weak keys ${misses||'—'}`
    if(limit&&!o.strict)bar.value=ms/limit
    o.animate?.(run,ms/1000)
@@ -126,8 +127,8 @@ export function play(o:Round){
  $('#restart').onclick=()=>play(o)
  function key(e:KeyboardEvent){
    if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return
-   if(e.repeat){e.preventDefault();return}
-   if(e.key==='Escape')return pause()
+   if(e.repeat&&e.key!=='Backspace'){e.preventDefault();return}
+   if(e.key==='Escape'){e.preventDefault();return pause()}
    if(paused||(e.key.length!==1&&e.key!=='Backspace'))return
    e.preventDefault()
    if(limit&&elapsed()>=limit)return finish()
@@ -140,13 +141,18 @@ export function play(o:Round){
    keySound(ok||e.key==='Backspace')
    draw(e.key,ok||e.key==='Backspace')
    if(run.input.length===o.text.length||o.stop?.(run))finish()
-   else if(o.animate)requestAnimationFrame(()=>{if(!ended&&!paused)o.animate?.(run,elapsed()/1000)})
+   else if(o.animate&&!animation)animation=requestAnimationFrame(()=>{
+     animation=0
+     if(!ended&&!paused)o.animate?.(run,elapsed()/1000)
+   })
  }
  const blur=()=>{if(run.hits&&!paused&&!o.name.startsWith('Test'))pause()}
  window.addEventListener('blur',blur)
  window.addEventListener('keydown',key)
  const timer=setInterval(tick,100)
  cleanups.add(()=>{
+   ended=true
+   cancelAnimationFrame(animation)
    clearInterval(timer)
    window.removeEventListener('blur',blur)
    window.removeEventListener('keydown',key)

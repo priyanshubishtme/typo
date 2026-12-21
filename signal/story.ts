@@ -1,18 +1,19 @@
+import {sceneChapter} from './station'
 import {receiver} from './receiver'
 import {main,$,data,link,pad,save,clear,cleanups} from './state'
 import {speak,fx,silence} from './sound'
 import {game} from './games'
 import './story.css'
 const chapters=[
- {name:'Overtime',scene:0,game:0,text:'mira can you hear me',clue:'Call sign · Mira',
- lines:['Kabir|Everyone in the office went home at five. Why is the printer still going?',
- 'Mira|This is Mira. My return capsule lost its antenna. Is anyone at the station?',
- 'Kabir|I file invoices. I have a keyboard. Will that work?',
- 'Vela|Each clean key boosts her signal. Clear the little creatures off the line.']},
- {name:'The listening desk',scene:-1,game:3,text:'island island relay',clue:'Relay · Island',
- lines:['Kabir|I found a radio behind the old filing cabinets. The cat got here first.',
- 'Vela|His name is Dot. He sleeps on the keys that make mistakes.',
- 'Mira|Island ... island ... I can see water on three sides. Find my emergency beacon.']},
+ {name:'The listening desk',scene:0,game:0,text:'a sad lad asks; a flask',clue:'Call sign · Mira',
+ lines:['Kabir|I used to close the office at six. Tonight the station went silent at six. Even the air stopped.',
+ 'Vela|Kabir, listen. Someone is tapping on the emergency channel.',
+ 'Mira|K ... a ... Can you hear me? I can see your window. Please leave the light on.',
+ 'Kabir|I hear you. I only have the home row, but I can tap back.']},
+ {name:'An island in the noise',scene:-1,game:3,text:'quiet road east relay',clue:'Relay · Island',
+ lines:['Kabir|Two taps, then a pause. My sister and I used to knock like that through the wall.',
+ 'Vela|Dot heard it too. Look where he put his paw. The island relay.',
+ 'Mira|Two taps meant stay awake. Remember, Kabir? I need the coordinates of our old stop.']},
  {name:'The missing bus',scene:1,game:1,text:'take the last bus east',clue:'Direction · East',
  lines:['Kabir|That stop outside the office. You drew it on the back of a receipt.',
  'Mira|The last eastbound bus never came. Remember where we walked instead?',
@@ -43,10 +44,7 @@ function screen(frame:number){
      cleanups.add(()=>clearInterval(timer))
    }
  }
- if(data.graphics==='2D')return
- let active=true
- cleanups.add(()=>{active=false})
- import('./room').then(({room})=>{if(active)cleanups.add(room(el,frame))})
+
 }
 function still(frame:number){
  return frame===-1?'background:#071b21':
@@ -77,9 +75,12 @@ export function story(index=data.chapter){
  <button id="advance" class="btn hot"></button><button id="repeat">Replay voice</button></div></section>`
  $('#map').onclick=()=>{if(location.hash==='#map')world();else location.hash='map'}
  cleanups.add(()=>{clearInterval(timer);silence()})
+ sceneChapter(index)
+ cleanups.add(()=>sceneChapter(-1))
  screen(c.scene)
  function show(){
    const [who,text]=c.lines[line].split('|')
+   $('.dialogue').dataset.speaker=who
    $('#who').textContent=who
    const words=$('#words')
    words.textContent=''

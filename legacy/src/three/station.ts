@@ -62,7 +62,7 @@ const VIEWS: Record<StationView, ViewPreset> = {
   overview: { pos: [3.0, 2.35, 5.6], target: [0, 1.45, -1.9], fov: 50 },
   home: { pos: [1.55, 1.68, 2.15], target: [-1.47, 1.19, -0.59], fov: 46 },
   window: { pos: [0.2, 1.78, 1.5], target: [0.4, 2.55, -9], fov: 56 },
-  story: { pos: [3.4, 2.3, 1.7], target: [4.1, 2.45, -4.5], fov: 38 },
+  story: { pos: [-.04, 1.13, 2.22], target: [-.06, .93, 0], fov: 43 },
 }
 
 const KEYBOARD_POS = { x: 0, y: 0.652, z: 0.44 }
@@ -1071,7 +1071,7 @@ export class StationScene {
     this.time = time
     this.keyboard.update(step, time)
     this.hands.update(step, time)
-    const size = this.currentView === 'operator' ? .59 : 1.28
+    const size = this.currentView === 'operator' ? .59 : this.currentView === 'story' ? 1.04 : 1.28
     this.vela.group.scale.setScalar(this.vela.group.scale.x + (size-this.vela.group.scale.x)*(this.reducedMotion ? 1 : 1-Math.exp(-step*6)))
     this.vela.setEnergy(this.velaEnergy)
     this.vela.update(step, time)

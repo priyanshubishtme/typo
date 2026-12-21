@@ -17,3 +17,12 @@
 [data-page=story] h2{font-size:clamp(21px,2vw,32px);margin:8px 0 14px}
 @media(max-width:800px){.case{display:block}.board{margin-top:16px}.island button{width:24px;height:24px}.monitor{height:auto;aspect-ratio:2.1}}
 .monitor canvas[width="288"]{width:100%;height:100%;image-rendering:pixelated;object-fit:contain}
+body.immersive[data-view=story]:before{background:linear-gradient(#03091099,transparent 34%,transparent 68%,#080918db)}
+.immersive[data-view=story] main{display:flex;flex-direction:column;min-height:calc(100svh - 84px);padding:16px 0 25px}
+.immersive[data-view=story] .monitor{display:none}
+.immersive[data-view=story] .dialogue{margin:auto 0 0;padding:15px 25px;background:#091325ef;border:1px solid #749aba;box-shadow:0 5px #080e1e}
+.dialogue[data-speaker=Mira] #who{color:#72ffdf}
+.dialogue[data-speaker=Vela] #who{color:#b6abff}
+.dialogue[data-speaker=Cook] #who{color:#ffe388}
+.immersive .dialogue p{margin:8px 0;font-size:16px}
+.immersive[data-view=story] h2{font-size:21px}

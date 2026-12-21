@@ -1,3 +1,4 @@
+import {talking} from './station'
 import {data} from './state'
 let ctx:AudioContext|undefined
 let beat=0
@@ -58,11 +59,15 @@ setInterval(()=>{
 },430)
 export function silence(){
  speech++
+ talking('',false)
  window.speechSynthesis?.cancel()
 }
 export function speak(name:string,text:string){
  silence()
  fx('radio')
+ talking(name,true)
+ const ticket=speech
+ const fallback=window.setTimeout(()=>{if(ticket===speech)talking(name,false)},Math.max(900,text.length*53))
  if(!window.speechSynthesis||!data.volume[3]||data.mute)return
  const id=speech
  setTimeout(()=>{
@@ -75,6 +80,8 @@ export function speak(name:string,text:string){
    u.pitch=high?1.1:.91
    u.rate=.95
    u.volume=data.volume[3]/100
+   u.onstart=()=>{if(id===speech){clearTimeout(fallback);talking(name,true)}}
+   u.onend=u.onerror=()=>{if(id===speech)talking(name,false)}
    speechSynthesis.speak(u)
  },320)
 }

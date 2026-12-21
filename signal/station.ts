@@ -4,6 +4,19 @@ import {SYSTEMS} from '../legacy/src/data/systems'
 export {SYSTEMS}
 export let station:StationScene|undefined
 let view:StationView='home'
+let characters:ReturnType<typeof import('./cast').cast>|undefined
+let chapter=-1,voice='',speaking=false
+export function sceneChapter(i:number){
+ chapter=i
+ characters?.show(i)
+ if(i>=0)stationView('story')
+ else pageView()
+}
+export function talking(name:string,on:boolean){
+ voice=name
+ speaking=on
+ characters?.speak(name,on)
+}
 let pending=false
 let expected:string|null=null
 let unavailable=false
@@ -28,10 +41,13 @@ export function stationView(next:StationView){
    station.setExpectedChar(expected)
  }else if(enabled&&!pending){
    pending=true
-   import('../legacy/src/three/station').then(async({StationScene})=>{
+   Promise.all([import('../legacy/src/three/station'),import('./cast')]).then(async([{StationScene},{cast}])=>{
      if(!stage.getContext('webgl2',{antialias:true}))throw Error('WebGL2 unavailable')
      station=await StationScene.create({canvas:stage,view,graphics:data.graphics as GraphicsLevel,
        online:SYSTEMS.slice(0,data.lesson).map(s=>s.id),reducedMotion:!data.motion})
+     characters=cast(station)
+     characters.show(chapter)
+     characters.speak(voice,speaking)
      stationView(view)
    }).catch(e=>{
      unavailable=true

@@ -46,3 +46,4 @@ Research by phase
 - [x] Phase 3 - route lesson completions to seven persistent station repairs
 - [x] Phase 4 - transmit tests to Earth and filter saved sessions by activity
 - [x] Phase 5 - add five emergency scenarios and targeted weak-pair practice
+- [x] Phase 6 - stage seven story scenes with speaking 3D actors and animated props

@@ -27,3 +27,4 @@ Phase 2 - reconnect Threepipe station cameras mechanical board hands and Vela. N
 Phase 3 - route lesson completions to seven persistent station repairs. Next — test transmissions and history. Life support camera checked in Edge. Push pending DNS recovery
 Phase 4 - transmit tests to Earth and filter saved sessions by activity. Next — emergency responses. Edge verified the test result and history graph with spec/phases.mjs
 Phase 5 - add five emergency scenarios and targeted weak-pair practice. Next — build speaking characters. Each emergency launched and restarted with Edge screenshots in .tmp. Retest final scores with browser suite
+Phase 6 - stage seven story scenes with speaking 3D actors and animated props. Next — performance accessibility and deployment. Seven 3D scenes verified with spec/station.mjs. Use signal/cast.ts and legacy/src/three for actors and station. Original illustrations for 2D mode

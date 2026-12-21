@@ -16,7 +16,7 @@ try{
  await go('home')
  await check('Start story')
  await go('story')
- await p.waitForSelector('.monitor canvas')
+ await p.waitForSelector('body.immersive[data-view=story] #station')
  await click('#repeat')
  await go('course')
  await click('#place')
@@ -74,7 +74,7 @@ try{
  }
  console.log('Arcade OK')
  await go('story')
- const messages=['mira can you hear me','island island relay','take the last bus east','Two cups, one road.','06:00, 200 km.','link #2 @ 100%','Follow the light to the coast road. I am here.']
+ const messages=['a sad lad asks; a flask','quiet road east relay','take the last bus east','Two cups, one road.','06:00, 200 km.','link #2 @ 100%','Follow the light to the coast road. I am here.']
  for(const [i,msg] of messages.entries()){
    for(let j=0;j<[4,3,3,3,3,3,2][i];j++)await click('#advance')
    if(i===6){

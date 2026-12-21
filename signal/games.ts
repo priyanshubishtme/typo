@@ -1,3 +1,6 @@
+import {swarm} from './arcade/swarm'
+import {painter,type PixelStage} from './arcade/paint'
+import {cleanups} from './state'
 import {station} from './station'
 import {play} from './session'
 import {analyze,type Run} from './engine'
@@ -18,6 +21,8 @@ const alarms=[
  ['Damaged circuits','Reconnect the keys that drop out most often.','Keyboard circuits restored.'],
  ['Docking alert','Enter the approach coordinates before the third miss.','Docking clamps engaged.']
 ]
+const stages:PixelStage[]=[swarm]
+const samples=['star glow wave moon home sky','run fly go zip','the wind over the camp','fd jk ad dk','42.5 67:8']
 const paint=['#fdac6c','#81efdc','#b296fe','#f389bc','#fce382']
 function draw(canvas:HTMLCanvasElement,id:number,progress:number,t:number,errors:number,deadline:number){
  const g=canvas.getContext('2d')!
@@ -32,13 +37,7 @@ function draw(canvas:HTMLCanvasElement,id:number,progress:number,t:number,errors
      if(v!==' ')rect(x+2*j,y+2*i,2,2,v==='.'?'#fff6cc':v==='o'?'#18132a':c)
    }))
  }
- if(id===0){
-   for(let j=Math.floor(progress*8);j<8;j++){
-     const y=18+6*Math.sin(t*3+j)
-     sprite(['  ####  ',' ###### ','##....##','##.oo.##','##....##',' ###### ',' ##  ## '],12+j*39,y,paint[j%5])
-     rect(10+j*39,41,21,5,'#735786')
-   }
- }else if(id===1){
+ if(id===1){
    for(let i=0;i<25;i++){
      const y=8+i*i%26
      rect(13*i,y,12,45,'#392954')
@@ -81,7 +80,16 @@ export function gamesPage(){
  <canvas width="320" height="60"></canvas><small>0${i+1} · ${skill}</small><h3>${title}</h3><p><em>${alarms[i][0]}</em> · ${description}</p>
  <code>BEST ${Math.max(0,...data.history.filter(h=>h.name.startsWith(title)).map(h=>h.score))} PTS ▶</code></button>`).join('')}</div>`
  main.querySelectorAll<HTMLButtonElement>('.cartridge').forEach((b,i)=>{
-   draw(b.querySelector('canvas')!,i,.15,0,0,0)
+   const canvas=b.querySelector('canvas')!
+   if(stages[i]){
+     const p=painter(canvas)
+     const render=()=>stages[i](p,{text:samples[i],at:0,misses:0,progress:.35,clock:.5,time:0,t:data.motion?performance.now()/1000:0,hurt:1,burst:1,showcase:true,level:1})
+     render()
+     if(data.motion){
+       const id=setInterval(()=>{if(!document.hidden)render()},120)
+       cleanups.add(()=>clearInterval(id))
+     }
+   }else draw(canvas,i,.15,0,0,0)
    b.onclick=()=>game(i)
  })
 }
@@ -98,19 +106,33 @@ export function game(i:number,mission?:Mission,level?:number){
  const list=['star glow wave moon home sky','run fly go zip','the wind blows over our camp and we keep the fire alive until dawn',
  Array.from({length:6},(_,j)=>j%2&&slow.length?slow[j%slow.length].key:weak[j%weak.length]+pick(weak)+pick(weak)).join(' '),
  Array.from({length:4},()=>pick('0123456789')+pick('.,:!?')+pick('0123456789')).join(' ')]
- const text=mission?.text||Array.from({length:i===2?100:1+Math.floor(lv/3)},()=>list[i]).join(' ')
+ const words=['nova star lane beam dusk slow play','amber glow lights cabin relay earth','drift near quiet waves after rain']
+ const text=mission?.text||(i===0&&lv>1?Array.from({length:Math.ceil(lv/2)},(_,j)=>words[(lv+j)%words.length]).join(' '):Array.from({length:i===2?100:1+Math.floor(lv/3)},()=>list[i]).join(' '))
  const seconds=mission?(i===1?45:0):i===1?Math.ceil(text.length/(1.5+lv*.37)):i===2?30+lv*10:0
- let phase=0,damage=0
+ let damage=0
+ let paintBoard:ReturnType<typeof painter>|undefined
+ let hitAt=-1,clearedAt=-1,lastStep=0
  const emergency=alarms[i]
  const animate=(r:Run,t:number)=>{
-   if(!r.hits){phase=0;damage=0}
+   if(!r.hits){damage=lastStep=0;hitAt=clearedAt=-1}
    if(r.errors>damage){
      station?.damage(.2)
      damage=r.errors
+     hitAt=t
    }
    const fraction=i===2&&seconds?t/seconds:r.input.length/text.length
-   if(Math.floor(fraction*8)>phase){phase=Math.floor(fraction*8);fx('hit')}
+   const step=r.input.split(' ').length-1
+   if(step>lastStep){clearedAt=t;fx('hit')}
+   lastStep=step
    const board=$<HTMLCanvasElement>('#playfield')
+   $('#score').textContent=Math.max(0,r.input.length*10-r.errors*5)+' PTS · '+r.errors+' misses'
+   if(stages[i]){
+     if(paintBoard?.canvas!==board)paintBoard=painter(board)
+     stages[i](paintBoard,{text,at:r.input.length,misses:r.errors,progress:fraction,
+       clock:seconds?t/seconds:0,time:t,t:data.motion?t:0,
+       hurt:data.motion?(t-hitAt)/.34:1,burst:data.motion?(t-clearedAt)/.55:1,showcase:false,level:lv})
+     return
+   }
    draw(board,i,fraction,data.motion?t:0,r.errors,seconds?t/seconds:0)
    const ctx=board.getContext('2d')!
    ctx.font='bold 7px monospace'
@@ -143,12 +165,7 @@ export function game(i:number,mission?:Mission,level?:number){
      ctx.fillStyle='#ff965f'
      ctx.fillRect(5,56,Math.min(310,310*t/seconds),2)
    }
-   if(i===0){
-     const remaining=r.target.slice(r.input.length).trim().split(' ')
-     const cleared=Math.floor(fraction*8)
-     remaining.slice(0,8-cleared).forEach((word,j)=>ctx.fillText(word,22+(cleared+j)*39,53,35))
-   }
-   $('#score').textContent=Math.max(0,r.input.length*10-r.errors*5)+' PTS · '+r.errors+' misses'
+
  }
  play({name:mission?.title||title+' · Lv '+pad(lv),text,strict:true,seconds,guide:i===3||!!mission,
  visual:`<div class="alarm"><b>${mission?'SIGNAL LOSS':emergency[0]}</b> ${mission?title:emergency[1]}</div>`+'<canvas id="playfield" width="320" height="60"></canvas><small id="score"></small>',

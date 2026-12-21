@@ -9,7 +9,7 @@ try{
  p.on('pageerror',e=>errors.push(e.message))
  p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  await p.addInitScript(()=>localStorage.setItem('typo.radio.1',JSON.stringify({chapter:7,graphics:'Low',mute:true,motion:false})))
- await p.goto((process.env.TYPO_URL||'http://127.0.0.1:5187/')+'#map')
+ await p.goto((process.env.TYPO_URL||'http://127.0.0.1:5297/')+'#map')
  await p.waitForSelector('body.immersive #station')
  for(let i=0;i<7;i++){
    await p.locator('.board button').nth(i).click()

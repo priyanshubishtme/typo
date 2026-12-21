@@ -7,3 +7,4 @@ Work in the independent Documents checkout. Never change main, the other model�
 02b - articulate ten fingers over beveled keys and guide opposite Shift. Next — Build the system syllabus and individual guided drills. Edge checks in spec/reach.mjs cover both Shift keys, Space and 5.
 03 - teach 21 warm-ups and seven repair challenges with saved mastery. Next — Course script passes wrong-answer gating, all 63 stars and reload. Next add test telemetry and transitions.
 04 - chart transmissions and turn finger and pair timing into targeted practice. Next — Ten engine tests and spec/uplink.mjs pass. Build and verify distinct arcade mechanics next.
+05a - clear typed words from a living creature keyboard. Next — Edge retested transmission, restart and first emergency. Add the bus race.

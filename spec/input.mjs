@@ -8,7 +8,7 @@ try{
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
  p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
- await p.goto((process.env.TYPO_URL||'http://127.0.0.1:4191/')+'#home')
+ await p.goto((process.env.TYPO_URL||'http://127.0.0.1:5297/')+'#home')
  await p.waitForSelector('body.immersive')
  await p.waitForTimeout(1500)
  await p.screenshot({path:'.tmp/station-final.png'})

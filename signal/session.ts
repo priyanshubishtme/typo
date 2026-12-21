@@ -175,10 +175,15 @@ export function play(o:Round){
  window.addEventListener('blur',blur)
  window.addEventListener('keydown',key)
  const timer=setInterval(tick,100)
+ // Keep the arcade moving between keypresses, independently of HTML metrics.
+ const scene=o.animate&&data.motion?setInterval(()=>{
+   if(!ended&&!paused&&run.hits&&!document.hidden)o.animate?.(run,elapsed()/1000)
+ },42):undefined
  cleanups.add(()=>{
    ended=true
    cancelAnimationFrame(animation)
    clearInterval(timer)
+   clearInterval(scene)
    window.removeEventListener('blur',blur)
    window.removeEventListener('keydown',key)
  })

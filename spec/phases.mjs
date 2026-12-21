@@ -9,7 +9,7 @@ try{
  page.on('pageerror',e=>errors.push(e.message))
  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  await page.addInitScript(()=>localStorage.setItem('typo.radio.1',JSON.stringify({graphics:'2D',mute:true})))
- const go=hash=>page.goto((process.env.TYPO_URL||'http://127.0.0.1:5187/')+'#'+hash)
+ const go=hash=>page.goto((process.env.TYPO_URL||'http://127.0.0.1:5297/')+'#'+hash)
  const shot=async name=>page.screenshot({path:'.tmp/'+name+'.png'})
  await go('test')
  await page.locator('.mode').last().click()

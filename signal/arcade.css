@@ -15,3 +15,18 @@
 .immersive .console:has(#playfield) #line{line-height:1.5}
 .immersive .console:has(#playfield) #score{background:#0e1726;padding-left:14px}
 @media(max-height:780px){body:has(.console) header{height:58px}.alarm{font-size:13px;padding:3px 12px}}
+#playfield,.immersive #playfield{width:100%;height:auto;max-height:min(26vh,248px);margin:auto;object-fit:contain;background:#090e12}
+.alarm{background:#08120f;color:#d7ded2}
+.console:has(#playfield) #score{background:#09140e;color:var(--mint);padding:5px 15px}
+.console:has(#playfield) .crt{padding:7px 18px}
+.console:has(#playfield) #line{line-height:1.45}
+.console:has(#playfield) .telemetry{margin-top:4px}
+body:not(.immersive) .console:has(#playfield) #desk{height:auto;min-height:0;overflow:visible}
+body:not(.immersive) .console:has(#playfield) kbd{width:min(5.8vw,4.2vh);font-size:min(1.35vw,1.7vh)}
+body:not(.immersive) .console:has(#playfield) kbd:first-child:last-child{width:26vh}
+body:not(.immersive) .console:has(#playfield) #desk>div:nth-child(4) kbd:is(:first-child,:last-child){aspect-ratio:auto;width:min(10vw,7vh)}
+@media(max-height:760px){
+ #playfield,.immersive #playfield{max-height:22vh}
+ .console:has(#playfield) #cue{margin-top:0}
+ .console:has(#playfield) .telemetry{font-size:12px}
+}

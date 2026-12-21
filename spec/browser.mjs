@@ -8,7 +8,7 @@ mkdirSync('.tmp',{recursive:true})
 p.on('pageerror',e=>errors.push(e.message))
 p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
 p.setDefaultTimeout(15000)
-const go=async name=>{await p.goto((process.env.TYPO_URL||'http://127.0.0.1:5187/')+'#'+name);await p.waitForSelector('body[data-page="'+name+'"]')}
+const go=async name=>{await p.goto((process.env.TYPO_URL||'http://127.0.0.1:5297/')+'#'+name);await p.waitForSelector('body[data-page="'+name+'"]')}
 const click=s=>p.locator(s).first().click()
 const type=s=>p.keyboard.type(s)
 const check=async s=>p.getByText(s,{exact:false}).first().waitFor()

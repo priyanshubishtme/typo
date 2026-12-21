@@ -33,3 +33,4 @@ Station → guided course or story → emergency arcade → transmission test �
 - [x] 06b - solve a six-clue radio mystery with transcripts and Earth replies
 - [x] 06c - synthesize switch impacts game cues and a voice-aware score
 - [x] 07a - remove the unused artwork sheets and retired renderers from the build
+- [x] 07b - open a seven-stop 3D tour and rebuild the station hardware

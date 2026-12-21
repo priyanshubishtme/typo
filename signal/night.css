@@ -120,3 +120,12 @@ body .dialogue,body.immersive[data-view=story] .dialogue{background:linear-gradi
  body.immersive[data-view=story] .dialogue{padding:10px 20px}
  .dialogue .actions .btn{padding:8px 14px}
 }
+body[data-page=systems]:before{background:#040e0ac9}
+body.immersive[data-page=systems]:before{background:linear-gradient(90deg,#06130faa,transparent 68%)}
+body[data-page=systems] main{padding-top:11vh}
+.inspection{width:min(500px,46vw)}
+.inspection h2{font-size:clamp(19px,2vw,27px);line-height:1.5}
+.switches{margin:25px 0 0;border-top:1px solid #fff2;padding-top:22px;gap:8px}
+.switches a{font:13px var(--mono);padding:8px;background:#081510;border-radius:4px;border:1px solid #fff2}
+.switches a.selected{background:var(--mint);color:#102210}
+@media(max-width:820px){.inspection{width:100%}}

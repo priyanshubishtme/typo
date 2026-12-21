@@ -17,6 +17,7 @@ export function talking(name:string,on:boolean){
  speaking=on
  characters?.speak(name,on)
 }
+let inspect=-1
 let pending=false
 let expected:string|null=null
 let unavailable=false
@@ -49,14 +50,16 @@ export function stationView(next:StationView){
    station.setReducedMotion(!data.motion)
    station.setHandsVisible(data.hands&&next==='operator')
    station.setView(next)
+   if(next==='window'&&inspect>=0)aim(inspect)
    station.setExpectedChar(expected)
  }else if(enabled&&!pending){
    pending=true
-   Promise.all([import('../legacy/src/three/station'),import('./cast'),import('./cabin')]).then(async([{StationScene},{cast},{cabin}])=>{
+   Promise.all([import('../legacy/src/three/station'),import('./cast'),import('./cabin'),import('./hardware')]).then(async([{StationScene},{cast},{cabin},{hardware}])=>{
      if(!stage.getContext('webgl2',{antialias:true}))throw Error('WebGL2 unavailable')
      station=await StationScene.create({canvas:stage,view,graphics:data.graphics.toLowerCase() as GraphicsLevel,
        online:SYSTEMS.slice(0,data.lesson).map(s=>s.id),reducedMotion:!data.motion})
      const current=station
+     hardware(current)
      const render=cabin(current)
      current.viewer.addEventListener('preFrame' as never,(()=>{
        const show=view==='story'||view==='home'||view==='operator'||view==='overview'
@@ -80,17 +83,25 @@ export function guideKey(ch:string|null){
 }
 export function adjust(){stationView(view)}
 export function pageView(){
+ inspect=-1
  const page=document.body.dataset.page
  stationView(page==='home'?'home':page==='test'?'window':'overview')
 }
-const targets:[number,number,number][]=[
- [-2.75,1.1,-3.1],[3,4.55,-14.2],[-.95,1.35,-4.25],[0,2.4,-4.6],[3.5,1.95,-4],[4.05,1,-2.75],[6.6,2.2,-16.5]
+const targets:[number,number,number,number,number][]=[
+ [-2.75,1.05,-3.57,3.48,.24],[3,4.25,-14.2,6.7,.28],[-.95,.85,-4.25,2.9,.31],
+ [0,2.4,-4.6,4.85,.24],[3.5,1.9,-4.0,2.94,.32],[4.05,1,-2.75,3.08,.29],[7.1,2.2,-16.5,6.7,.275]
 ]
-export function power(i:number){
- const [x,y,z]=targets[i]
- const distance=i===1||i===6?7:3.7
+function aim(i:number){
+ const [x,y,z,d,offset]=targets[i]
+ const back=i===5?-.95:i===4?-1.92:0
+ station?.lookFrom([x+back,y+.35,z+d],[x-d*offset,y,z],48)
+}
+export function inspectSystem(i:number){
+ inspect=i
  stationView('window')
- station?.lookFrom([x,y+.35,z+distance],[x-distance*.24,y,z],48)
+}
+export function power(i:number){
+ inspectSystem(i)
  station?.bringOnline(SYSTEMS[i].id)
  station?.celebrate()
 }

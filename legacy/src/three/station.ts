@@ -632,20 +632,26 @@ export class StationScene {
     const dishGroup = new Group()
     dishGroup.position.set(3.0, 4.55, -14.2)
     const tray = new Mesh(new SphereGeometry(1.3, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2.5), trayMat)
+    tray.scale.y = -0.58
+    tray.position.y = 0.635
     dishGroup.add(tray)
+    const edge = new Mesh(new TorusGeometry(1.238,0.041,8,64),trayMat)
+    edge.rotation.x = Math.PI / 2
+    edge.position.y = .4
+    dishGroup.add(edge)
     const emitter = new Mesh(new SphereGeometry(0.17, 14, 12), emitterMat)
     emitter.position.y = 0.95
     dishGroup.add(emitter)
     const strutMat = new MeshStandardMaterial({ color: '#3b4f75', roughness: 0.4, metalness: 0.7 })
     for (const angle of [0, 2.094, 4.189]) {
       const strut = new Mesh(new CylinderGeometry(0.02, 0.02, 1.0, 6), strutMat)
-      strut.position.set(Math.cos(angle) * 0.42, 0.5, Math.sin(angle) * 0.42)
-      strut.rotation.z = Math.cos(angle) * -0.42
-      strut.rotation.x = Math.sin(angle) * 0.42
+      strut.position.set(Math.cos(angle) * 0.41, 0.65, Math.sin(angle) * 0.41)
+      strut.rotation.z = Math.cos(angle) * .98
+      strut.rotation.x = Math.sin(angle) * -.98
       dishGroup.add(strut)
     }
     dishGroup.rotation.x = 1.05
-    dishGroup.rotation.z = 0.25
+    dishGroup.rotation.z = 0.57
     group.add(dishGroup)
     this.commsDish = dishGroup
 
@@ -843,7 +849,7 @@ export class StationScene {
     collar.position.x = 0.4
     group.add(collar)
     const flame = new Mesh(new ConeGeometry(0.46, 2.0, 22, 1, true), flameMat)
-    flame.rotation.z = Math.PI / 2
+    flame.rotation.z = -Math.PI / 2
     flame.position.x = 2.2
     group.add(flame)
     this.engineFlame = flame
@@ -1126,7 +1132,7 @@ export class StationScene {
       desiredPos.y += Math.sin(time * 0.07) * 0.025 * amp
       desiredTarget.x += Math.sin(time * 0.08 + 1) * 0.012 * amp
     }
-    const k = this.reducedMotion || this.debugCam ? 1 : 1 - Math.exp(-step * 3.0)
+    const k = this.reducedMotion ? 1 : 1 - Math.exp(-step * (this.debugCam ? 4.2 : 3.5))
     this.camPos.lerp(desiredPos, k)
     this.camTarget.lerp(desiredTarget, k)
     this.camFov += (desiredFov - this.camFov) * k

@@ -1,6 +1,6 @@
 import {vista} from './landscape'
 import {cleanups} from './state'
-import {pageView,SYSTEMS} from './station'
+import {pageView,SYSTEMS,inspectSystem} from './station'
 import './station.css'
 import {settings,credits} from './settings'
 import {story,world} from './story'
@@ -37,7 +37,7 @@ function home(){
  <div class="actions">${link('story',icon(Play)+(data.chapter?'Continue story':'Start story'),'btn hot')}
  ${link('course',icon(GraduationCap)+(data.lesson?'Resume course':'Learn to type'))}</div>
  <div class="repairs">${link('course',`SYSTEMS ONLINE · ${data.lesson}/7 ↗`,'tag')}
- <div>${SYSTEMS.map((s,i)=>`<a href="#course/${i+1}" aria-label="${s.name}" title="${s.name}" style="--system:${i<data.lesson?s.color:'#676b5a'}">${s.short}</a>`).join('')}</div></div>
+ <div>${SYSTEMS.map((s,i)=>`<a href="#systems/${i+1}" aria-label="${s.name}" title="${s.name}" style="--system:${i<data.lesson?s.color:'#676b5a'}">${s.short}</a>`).join('')}</div></div>
  </section>
  <footer><span><i></i> Local save</span><a href="#map">ISLAND CHART · ${pad(data.chapter)}/07 &nbsp; ↗</a>
  <a href="#credits">Credits</a></footer>`
@@ -52,6 +52,20 @@ function home(){
    cleanups.add(()=>clearInterval(task))
  }
 }
+function gallery(){
+ const id=Number(location.hash.split('/')[1])-1
+ const i=SYSTEMS[id]?id:0
+ const s=SYSTEMS[i]
+ const powered=data.lesson>i
+ inspectSystem(i)
+ main.innerHTML=`<section class="panel inspection">
+ <small>STATION TOUR · ${pad(i+1)} / 07</small>
+ <h2>${s.name}</h2><small style="color:${powered?s.color:'#ffb87d'}">● ${powered?'ONLINE':'OFFLINE'}</small>
+ <p>${s.blurb} ${powered?s.onlineLine:'Complete lesson '+(i+1)+' at 95% accuracy to bring this system online.'}</p>
+ <div class="actions">${link('course/'+(i+1),powered?'Review lesson':'Go to course','btn hot') }${link('home','Back to desk')}</div>
+ <div class="row switches">${SYSTEMS.map((sys,j)=>link('systems/'+(j+1),sys.short,j===i?'selected':'')).join('')}</div>
+ </section>`
+}
 function route(){
  silence();clear()
  const [page='home']=location.hash.slice(1).split('/')
@@ -60,6 +74,7 @@ function route(){
  document.body.classList.toggle('still',!data.motion)
  pageView()
  header(name==='map'?'story':name)
+ if(name==='systems')return gallery()
  if(name==='course')return course()
  if(name==='test')return tests()
  if(name==='progress')return progress()

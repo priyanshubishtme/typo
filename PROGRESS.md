@@ -9,7 +9,7 @@
 - [x] Four audio channels, narration, settings, credits and local persistence
 - [x] Edge regression including lessons, all games, all chapters, 390px layouts and timers
 - [ ] Hardware latency, listening tests and wider browser coverage
-- [ ] Public hosting, if requested
+- [x] GitHub Pages preview from the isolated codex/typo-preview branch
 
 ## Decisions and research
 [TypingClub](https://www.typingclub.com/) emphasizes hand guidance and repetition.
@@ -53,5 +53,5 @@ Research by phase
 - [x] Edge with software WebGL ran the station and guided typing. The rest of the end-to-end suite used 2D for all seven course challenges, five emergency levels, chapter rescue, settings, mobile width and timers. No JS errors in the regression.
 - [x] Low graphics rendered the seven chapter sets separately. .tmp/actor0.png through actor6.png are browser captures.
 - [x] Synthetic 24-character check in Edge at 1280×800 measured 0.4 ms median synchronous dispatch and 15.7 ms median to the next animation callback in one run. This does not measure real keyboard-to-display latency.
-- [ ] Public URL and hardware audio / performance verification.
+- [x] [Public preview](https://priyanshubishtme.github.io/typo/) returned HTTP 200. Edge opened the 3D chapter, advanced a line and accepted five test keystrokes. [Deployment](https://github.com/priyanshubishtme/typo/actions/runs/50879142756) succeeded. Physical hardware testing remains open.
 - [x] Phase 7 - tune typing updates graphics fallback and accessible controls and package preview

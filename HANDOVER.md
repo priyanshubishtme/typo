@@ -33,5 +33,5 @@ Phase 6 - stage seven story scenes with speaking 3D actors and animated props. N
 - Run spec/input.mjs against preview on port 4191. Run spec/station.mjs and spec/phases.mjs 5 against port 5187 or set TYPO_URL. Captures are under .tmp/.
 - On narrow displays the station automatically falls back to 2D. Typing caps High effects at Medium while the input screen is active.
 - The portable release is a copy of dist/ with scripts/serve.mjs added at its root. Run node serve.mjs after extracting. Keep deployment on a separate preview and do not merge into main.
-- Pending network recovery, compare the branch head and retry git push origin codex/last-signal. Check Pages availability before deploying. Do not replace an existing public site.
+- GitHub Pages serves https://priyanshubishtme.github.io/typo/ from codex/typo-preview at root. Verified deployment 7c86091 of source 4024fae with an Edge smoke test. Keep source and test fixtures out of the published artifact. For updates build the source branch, copy static dist assets into a separate checkout of the preview branch, retain .nojekyll, update HANDOVER.md there, commit, push and verify Pages. Do not merge into main.
 Phase 7 - tune typing updates graphics fallback and accessible controls and package preview. Next — verify remote head and hosting. Production regression and loopback server passed. See PROGRESS.md

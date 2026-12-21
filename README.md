@@ -7,3 +7,5 @@ The app lives in signal/. Its active station imports legacy/src/three plus share
 See HANDOVER.md and PROGRESS.md for verification, setup and remaining checks.
 
 For a portable build, copy scripts/serve.mjs alongside dist/index.html and run node serve.mjs in that directory. The server binds only to localhost and requires no dependencies.
+
+[Play the published preview](https://priyanshubishtme.github.io/typo/)

@@ -95,6 +95,7 @@ export function play(o:Round){
    data.history.length=Math.min(100,data.history.length)
    const best=Math.max(data.best[o.name]||0,r.wpm)
    data.best[o.name]=best
+   if(o.name.startsWith('Test')&&r.correct>=10&&!data.mail.includes(Math.min(data.chapter,6)))data.mail.push(Math.min(data.chapter,6))
    save()
    clear()
    fx(passed?'win':'retry')
@@ -112,6 +113,7 @@ export function play(o:Round){
      $('h2').textContent='Transmission sent'
      $('h3').textContent=`Earth received ${r.correct} correct characters. ${r.wpm===best?'Personal best for this mode.':''}`
    }
+   if(o.name.startsWith('Test')&&r.correct>=10)$('h3').insertAdjacentHTML('afterend','<a class="mailLink" href="#map">Earth replied · Open the island chart ↗</a>')
    if(o.repair!==undefined&&passed){
      const system=SYSTEMS[o.repair]
      power(o.repair)

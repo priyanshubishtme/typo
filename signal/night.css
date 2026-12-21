@@ -84,3 +84,39 @@ body[data-page=home]:not(.immersive):before{background:#080e0b}
  .fallbackVista{top:105px;height:39vh;width:100%;mask-image:linear-gradient(#000 70%,transparent)}
  #desk kbd{margin:1px}
 }
+
+.sceneTitle{display:flex;align-items:flex-start;gap:12px;justify-content:space-between}
+.sceneTitle h2{text-shadow:0 2px 3px #050804;line-height:1.45}
+body.immersive[data-view=story] .sceneTitle h2{max-width:22vw;font-size:clamp(13px,1.34vw,22px);line-height:1.55;margin-top:5px}
+body.immersive[data-view=story] main{padding-bottom:2vh;min-height:calc(100svh - 72px)}
+body .dialogue,body.immersive[data-view=story] .dialogue{background:linear-gradient(120deg,#0e2018fc,#0a1510fa);border:1px solid #96b48a9c;box-shadow:0 3px #020b09,0 0 0 4px #08130ba1;padding:16px 24px;border-radius:6px}
+.dialogue .row{align-items:center}
+.dialogue #position,.dialogue .online{margin-left:auto;font:12px var(--mono);color:var(--type)}
+.dialogue button:not(.btn){font:14px var(--mono);color:#ccdacd}
+.dialogue button:not(.btn):hover{color:var(--mint)}
+.dialogue .actions{gap:22px}
+.soundbars{display:flex;align-items:center;gap:2px;height:18px}
+.soundbars i{background:#ade598;width:2px;height:4px}
+[data-talking=true] .soundbars i{animation:vu .54s ease-in-out calc(var(--bar)*-.19s) alternate infinite}
+@keyframes vu{to{height:16px}}
+.letters{margin:22px 0}
+.mailLink{color:var(--mint);font:14px var(--mono)}
+.reunion{display:grid;align-items:center;gap:32px;grid-template-columns:1.35fr 1fr;padding-top:10vh}
+.paper{background:#102018;border:2px solid #a8bd91;border-radius:6px;max-height:82svh;max-width:min(90vw,620px);padding:26px;color:var(--cream)}
+.paper::backdrop{background:#010905c9}
+.paper b{color:var(--orange)}
+.paper form{float:right}
+@media(max-width:820px){
+ .dialogue .actions{gap:12px}
+ body .dialogue{margin:-4px 0 0;padding:16px}
+ .sceneTitle h2{font-size:16px}
+ .dialogue p{font-size:15px}
+ .reunion{display:block;padding-top:8px}
+ .reunion>div{margin:12px 0}
+ .dialogue .online{display:none}
+}
+@media(max-height:740px){
+ .immersive[data-view=story] .dialogue p{font-size:14px;margin:4px 0;min-height:3em}
+ body.immersive[data-view=story] .dialogue{padding:10px 20px}
+ .dialogue .actions .btn{padding:8px 14px}
+}

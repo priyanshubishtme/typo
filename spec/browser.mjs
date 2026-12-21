@@ -74,13 +74,15 @@ try{
  }
  console.log('Arcade OK')
  await go('story')
- const messages=['a sad lad asks; a flask','quiet road east relay','take the last bus east','Two cups, one road.','06:00, 200 km.','link #2 @ 100%','Follow the light to the coast road. I am here.']
+ const messages=['flash a flag','two taps then wait','take the last bus east','Two cups, one road.','06:00, 200 km.','link #2 @ 100%','Follow the light to the coast road. I am here.']
  for(const [i,msg] of messages.entries()){
    for(let j=0;j<[4,3,3,3,3,3,2][i];j++)await click('#advance')
-   if(i===6){
-     await click('.dialogue button')
+   if(i>0){
+     const correct=[0,1,0,2,2,1,1][i]
+     const answers=p.locator('[data-answer]')
+     await answers.nth((correct+1)%await answers.count()).click()
      await check('Try again')
-     await p.locator('.dialogue button').nth(1).click()
+     await answers.nth(correct).click()
    }
    await type(msg)
    await click('#next')

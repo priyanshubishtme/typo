@@ -30,3 +30,4 @@ Station → guided course or story → emergency arcade → transmission test �
 - [x] 05d - let the station cat recover missed keys and slow pairs
 - [x] 05e - fly through docking rings and choose adaptive arcade levels
 - [x] 06a - animate seven Earth memories on the cabin CRT with a physical cast
+- [x] 06b - solve a six-clue radio mystery with transcripts and Earth replies

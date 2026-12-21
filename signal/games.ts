@@ -81,7 +81,7 @@ export function gamesPage(){
    cleanups.add(()=>clearInterval(timer))
  }
 }
-type Mission={title:string,text:string,reward:string,complete:()=>void}
+type Mission={title:string,text:string,reward:string,assisted:boolean,complete:()=>void}
 export function game(i:number,mission?:Mission,level?:number){
  const [title,,goal]=games[i]
  const lv=level??difficulty(i)
@@ -124,7 +124,7 @@ export function game(i:number,mission?:Mission,level?:number){
    if(step>lastStep){clearedAt=t;fx('hit')}
    lastStep=step
    const board=$<HTMLCanvasElement>('#playfield')
-   $('#score').textContent=Math.max(0,r.input.length*10-r.errors*5)+' PTS · '+r.errors+' misses'
+   $('#score').textContent=Math.max(0,r.input.length*10-r.errors*5)+' PTS · '+r.errors+' misses'+(mission?' · SIGNAL '+Math.round(Math.max(0,fraction*100-r.errors*2))+'%':'')
    {
      if(paintBoard?.canvas!==board)paintBoard=painter(board)
      stages[i](paintBoard,{energy,text,at:r.input.length,misses:r.errors,progress:fraction,
@@ -134,9 +134,9 @@ export function game(i:number,mission?:Mission,level?:number){
  }
  play({name:mission?.title||title+' · Lv '+pad(lv),text,strict:true,seconds,guide:i===3||!!mission,
  visual:`<div class="alarm"><b>${mission?'SIGNAL LOSS':emergency[0]}</b> ${mission?title:emergency[1]}</div>`+'<canvas id="playfield" width="480" height="108"></canvas><small id="score"></small>',
- stage:mission?'Restore the signal · 90% accuracy':i===2?'Keep typing for '+seconds+'s · Each key feeds the fire · 90% accuracy':goal,animate,
+ stage:mission?(mission.assisted?'System online · 85% accuracy':'Restore the signal · 90% accuracy'):i===2?'Keep typing for '+seconds+'s · Each key feeds the fire · 90% accuracy':goal,animate,
  stop:(r,t)=>extinguished(r,t)||(!mission&&i===4&&r.errors>=3),
- pass:r=>mission?r.accuracy>=90&&r.correct===text.length:i===4?r.errors<=2:i===1?r.correct===text.length:i===2?energy>0&&r.ms>=seconds*1000&&r.accuracy>=90:r.accuracy>=(i===0?95:90),
+ pass:r=>mission?r.accuracy>=(mission.assisted?85:90)&&r.correct===text.length:i===4?r.errors<=2:i===1?r.correct===text.length:i===2?energy>0&&r.ms>=seconds*1000&&r.accuracy>=90:r.accuracy>=(i===0?95:90),
  after:(r,ok)=>{
    if(!mission){
      data.arcade[title]={best:Math.max(data.arcade[title]?.best||0,r.correct*10-r.errors*5),

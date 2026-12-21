@@ -4,8 +4,8 @@ Living log for Kestrel Station. Update after every phase so a new session can re
 
 ## Current state
 
-- Phase: **0 — Research, plan, sitemap, visual direction** (in progress → done at commit)
-- Next: Phase 1 — typing engine + automated tests
+- Phase: **1 — Typing engine** (done)
+- Next: Phase 2 — 3D station, keyboard, hands, camera, lighting
 
 ## Decisions
 
@@ -32,10 +32,10 @@ Living log for Kestrel Station. Update after every phase so a new session can re
 - Tests: `npm run build` on scaffold placeholder.
 
 ### Phase 1 — Typing engine
-- [ ] keyboard layout + finger map
-- [ ] metrics (WPM, raw, accuracy, consistency, weak keys)
-- [ ] TypingEngine (strict + flow, backspace, per-second samples, keystroke log)
-- [ ] Vitest unit tests
+- [x] keyboard layout + finger map (`src/engine/keyboard.ts`)
+- [x] metrics (WPM, raw, accuracy, consistency, weak keys) (`src/engine/metrics.ts`)
+- [x] TypingEngine (strict + flow, backspace, per-second samples, keystroke log) (`src/engine/typingEngine.ts`)
+- [x] Vitest unit tests (`tests/*.test.ts`): 25 tests pass, typecheck clean
 
 ### Phase 2 — 3D station
 - [ ] Threepipe viewer, graphics presets, 2D fallback hook

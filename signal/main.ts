@@ -1,0 +1,41 @@
+import '@fontsource/press-start-2p/latin.css'
+import '@fontsource/space-grotesk/latin-600.css'
+import '@fontsource/jetbrains-mono/latin-500.css'
+import './style.css'
+import {createElement,Settings,Volume2,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,Orbit,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
+import {$,main,data,clear,link,save,pad} from './state'
+const icon=(i:typeof Settings)=>createElement(i).outerHTML
+const nav=[
+ ['home','Home',House],['story','Story',BookOpen],['course','Course',GraduationCap],
+ ['test','Typing test',Keyboard],['games','Arcade',Gamepad2],['progress','Progress',ChartNoAxesColumn]
+] as const
+function header(page:string){
+ $('header').innerHTML=`<a class="brand" href="#home">${icon(Orbit)}typo</a>
+ <nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,page===id?'active':'')).join('')}</nav>
+ <div class="tools"><button aria-label="Toggle sound" title="Toggle sound" id="mute">${icon(data.mute?VolumeX:Volume2)}</button>
+ <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`
+ $('#mute').onclick=()=>{data.mute=!data.mute;save();header(page)}
+}
+function home(){
+ main.innerHTML=`<section class="hero">
+ <small>${icon(Radio)} INCOMING TRANSMISSION</small>
+ <h1>The Last<br><em>Signal</em></h1>
+ <p>A stranded astronaut. A fading signal.<br>Type to bring Mira home.</p>
+ <div class="actions">${link('story',icon(Play)+(data.chapter?'Continue story':'Start story'),'btn hot')}
+ ${link('test',icon(Keyboard)+'Typing test')}</div>
+ </section>
+ <footer><span><i></i> Station online</span><a href="#map">CHAPTER ${pad(Math.min(7,data.chapter+1))} / 07 &nbsp; ↗</a>
+ <a href="#credits">Credits</a></footer>`
+}
+function route(){
+ clear()
+ const [page='home',id]=location.hash.slice(1).split('/')
+ const name=page||'home'
+ document.body.dataset.page=name
+ document.body.classList.toggle('still',!data.motion)
+ header(name==='map'?'story':name)
+ void id
+ home()
+}
+window.onhashchange=route
+route()

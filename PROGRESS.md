@@ -113,3 +113,21 @@ Living log for Kestrel Station. Update after every phase so a new session can re
 3. Start dev server: `npm run dev` (127.0.0.1:5173).
 4. Browser check: `node scripts/dev-shot.mjs <url> <out.png> [waitMs] [w,h] [evalJs]` (needs Microsoft Edge or set `BROWSER_EXE`; screenshots go to `docs/screenshots/`).
 5. Work on the first unchecked item. Commit each phase with a clear message.
+
+## v2 rework (started 2026-12-21, after owner review)
+
+Owner feedback on v1: 3D typing/keyboard looks poor, story has no characters, UI is weak, research was not deep enough. Owner mentioned reference screenshots, but none arrived in the chat. Full handoff prompt: `docs/V2-HANDOFF-PROMPT.md`.
+
+Decisions for v2:
+- 3D: add **Vela as a hologram character** on the operator desk; rebuild hands (no long tube forearms); brighten/dress the room; retune the `operator` camera and lesson layout so the 3D keyboard, hands and Vela are visible in the lower half of typing screens.
+- Story: 8 chapters become character scenes with a cast of 8 (`src/data/cast.ts`, original inline SVG portraits): Vela, You, Mara Okafor (life), Kenji Sato (comms), Tomas Brandt (reactor), Nadia Kern (shield), Captain Sol Arias (nav), Lila age 9 (archive letter). Chapter unlock rule stays the same.
+- UI: refresh tokens/components, nicer 2D keycaps, boot overlay, home welcome card from Vela.
+
+Done so far (not wired in yet):
+- [x] `src/three/vela.ts` — `Vela3D` hologram class (projector, light cone, figure, rings, motes, scan ring, blink, talk mouth, `react`, `setSpeaking`, `setEnergy`, `update`).
+- [x] `src/data/cast.ts` — `CAST`, `CAST_LIST`, `portraitSvg(id, size)`.
+- [x] `docs/V2-HANDOFF-PROMPT.md` — full context + remaining steps prompt.
+- [x] `npx tsc --noEmit` clean. Not imported by the app yet, so the running UI is unchanged.
+
+Next (see `docs/V2-HANDOFF-PROMPT.md`): wire Vela into `station.ts`; rebuild `hands3d.ts`; brighten room + camera; show the 3D scene on lesson/test screens; rewrite story data + story screen with dialogue; UI polish + boot overlay + home Vela card; verify with screenshots; commit.
+

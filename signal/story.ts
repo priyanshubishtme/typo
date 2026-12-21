@@ -1,4 +1,5 @@
 import {sceneChapter,SYSTEMS} from './station'
+import {portrait} from './portraits'
 import {memory,points} from './memories'
 import {main,$,data,link,pad,save,clear,cleanups} from './state'
 import {speak,fx,silence} from './sound'
@@ -38,13 +39,14 @@ export function story(index=data.chapter){
  main.innerHTML=`<div class="sceneTitle"><div><small>CHAPTER ${pad(index+1)} / 07</small><h2>${chapter.name}</h2></div>
  <button id="map" class="btn">Island map ↗</button></div>
  <div class="monitor"></div>
- <section class="dialogue"><div class="row"><small id="who"></small>
+ <section class="dialogue"><div class="portrait"></div><div class="row"><small id="who"></small>
  <span class="soundbars" aria-hidden="true">${Array.from({length:11},(_,i)=>`<i style="--bar:${i}"></i>`).join('')}</span>
  <small id="position"></small></div>
  <p id="words"></p><div class="actions">
  <button id="advance" class="btn hot"></button><button id="repeat">Replay voice</button>
  <button id="log">Transcript</button><span class="online">${restored?SYSTEMS[index].name+' online · +5% assist':chapter.place}</span></div></section>
  <dialog class="paper"><form method="dialog"><button class="btn">Close ×</button></form><small>RADIO LOG / ${pad(index+1)}</small><article></article></dialog>`
+ const display=portrait($('.portrait'))
  const log=$<HTMLDialogElement>('dialog')
  $('#map').onclick=()=>{if(location.hash==='#map')world();else location.hash='map'}
  function logbook(){
@@ -75,6 +77,7 @@ export function story(index=data.chapter){
    const [who,text]=chapter.lines[line].split('|')
    $('.dialogue').dataset.speaker=who
    $('#position').textContent=pad(line+1)+' / '+pad(chapter.lines.length)
+   display(who)
    $('#who').textContent=who
    const words=$('#words')
    words.setAttribute('aria-label',text)

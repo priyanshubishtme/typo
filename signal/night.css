@@ -158,3 +158,14 @@ body[data-page=systems] main{padding-top:11vh}
 .pointing main{cursor:pointer}
 .hotspot{position:fixed;z-index:4;pointer-events:none;padding:8px 14px;border-radius:4px;font:13px var(--mono);color:#112213;background:#c1f39c;box-shadow:0 2px 8px #060e0ae6}
 body:not(.immersive) .hotspot{display:none}
+.portrait{display:none}
+@media(min-width:821px){
+ body:not(.immersive)[data-view=story] main{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(350px,1fr);gap:14px 22px;align-items:start;margin-top:6vh}
+ body:not(.immersive)[data-view=story] .sceneTitle{grid-column:1/-1}
+ body:not(.immersive)[data-view=story] .monitor{aspect-ratio:320/210;height:auto}
+ body:not(.immersive)[data-view=story] .dialogue{margin:0;padding:22px;align-self:stretch}
+ body:not(.immersive)[data-view=story] .dialogue .actions{gap:12px}
+ body:not(.immersive)[data-view=story] .online{width:100%;margin:4px 0}
+ body:not(.immersive) .portrait{display:block;margin:0 0 16px}
+ .portrait canvas{display:block;image-rendering:pixelated;width:90px;border-radius:5px;box-shadow:0 0 0 2px #8e8360}
+}

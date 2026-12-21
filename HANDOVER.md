@@ -19,3 +19,4 @@ Work in the independent Documents checkout. Never change main, the other model�
 07b - open a seven-stop 3D tour and rebuild the station hardware. Next — All seven tour stops checked at 1280x720. Corrected dish and clear view of gyro. Review arcade frame and responsiveness.
 07c - fit the arcade HUD above the number row on laptop screens. Next — Edge verified six viewport sizes including 1280x720 and a clean guided demo. Finish interaction and accessibility review.
 07d - make desk objects clickable with camera-aware ray picking. Next — Verified five object routes after camera transitions. Next verify loss of WebGL and keyboard-only use.
+07e - give flat mode a speaking cast and a dedicated radio layout. Next — Edge with WebGL disabled passed story, transcript, saved line and reach checks. League and sustained input regressions running.

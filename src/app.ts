@@ -106,6 +106,7 @@ export class App {
         </div>
         <div class="stage-vignette" aria-hidden="true"></div>
       </div>
+      <div class="boot" id="boot" aria-hidden="true"><span class="boot-ring"></span><p>WAKING THE STATION</p></div>
       <div class="ui" id="ui">
         <button class="skip-link" type="button" data-skip>Skip to main content</button>
         <header class="topbar">
@@ -429,6 +430,7 @@ export class App {
   }
 
   showCaption(text: string, ms = 5000): void {
+    this.station?.setVelaSpeaking(true)
     this.captionText.textContent = text
     this.captionEl.hidden = false
     this.captionEl.classList.add('show')
@@ -437,6 +439,7 @@ export class App {
   }
 
   hideCaption(): void {
+    this.station?.setVelaSpeaking(false)
     this.captionEl.classList.remove('show')
     this.captionEl.hidden = true
   }

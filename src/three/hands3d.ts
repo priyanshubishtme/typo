@@ -30,10 +30,10 @@ const HOME_KEY: Record<MainSlot, string> = {
 const COL_OK = new Color('#a9ffd6')
 const COL_BAD = new Color('#ff5d6c')
 
-const GLOVE = '#22375d'
-const GLOVE_DARK = '#182a4a'
-const GLOVE_PAD = '#2f4a78'
-const FINGER = '#2b436f'
+const GLOVE = '#3b5c94'
+const GLOVE_DARK = '#2c4674'
+const GLOVE_PAD = '#5278b8'
+const FINGER = '#4a70a8'
 
 interface FingerState {
   slot: FingerSlot
@@ -53,10 +53,11 @@ interface FingerState {
 }
 
 /**
- * Two stylised operator gloves. Palms sit just behind the home row, fingers rest
- * over the home keys. Fingertips glow in the finger colour, lift for the next
- * expected key, reach toward the target key and tap when pressed.
- * Coordinates are local to the keyboard group.
+ * Two compact stylised operator gloves. Palms sit just behind the home row,
+ * fingers rest over the home keys. No long forearms: only a short wrist cuff
+ * touches the desk, so the hands never cross the screen or hide the key legends.
+ * Fingertips glow in the finger colour, lift for the next expected key, reach
+ * toward the target key and tap when pressed. Coordinates are local to the keyboard group.
  */
 export class Hands3D {
   readonly group = new Group()
@@ -73,9 +74,9 @@ export class Hands3D {
   private buildHand(side: HandSide): void {
     const hand = new Group()
     const dir = side === 'left' ? -1 : 1
-    const glove = new MeshStandardMaterial({ color: GLOVE, roughness: 0.5, metalness: 0.3 })
-    const gloveDark = new MeshStandardMaterial({ color: GLOVE_DARK, roughness: 0.55, metalness: 0.25 })
-    const pad = new MeshStandardMaterial({ color: GLOVE_PAD, roughness: 0.45, metalness: 0.35 })
+    const glove = new MeshStandardMaterial({ color: GLOVE, roughness: 0.45, metalness: 0.25 })
+    const gloveDark = new MeshStandardMaterial({ color: GLOVE_DARK, roughness: 0.5, metalness: 0.2 })
+    const pad = new MeshStandardMaterial({ color: GLOVE_PAD, roughness: 0.4, metalness: 0.3 })
 
     const mainSlots: MainSlot[] = side === 'left' ? ['l1', 'l2', 'l3', 'l4'] : ['r4', 'r3', 'r2', 'r1']
     const xs = mainSlots.map((slot) => keyLocalPosition(HOME_KEY[slot])!.x)
@@ -83,44 +84,36 @@ export class Hands3D {
     const span = Math.max(...xs) - Math.min(...xs)
     const thumbSlot: FingerSlot = side === 'left' ? 'thL' : 'thR'
 
-    // Back of the hand, sitting behind the home row.
-    const palm = new Mesh(new BoxGeometry(span + 0.065, 0.038, 0.15), glove)
-    palm.position.set(palmX - dir * 0.006, 0.192, 0.22)
-    palm.rotation.x = -0.2
-    palm.rotation.y = -dir * 0.06
+    // Rounded back of the hand: a smooth dome instead of a flat box.
+    const palm = new Mesh(new SphereGeometry(0.07, 20, 14), glove)
+    palm.scale.set((span + 0.1) / 0.14, 0.5, 1.15)
+    palm.position.set(palmX - dir * 0.004, 0.186, 0.212)
+    palm.rotation.x = -0.14
     hand.add(palm)
 
-    // Knuckle guard along the front of the palm.
-    const guard = new Mesh(new BoxGeometry(span + 0.05, 0.028, 0.05), pad)
-    guard.position.set(palmX - dir * 0.004, 0.188, 0.15)
-    guard.rotation.x = -0.3
-    hand.add(guard)
+    // Knuckle ridge along the finger bases.
+    const knuckles = new Mesh(new CapsuleGeometry(0.024, span - 0.028, 4, 12), pad)
+    knuckles.rotation.z = Math.PI / 2
+    knuckles.position.set(palmX, 0.196, 0.152)
+    hand.add(knuckles)
 
-    // Finger-colour stripes along the back of the hand.
-    for (const slot of mainSlots) {
-      const x = keyLocalPosition(HOME_KEY[slot])!.x
-      const stripeMat = new MeshStandardMaterial({
-        color: FINGERS[slot].color,
-        emissive: new Color(FINGERS[slot].color),
-        emissiveIntensity: 0.45,
-        roughness: 0.4,
-      })
-      const stripe = new Mesh(new BoxGeometry(0.012, 0.006, 0.115), stripeMat)
-      stripe.position.set(x, 0.214, 0.224)
-      stripe.rotation.x = -0.2
-      hand.add(stripe)
-    }
+    // Soft pad on the back of the hand, lit by the finger guide colours.
+    const padBack = new Mesh(new SphereGeometry(0.036, 14, 10), pad)
+    padBack.scale.set(span / 0.072 + 0.35, 0.28, 1.35)
+    padBack.position.set(palmX, 0.212, 0.214)
+    padBack.rotation.x = -0.14
+    hand.add(padBack)
 
-    // Wrist cuff and forearm: rounded, sloping down and outward out of frame.
-    const cuff = new Mesh(new TorusGeometry(0.06, 0.016, 10, 22), pad)
-    cuff.position.set(palmX + dir * 0.012, 0.176, 0.3)
-    cuff.rotation.x = Math.PI / 2 - 0.15
+    // Wrist cuff and a short forearm that slopes down to the desk edge.
+    const cuff = new Mesh(new TorusGeometry(0.052, 0.013, 10, 24), gloveDark)
+    cuff.position.set(palmX + dir * 0.008, 0.166, 0.272)
+    cuff.rotation.x = Math.PI / 2 - 0.22
     hand.add(cuff)
 
-    const forearm = new Mesh(new CapsuleGeometry(0.058, 0.5, 4, 12), gloveDark)
-    forearm.position.set(palmX + dir * 0.085, 0.118, 0.66)
-    forearm.rotation.x = Math.PI / 2 + 0.22
-    forearm.rotation.y = dir * 0.24
+    const forearm = new Mesh(new CapsuleGeometry(0.044, 0.16, 4, 12), gloveDark)
+    forearm.position.set(palmX + dir * 0.03, 0.094, 0.36)
+    forearm.rotation.x = Math.PI / 2 + 0.38
+    forearm.rotation.y = dir * 0.16
     hand.add(forearm)
 
     for (const slot of mainSlots) {
@@ -142,49 +135,49 @@ export class Hands3D {
   ): void {
     const color = new Color(FINGERS[finger].color)
     const group = new Group()
-    const baseY = isThumb ? 0.138 : 0.174
-    const baseZ = isThumb ? 0.26 : 0.155
+    const baseY = isThumb ? 0.142 : 0.176
+    const baseZ = isThumb ? 0.25 : 0.158
     group.position.set(homeX, baseY, baseZ)
     group.rotation.x = isThumb ? -0.34 : -0.5
     if (isThumb) group.rotation.y = dir * 0.68
 
-    const skin = new MeshStandardMaterial({ color: FINGER, roughness: 0.48, metalness: 0.28 })
-    const r = isThumb ? 0.028 : 0.025
+    const skin = new MeshStandardMaterial({ color: FINGER, roughness: 0.46, metalness: 0.22 })
+    const r = isThumb ? 0.027 : 0.024
     const len = isThumb ? 1.08 : 1
 
-    const prox = new Mesh(new CapsuleGeometry(r, 0.065, 4, 10), skin)
+    const prox = new Mesh(new CapsuleGeometry(r, 0.062, 4, 10), skin)
     prox.rotation.x = Math.PI / 2
-    prox.position.set(0, 0, -0.048 * len)
+    prox.position.set(0, 0, -0.046 * len)
     group.add(prox)
 
     const knuckle = new Mesh(new SphereGeometry(r * 1.06, 10, 8), skin)
-    knuckle.position.set(0, -0.004, -0.088 * len)
+    knuckle.position.set(0, -0.004, -0.086 * len)
     group.add(knuckle)
 
-    const mid = new Mesh(new CapsuleGeometry(r * 0.93, 0.055, 4, 10), skin)
+    const mid = new Mesh(new CapsuleGeometry(r * 0.94, 0.052, 4, 10), skin)
     mid.rotation.x = Math.PI / 2 - 0.16
-    mid.position.set(0, -0.013, -0.116 * len)
+    mid.position.set(0, -0.013, -0.114 * len)
     group.add(mid)
 
-    const dist = new Mesh(new CapsuleGeometry(r * 0.86, 0.04, 4, 10), skin)
+    const dist = new Mesh(new CapsuleGeometry(r * 0.87, 0.038, 4, 10), skin)
     dist.rotation.x = Math.PI / 2 - 0.36
-    dist.position.set(0, -0.029, -0.146 * len)
+    dist.position.set(0, -0.029, -0.144 * len)
     group.add(dist)
 
     // Glowing fingertip pad.
     const tipColor = color.clone()
     const tipMat = new MeshStandardMaterial({
-      color: '#34507f',
+      color: '#4a6da6',
       roughness: 0.3,
       metalness: 0.1,
       emissive: tipColor.clone(),
       emissiveIntensity: 0.3,
     })
-    const tip = new Mesh(new SphereGeometry(r * 1.12, 12, 10), tipMat)
-    tip.position.set(0, -0.046, -0.172 * len)
+    const tip = new Mesh(new SphereGeometry(r * 1.14, 12, 10), tipMat)
+    tip.position.set(0, -0.046, -0.17 * len)
     group.add(tip)
 
-    // Finger-colour ring at the base (supports colour-blind players: position + colour).
+    // Finger-colour ring at the base (position + colour cue).
     const ring = new Mesh(new BoxGeometry(r * 2.5, 0.008, 0.016), new MeshBasicMaterial({ color: color.clone() }))
     ring.position.set(0, r * 0.28, -0.012)
     group.add(ring)

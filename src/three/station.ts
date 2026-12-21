@@ -24,6 +24,8 @@ import {
   ThreeViewer,
   TorusGeometry,
   Vector3,
+  CanvasTexture,
+  SRGBColorSpace,
   GBufferPlugin,
   SSAOPlugin,
 } from 'threepipe'
@@ -32,6 +34,7 @@ import { fingerForChar, keyIdForChar } from '../engine/keyboard'
 import { SYSTEM_BY_ID, SYSTEMS, type SystemId } from '../data/systems'
 import { Hands3D } from './hands3d'
 import { Keyboard3D, keyLocalPosition } from './keyboard3d'
+import { Vela3D } from './vela'
 import { getEarthTexture, getPanelTexture, makeScreenTexture, mulberry32 } from './textures'
 
 export type StationView = 'operator' | 'overview' | 'home' | 'window'
@@ -54,7 +57,7 @@ interface ViewPreset {
 }
 
 const VIEWS: Record<StationView, ViewPreset> = {
-  operator: { pos: [0, 1.56, 2.02], target: [0, 0.9, -0.8], fov: 55 },
+  operator: { pos: [0, 1.42, 1.62], target: [0, 0.95, -0.9], fov: 58 },
   overview: { pos: [3.0, 2.35, 5.6], target: [0, 1.45, -1.9], fov: 50 },
   home: { pos: [2.1, 2.1, 6.4], target: [-0.3, 1.65, -2.2], fov: 46 },
   window: { pos: [0.2, 1.78, 1.5], target: [0.4, 2.55, -9], fov: 56 },
@@ -84,6 +87,7 @@ export class StationScene {
   readonly viewer: ThreeViewer
   readonly keyboard = new Keyboard3D()
   readonly hands = new Hands3D()
+  readonly vela = new Vela3D()
 
   private camera!: PerspectiveCamera2
   private readonly systems = new Map<SystemId, SystemState>()
@@ -99,6 +103,7 @@ export class StationScene {
   private transmitFlash = 0
   private frameEvents: number | null = null
   private debugCam: { pos: Vector3; target: Vector3; fov: number } | null = null
+  private velaEnergy = 0.6
 
   // References animated in update()
   private earth: Mesh | null = null
@@ -155,6 +160,7 @@ export class StationScene {
     this.buildRoom()
     this.buildSpace()
     this.buildConsole()
+    this.buildVela()
     this.buildSystems()
 
     const online = new Set<SystemId>(options.online ?? [])
@@ -210,11 +216,11 @@ export class StationScene {
   // ------------------------------------------------------------------ lights
 
   private buildLights(): void {
-    const hemi = new HemisphereLight('#8fb0ff', '#0e1626', 0.95)
+    const hemi = new HemisphereLight('#a9c4ff', '#22304a', 1.25)
     this.hemiLight = hemi
     this.viewer.scene.add(hemi)
 
-    const key = new DirectionalLight('#cfe0ff', 1.7)
+    const key = new DirectionalLight('#dce8ff', 2.2)
     key.position.set(-4, 6.5, 5)
     this.viewer.scene.add(key)
 
@@ -440,6 +446,58 @@ export class StationScene {
   }
 
   // ----------------------------------------------------------------- console
+
+  private buildVela(): void {
+    this.vela.group.position.set(KEYBOARD_POS.x - 0.86, 0.622, 0.08)
+    this.vela.group.rotation.y = 0.3
+    this.viewer.scene.addObject(this.vela.group)
+
+    // Wall sign above the window: KESTREL-9
+    const canvas = document.createElement('canvas')
+    canvas.width = 1024
+    canvas.height = 160
+    const ctx = canvas.getContext('2d')
+    if (ctx) {
+      ctx.clearRect(0, 0, 1024, 160)
+      ctx.font = '700 104px "Space Grotesk", "Segoe UI", Arial, sans-serif'
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      ctx.fillStyle = '#ffb454'
+      ctx.fillText('KESTREL-9', 512, 78)
+      ctx.fillStyle = 'rgba(160, 200, 255, 0.55)'
+      ctx.font = '600 22px "JetBrains Mono", Consolas, monospace'
+      ctx.fillText('O R B I T A L   R E L A Y   S T A T I O N', 512, 144)
+    }
+    const tex = new CanvasTexture(canvas)
+    tex.colorSpace = SRGBColorSpace
+    tex.needsUpdate = true
+    const sign = new Mesh(
+      new PlaneGeometry(3.4, 0.53),
+      new MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, depthWrite: false }),
+    )
+    sign.position.set(0, 4.0, WINDOW.z + 0.16)
+    this.viewer.scene.addObject(sign)
+
+    // Warm desk props: a mug with a glowing band, and floor guide lights.
+    const mug = new Mesh(new CylinderGeometry(0.062, 0.052, 0.1, 20), new MeshStandardMaterial({ color: '#e9eef8', roughness: 0.45, metalness: 0.1 }))
+    mug.position.set(1.18, 0.672, 0.34)
+    this.viewer.scene.addObject(mug)
+    const band = new Mesh(new TorusGeometry(0.058, 0.008, 8, 24), new MeshBasicMaterial({ color: '#ffb454' }))
+    band.rotation.x = Math.PI / 2
+    band.position.set(1.18, 0.665, 0.34)
+    this.viewer.scene.addObject(band)
+    const handle = new Mesh(new TorusGeometry(0.032, 0.008, 8, 20, Math.PI), new MeshStandardMaterial({ color: '#e9eef8', roughness: 0.45 }))
+    handle.position.set(1.245, 0.672, 0.34)
+    handle.rotation.z = -Math.PI / 2
+    this.viewer.scene.addObject(handle)
+
+    const guideMat = new MeshBasicMaterial({ color: '#3d6aa8' })
+    for (let i = 0; i < 9; i++) {
+      const light = new Mesh(new BoxGeometry(0.16, 0.012, 0.05), guideMat)
+      light.position.set(-3.2 + i * 0.8, 0.012, 1.62)
+      this.viewer.scene.addObject(light)
+    }
+  }
 
   private buildConsole(): void {
     const consoleGroup = new Group()
@@ -846,6 +904,11 @@ export class StationScene {
     this.hands.setVisible(visible)
   }
 
+  /** Vela's mouth moves while her voice or a caption plays. */
+  setVelaSpeaking(on: boolean): void {
+    this.vela.setSpeaking(on)
+  }
+
   // ------------------------------------------------------------------ camera
 
   setView(view: StationView, instant = false): void {
@@ -898,6 +961,7 @@ export class StationScene {
     }
     const finger = fingerForChar(ch)
     if (finger) this.hands.tap(finger, correct)
+    this.vela.react(correct)
     if (!correct) this.shake = Math.min(1, this.shake + 0.5)
   }
 
@@ -922,6 +986,7 @@ export class StationScene {
     if (expHit) this.keyboard.pressKey(expHit.key, false)
     const finger = fingerForChar(typed)
     if (finger) this.hands.tap(finger, false)
+    this.vela.react(false)
     this.shake = Math.min(1, this.shake + 0.5)
   }
 
@@ -992,6 +1057,8 @@ export class StationScene {
     this.time = time
     this.keyboard.update(step, time)
     this.hands.update(step, time)
+    this.vela.setEnergy(this.velaEnergy)
+    this.vela.update(step, time)
 
     let onlineCount = 0
     this.systems.forEach((state) => {
@@ -1012,7 +1079,8 @@ export class StationScene {
     })
 
     const ratio = onlineCount / this.systems.size
-    if (this.hemiLight) this.hemiLight.intensity = 0.95 + ratio * 0.35
+    this.velaEnergy = ratio
+    if (this.hemiLight) this.hemiLight.intensity = 1.25 + ratio * 0.35
     const power = 0.2 + ratio * 0.75
     for (const mat of this.ceilingLights) mat.color.setRGB(0.45 * power, 0.6 * power, 0.9 * power)
 
@@ -1064,6 +1132,7 @@ export class StationScene {
       camera: { x: this.camPos.x, y: this.camPos.y, z: this.camPos.z, fov: this.camFov },
       systems: Object.fromEntries([...this.systems.values()].map((s) => [s.id, { level: Number(s.level.toFixed(2)), target: s.target }])),
       keys: this.keyboard['keys'] ? (this.keyboard['keys'] as Map<string, unknown>).size : 0,
+      vela: this.vela.group.visible,
       frames: this.frameEvents,
       time: this.time,
     }

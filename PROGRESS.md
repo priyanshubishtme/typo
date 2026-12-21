@@ -27,3 +27,4 @@ Station → guided course or story → emergency arcade → transmission test �
 - [x] 05a - clear typed words from a living creature keyboard
 - [x] 05b - chase a rival bus through a scrolling night skyline
 - [x] 05c - sustain a pixel campfire through a timed endurance shift
+- [x] 05d - let the station cat recover missed keys and slow pairs

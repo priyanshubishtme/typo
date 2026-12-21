@@ -10,3 +10,4 @@ Work in the independent Documents checkout. Never change main, the other model�
 05a - clear typed words from a living creature keyboard. Next — Edge retested transmission, restart and first emergency. Add the bus race.
 05b - chase a rival bus through a scrolling night skyline. Next — Two games and uplink exercised in Edge. Build and test the camp relay and fuel curve next.
 05c - sustain a pixel campfire through a timed endurance shift. Next — Edge verified capped fuel, pause, timeout and a full steady shift. Build the key keeper next.
+05d - let the station cat recover missed keys and slow pairs. Next — Four games checked in Edge. Next add orbital guidance and review the cabinet selector.

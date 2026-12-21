@@ -1,3 +1,4 @@
+import {keeper} from './arcade/keeper'
 import {camp} from './arcade/camp'
 import {express} from './arcade/express'
 import {swarm} from './arcade/swarm'
@@ -13,7 +14,7 @@ const games=[
  ['Static swarm','Accuracy','Clear the creatures with at least 95% accuracy.'],
  ['Night express','Burst speed','Race the last bus. Finish before the clock runs out.'],
  ['Camp relay','Endurance','Keep the fire lit. Type steadily at 90% accuracy.'],
- ['Key keeper','Weak keys','Find the lost keys. Clear your weakest letters at 90% accuracy.'],
+ ['Key keeper','Weak keys','Unlock the drawers with your missed keys. Aim for 90%.'],
  ['Orbit lock','Numbers & punctuation','Enter the coordinates. You can miss twice.']
 ]
 const alarms=[
@@ -23,8 +24,8 @@ const alarms=[
  ['Damaged circuits','Reconnect the keys that drop out most often.','Keyboard circuits restored.'],
  ['Docking alert','Enter the approach coordinates before the third miss.','Docking clamps engaged.']
 ]
-const stages:PixelStage[]=[swarm,express,camp]
-const samples=['star glow wave moon home sky','run fly go zip','the wind over the camp','fd jk ad dk','42.5 67:8']
+const stages:PixelStage[]=[swarm,express,camp,keeper]
+const samples=['star glow wave moon home sky','run fly go zip','the wind over the camp','fdjklspa','42.5 67:8']
 const paint=['#fdac6c','#81efdc','#b296fe','#f389bc','#fce382']
 function draw(canvas:HTMLCanvasElement,id:number,progress:number,t:number,errors:number,_deadline:number){
  const g=canvas.getContext('2d')!
@@ -39,14 +40,7 @@ function draw(canvas:HTMLCanvasElement,id:number,progress:number,t:number,errors
      if(v!==' ')rect(x+2*j,y+2*i,2,2,v==='.'?'#fff6cc':v==='o'?'#18132a':c)
    }))
  }
- if(id===3){
-   for(let j=0;j<9;j++){
-     const x=16+j*34
-     rect(x,22,20,20,j<progress*9?color:'#694877')
-     sprite([' ##  ','#..# ',' ##  ','  #  ','  ## ','  #  '],x+5,26,'#261734')
-   }
-   sprite(['#   #','#####','#.#.#',' ### '],18+272*progress,10,color)
- }else{
+ {
    for(let y=-17;y<=17;y++){
      const x=Math.sqrt(289-y*y)
      rect(266-x,30+y,Math.ceil(x*2),1,y%7?'#bd6654':'#ffbf70')
@@ -85,7 +79,7 @@ export function game(i:number,mission?:Mission,level?:number){
  const slow=analyze(data.stats).pairs.filter(p=>/^[a-z]{2}$/.test(p.key)&&[...p.key].some(k=>weak.includes(k))).slice(0,4)
  const pick=(pool:string)=>pool[Math.floor(Math.random()*pool.length)]
  const list=['star glow wave moon home sky',['run fly go zip','skip past the bus','go now turn right','hold the next stop','switch to lane two','catch the last ride','sprint across town','take the bridge home','leave at midnight'][lv-1],'the wind blows over our camp and we keep the fire alive until dawn',
- Array.from({length:6},(_,j)=>j%2&&slow.length?slow[j%slow.length].key:weak[j%weak.length]+pick(weak)+pick(weak)).join(' '),
+ Array.from({length:6},(_,j)=>j%2&&slow.length?slow[Math.floor(j/2)%slow.length].key:weak[j%weak.length]+pick(weak)+pick(weak)).join(' '),
  Array.from({length:4},()=>pick('0123456789')+pick('.,:!?')+pick('0123456789')).join(' ')]
  const words=['nova star lane beam dusk slow play','amber glow lights cabin relay earth','drift near quiet waves after rain']
  const text=mission?.text||(i===0&&lv>1?Array.from({length:Math.ceil(lv/2)},(_,j)=>words[(lv+j)%words.length]).join(' '):Array.from({length:i===2?100:1+Math.floor(lv/3)},()=>list[i]).join(' '))
@@ -137,12 +131,6 @@ export function game(i:number,mission?:Mission,level?:number){
        const size=16-j*4
        ctx.strokeStyle=j<r.errors?'#ff465b':'#83ffd6'
        ctx.strokeRect(268-size,30-size,2*size,2*size)
-     }
-   }
-   if(i===3){
-     for(let j=0;j<9;j++){
-       const k=r.target.slice(r.input.length).replaceAll(' ','')[j]
-       if(k)ctx.fillText(k.toUpperCase(),26+34*j,52)
      }
    }
 

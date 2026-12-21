@@ -129,3 +129,29 @@ body[data-page=systems] main{padding-top:11vh}
 .switches a{font:13px var(--mono);padding:8px;background:#081510;border-radius:4px;border:1px solid #fff2}
 .switches a.selected{background:var(--mint);color:#102210}
 @media(max-width:820px){.inspection{width:100%}}
+.console .alarm{border-bottom:1px solid var(--line)}
+.console:has(#playfield) .alarm #score{margin:0 0 0 auto;padding:0;letter-spacing:.15px;padding-left:10px;background:none;flex-shrink:0}
+@media(min-width:821px){
+ body:has(#playfield) header{height:46px}
+ body:has(#playfield) .tools>*{padding:5px}
+ body:has(#playfield) header nav a{padding:6px 0}
+ body:has(#playfield) nav a.active:after{bottom:-5px}
+ body:has(#playfield) main{padding-top:5px}
+ .immersive .console:has(#playfield)>.row{margin:0;padding:6px 15px}
+ .console .alarm{font-size:14px;padding:4px 15px}
+ .console .alarm b{font-size:12px}
+ .immersive .console #playfield{max-height:22vh}
+ .immersive .console:has(#playfield) .crt{border-radius:2px;padding:7px 20px}
+ .immersive .console:has(#playfield) #line{line-height:1.47}
+ .immersive .console:has(#playfield) #cue{margin-top:1px}
+}
+@media(max-height:770px) and (min-width:821px){
+ .immersive .console #playfield{max-height:20vh}
+ .immersive .console:has(#playfield) #line{font-size:24px}
+ .immersive .console:has(#playfield) .crt{line-height:1.1}
+}
+@media(max-width:940px){
+ .alarm{flex-wrap:wrap;gap:5px}
+ .console .alarm #score{font-size:11px}
+}
+:focus-visible{outline:3px solid #ffcc6c;outline-offset:4px}

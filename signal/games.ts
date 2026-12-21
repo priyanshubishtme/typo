@@ -133,7 +133,7 @@ export function game(i:number,mission?:Mission,level?:number){
    }
  }
  play({name:mission?.title||title+' · Lv '+pad(lv),text,strict:true,seconds,guide:i===3||!!mission,
- visual:`<div class="alarm"><b>${mission?'SIGNAL LOSS':emergency[0]}</b> ${mission?title:emergency[1]}</div>`+'<canvas id="playfield" width="480" height="108"></canvas><small id="score"></small>',
+ visual:`<div class="alarm"><b>${mission?'SIGNAL LOSS':emergency[0]}</b> ${mission?title:emergency[1]}<small id="score"></small></div>`+'<canvas id="playfield" width="480" height="108"></canvas>',
  stage:mission?(mission.assisted?'System online · 85% accuracy':'Restore the signal · 90% accuracy'):i===2?'Keep typing for '+seconds+'s · Each key feeds the fire · 90% accuracy':goal,animate,
  stop:(r,t)=>extinguished(r,t)||(!mission&&i===4&&r.errors>=3),
  pass:r=>mission?r.accuracy>=(mission.assisted?85:90)&&r.correct===text.length:i===4?r.errors<=2:i===1?r.correct===text.length:i===2?energy>0&&r.ms>=seconds*1000&&r.accuracy>=90:r.accuracy>=(i===0?95:90),

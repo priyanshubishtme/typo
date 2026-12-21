@@ -17,3 +17,4 @@ Work in the independent Documents checkout. Never change main, the other model�
 06c - synthesize switch impacts game cues and a voice-aware score. Next — Edge reports local speech start and end, mixer zeroing and distinct key sounds. Profile production frames next.
 07a - remove the unused artwork sheets and retired renderers from the build. Next — Edge 24-key sample p95 handler 1.8 ms and next frame 35.1 ms. Test sustained 3D operation and resize.
 07b - open a seven-stop 3D tour and rebuild the station hardware. Next — All seven tour stops checked at 1280x720. Corrected dish and clear view of gyro. Review arcade frame and responsiveness.
+07c - fit the arcade HUD above the number row on laptop screens. Next — Edge verified six viewport sizes including 1280x720 and a clean guided demo. Finish interaction and accessibility review.

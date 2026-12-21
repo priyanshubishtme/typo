@@ -4,8 +4,8 @@ Living log for Kestrel Station. Update after every phase so a new session can re
 
 ## Current state
 
-- Phase: **3 — Course + app shell** (done)
-- Next: Phase 4 — typing test + progress dashboard
+- Phase: **4 — Typing test + progress dashboard** (done)
+- Next: Phase 5 — games (Hull Breach, Pulse Run, Dead Signal)
 
 ## Decisions
 
@@ -61,8 +61,14 @@ Living log for Kestrel Station. Update after every phase so a new session can re
 - Notes: strict lessons count a blocked wrong key as an error (accuracy drops) and do not advance. Weak-key chips on the result card hide keys with a 0% miss rate.
 
 ### Phase 4 — Test + dashboard
-- [ ] 1/3/5-minute tests, custom text, result graph, history
-- [ ] progress dashboard: cards, charts, weak-key heatmap
+- [x] Research: Monkeytype results screen (net vs raw per-second graph, accuracy, consistency, char stats), typing.com progress page (at-a-glance summary + activity), GuerillaType (coaching: slowest keys, personal-best comparison).
+- [x] Test room (`src/ui/screens/test.ts`): 1 / 3 / 5 minute lengths, Standard (common-word stream, new text per run) or Custom text (20–2000 chars, whitespace cleaned, validation message), flow mode with Backspace, clock starts on first key, countdown turns red in the last 10 s, Esc starts a fresh transmission.
+- [x] Result card: big net WPM, personal-best tag, speed curve (solid running net WPM + dashed raw WPM), 6 stats, character breakdown, slowest keys with a link to Dead Signal, Send another / Same text again / View progress. Saved to store and applied to 3D `transmit()`.
+- [x] Test history on the test page (last 8) with View (modal graph) and Delete (confirm modal).
+- [x] Progress dashboard (`src/ui/screens/progress.ts`): 6 summary cards (best WPM, avg WPM, avg accuracy, streak, time practised, stars), speed trend chart with 7 days / 30 days / all-time range, 7 module progress bars, keyboard heat map (`keyboardHeatmapHtml`), top weak keys with miss-rate bars, game bests, full test history with view/delete.
+- [x] Shared chart helpers: `testChartSvg` in `src/ui/charts.ts`; game metadata in `src/data/games.ts`; `TypingView` now scrolls its line window once per animation frame instead of inside keydown.
+- [x] Verified (headless Edge, 1280×800, 2D fallback to keep software WebGL out of the typing loop + 3D checked in Phase 3): real 60 s test typed until timeout → result card, 60-point series, saved record (87.8 WPM, 98% acc), history row; custom text validation + completion (61 chars, 1 wrong key → 98%); dashboard rendered 6 cards, 7 modules, 58 heat-map keys (4 hot), 6 weak rows, trend, 4 history rows, range filter (7 days → 3 tests), view modal chart, delete 4 → 3. No console errors. Screenshots `docs/screenshots/phase-4-*.png`.
+- Notes: test WPM uses the full test length; for custom text shorter than the clock the elapsed time is used. The 1-minute headless run was slow only because of software WebGL key dispatch; the typed result was still exact.
 
 ### Phase 5 — Games
 - [ ] shared game framework

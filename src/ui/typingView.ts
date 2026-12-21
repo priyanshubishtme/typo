@@ -25,6 +25,8 @@ export class TypingView {
   private cur = -1
   private shakeTimer: number | undefined
   private blockTimers = new WeakMap<HTMLSpanElement, number>()
+  private scrollRaf = 0
+  private lastShift = -1
 
   constructor(private readonly options: TypingViewOptions) {
     this.engine = new TypingEngine({ target: options.target, mode: options.mode, allowBackspace: options.allowBackspace, now: options.now })
@@ -79,13 +81,25 @@ export class TypingView {
     this.scrollTo(span)
   }
 
-  private scrollTo(span: HTMLSpanElement): void {
-    const lineHeight = span.offsetHeight || 48
-    if (!lineHeight) return
-    const lineIndex = Math.round(span.offsetTop / lineHeight)
-    const anchor = Math.max(0, this.maxLines - 2)
-    const shift = Math.max(0, lineIndex - anchor) * lineHeight
-    this.lines.style.transform = `translateY(${-shift}px)`
+  /**
+   * Scroll the line window to keep the cursor visible. Layout reads happen once
+   * per animation frame, never inside the keydown handler, so long texts stay fast.
+   */
+  private scrollTo(_span: HTMLSpanElement): void {
+    if (this.scrollRaf) return
+    this.scrollRaf = requestAnimationFrame(() => {
+      this.scrollRaf = 0
+      const cur = this.spans[this.cur]
+      if (!cur) return
+      const lineHeight = cur.offsetHeight || 48
+      if (!lineHeight) return
+      const lineIndex = Math.round(cur.offsetTop / lineHeight)
+      const anchor = Math.max(0, this.maxLines - 2)
+      const shift = Math.max(0, lineIndex - anchor) * lineHeight
+      if (shift === this.lastShift) return
+      this.lastShift = shift
+      this.lines.style.transform = `translateY(${-shift}px)`
+    })
   }
 
   /** Handle one keydown event. Returns true when the key was consumed. */

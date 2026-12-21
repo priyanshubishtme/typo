@@ -7,6 +7,7 @@ import '@fontsource/jetbrains-mono/500.css'
 import '@fontsource/jetbrains-mono/700.css'
 import './styles/main.css'
 import './styles/screens.css'
+import './styles/dashboard.css'
 import { App } from './app'
 
 const root = document.getElementById('app')

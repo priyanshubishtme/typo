@@ -1,4 +1,5 @@
 import { KEYBOARD_LAYOUT, statKeyForChar } from '../engine/keyboard'
+import type { SecondSample } from '../engine/typingEngine'
 import type { KeyStat } from '../state/store'
 import { esc } from './dom'
 
@@ -81,10 +82,39 @@ export function lineChartSvg(options: LineChartOptions): string {
       <svg class="chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Line chart">
         ${grid}${lines}${dots}
         ${options.yLabel ? `<text x="10" y="12" class="chart-axis">${esc(options.yLabel)}</text>` : ''}
-        ${options.xLabel ? `<text x="${width - padR}" y="${height - 8}" text-anchor="end" class="chart-axis">${esc(options.xLabel)}</text>` : ''}
+        ${options.xLabel ? `<text x="${width - padR}" y="12" text-anchor="end" class="chart-axis">${esc(options.xLabel)}</text>` : ''}
       </svg>
       ${labels ? `<div class="chart-legend">${labels}</div>` : ''}
     </div>`
+}
+
+/**
+ * Speed curve for one test: net WPM (running average of correct speed, like
+ * Monkeytype's wpm line) and raw WPM (momentary speed, dashed).
+ */
+export function testChartSvg(
+  series: SecondSample[],
+  options: { xMax: number; width?: number; height?: number },
+): string {
+  if (series.length < 2) {
+    return `<div class="chart-empty">This test lasted less than two seconds, so there is no speed curve to draw.</div>`
+  }
+  let sum = 0
+  const net = series.map((s, i) => {
+    sum += s.netWpm
+    return { x: s.second, y: Math.round((sum / (i + 1)) * 10) / 10 }
+  })
+  const raw = series.map((s) => ({ x: s.second, y: s.rawWpm }))
+  return lineChartSvg({
+    series: [
+      { points: raw, color: '#8ea3c4', dashed: true, label: 'Raw WPM (each second)' },
+      { points: net, color: '#7ef0b2', label: 'Net WPM (running average)' },
+    ],
+    xMax: Math.max(2, options.xMax),
+    width: options.width ?? 760,
+    height: options.height ?? 230,
+    xLabel: 'seconds',
+  })
 }
 
 /** Keyboard heat map: keys coloured by miss rate. */

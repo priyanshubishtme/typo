@@ -7,6 +7,8 @@ import { ICONS, esc } from './ui/dom'
 import { homeScreen } from './ui/screens/home'
 import { courseScreen } from './ui/screens/course'
 import { lessonScreen } from './ui/screens/lesson'
+import { testScreen } from './ui/screens/test'
+import { progressScreen } from './ui/screens/progress'
 
 export interface ScreenContext {
   app: App
@@ -157,10 +159,10 @@ export class App {
       '': homeScreen,
       course: courseScreen,
       lesson: lessonScreen,
-      test: placeholderScreen('Transmission Test', 'Timed 1, 3 and 5 minute tests and custom text are built in Phase 4.'),
+      test: testScreen,
       games: placeholderScreen('Emergency Games', 'Hull Breach, Pulse Run and Dead Signal are built in Phase 5.'),
       story: placeholderScreen('Station Log', 'The story chapters and Vela narration are built in Phase 6.'),
-      progress: placeholderScreen('Progress', 'The progress dashboard is built in Phase 4.'),
+      progress: progressScreen,
       settings: placeholderScreen('Settings', 'Graphics, motion, sound and data controls are built in Phase 7.'),
     }
   }

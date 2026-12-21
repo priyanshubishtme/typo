@@ -1,5 +1,5 @@
 import { CanvasTexture, ClampToEdgeWrapping, RepeatWrapping, SRGBColorSpace } from 'threepipe'
-import { ALL_KEYS, type KeyDef } from '../engine/keyboard'
+import { ALL_KEYS, type KeyDef } from './keyboard-map'
 
 /** Small deterministic PRNG so textures look the same on every load. */
 export function mulberry32(seed: number): () => number {

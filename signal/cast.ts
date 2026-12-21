@@ -1,5 +1,5 @@
 import {CanvasTexture,SRGBColorSpace,BoxGeometry,Mesh,MeshStandardMaterial,Group,SphereGeometry,CylinderGeometry,TorusGeometry,PointLight} from 'threepipe'
-import type {StationScene} from '../legacy/src/three/station'
+import type {StationScene} from './world/station'
 import {data} from './state'
 
 // Parts are parented to joints. All measurements use model units before desk scaling.

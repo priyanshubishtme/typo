@@ -30,8 +30,8 @@ import {
   SSAOPlugin,
 } from 'threepipe'
 import { BloomPlugin, SSReflectionPlugin, TemporalAAPlugin } from '@threepipe/webgi-plugins'
-import { fingerForChar, keyIdForChar } from '../engine/keyboard'
-import { SYSTEM_BY_ID, SYSTEMS, type SystemId } from '../data/systems'
+import { fingerForChar, keyIdForChar } from './keyboard-map'
+import { SYSTEM_BY_ID, SYSTEMS, type SystemId } from './systems'
 import { Hands3D } from './hands3d'
 import { Keyboard3D, keyLocalPosition } from './keyboard3d'
 import { Vela3D } from './vela'

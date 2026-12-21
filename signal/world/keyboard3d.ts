@@ -8,7 +8,7 @@ import {
   PlaneGeometry,
   type BufferGeometry,
 } from 'threepipe'
-import { ALL_KEYS, FINGERS, KEYBOARD_LAYOUT, keyIdForChar, shiftSideForChar, type KeyDef } from '../engine/keyboard'
+import { ALL_KEYS, FINGERS, KEYBOARD_LAYOUT, keyIdForChar, shiftSideForChar, type KeyDef } from './keyboard-map'
 import { ATLAS_COLS, ATLAS_ROWS, getLegendAtlas } from './textures'
 
 /** World size of one key unit (a letter key is 1u wide). */

@@ -1,6 +1,6 @@
 import {data} from './state'
-import type {StationScene,StationView,GraphicsLevel} from '../legacy/src/three/station'
-import {SYSTEMS} from '../legacy/src/data/systems'
+import type {StationScene,StationView,GraphicsLevel} from './world/station'
+import {SYSTEMS} from './world/systems'
 export {SYSTEMS}
 export let station:StationScene|undefined
 let view:StationView='home'
@@ -52,7 +52,7 @@ export function stationView(next:StationView){
    station.setExpectedChar(expected)
  }else if(enabled&&!pending){
    pending=true
-   Promise.all([import('../legacy/src/three/station'),import('./cast')]).then(async([{StationScene},{cast}])=>{
+   Promise.all([import('./world/station'),import('./cast')]).then(async([{StationScene},{cast}])=>{
      if(!stage.getContext('webgl2',{antialias:true}))throw Error('WebGL2 unavailable')
      station=await StationScene.create({canvas:stage,view,graphics:data.graphics.toLowerCase() as GraphicsLevel,
        online:SYSTEMS.slice(0,data.lesson).map(s=>s.id),reducedMotion:!data.motion})

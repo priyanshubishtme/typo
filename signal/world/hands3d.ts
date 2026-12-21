@@ -9,7 +9,7 @@ import {
   SphereGeometry,
   TorusGeometry,
 } from 'threepipe'
-import { FINGERS, type FingerId } from '../engine/keyboard'
+import { FINGERS, type FingerId } from './keyboard-map'
 import { KEY_TOP_Y, keyLocalPosition } from './keyboard3d'
 
 type HandSide = 'left' | 'right'

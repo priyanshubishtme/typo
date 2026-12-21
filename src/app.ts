@@ -11,6 +11,7 @@ import { testScreen } from './ui/screens/test'
 import { progressScreen } from './ui/screens/progress'
 import { gamesScreen } from './ui/screens/games'
 import { gameScreen } from './ui/screens/game'
+import { storyScreen } from './ui/screens/story'
 
 export interface ScreenContext {
   app: App
@@ -65,25 +66,6 @@ function parseHash(): { name: string; params: string[] } {
     }
   })
   return { name: parts[0] ?? '', params: parts.slice(1) }
-}
-
-function placeholderScreen(title: string, note: string): ScreenFactory {
-  return ({ root, app }) => {
-    app.setStationView('overview')
-    root.innerHTML = `
-      <section class="page">
-        <div class="page-head">
-          <p class="eyebrow">KESTREL STATION</p>
-          <h1>${esc(title)}</h1>
-          <p class="lead">${esc(note)}</p>
-        </div>
-        <div class="glass pad">
-          <p class="muted">This room is still sealed. It opens in the next build step.</p>
-          <a class="btn btn-ghost" href="#/">Back to the station</a>
-        </div>
-      </section>`
-    return {}
-  }
 }
 
 export class App {
@@ -164,9 +146,8 @@ export class App {
       test: testScreen,
       games: gamesScreen,
       game: gameScreen,
-      story: placeholderScreen('Station Log', 'The story chapters and Vela narration are built in Phase 6.'),
+      story: storyScreen,
       progress: progressScreen,
-      settings: placeholderScreen('Settings', 'Graphics, motion, sound and data controls are built in Phase 7.'),
     }
   }
 

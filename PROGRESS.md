@@ -4,8 +4,8 @@ Living log for Kestrel Station. Update after every phase so a new session can re
 
 ## Current state
 
-- Phase: **5 — Games** (done)
-- Next: Phase 6 — story, voice, sound and animation
+- Phase: **6 — Story, voice, sound and animation** (done)
+- Next: Phase 7 — settings, speed, accessibility, bug fixing and deployment prep
 
 ## Decisions
 
@@ -82,10 +82,14 @@ Living log for Kestrel Station. Update after every phase so a new session can re
 - Notes: game HUD/result/records were tested in the 2D fallback (software WebGL makes long key sequences slow in headless Edge); 3D sync uses the same `app.feedback` path already verified in lessons and tests.
 
 ### Phase 6 — Story, voice, sound, animation
-- [ ] story chapters + unlock
-- [ ] narrator (SpeechSynthesis) with voice volume
-- [ ] keyboard + game + ambient synth sounds with volumes
-- [ ] system-online cinematic, typing animations
+- [x] Research: layered keyboard click (band-pass noise tick + falling sine "thock", small pitch jitter), smooth gain ramps via `setTargetAtTime`, persistent master gain with separate keyboard / effects / ambience buses, ambience layers as a gain graph, SpeechSynthesis voice pick via `getVoices()` + `voiceschanged` with `utterance.volume`.
+- [x] Story data (`src/data/story.ts`): 8 original chapters — prologue + one per system (The Quiet, Life Support, Comms Array, Reactor Core, Shield Grid, Navigation, Archive Core, Engine Room). Each chapter unlocks when its module is complete.
+- [x] Story screen (`src/ui/screens/story.ts`, `src/styles/story.css`): chapter list with lock / unread dot / read check, reader with drop cap, Vela quote block with Play voice button, Mark as read & continue, Skip for now, Next chapter, locked state with module progress and a course link, read counter, narration on/off state, closing line when all 8 are read.
+- [x] Sound engine (`src/audio/sound.ts`, bodies replaced, API kept): 18 synthesized one-shots (key, space, error, blocked, ui, start, success, fail, online, tick, transmit, seal, crack, burn, zap, static, alarm, hit), keyboard hit throttle (8 ms), separate keyboard / effects buses, station ambience (detuned 55/82.4/110.3/164.8 Hz drone through lowpass, slow 0.07 Hz LFO, filtered air noise), ambience level control, unlock on the first pointer/key gesture, all failures swallowed.
+- [x] Narrator: SpeechSynthesis with English voice preference list (picks Microsoft Zira on this machine when no UK voice is installed), volume + enable/disable, cancel before speaking, onend/onerror callbacks, `voiceName()`. App wires voice + caption into the system-online moment and story chapters; captions show Vela's line for 9–11 s.
+- [x] Animations kept/added: typing character pop, blocked shake + red flash, reduced-motion variants, system-online ring + chord, story/caption/overlay fades.
+- [x] Verified (headless Edge, 1440×900, 3D high): audio context stays silent before the first gesture, starts + ambience on first click, 17 one-shot sounds synthesized with no errors (key/space are throttled when fired in the same 8 ms), voice supported (Microsoft Zira). Story: 8 chapters, 7 locked at start; prologue read → 1/8; locked Life Support chapter shows lock screen + course link; passing the Life module unlocks it; opening a chapter auto-speaks Vela's line and shows the caption; reading through the UI reaches 8/8 with the closing line; narration off shows the toast and no caption; system-online modal shows caption, Continue clears it; chapters read and online systems survive a reload. No console errors. Screenshots `docs/screenshots/phase-6-*.png`.
+- Notes: headless Edge has no audio output device, so sounds were checked for synthesis (no errors, counts, context running) but not by ear. Volume balance still needs a human listen.
 
 ### Phase 7 — Speed, accessibility, fixes, deployment prep
 - [ ] performance pass, accessibility pass, regression test in browser

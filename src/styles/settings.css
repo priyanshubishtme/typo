@@ -1,0 +1,244 @@
+/* ==========================================================================
+   Kestrel Station — settings screen
+   ========================================================================== */
+
+.settings-page {
+  max-width: 1080px;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.set-card {
+  padding: 20px 22px 20px;
+  min-width: 0;
+}
+
+.set-card[aria-label='Saved data'],
+.set-card[aria-label='Controls and about'] {
+  grid-column: span 1;
+}
+
+.set-head {
+  margin-bottom: 12px;
+}
+
+.set-head .eyebrow {
+  margin-bottom: 4px;
+}
+
+.set-head h3 {
+  font-size: 20px;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+}
+
+.set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid rgba(148, 180, 255, 0.08);
+}
+
+.set-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.set-label b {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.set-label span {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.set-note {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 4px 0 2px;
+}
+
+.set-row + .set-row {
+  margin-top: 0;
+}
+
+.set-row .seg {
+  flex: none;
+}
+
+.set-row .seg button {
+  padding: 6px 11px;
+  font-size: 12.5px;
+}
+
+/* toggle switch */
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.switch span {
+  display: block;
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(148, 180, 255, 0.12);
+  border: 1px solid var(--line);
+  position: relative;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.switch span::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #c3d0e6;
+  transition: transform 0.15s ease, background 0.15s;
+}
+
+.switch input:checked + span {
+  background: rgba(255, 180, 84, 0.32);
+  border-color: rgba(255, 180, 84, 0.62);
+}
+
+.switch input:checked + span::after {
+  transform: translateX(18px);
+  background: #ffd08a;
+}
+
+.switch input:focus-visible + span {
+  outline: 2px solid #9fd0ff;
+  outline-offset: 2px;
+}
+
+body.reduced-motion .switch span,
+body.reduced-motion .switch span::after {
+  transition: none;
+}
+
+/* sliders */
+
+.slider-row {
+  align-items: flex-start;
+}
+
+.slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.slider-wrap input[type='range'] {
+  width: 116px;
+  accent-color: var(--amber);
+  cursor: pointer;
+}
+
+.slider-val {
+  width: 40px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.data-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.danger-row {
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 180, 255, 0.08);
+}
+
+.keys-help {
+  margin: 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.keys-help > div {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.keys-help dt {
+  margin: 0;
+}
+
+.keys-help dd {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+kbd {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text);
+  background: rgba(148, 180, 255, 0.08);
+  border: 1px solid rgba(148, 180, 255, 0.2);
+  border-bottom-width: 2px;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .set-row {
+    flex-wrap: wrap;
+  }
+  .slider-wrap {
+    width: 100%;
+  }
+  .slider-wrap input[type='range'] {
+    flex: 1;
+    width: auto;
+  }
+}

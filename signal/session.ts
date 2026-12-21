@@ -11,9 +11,19 @@ type Round={
  stop?:(run:Run)=>boolean,button?:string,visual?:string,animate?:(run:Run,seconds:number)=>void,back?:string
 }
 export function graph(r:Result){
- const peak=Math.max(10,...r.series)
- return `<small>RAW WPM · PEAK ${peak}</small><svg class="graph" viewBox="0 0 600 80" preserveAspectRatio="none" aria-label="Raw speed by second">
- ${r.series.map((v,i)=>`<rect x="${600*i/r.series.length}" y="${79-76*v/peak}" width="${570/r.series.length}" height="${1+76*v/peak}" fill="currentColor"><title>${i+1}s · ${v} raw WPM</title></rect>`).join('')}</svg>`
+ const pace=r.pace||[]
+ const peak=Math.max(10,...r.series,...pace)
+ const width=600/Math.max(r.series.length,1)
+ const miss=new Map((r.mistakes||[]).map(([i,count])=>[i,count]))
+ const path=pace.map((v,i)=>`${i?'L':'M'}${(i+.5)*width} ${75-v*69/peak}`).join('')
+ return `<div class="legend"><span>Raw WPM · peak ${Math.max(0,...r.series)}</span>
+ ${pace.length?'<span>Running WPM</span>':''}<span>◆ Error</span><time>${(r.ms/1000).toFixed(1)} s</time></div>
+ <svg class="graph" viewBox="0 0 600 80" preserveAspectRatio="none" role="img" aria-label="Raw speed by second, running word speed and mistakes">
+ ${r.series.map((v,i)=>`<g><title>${i+1}s · ${v} raw WPM · ${pace[i]??'—'} WPM · ${miss.get(i)||0} errors</title>
+ <rect x="${width*i}" y="0" width="${width}" height="80" fill="transparent"/>
+ <rect x="${width*(i+.06)}" y="${75-v*69/peak}" width="${width*.88}" height="${1+v*69/peak}" fill="#629c77"/>
+ ${miss.has(i)?`<path transform="translate(${width*(i+.5)} 75)" d="M-3 0L0 -4L3 0L0 4Z" fill="#ff9a67"/>`:''}</g>`).join('')}
+ <path d="${path}" pointer-events="none" fill="none" stroke="#fff4ca" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`
 }
 export function summary(r:Result){
  return `<div class="numbers">${Object.entries({'WPM':r.wpm,'Raw WPM':r.raw,'Accuracy %':r.accuracy,
@@ -54,11 +64,22 @@ export function play(o:Round){
    const left=pos<stride*2?0:(Math.floor(pos/stride)-1)*stride
    const prev=run.input.slice(left).split('').map((c,i)=>c===o.text[left+i]?esc(c):`<mark>${esc(o.text[left+i])}</mark>`).join('')
    line.innerHTML=`<span>${prev}</span><strong>${esc(ch)}</strong>${esc(o.text.slice(pos+1,pos+160))}`
+   if(data.motion&&k&&k.length===1&&(!o.strict||ok)){
+     const span=line.querySelector('span')!
+     // Only animate the new glyph. The caret and its neighbours never reflow.
+     if(span.lastChild?.nodeType===Node.TEXT_NODE){
+       const tail=span.lastChild as Text
+       const ink=document.createElement('i')
+       ink.textContent=tail.data.slice(-1)
+       tail.deleteData(tail.length-1,1)
+       span.append(ink)
+     }
+   }
    const finger=guide(k,o.guide?ch:'',ok)
    hint.textContent=finger
    line.dataset.cursor=String(pos)
    if(!k)return
-   bar.value=Math.max(0,(pos-run.errors*.25)/o.text.length)
+   if(!limit||o.strict)bar.value=pos/o.text.length
    if(!o.stage)$('#cue').textContent='Backspace to correct · Esc to pause'
  }
  function finish(){
@@ -125,6 +146,7 @@ export function play(o:Round){
    $('#pause').textContent=paused?'Resume':'Pause'
    line.style.visibility=paused?'hidden':'visible'
    live.textContent=paused?'Paused':''
+   if(!paused)tick()
  }
  $('#pause').onclick=pause
  $('#restart').onclick=()=>play(o)

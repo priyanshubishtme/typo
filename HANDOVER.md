@@ -6,3 +6,4 @@ Work in the independent Documents checkout. Never change main, the other model�
 02a - model the walnut cabin CRT receiver and procedural sunset. Next — rebuild key geometry and articulated finger guides. Verified desk via .tmp/home2.png. The scope and astronaut are dynamic textures
 02b - articulate ten fingers over beveled keys and guide opposite Shift. Next — Build the system syllabus and individual guided drills. Edge checks in spec/reach.mjs cover both Shift keys, Space and 5.
 03 - teach 21 warm-ups and seven repair challenges with saved mastery. Next — Course script passes wrong-answer gating, all 63 stars and reload. Next add test telemetry and transitions.
+04 - chart transmissions and turn finger and pair timing into targeted practice. Next — Ten engine tests and spec/uplink.mjs pass. Build and verify distinct arcade mechanics next.

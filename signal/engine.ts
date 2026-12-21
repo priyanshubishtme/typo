@@ -50,6 +50,11 @@ export class Run {
   started:number|null=null
   bins:number[]=[]
   errorBins:number[]=[]
+  private credits:number[]=[]
+  private scored(){
+    const {word,earned,clean}=this.prefix[this.input.length]
+    return earned+(clean&&(!this.target[this.input.length]||this.target[this.input.length]===' ')?word:0)
+  }
   // Prefix snapshots let corrections rewind the accepted text in constant time.
   private prefix=[{correct:0,earned:0,word:0,clean:true}]
   private push(k:string,ok:boolean){
@@ -70,6 +75,7 @@ export class Run {
   key(k:string,t:number,strict=false){
     if(k==='Backspace'){
       this.input=this.input.slice(0,-1)
+      if(this.started!==null)this.credits[Math.floor((t-this.started)/1000)]=this.scored()
       this.last=-1
       return false
     }
@@ -87,6 +93,7 @@ export class Run {
       this.last=-1
       this.errorBins[bucket]=(this.errorBins[bucket]||0)+1
       if(!strict)this.push(k,false)
+      this.credits[bucket]=this.scored()
       return false
     }
     const before=this.input.at(-1)
@@ -97,18 +104,24 @@ export class Run {
     }
     this.last=t
     this.push(k,true)
+    this.credits[bucket]=this.scored()
     return true
   }
   result(ms:number){
-    let {correct,earned,word,clean}=this.prefix[this.input.length]
-    if(clean && (!this.target[this.input.length]||this.target[this.input.length]===' '))earned+=word
+    const {correct}=this.prefix[this.input.length]
+    const earned=this.scored()
     const series=Array.from({length:Math.ceil(ms/1000)},(_,i)=>(this.bins[i]||0)*12)
     const samples=series.slice(0,Math.floor(ms/1000))
     const mean=samples.reduce((s,n)=>s+n,0)/samples.length
     const c=mean?Math.sqrt(samples.reduce((s,n)=>s+(n-mean)**2,0)/samples.length)/mean:0
     const rate=(n:number)=>ms>0?12000*n/ms:0
     const mistakes=Object.keys(this.errorBins).map(i=>[+i,this.errorBins[+i]])
-    return {mistakes,correct,incorrect:this.input.length-correct,errors:this.errors,ms,series,
+    let amount=0
+    const pace=series.map((_,i)=>{
+      amount=this.credits[i]??amount
+      return Math.round(12*amount/Math.max(.001,Math.min(i+1,ms/1000)))
+    })
+    return {pace,mistakes,correct,incorrect:this.input.length-correct,errors:this.errors,ms,series,
       accuracy:this.hits?100*(this.hits-this.errors)/this.hits:100,
       consistency:100*(1-Math.tanh(c+c**3/3+c**5/5)),wpm:rate(earned),raw:rate(this.hits)}
   }

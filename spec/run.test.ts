@@ -55,3 +55,9 @@ it('counts attempts and idle intervals for a full five minutes',()=>{
  for(let i=0;i<1500;i++)r.key(r.target[i],i*200)
  expect(r.result(300000)).toMatchObject({correct:1500,raw:60,wpm:60,consistency:100})
 })
+it('keeps a running net pace over empty seconds and rewinds on deletion',()=>{
+ const r=new Run('one two')
+ for(const k of 'one ')r.key(k,0)
+ r.key('Backspace',2400)
+ expect(r.result(3000).pace).toEqual([48,24,12])
+})

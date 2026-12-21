@@ -12,3 +12,4 @@ Work in the independent Documents checkout. Never change main, the other model�
 05c - sustain a pixel campfire through a timed endurance shift. Next — Edge verified capped fuel, pause, timeout and a full steady shift. Build the key keeper next.
 05d - let the station cat recover missed keys and slow pairs. Next — Four games checked in Edge. Next add orbital guidance and review the cabinet selector.
 05e - fly through docking rings and choose adaptive arcade levels. Next — Five stages, keyboard selection, difficulty, timeout and review tested. Next unify story scenes with the new cabin.
+06a - animate seven Earth memories on the cabin CRT with a physical cast. Next — All seven 3D story shots rendered in Edge. Rework dialogue, puzzles, persistence and speaker cues.

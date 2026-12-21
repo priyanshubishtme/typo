@@ -59,9 +59,9 @@ export function stationView(next:StationView){
      const current=station
      const render=cabin(current)
      current.viewer.addEventListener('preFrame' as never,(()=>{
-       const show=view==='home'||view==='operator'||view==='overview'
+       const show=view==='story'||view==='home'||view==='operator'||view==='overview'
        render(show,data.motion?performance.now()/1000:0,data.lesson)
-       current.vela.group.visible=view==='story'
+       current.vela.group.visible=false
      }) as never)
      characters=cast(station)
      characters.show(chapter)

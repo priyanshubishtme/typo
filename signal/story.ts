@@ -1,5 +1,5 @@
 import {sceneChapter} from './station'
-import {receiver} from './receiver'
+import {memory,points} from './memories'
 import {main,$,data,link,pad,save,clear,cleanups} from './state'
 import {speak,fx,silence} from './sound'
 import {game} from './games'
@@ -34,50 +34,36 @@ const chapters=[
  lines:['Vela|One transmission left. Which tower, time and channel belong together?',
  'Kabir|The diner mug, the sunrise, the second heartbeat. I know where to send it.']}
 ]
-function screen(frame:number){
- const el=$('.monitor')
- if(frame<0){
-   const {canvas,render}=receiver()
-   el.append(canvas)
-   if(data.motion){
-     const timer=setInterval(()=>{if(canvas.isConnected)render(performance.now()/1000)},80)
-     cleanups.add(()=>clearInterval(timer))
-   }
- }
-
-}
-function still(frame:number){
- return frame===-1?'background:#071b21':
- `background-position:${frame%2*100}% ${[0,48,100][Math.floor(frame/2)]}%`
-}
 export function world(){
  clear()
  silence()
  main.innerHTML=`<small>THE LAST SIGNAL · ${data.chapter}/7 CLUES</small><h2>Island map</h2>
- <div class="case"><div class="island" style="${still(3)}">${chapters.map((c,i)=>`<button title="${c.name}" style="left:${[8,23,33,46,57,71,89][i]}%;top:${[65,49,70,37,52,35,25][i]}%" data-id="${i}" ${i>data.chapter?'disabled':''}>${i+1}</button>`).join('')}</div>
+ <div class="case"><div class="island">${chapters.map((c,i)=>`<button title="${c.name}" style="left:${points[i][0]}%;top:${points[i][1]}%" data-id="${i}" ${i>data.chapter?'disabled':''}>${i+1}</button>`).join('')}</div>
  <div class="board">${chapters.map((c,i)=>`<button data-id="${i}" ${i>data.chapter?'disabled':''}>${pad(i+1)} · ${i<data.chapter?c.clue:i===data.chapter?c.name:'Locked'}</button>`).join('')}</div></div>`
+ memory($('.island'),4,true)
  main.querySelectorAll<HTMLButtonElement>('[data-id]').forEach(b=>b.onclick=()=>story(Number(b.dataset.id)))
 }
 export function story(index=data.chapter){
  clear()
  if(index>=7){
    main.innerHTML=`<small>07 / 07 · SIGNAL RESTORED</small><h2>Welcome home</h2>
-   <div class="island" style="${still(5)}"></div><h3>Mira · “Kabir. Thank you.”</h3>
+   <div class="island"></div><h3>Mira · “Kabir. Thank you.”</h3>
    <p>The capsule touches down beside the lighthouse. At the diner, two coffees are still warm. Dot gets his saucer of milk.</p>${link('map','Replay a chapter','btn hot')}`
+   memory($('.island'),7)
    speak('Mira','Kabir. Thank you. I made it home.')
    return
  }
  const c=chapters[index]
  let line=0,timer=0
  main.innerHTML=`<div class="row"><small>CHAPTER ${pad(index+1)} / 07</small><button id="map">Island map ↗</button></div>
- <h2>${c.name}</h2><div class="monitor" style="${still(c.scene)}"></div>
+ <h2>${c.name}</h2><div class="monitor"></div>
  <section class="dialogue"><small id="who"></small><p id="words"></p><div class="actions">
  <button id="advance" class="btn hot"></button><button id="repeat">Replay voice</button></div></section>`
  $('#map').onclick=()=>{if(location.hash==='#map')world();else location.hash='map'}
  cleanups.add(()=>{clearInterval(timer);silence()})
  sceneChapter(index)
  cleanups.add(()=>sceneChapter(-1))
- screen(c.scene)
+ memory($('.monitor'),index)
  function show(){
    const [who,text]=c.lines[line].split('|')
    $('.dialogue').dataset.speaker=who

@@ -62,7 +62,7 @@ const VIEWS: Record<StationView, ViewPreset> = {
   overview: { pos: [1.02, 1.94, 2.43], target: [.05, 1.15, -.2], fov: 47 },
   home: { pos: [-.6, 1.82, 3.24], target: [-.685, 1.11, 0], fov: 42 },
   window: { pos: [0.2, 1.78, 1.5], target: [0.4, 2.55, -9], fov: 56 },
-  story: { pos: [-.04, 1.13, 2.22], target: [-.06, .93, 0], fov: 43 },
+  story: { pos: [0, 1.39, 3.26], target: [0, 1.12, .1], fov: 34 },
 }
 
 const KEYBOARD_POS = { x: 0, y: 0.652, z: 0.44 }

@@ -1,4 +1,4 @@
-.monitor,.island{background-image:url(/world.png);background-size:200% 325%;overflow:hidden;border-radius:10px;position:relative}
+.monitor,.island{overflow:hidden;border-radius:10px;position:relative}
 .monitor{height:clamp(240px,44vh,500px);background-color:#130e20}
 .monitor canvas{display:block;position:absolute;inset:0}
 .dialogue{background:#21192e;border:2px solid #bc866d;border-radius:9px;padding:20px 28px;position:relative;margin:-16px 2% 0;box-shadow:0 5px #110915}
@@ -6,9 +6,9 @@
 #who{font:14px var(--pixel);color:var(--orange)}
 #map{margin-left:auto}
 .case{display:grid;grid-template-columns:2fr 1fr;gap:20px}
-.island{aspect-ratio:2.42}
-.island button{position:absolute;background:#24152d;border:2px solid var(--orange);color:var(--cream);height:34px;width:34px;border-radius:50%;justify-content:center}
-.island button:enabled:hover{transform:scale(1.2);background:#773c39}
+.island{aspect-ratio:320/210}
+.island button{position:absolute;transform:translate(-50%,-50%);background:#24152d;border:2px solid var(--orange);color:var(--cream);height:34px;width:34px;border-radius:50%;justify-content:center}
+.island button:enabled:hover{transform:translate(-50%,-50%) scale(1.2);background:#773c39}
 .board{display:grid;gap:8px;background:#542e27;padding:14px;border:5px solid #9e6440}
 .board button{padding:9px 14px;color:#331e2a;background:#ffe0a8;font:14px var(--mono)}
 .board button:nth-child(odd){transform:rotate(-1deg)}
@@ -16,7 +16,16 @@
 [data-page=story] main{padding-top:2vh}
 [data-page=story] h2{font-size:clamp(21px,2vw,32px);margin:8px 0 14px}
 @media(max-width:800px){.case{display:block}.board{margin-top:16px}.island button{width:24px;height:24px}.monitor{height:auto;aspect-ratio:2.1}}
-.monitor canvas[width="288"]{width:100%;height:100%;image-rendering:pixelated;object-fit:contain}
+.monitor canvas,.island canvas{width:100%;height:100%;image-rendering:pixelated;object-fit:contain}
+.monitor{border:7px solid #b68d60;background:#090f0d;box-shadow:0 0 0 4px #3e3328}
+.island{max-width:760px}
+.case .island{border:6px solid #735338;background:#16313a;align-self:start}
+.island button:disabled{background:#223126;color:#c0bb9f;border-color:#526946;opacity:.9}
+.dialogue,.immersive[data-view=story] .dialogue{background:#08150ff5;border-color:#83ac7d;box-shadow:0 4px #020b09}
+.board{background:#30211a;border-color:#523b2c;border-radius:5px}
+.board button{border-radius:3px;background:#f7dfb7}
+@media(max-width:800px){.monitor{aspect-ratio:320/210}}
+
 body.immersive[data-view=story]:before{background:linear-gradient(#03091099,transparent 34%,transparent 68%,#080918db)}
 .immersive[data-view=story] main{display:flex;flex-direction:column;min-height:calc(100svh - 84px);padding:16px 0 25px}
 .immersive[data-view=story] .monitor{display:none}

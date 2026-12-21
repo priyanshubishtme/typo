@@ -1,5 +1,6 @@
 import {Group,Mesh,BoxGeometry,CylinderGeometry,SphereGeometry,TorusGeometry,MeshStandardMaterial,MeshBasicMaterial,
  CanvasTexture,PlaneGeometry,SRGBColorSpace,NearestFilter,PointLight,ExtrudeGeometry,Shape,Color} from 'threepipe'
+import {broadcast} from './memories'
 import {grain,vista,nebula,surface} from './landscape'
 import type {StationScene} from '../legacy/src/three/station'
 
@@ -149,14 +150,17 @@ export function cabin(scene:StationScene){
  const screenLight=new PointLight('#fc764f',.32,1.6,1.4)
  screenLight.position.set(0,1.23,.31);parent.add(screenLight)
  scene.viewer.scene.addObject(parent)
- let tick=-1
+ let tick=-1,lastPower=-1,feed:HTMLCanvasElement|undefined
  return (show:boolean,t:number,power:number)=>{
    parent.visible=show
    for(const o of old)o.visible=!show
    if(!show)return
-   if(Math.floor(t*10)===tick)return
-   tick=Math.floor(t*10)
-   art.render(t)
+   if(Math.floor(t*12)===tick&&lastPower===power&&feed===broadcast)return
+   feed=broadcast
+   lastPower=power
+   tick=Math.floor(t*12)
+   if(feed)art.canvas.getContext('2d')!.drawImage(feed,0,0)
+   else art.render(t)
    tv.material.map!.needsUpdate=true
    dial.fillStyle='#071b18';dial.fillRect(0,0,320,96)
    dial.fillStyle=green

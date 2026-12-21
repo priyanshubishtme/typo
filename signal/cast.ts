@@ -1,4 +1,4 @@
-import {CanvasTexture,SRGBColorSpace,BoxGeometry,Mesh,MeshStandardMaterial,Group,SphereGeometry,CylinderGeometry,TorusGeometry,PointLight} from 'threepipe'
+import {BoxGeometry,Mesh,MeshStandardMaterial,Group,SphereGeometry,CylinderGeometry,TorusGeometry,PointLight} from 'threepipe'
 import type {StationScene} from '../legacy/src/three/station'
 import {data} from './state'
 
@@ -106,11 +106,11 @@ function actor(parent:Group,name:string,x:number){
 }
 export function cast(station:StationScene){
  const group=new Group()
- group.position.set(0,.622,-.038)
- group.scale.setScalar(.355)
+ group.position.set(.008,.685,.365)
+ group.scale.setScalar(.347)
  station.viewer.scene.addObject(group)
- const actors=[actor(group,'Kabir',-.97),actor(group,'Mira',.97),actor(group,'Cook',.97)]
- const cat=joint(group,-.14,0,.28)
+ const actors=[actor(group,'Kabir',-2.26),actor(group,'Mira',2.26),actor(group,'Cook',2.26)]
+ const cat=joint(group,-1.5,.015,-.01)
  ball(cat,ink,0,.2,0,.26,.18,.16)
  ball(cat,ink,.126,.399,0,.175,.158,.164)
  const tail=joint(cat,-.215,.17)
@@ -119,62 +119,16 @@ export function cast(station:StationScene){
    part(cat,new CylinderGeometry(.001,.079,.16,4),ink,.126+s*.116,.535,0)
    ball(cat,'#ffb948',.126+s*.071,.405,.148,.021,.031,.017,true)
  }
- // Miniature sets assemble on the desk as the memories become readable.
- const sets=Array.from({length:7},()=>joint(group,0,0,-.15))
- const sign=(g:Group,text:string,x:number,y:number)=>{
-   const board=box(g,navy,x,y,0,.92,.37,.065)
-   board.name=text
-   const canvas=document.createElement('canvas')
-   canvas.width=256
-   canvas.height=96
-   const ctx=canvas.getContext('2d')!
-   ctx.fillStyle='#1b2135'
-   ctx.fillRect(0,0,256,96)
-   ctx.font='bold 42px monospace'
-   ctx.fillStyle='#ffc974'
-   ctx.textAlign='center'
-   ctx.fillText(text,128,62)
-   const texture=new CanvasTexture(canvas)
-   texture.colorSpace=SRGBColorSpace
-   board.material.color.set('#ffffff')
-   board.material.map=texture
-   board.material.emissiveMap=texture
-   board.material.emissive.set('#ffffff')
-   board.material.emissiveIntensity=.8
+ // The projector feet sit on the real desk. The light rings mark the current speaker.
+ for(const side of [-1,1]){
+   part(group,new CylinderGeometry(.56,.6,.19,32),ink,side*2.26,-.095,0)
+   part(group,new CylinderGeometry(.57,.58,.045,32),'#a47757',side*2.26,-.14,0)
  }
- // Office filing drawers, radio mast, bus stop, counter, island, orbit and tower.
- for(let i=0;i<3;i++){
-   box(sets[0],navy,1.96,.25+i*.45,0,.61,.44,.5)
-   box(sets[0],cream,1.96,.25+i*.45,.26,.2,.04,.04)
- }
- sign(sets[0],'18:00',1.96,1.57)
- for(const s of [-1,1]){
-   box(sets[1],navy,2+s*.12,.72,0,.04,1.46,.04)
-   ball(sets[1],orange,2+s*.12,1.48,0,.06,.06,.06,true)
- }
- sign(sets[1],'RX 02',2,1)
- box(sets[2],navy,2,.92,0,.06,1.84,.06)
- sign(sets[2],'9 EAST',2,1.73)
- box(sets[2],'#ac5438',-.05,.47,-.1,1.22,.11,.4)
- for(const x of [-.54,.44])box(sets[2],navy,x,.23,-.1,.074,.46,.27)
- box(sets[3],'#a44635',1.2,.33,.66,1.84,.66,.37)
- box(sets[3],cream,1.2,.68,.66,1.91,.068,.4)
- for(const x of [.6,1.82])part(sets[3],new CylinderGeometry(.105,.09,.19,14),cream,x,.8,.65)
- sign(sets[3],'DINER',1.98,1.72)
- ball(sets[4],'#28728c',1.99,.52,0,.46,.46,.46)
- ball(sets[4],'#42b284',1.88,.68,.32,.24,.2,.105)
- sign(sets[4],'200 KM',1.99,1.4)
- const satellite=joint(sets[5],1.94,1.33)
- box(satellite,cream,0,0,0,.29,.29,.29)
- for(const s of [-1,1])box(satellite,'#4073ca',s*.36,0,0,.4,.19,.08)
- part(sets[6],new CylinderGeometry(.15,.28,1.43,12),cream,2,.72,0)
- for(const h of [.48,.99])part(sets[6],new CylinderGeometry(.26-h*.08,.28-h*.08,.17,12),orange,2,h,0)
- const beam=ball(sets[6],'#ffd568',2,1.6,0,.16,.19,.16,true)
- part(sets[6],new CylinderGeometry(0,.26,.26,12),orange,2,1.88,0)
+ for(const s of [-1,1])ball(cat,ink,s*.12,.055,.04,.07,.09,.09)
  const glow=new PointLight('#ffd8bb',.31,2)
  glow.position.set(0,.98,.73)
  group.add(glow)
- const pads=[-1,1].map(s=>part(group,new CylinderGeometry(.53,.56,.045,32),s<0?'#ffa05a':'#44ffcc',s*.97,.017,0,true))
+ const pads=[-1,1].map(s=>part(group,new CylinderGeometry(.53,.56,.045,32),s<0?'#ffa05a':'#44ffcc',s*2.26,.017,0,true))
  let speaker='',chapter=-1,speaking=false
  group.visible=false
  function animate(){
@@ -185,15 +139,12 @@ export function cast(station:StationScene){
      a.update(t,speaker===a.name,speaking&&speaker===a.name&&data.motion)
    }
    station.setVelaSpeaking(speaking&&speaker==='Vela')
-   satellite.rotation.z=t*.58
-   satellite.position.y=1.32+Math.sin(t)*.14
-   beam.material.emissiveIntensity=1.05+.95*Math.sin(t*3)
    tail.rotation.z=.44+.45*Math.sin(t*2.5)
    pads.forEach((pad,i)=>pad.material.emissiveIntensity=(speaker==='Kabir'?i===0:i===1)?1.1:.06)
  }
  station.viewer.addEventListener('preFrame' as never,animate as never)
  return {
-   show(i:number){chapter=i;group.visible=i>=0;sets.forEach((s,j)=>s.visible=j===i);animate()},
+   show(i:number){chapter=i;group.visible=i>=0;animate()},
    speak(name:string,on:boolean){speaker=name;speaking=on;station.setVelaSpeaking(name==='Vela'&&on)}
  }
 }

@@ -85,7 +85,7 @@ function horizon(c:CanvasRenderingContext2D){
  rect(256,78,2,2,'#ffecae')
  for(let x=0;x<320;x++)if(rand()<.22)rect(x,137+rand()*7,2,1,'#ffad52')
 }
-const astronaut=[
+export const astronaut=[
  '    aaaaa    ',
  '   abbbbba   ',
  '  abcccccea  ',

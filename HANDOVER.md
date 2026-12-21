@@ -21,3 +21,4 @@ Work on codex/last-signal in the Desktop typo repository. The redesign lives in 
 - Typing is designed for a physical keyboard. Test additional layouts and add touch/IME input if expanding beyond the current English layout.
 - The translucent hand guides are simplified geometry. Refine joint animation and deepen the individual arcade mechanics if continuing the art pass.
 - Continue checkpointing at or before 500 authored lines with this handover and PROGRESS.md. Preserve unrelated local files.
+Phase 0 — continue the existing app. Reconnect legacy station components. Current brief explicitly selects Threepipe. Keep main unchanged.

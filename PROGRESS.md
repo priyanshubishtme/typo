@@ -23,3 +23,21 @@ The user's formulas define scoring. Correct spaces belong to the preceding word.
 The hand diagrams and typewriter references informed the mechanical keys and finger markers. The creature board, campsite, night city and space references became independently rendered arcade scenes. The diner, bus stop, office and astronaut became original story illustrations. The case board and island inspired the map and rescue puzzle. The retro system and web references informed the test cabinet, pixel headings and station controls. The private reference images are not shipped.
 
 Production build verified in headless Edge. All seven 3D chapter screens loaded separately with no console errors. The main run used real time for 15 seconds and simulated time for longer tests.
+
+## Station integration — phase 0
+Preserve the current Typo branch, saves, course, tests and story. No merge to main.
+Three directions considered
+1. Illustrated title screen and chapter cards. Clear on small screens but separates typing from the story.
+2. Free roaming station. Strong presence but movement competes with typing.
+3. Seated operator station. Selected for proximity to the keyboard and direct feedback from repairs.
+
+Sitemap — station → course → demonstration → guided → challenge → restored system. Station → Earth link → test → graph → progress. Station → emergency arcade → response → review. Story → island chart → chapters → extraction. Settings and credits remain available.
+
+Research by phase
+- Engine uses [Monkeytype](https://dev.monkeytype.com/about) word scoring and the supplied numerical tests. Add a complete live readout.
+- [ThreeViewer](https://threepipe.org/docs/classes/ThreeViewer) with [WebGi plugins](https://threepipe.org/package/webgi-plugins.html). Both three-r177 packages ship Apache 2.0. Reuse station geometry and Vela, adapt the camera and keyboard.
+- [TypingClub](https://www.typingclub.com/) uses hand guidance and practice until mastery. Couple each unlock with a system.
+- [Typing.com](https://www.typing.com/student/tests) separates timed runs. Make each a transmission.
+- [Accuracy game](https://www.typing.com/blog/check-fun-new-game-boost-typing-accuracy/) informs the emergency drills. Prioritize misses.
+- [Speech end](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesisUtterance/end_event) for speaking states and [animation frames](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) for independent character motion.
+- [Vite deployment](https://vite.dev/guide/static-deploy.html) for base-relative production hosting.

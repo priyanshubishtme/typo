@@ -1,41 +1,29 @@
-import {sceneChapter} from './station'
+import {sceneChapter,talking,station} from './station'
 import {receiver} from './receiver'
-import {main,$,data,link,pad,save,clear,cleanups} from './state'
-import {speak,fx,silence} from './sound'
+import {play} from './session'
 import {game} from './games'
+import {main,$,data,link,pad,save,clear,cleanups,esc} from './state'
+import {speak,fx,silence} from './sound'
+import {CHAPTERS,CLUE_COUNT} from './chapters'
 import './story.css'
-const chapters=[
- {name:'The listening desk',scene:0,game:0,text:'a sad lad asks; a flask',clue:'Call sign · Mira',
- lines:['Kabir|I used to close the office at six. Tonight the station went silent at six. Even the air stopped.',
- 'Vela|Kabir, listen. Someone is tapping on the emergency channel.',
- 'Mira|K ... a ... Can you hear me? I can see your window. Please leave the light on.',
- 'Kabir|I hear you. I only have the home row, but I can tap back.']},
- {name:'An island in the noise',scene:-1,game:3,text:'quiet road east relay',clue:'Relay · Island',
- lines:['Kabir|Two taps, then a pause. My sister and I used to knock like that through the wall.',
- 'Vela|Dot heard it too. Look where he put his paw. The island relay.',
- 'Mira|Two taps meant stay awake. Remember, Kabir? I need the coordinates of our old stop.']},
- {name:'The missing bus',scene:1,game:1,text:'take the last bus east',clue:'Direction · East',
- lines:['Kabir|That stop outside the office. You drew it on the back of a receipt.',
- 'Mira|The last eastbound bus never came. Remember where we walked instead?',
- 'Kabir|The diner. Dot followed us all the way there.']},
- {name:'Coffee for two',scene:2,game:0,text:'Two cups, one road.',clue:'Landmark · Lighthouse',
- lines:['Cook|Same order? Two coffees and a saucer of milk?',
- 'Kabir|Just one tonight. Did Mira leave anything here?',
- 'Cook|Her mug. Hold it up to the lamp. See the little lighthouse in the glaze?']},
- {name:'First light',scene:3,game:4,text:'06:00, 200 km.',clue:'Time · 06:00',
- lines:['Vela|The island relay is 200 km from the capsule. Two towers are in range.',
- 'Mira|My watch stopped at six. I could see the sunrise behind the tower.',
- 'Kabir|The lighthouse flashes at dawn. The inland tower starts at midnight.']},
- {name:'A broken orbit',scene:4,game:3,text:'link #2 @ 100%',clue:'Frequency · Channel 2',
- lines:['Mira|I can see the coast road. My ship is passing over it now.',
- 'Vela|Channel one is only an echo. Channel two carries a heartbeat.',
- 'Kabir|I hear you, Mira. Hold on. I have to aim the rescue beam.']},
- {name:'The road home',scene:5,game:2,text:'Follow the light to the coast road. I am here.',clue:'Rescue · Home',
- lines:['Vela|One transmission left. Which tower, time and channel belong together?',
- 'Kabir|The diner mug, the sunrise, the second heartbeat. I know where to send it.']}
-]
-function screen(frame:number){
+
+const SPEAKERS:Record<string,{color:string,glyph:string}> = {
+ Kabir:{color:'#ff9761',glyph:'K'},Mira:{color:'#72f8ca',glyph:'M'},Vela:{color:'#b6abff',glyph:'V'},
+ Cook:{color:'#ffe388',glyph:'C'},Dot:{color:'#f5c99b',glyph:'D'}
+}
+
+function still(frame:number){
+ return frame===-1?'background:#071b21':`background-position:${frame%2*100}% ${[0,48,100][Math.floor(frame/2)]}%`
+}
+function rail(active:number,extra=''){
+ return `<nav class="rail" aria-label="Chapters">${CHAPTERS.map((c,i)=>`<button data-ch="${i}" class="${i===active?'on':i<data.chapter?'done':''}" ${i>data.chapter?'disabled':''} title="${esc(c.name)}${i>data.chapter?' · locked':''}">${i<data.chapter?'✓':pad(i+1)}</button>`).join('')}${extra}</nav>`
+}
+function wireRail(){
+ main.querySelectorAll<HTMLButtonElement>('.rail [data-ch]').forEach(b=>b.onclick=()=>{fx('tap');story(Number(b.dataset.ch))})
+}
+function sceneScreen(frame:number){
  const el=$('.monitor')
+ if(!el)return
  if(frame<0){
    const {canvas,render}=receiver()
    el.append(canvas)
@@ -44,44 +32,77 @@ function screen(frame:number){
      cleanups.add(()=>clearInterval(timer))
    }
  }
+}
 
-}
-function still(frame:number){
- return frame===-1?'background:#071b21':
- `background-position:${frame%2*100}% ${[0,48,100][Math.floor(frame/2)]}%`
-}
 export function world(){
  clear()
  silence()
- main.innerHTML=`<small>THE LAST SIGNAL · ${data.chapter}/7 CLUES</small><h2>Island map</h2>
- <div class="case"><div class="island" style="${still(3)}">${chapters.map((c,i)=>`<button title="${c.name}" style="left:${[8,23,33,46,57,71,89][i]}%;top:${[65,49,70,37,52,35,25][i]}%" data-id="${i}" ${i>data.chapter?'disabled':''}>${i+1}</button>`).join('')}</div>
- <div class="board">${chapters.map((c,i)=>`<button data-id="${i}" ${i>data.chapter?'disabled':''}>${pad(i+1)} · ${i<data.chapter?c.clue:i===data.chapter?c.name:'Locked'}</button>`).join('')}</div></div>`
- main.querySelectorAll<HTMLButtonElement>('[data-id]').forEach(b=>b.onclick=()=>story(Number(b.dataset.id)))
+ main.innerHTML=`<small>THE LAST SIGNAL · ${Math.min(7,data.chapter)} / 7 CLUES</small><h2>The island map</h2>
+ <p>Every chapter leaves one clue. Find all seven and read where Mira is.</p>
+ <div class="case">
+  <div><div class="island" style="${still(3)}">${CHAPTERS.map((c,i)=>`<button title="${esc(c.name)}${i>data.chapter?' · locked':''}" class="${i<data.chapter?'done':i===data.chapter?'next':''}" style="left:${[8,23,33,46,57,71,89][i]}%;top:${[65,49,70,37,52,35,25][i]}%" data-id="${i}" ${i>data.chapter?'disabled':''}>${i<data.chapter?'✓':i+1}</button>`).join('')}
+   <span class="pin pin-office" style="left:12%;top:74%">office</span><span class="pin" style="left:38%;top:44%">bus stop</span><span class="pin" style="left:62%;top:44%">diner</span><span class="pin" style="left:84%;top:20%">coast</span>
+  </div>
+  <div class="board">${CHAPTERS.map((c,i)=>`<button data-id="${i}" class="${i<data.chapter?'done':''}" ${i>data.chapter?'disabled':''}><b>${pad(i+1)}</b> ${i<data.chapter?esc(c.clue.label)+' · '+esc(c.clue.value):i===data.chapter?'Chapter '+(i+1)+' · '+esc(c.name):'Locked'}</button>`).join('')}</div></div>
+ <section class="panel clues"><small>CASE FILE</small><h3>What we know about the signal</h3>
+  <ol>${CHAPTERS.map((c,i)=>`<li class="${i<data.chapter?'found':''}"><span>${i<data.chapter?esc(c.clue.value):i===data.chapter?'still listening…':'?'}</span><em>${esc(c.clue.label)}</em></li>`).join('')}</ol>
+  ${data.chapter>=7?`<p class="answer">The route: <b>East coast · 06:00 · Channel 2</b>. ${link('story','Read the ending','btn hot')}</p>`:`<p>${link('story',data.chapter?`Continue chapter ${pad(data.chapter+1)}`:'Start chapter 01','btn hot')} ${link('course','Practice keys','btn')}</p>`}
+ </section>`
+ main.querySelectorAll<HTMLButtonElement>('[data-id]').forEach(b=>b.onclick=()=>{fx('tap');story(Number(b.dataset.id))})
 }
+
+function ending(){
+ clear()
+ silence()
+ sceneChapter(5)
+ cleanups.add(()=>sceneChapter(-1))
+ speak('Mira','Kabir. Thank you. I made it home.')
+ main.innerHTML=`<small>07 / 07 · SIGNAL RESTORED</small><h2>Welcome home</h2>
+ <div class="monitor" style="${still(5)}"></div>
+ <section class="dialogue" data-speaker="Mira"><small id="who">Mira</small><p>Kabir. Thank you. I made it home.</p></section>
+ <section class="panel clues ending"><h3>The case file, solved</h3>
+  <p class="route">East coast <b>·</b> 06:00 <b>·</b> Channel 2</p>
+  <p>The capsule lands beside the lighthouse. At the diner, the cook sets out two coffees and a saucer of milk for Dot. Vela stays on the desk, rings turning slowly, waiting for the next voice.</p>
+  <ol>${CHAPTERS.map(c=>`<li class="found"><span>${esc(c.clue.value)}</span><em>${esc(c.clue.label)}</em></li>`).join('')}</ol>
+  <div class="actions">${link('story','Play it again','btn hot')} ${link('test','Try the speed test','btn')} ${link('map','Island map','btn')}</div>
+ </section>`
+ const first=main.querySelector<HTMLAnchorElement>('.actions a')
+ if(first)first.onclick=e=>{e.preventDefault();story(0)}
+ return
+}
+
 export function story(index=data.chapter){
  clear()
- if(index>=7){
-   main.innerHTML=`<small>07 / 07 · SIGNAL RESTORED</small><h2>Welcome home</h2>
-   <div class="island" style="${still(5)}"></div><h3>Mira · “Kabir. Thank you.”</h3>
-   <p>The capsule touches down beside the lighthouse. At the diner, two coffees are still warm. Dot gets his saucer of milk.</p>${link('map','Replay a chapter','btn hot')}`
-   speak('Mira','Kabir. Thank you. I made it home.')
+ silence()
+ if(index>=CLUE_COUNT){ending();return}
+ if(index>data.chapter){
+   main.innerHTML=`<div class="row"><small>CHAPTER ${pad(index+1)} / 07</small><button id="map">Island map ↗</button></div>
+   <h2>Locked</h2><section class="panel"><h3>${esc(CHAPTERS[index].name)}</h3>
+   <p>Finish chapter ${pad(data.chapter+1)} first. Each chapter unlocks the next, and every chapter leaves one clue.</p>
+   <div class="actions">${link('story','Go to chapter '+pad(data.chapter+1),'btn hot')} ${link('map','See the case file','btn')}</div></section>`
+   $('#map').onclick=()=>{if(location.hash==='#map')world();else location.hash='map'}
    return
  }
- const c=chapters[index]
+ const c=CHAPTERS[index]
  let line=0,timer=0
- main.innerHTML=`<div class="row"><small>CHAPTER ${pad(index+1)} / 07</small><button id="map">Island map ↗</button></div>
- <h2>${c.name}</h2><div class="monitor" style="${still(c.scene)}"></div>
+ sceneChapter(c.scene)
+ cleanups.add(()=>{clearInterval(timer);silence();talking('',false);sceneChapter(-1)})
+ main.innerHTML=`<div class="row"><small>CHAPTER ${pad(index+1)} / 07 · ${esc(c.place.toUpperCase())}</small><button id="map">Island map ↗</button></div>
+ <h2>${esc(c.name)}</h2>
+ ${rail(index)}<p class="plot">${esc(c.plot)}</p>
+ <div class="monitor" style="${still(c.scene)}"></div>
  <section class="dialogue"><small id="who"></small><p id="words"></p><div class="actions">
- <button id="advance" class="btn hot"></button><button id="repeat">Replay voice</button></div></section>`
+ <button id="advance" class="btn hot"></button><button id="repeat">Replay voice</button><span class="keys">${esc(c.keys)}</span></div></section>`
  $('#map').onclick=()=>{if(location.hash==='#map')world();else location.hash='map'}
- cleanups.add(()=>{clearInterval(timer);silence()})
- sceneChapter(index)
- cleanups.add(()=>sceneChapter(-1))
- screen(c.scene)
+ wireRail()
+ sceneScreen(c.scene)
  function show(){
-   const [who,text]=c.lines[line].split('|')
-   $('.dialogue').dataset.speaker=who
-   $('#who').textContent=who
+   const [who,text]=c.lines[line]
+   const badge=SPEAKERS[who]??SPEAKERS.Kabir
+   const box=$('.dialogue')
+   box.dataset.speaker=who
+   box.style.setProperty('--who',badge.color)
+   $('#who').innerHTML=`<i style="background:${badge.color};color:#1b1328">${badge.glyph}</i>${esc(who)}`
    const words=$('#words')
    words.textContent=''
    clearInterval(timer)
@@ -89,34 +110,76 @@ export function story(index=data.chapter){
    if(data.motion)timer=window.setInterval(()=>{
      words.textContent=text.slice(0,++count)
      if(count>=text.length)clearInterval(timer)
-   },24)
+   },22)
    else words.textContent=text
+   talking(who,true)
    speak(who,text)
-   $('#repeat').onclick=()=>speak(who,text)
-   $('#advance').textContent=line+1<c.lines.length?'Next →':index===6?'Solve the case':'Transmit →'
+   $('#repeat').onclick=()=>{talking(who,true);speak(who,text)}
+   $('#advance').textContent=line+1<c.lines.length?'Next →':index===6?'Open the channel · final test →':'Open the channel →'
    $('#advance').onclick=()=>{
      if(++line<c.lines.length)show()
-     else if(index===6)puzzle()
-     else transmit()
+     else{clearInterval(timer);talking('',false);startPractice()}
    }
  }
+ function startPractice(){
+   fx('tap')
+   const last=index===6
+   play({name:last?'Final speed test · The last message':`Chapter ${pad(index+1)} · ${c.name} · Signal practice`,text:c.practice.text,strict:true,guide:!last,seconds:c.practice.seconds,back:'story',
+    stage:last?'Every key · Type the whole message before 2:00 runs out':`${c.practice.label} · Type the signal`,
+    pass:r=>r.correct===c.practice.text.length,
+    after:(r,ok)=>ok?(last?`${r.wpm.toFixed(1)} WPM at ${r.accuracy.toFixed(0)}% accuracy. The message is whole.`:'Clean signal. Now open the mission.'):c.mission.fail,
+    button:last?'Solve the case':'Open the mission',
+    next:last?puzzle:startMission})
+ }
+ function startMission(){
+   game(c.game,{title:`Chapter ${pad(index+1)} · ${c.name} · ${c.mission.title}`,text:c.mission.text,reward:c.mission.reward,fail:c.mission.fail,complete:()=>finish()})
+ }
  function puzzle(){
+   clear()
    silence()
-   clearInterval(timer)
-   $('.dialogue').innerHTML=`<small>RESCUE FREQUENCY</small><p id="answer">Choose the route that fits the clues.</p>
-   <div class="actions">${['West hill · 06:00 · CH 2','East coast · 06:00 · CH 2','East coast · 00:00 · CH 1'].map(x=>`<button class="btn">${x}</button>`).join('')}</div>`
-   main.querySelectorAll<HTMLButtonElement>('.dialogue button').forEach((b,i)=>b.onclick=()=>{
-     if(i===1)return transmit()
-     fx('retry')
-     $('#answer').textContent='Try again. Look toward sunrise and listen for the second heartbeat.'
+   sceneChapter(c.scene)
+   cleanups.add(()=>{silence();talking('',false);sceneChapter(-1)})
+   const options=['West hill · 06:00 · Channel 1','East coast · 06:00 · Channel 2','East coast · 00:00 · Channel 3']
+   main.innerHTML=`<div class="row"><small>CHAPTER 07 / 07 · THE COAST ROAD</small><button id="map">Island map ↗</button></div>
+   <h2>Solve the case</h2>
+   ${rail(index)}<p class="plot">The final line is ready. Which tower, time and channel belong together?</p>
+   <div class="monitor" style="${still(c.scene)}"></div>
+   <section class="dialogue" data-speaker="Vela" style="--who:#b6abff"><small id="who"><i style="background:#b6abff;color:#1b1328">V</i>Vela</small>
+   <p id="answer">Choose the route that fits every clue. The mug shows a lighthouse. The watch stopped at sunrise. Channel two carries a heartbeat.</p>
+   <div class="actions">${options.map((x,i)=>`<button class="btn route-opt" data-i="${i}">${x}</button>`).join('')}</div></section>
+   <p class="hintline">Not sure? Check the case file on the island map.</p>`
+   $('#map').onclick=()=>{if(location.hash==='#map')world();else location.hash='map'}
+   wireRail()
+   sceneScreen(c.scene)
+   talking('Vela',true)
+   main.querySelectorAll<HTMLButtonElement>('.route-opt').forEach(b=>b.onclick=()=>{
+     if(b.dataset.i==='1'){fx('win');talking('Kabir',true);startMission()}
+     else{fx('retry');$('#answer').textContent='Not that one. Look toward the sunrise, and listen for the second heartbeat.'}
    })
  }
- function transmit(){
-   game(c.game,{title:'Chapter '+(index+1)+' · '+c.name,text:c.text,reward:c.clue,complete:()=>{
-     data.chapter=Math.max(index+1,data.chapter)
-     save()
-     story(index+1)
-   }})
+ function finish(){
+   data.chapter=Math.max(index+1,data.chapter)
+   save()
+   clear()
+   fx('win')
+   sceneChapter(c.scene)
+   cleanups.add(()=>{silence();talking('',false);sceneChapter(-1)})
+   station?.celebrate()
+   speak('Vela',c.mission.rewardVoice)
+   const last=index===6
+   main.innerHTML=`<div class="row"><small>CHAPTER ${pad(index+1)} / 07 · CLUE FOUND</small><button id="map">Island map ↗</button></div>
+   <h2>${esc(c.mission.rewardVoice)}</h2>
+   ${rail(index)}<div class="monitor" style="${still(c.scene)}"></div>
+   <section class="reward">
+    <small>${esc(c.clue.label.toUpperCase())}</small><p class="clue">${esc(c.clue.value)}</p>
+    <p>${esc(c.mission.reward)}</p>
+    <div class="actions"><button class="btn hot" id="next">${last?'See the ending →':'Next chapter →'}</button>${link('map','Case file','btn')}</div>
+   </section>`
+   $('#map').onclick=()=>{if(location.hash==='#map')world();else location.hash='map'}
+   wireRail()
+   sceneScreen(c.scene)
+   $('#next').onclick=()=>{fx('tap');story(index+1)}
  }
  show()
 }
+

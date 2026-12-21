@@ -18,7 +18,7 @@ function oval(g:Ctx,cx:number,cy:number,rx:number,ry:number,c:string){
  g.fillStyle=c
  for(let y=-ry;y<=ry;y++){const w=rx*Math.sqrt(1-(y*y)/(ry*ry));g.fillRect(Math.round(cx-w),Math.round(cy+y),Math.round(w*2)+1,1)}
 }
-function ring(g:Ctx,cx:number,cy:number,r:number,bg:string,c:string,thick=2){disc(g,cx,cy,r,c);disc(g,cx,cy,r-thick,bg)}
+function ring(g:Ctx,cx:number,cy:number,r:number,bg:string,c:string,thick=2){disc(g,cx,cy,r,c);if(bg)disc(g,cx,cy,r-thick,bg);else{for(let y=-(r-thick);y<=r-thick;y++){const w=Math.sqrt((r-thick)*(r-thick)-y*y);g.clearRect(Math.round(cx-w),Math.round(cy+y),Math.round(w*2)+1,1)}}}
 function sprite(g:Ctx,rows:string[],x:number,y:number,s:number,pal:Record<string,string>){
  rows.forEach((row,j)=>{for(let i=0;i<row.length;i++){const c=pal[row[i]];if(c)R(g,x+i*s,y+j*s,s,s,c)}})
 }

@@ -7,7 +7,7 @@ import {POOLS} from './pools'
 import {createField,drawPreview,makeGrid,FIELD_W,FIELD_H,type Board} from './arcade'
 import './arcade.css'
 
-export type Mission={title:string,text:string,reward:string,complete:()=>void,fail?:string}
+export type Mission={title:string,text?:string,reward:string,complete:()=>void,fail?:string}
 
 type GameDef={title:string,skill:string,alarm:string,emergency:string,blurb:string,win:string,lose:string}
 const games:GameDef[]=[
@@ -58,7 +58,7 @@ export function game(i:number,mission?:Mission,level?:number){
  const weak=analyze(data.stats).weak.filter(k=>k!==' ').slice(0,6).join('')||'fjdk'
  const slow=analyze(data.stats).pairs.filter(p=>/^[a-z]{2}$/.test(p.key)&&[...p.key].some(k=>weak.includes(k))).slice(0,4).map(p=>p.key)
  const board:Board|undefined=i===7?makeGrid(lv):undefined
- const text=mission?.text??(board?board.text:textFor(i,lv,weak,slow))
+ const text=board?board.text:mission?.text??textFor(i,lv,weak,slow)
  const seconds=mission?(i===3?50:0):i===3?Math.ceil(text.length/(1.55+lv*.36))+3:i===4?26+lv*9:0
  const required=mission?text.length:i===4?lv*4+10:text.length
  const need=mission?90:i===0?95:90

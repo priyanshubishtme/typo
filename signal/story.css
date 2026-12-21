@@ -1,28 +1,66 @@
 .monitor,.island{background-image:url(/world.png);background-size:200% 325%;overflow:hidden;border-radius:10px;position:relative}
-.monitor{height:clamp(240px,44vh,500px);background-color:#130e20}
+.monitor{height:clamp(220px,40vh,460px);background-color:#130e20}
 .monitor canvas{display:block;position:absolute;inset:0}
-.dialogue{background:#21192e;border:2px solid #bc866d;border-radius:9px;padding:20px 28px;position:relative;margin:-16px 2% 0;box-shadow:0 5px #110915}
+.dialogue{--who:var(--orange);background:#21192e;border:2px solid #bc866d;border-radius:9px;padding:18px 26px;position:relative;margin:-16px 2% 0;box-shadow:0 5px #110915}
 .dialogue p{font:17px/1.6 var(--mono);min-height:3.2em;margin:10px 0;color:var(--cream)}
-#who{font:14px var(--pixel);color:var(--orange)}
+#who{font:14px var(--pixel);color:var(--who);gap:9px}
+#who i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font:700 12px var(--mono);font-style:normal;flex:none}
 #map{margin-left:auto}
-.case{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.keys{margin-left:auto;font:11px/1.5 var(--mono);color:#c3b2d8;letter-spacing:.4px;text-align:right}
+
+/* Chapter rail */
+.rail{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 12px}
+.rail button{width:36px;height:30px;justify-content:center;border:1px solid #ffffff33;border-radius:7px;background:#1c1530;font:12px var(--mono);color:#cbbfe0}
+.rail button:hover:enabled{background:#33254d;color:#fff}
+.rail button.on{background:var(--orange);color:#220f20;border-color:#ffc695}
+.rail button.done{background:#173b3a;color:var(--mint);border-color:#3b8f85}
+.rail button:disabled{opacity:.35}
+.plot{max-width:74ch;margin:0 0 14px;font-size:16px}
+
+/* Island map + case file */
+.case{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
 .island{aspect-ratio:2.42}
-.island button{position:absolute;background:#24152d;border:2px solid var(--orange);color:var(--cream);height:34px;width:34px;border-radius:50%;justify-content:center}
-.island button:enabled:hover{transform:scale(1.2);background:#773c39}
-.board{display:grid;gap:8px;background:#542e27;padding:14px;border:5px solid #9e6440}
-.board button{padding:9px 14px;color:#331e2a;background:#ffe0a8;font:14px var(--mono)}
+.island button{position:absolute;background:#24152d;border:2px solid var(--orange);color:var(--cream);height:34px;width:34px;border-radius:50%;justify-content:center;font:12px var(--mono);transform:translate(-50%,-50%)}
+.island button:enabled:hover{transform:translate(-50%,-50%) scale(1.18);background:#773c39}
+.island button.done{background:#1a5e52;border-color:var(--mint);color:#eafff8}
+.island button.next{animation:ping 1.5s infinite}
+.island .pin{position:absolute;font:10px/1 var(--mono);color:#2a1a2a;background:#ffd9a3;padding:3px 6px;border-radius:4px;transform:translate(-50%,-50%);pointer-events:none;opacity:.92;white-space:nowrap}
+.board{display:grid;gap:6px;background:#542e27;padding:10px;border:5px solid #9e6440}
+.board button{padding:7px 12px;color:#331e2a;background:#ffe0a8;font:12px var(--mono);text-align:left;display:block}
 .board button:nth-child(odd){transform:rotate(-1deg)}
-.board button:hover{background:white}
+.board button.done{background:#c9f3e2}
+.board button:hover:enabled{background:white}
+.board button b{color:#8a3a2c}
+.board button:disabled{opacity:.6}
+@keyframes ping{50%{box-shadow:0 0 0 8px #ff976133}}
+.panel.clues{margin-top:20px}
+.clues h3{margin:6px 0 14px}
+.clues ol{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.clues li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px dashed #ffffff30;border-radius:8px;background:#1a142b;color:#8f86a8;font:13px var(--mono)}
+.clues li span{color:inherit}
+.clues li em{color:var(--orange);font-style:normal}
+.clues li.found{border-style:solid;border-color:#37897f;color:var(--mint)}
+.clues .answer{font-size:17px;color:var(--cream)}
+.ending .route{font:clamp(20px,2.6vw,30px)/1.3 var(--pixel);color:var(--mint);margin:12px 0 18px;letter-spacing:-.03em}
+.ending .route b{color:var(--orange);font-weight:400}
+
+/* Reward card */
+.reward{background:#21192e;border:2px solid var(--orange);border-radius:9px;padding:22px 28px;margin:16px 2% 0;box-shadow:0 5px #110915}
+.reward small{color:var(--mint)}
+.reward .clue{font:clamp(24px,4vw,42px)/1.25 var(--pixel);letter-spacing:-.04em;color:var(--orange);margin:8px 0 12px;text-shadow:0 4px #6b2f2c}
+.reward p{font-size:17px}
+.hintline{font:13px var(--mono);color:#bcaecb;margin-top:12px}
+.route-opt{font-family:var(--mono);font-size:15px}
+
 [data-page=story] main{padding-top:2vh}
-[data-page=story] h2{font-size:clamp(21px,2vw,32px);margin:8px 0 14px}
-@media(max-width:800px){.case{display:block}.board{margin-top:16px}.island button{width:24px;height:24px}.monitor{height:auto;aspect-ratio:2.1}}
+[data-page=story] h2{font-size:clamp(21px,2vw,32px);margin:8px 0 10px}
+@media(max-width:800px){.case{display:block}.board{margin-top:16px}.island button{width:26px;height:26px}.monitor{height:auto;aspect-ratio:2.1}.keys{width:100%;margin:4px 0 0;text-align:left}}
 .monitor canvas[width="288"]{width:100%;height:100%;image-rendering:pixelated;object-fit:contain}
-body.immersive[data-view=story]:before{background:linear-gradient(#03091099,transparent 34%,transparent 68%,#080918db)}
-.immersive[data-view=story] main{display:flex;flex-direction:column;min-height:calc(100svh - 84px);padding:16px 0 25px}
+body.immersive[data-view=story]:before{background:linear-gradient(#03091099,transparent 30%,transparent 62%,#080918e0)}
+.immersive[data-view=story] main{display:flex;flex-direction:column;min-height:calc(100svh - 84px);padding:14px 0 24px}
 .immersive[data-view=story] .monitor{display:none}
 .immersive[data-view=story] .dialogue{margin:auto 0 0;padding:15px 25px;background:#091325ef;border:1px solid #749aba;box-shadow:0 5px #080e1e}
-.dialogue[data-speaker=Mira] #who{color:#72ffdf}
-.dialogue[data-speaker=Vela] #who{color:#b6abff}
-.dialogue[data-speaker=Cook] #who{color:#ffe388}
+.immersive[data-view=story] .reward{margin:auto 0 0;background:#091325f0;border-color:#ffb07e}
+.immersive[data-view=story] h2{font-size:21px;margin-bottom:6px}
+.immersive[data-view=story] .plot{font-size:14px;margin-bottom:8px;max-width:62ch}
 .immersive .dialogue p{margin:8px 0;font-size:16px}
-.immersive[data-view=story] h2{font-size:21px}

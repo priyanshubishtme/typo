@@ -38,6 +38,7 @@ export function play(o:Round){
  $('.exit').onclick=()=>{if(!o.back)window.dispatchEvent(new Event('hashchange'))}
  const guide=keyboard($('#desk'))
  const line=$('#line'),hint=$('#hint'),live=$('#live'),bar=$<HTMLProgressElement>('progress')
+ line.dataset.target=o.text
  let windowChars=20
  const measure=()=>{windowChars=Math.floor(line.clientWidth/parseFloat(getComputedStyle(line).fontSize)*.6)}
  measure()

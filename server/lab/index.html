@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veyra • Linux lab</title>
+<link rel="stylesheet" href="/xterm.css"><link rel="stylesheet" href="/style.css">
+<header><b>◈ &nbsp; Veyra &nbsp; / &nbsp; Linux lab</b><span id="status">Offline</span></header>
+<main>
+<section id="login"><small>ALPINE LINUX &nbsp; • &nbsp; PYTHON 3</small>
+<h1>Start a Linux session</h1>
+<p>Your shell runs on a virtual machine. Closing this tab or disconnecting destroys its files. Save your work before leaving.</p>
+<form><label>Linux lab password<input type="password" required autocomplete="current-password"></label>
+<button>Boot Linux →</button></form>
+<p id="note" role="status">Use the server password from the host. Veyra invitations are separate.</p></section>
+<section id="desk" hidden><div id="console"></div>
+<div id="bar"><button>uname -a</button><button>ls -l</button><button>python3 hello.py</button><button>python3 server.py</button>
+<button id="save">Save transcript</button><button id="end">Disconnect</button></div>
+<p>192 MiB • 20 min idle limit • No external network. Try <code>vi hello.py</code> or <code>python3</code>. Ctrl+D exits Python.</p></section>
+</main><script src="/xterm.js"></script><script src="/ui.js"></script></html>

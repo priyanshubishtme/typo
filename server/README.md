@@ -1,5 +1,7 @@
 # Private Linux workspace for Veyra
 
+For the **working terminal VM** and Render instructions, start with [Veyra Linux lab](lab/README.md). The rest of this page covers the optional graphical desktop.
+
 **Status** — The hosted beta supplies a connection screen. A separate, trusted Linux server with Docker Engine and Compose v2 supplies the actual desktop and memory. No public compute endpoint comes with an invitation. The Windows installer and WSL are optional and unrelated to this path.
 
 The [Compose file](compose.yaml) uses [LinuxServer Webtop](https://github.com/linuxserver/docker-webtop#application-setup) with Debian XFCE. This is a single-user container sharing its Linux host kernel. Your browser streams the display and sends keyboard and pointer events. Veyra never receives your server password. Server files and apps stay separate from Veyra backups. Never enter your Veyra invitation at a remote desktop prompt.

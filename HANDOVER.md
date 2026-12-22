@@ -60,3 +60,4 @@ No known failing release checks remain. If development continues, use this check
 13d - Install Veyra and Typo in a per-user Windows WebView2 host with explicit native app launch. Next — Ship installer beside the invitation gate and document Windows limits
 13e - Document invitations, data handling, project-based study and Windows delivery. Next — Verify live beta, installer checksum and hosted round trip
 14 - Add captioned onboarding, twilight styling and private Linux server configuration. Next — Use the owner guide to deploy the optional private Linux desktop and verify streaming
+15a - Boot an isolated Alpine VM with a browser terminal and Python HTTP lab. Next — Connect Render to deploy the single-learner Docker blueprint and verify it remotely

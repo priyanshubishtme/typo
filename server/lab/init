@@ -1,0 +1,21 @@
+#!/bin/sh
+export PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin TERM=xterm-256color
+mount -t devtmpfs devtmpfs /dev
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mkdir -p /dev/pts /home/student
+mount -t devpts devpts /dev/pts
+mount -t tmpfs -o size=16m tmpfs /tmp
+hostname veyra
+ip link set lo up
+adduser -D -s /bin/ash student
+cp /lesson/* /home/student/
+chown -R student:student /home/student
+stty rows 25 cols 92 < /dev/ttyS0
+echo "Veyra Linux ready  |  $(uname -sr)  |  session files live in RAM"
+echo "Try:  ls    python3 hello.py    python3 server.py"
+while true; do
+  cd /home/student
+  setsid cttyhack su student
+  sleep 1
+done

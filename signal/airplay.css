@@ -130,7 +130,7 @@ body[data-page=music] main{width:min(1200px,94%);padding:clamp(12px,2.5vh,28px) 
 .airplay.watching #stereo{height:clamp(190px,min(56vh,56vw),760px);background:radial-gradient(ellipse at 45% 120%,#654031,#13101b 78%)}
 .airplay.cinema .airGrid{display:block}
 .airplay.cinema :is(#library,.airHead){display:none}
-.airplay.cinema #stereo{height:min(67vh,60vw)}
+.airplay.cinema #stereo{height:min(68vh,60vw,max(48vh,100vh - 280px))}
 .airplay.watching .maker{flex-wrap:wrap;gap:5px}
 @media(min-width:1000px){
  body[data-page=music]:has(.watching) main{width:min(96%,1800px);padding-top:8px}

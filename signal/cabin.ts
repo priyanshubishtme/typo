@@ -253,7 +253,7 @@ export function cabin(scene:StationScene){
      return
    }
    if(!aligned){
-     radio.position.set(-.95,.633,.39);radio.scale.setScalar(.64);stand.forEach(o=>o.visible=!panel.hasAttribute('data-cabinet'));books.position.set(1.14,.63,-.08)
+     radio.position.set(-.95,.633,.39);radio.scale.setScalar(.64);stand.forEach(o=>o.visible=false);books.position.set(1.14,.63,-.08)
      tv.visible=false;aligned=true
    }
    const box=panel.getBoundingClientRect(),cam=scene.viewer.scene.mainCamera

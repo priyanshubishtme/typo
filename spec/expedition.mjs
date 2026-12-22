@@ -38,7 +38,7 @@ try{
  }
  await p.reload()
  await p.click('#huntTab')
- await p.getByText('The time capsule').waitFor()
+ await p.getByText('The keeper’s journal').waitFor()
  assert.equal(await p.locator('.board .found').count(),7)
  await p.click('#routeTab')
  assert.equal(await p.locator('.board button:enabled').count(),1)

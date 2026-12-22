@@ -33,7 +33,7 @@ main>.placement p{flex:1;min-width:200px;margin:0;font-size:15px}
 main>.placement h3{margin:0}
 @media(max-width:820px){.pathsHome{grid-template-columns:1fr}.pathsHome a{padding:13px 16px}body footer{flex-wrap:wrap}}
 @media(max-height:780px) and (min-width:821px){body[data-page=home] .hero{padding-block:1vh}.hero .title{margin-top:2vh}.pathsHome a{padding:10px 14px}}
-body.immersive .console.bigPrompt:not(:has(.viewport)) #line,body.immersive .console:not(:has(.viewport)):has(#metrics:not([hidden]):not(:empty)) #line{height:4.65em}
+body.immersive .console.bigPrompt:not(:has(.viewport)) #line,body.immersive .console:not(:has(.viewport)):has(#metrics:not([hidden])) #line{height:4.65em}
 @media(max-height:700px){body.immersive .console:not(:has(.viewport)) #line{height:4.65em}}
 .testTabs{display:flex;justify-content:center;margin:0 auto 20px;gap:12px;flex-wrap:wrap}
 .testTabs a,.trials .row a{color:#ffcf94;font-weight:700}
@@ -64,6 +64,11 @@ body.immersive .console.bigPrompt:not(:has(.viewport)) #line,body.immersive .con
 .launch .musicEntry{display:block;text-align:center;margin:0 auto 16px;color:#ffcfa2;font-size:15px}
 body[data-page=test]:not(.immersive):has(.launch):before{background:linear-gradient(180deg,#17131efc 0%,#171420ec 54%,#16121bf0)}
 .report .award small{text-align:center}
+@media(min-width:761px) and (max-height:740px){
+ body.immersive .console:not(:has(.viewport)) .crt{padding-block:1vh}
+ body.immersive .console:not(:has(.viewport)) #line{font-size:clamp(17px,min(2.25vw,3.65vh),32px)}
+}
+
 
 
 

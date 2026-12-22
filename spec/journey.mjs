@@ -37,7 +37,7 @@ try{
  await p.waitForSelector('.singleJourney .sessionLink')
  assert.equal(await p.getAttribute('.routeProgress','value'),'1')
  await go('course/library/3')
- assert.equal(await p.locator('[data-block]:visible').count(),6)
+ assert.equal(await p.locator('[data-block]:visible').count(),14)
  assert.match(await p.textContent('article:visible h4'),/Bottom/)
  await go('story')
  await click('#resumeStory')
@@ -58,5 +58,5 @@ try{
  await go('insights/2')
  assert.match(await p.innerText('.singleJourney'),/7 \/ 7 chapters/)
  assert.deepEqual(errors,[])
- console.log('Interactive guide, practice calendar, six matching drills, all seven rescues, finale and Insights passed')
+ console.log('Interactive guide, practice calendar, fourteen matching drills, all seven rescues, finale and Insights passed')
 }finally{await browser.close()}

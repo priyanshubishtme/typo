@@ -11,7 +11,7 @@ const pair=(value:unknown)=>Array.isArray(value)&&value.length===2&&value.every(
 export function validEntry(h:Entry){
  return !!h&&typeof h.name==='string'&&stamp(h.date)&&
    [h.correct,h.incorrect,h.errors,h.wpm,h.raw,h.accuracy,h.consistency,h.ms].every(positive)&&
-   h.accuracy<=100&&h.consistency<=100&&samples(h.series)&&
+   (h.corrections===undefined||Number.isSafeInteger(h.corrections)&&h.corrections>=0&&h.corrections<=h.correct)&&h.accuracy<=100&&h.consistency<=100&&samples(h.series)&&
    (h.pace===undefined||samples(h.pace))&&
    (h.mistakes===undefined||Array.isArray(h.mistakes)&&h.mistakes.every(pair))&&
    (h.hits===undefined||positive(h.hits))&&(h.score===undefined||positive(h.score))

@@ -156,3 +156,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] Preserve arcade proportions and reward clean key streaks across six games
 - [x] Add eight attributed recordings with timed practice and show metrics only after input
 - [x] Add five Hindi folk recordings and a licensed pop video and follow global graphics settings
+- [x] Offer guest progress transfer and document the beta storage and media workflow

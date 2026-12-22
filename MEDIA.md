@@ -42,9 +42,17 @@ Choose Videos, pick a film and press Play. The text area follows the media clock
 
 ## Night Line additions
 
-The player now has 21 audio choices and five videos. Filter Songs by Hindi or English. New tracks use original timed typing exercises, including Roman Hindi. These are separate from the recordings’ lyrics. Use Lyrics & sync to provide your own timed text. Files are transcoded to MP3 or H.264/AAC for local playback.
+The player now has 34 audio choices and six videos. Filter Songs by Hindi or English. New tracks use original timed typing exercises, including Roman Hindi. These are separate from the recordings’ lyrics. Use Lyrics & sync to provide your own timed text. Files are transcoded to MP3 or H.264/AAC for local playback.
 
 - [Binbataye](https://commons.wikimedia.org/wiki/File:Binbataye_Hindi_pop.oga) by Gadadharadas, recording and transcode [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - [Honge Kaamyab](https://commons.wikimedia.org/wiki/File:Honge_Kaamyab_Hindi_-_Aao_Milkar_Gaayein.opus) by NCERT Official, Aao Milkar Gaayein. The Commons listing indicates [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) and marks the external source review as pending.
 - [Big Buck Bunny](https://peach.blender.org/about/), © 2008 Blender Foundation / www.bigbuckbunny.org, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - [Auld Lang Syne recording](https://commons.wikimedia.org/wiki/File:Auld_Lang_Syne_-_U.S._Navy_Band.ogg) and [video](https://commons.wikimedia.org/wiki/File:United_States_Navy_Band_-_Auld_Lang_Syne.webm), U.S. Navy Band. [Amazing Grace](https://commons.wikimedia.org/wiki/File:Amazing_Grace_-_Sacred_Harp_Singing_Society.ogg), Sacred Harp Singing Society and Alan and John Lomax. [Take Me Out to the Ball Game](https://commons.wikimedia.org/wiki/File:MeekerBallGame.ogg), Edward Meeker, Jack Norworth and Albert Von Tilzer. See the public domain notices and jurisdiction notes on each source page.
+
+## Beta playback guide
+
+Choose Media → Songs → Hindi, Spanish, English or another filter. Choose a track and press Play. WPM and accuracy appear after the first typed key. The station graphics setting applies to both the cassette and television. On supported hardware you can rotate the 3D deck. Live streams use the standard player.
+
+Synced tracks score the provided words. Timed drills score original phrases against the clock, including Roman Hindi practice on the new folk recordings. Open Credits for the recording source and licence. The source register is in public/vocals/CREDITS.md and signal/night-records.ts. MP3 conversions and the Binbataye video retain the source licences. Lyrics can be replaced locally with timed captions. Hear line pauses the recording and requests a browser voice when available.
+
+To use your own recording choose My files → Upload audio or video. Add a matching timed caption file or use Lyrics to edit cues. Keep stores the media on this device. Test imported words before a timed session, especially with non-English speech. Imported personal media is never published as part of the catalogue.

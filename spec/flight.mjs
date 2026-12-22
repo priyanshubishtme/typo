@@ -25,13 +25,19 @@ try{
  await p.waitForTimeout(280)
  await click('#watch')
  await click('#guide')
+ // Measure input-to-pause inside the page so automation scheduling is excluded.
+ await p.evaluate(()=>{
+   document.addEventListener('keydown',()=>window.startedAt=performance.now(),{once:true,capture:true})
+   document.querySelector('#pause').addEventListener('click',()=>window.activeMs=performance.now()-window.startedAt,{once:true,capture:true})
+ })
  await p.keyboard.type('a')
  await p.waitForTimeout(180)
  await click('#pause')
  await p.waitForTimeout(380)
  await click('#restart')
  const first=Object.values((await save()).log)[0]
- assert.ok(first.learning>150&&first.incomplete>=170&&first.incomplete<500)
+ const activeMs=await p.evaluate(()=>window.activeMs)
+ assert.ok(first.learning>150&&first.incomplete>=170&&Math.abs(first.incomplete-activeMs)<80)
  await p.keyboard.type(await p.textContent('#line'))
  await click('#next')
  await p.keyboard.type('x'.repeat((await p.textContent('#line')).length))

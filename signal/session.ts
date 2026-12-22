@@ -1,4 +1,4 @@
-import {createElement,Pause,Play,RotateCcw,ChartColumn,Keyboard,X,Volume2,VolumeX} from 'lucide'
+import {createElement,MonitorDot,Award,Pause,Play,RotateCcw,ChartColumn,Keyboard,X,Volume2,VolumeX} from 'lucide'
 import {cabinet} from './cabinet'
 import {plan} from './coach'
 import {record} from './analytics'
@@ -69,12 +69,16 @@ function certificate(r:Result,name:string,date:number,short:boolean){
      if(!short){
        const stars=1+[80,90,95,98].filter(v=>r.accuracy>=v).length
        $('h3').insertAdjacentHTML('afterend',`<section class="award">
-         <small>TYPO &nbsp; / &nbsp; ${new Date(date).toLocaleDateString()}</small>
+         <div class="awardBrand">${createElement(MonitorDot).outerHTML} typo</div>
+         <small>FLIGHT SCHOOL &nbsp; / &nbsp; ${new Date(date).toLocaleDateString()}</small>
          <h4>Certificate of typing practice</h4>
          <strong aria-label="${stars} of 5 stars">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</strong>
          <div class="recipient"></div>
          <div>${esc(name)} · ${(ms/1000).toFixed(1)} seconds</div>
-         <b>${r.wpm.toFixed(1)} WPM &nbsp; · &nbsp; ${r.accuracy.toFixed(1)}% accuracy</b>
+         <div class="awardScores"><div><b>${r.wpm.toFixed(1)}</b>WPM</div>
+         <div><b>${r.accuracy.toFixed(1)}%</b>Keypress accuracy</div>
+         <div><b>${r.correct+r.incorrect?(100*r.correct/(r.correct+r.incorrect)).toFixed(1)+'%':'—'}</b>After edits</div></div>
+         <div class="ribbon">${createElement(Award).outerHTML}</div>
          <p>One star for completion. Extra stars at 80%, 90%, 95% and 98% accuracy.</p>
          <div class="actions"><input aria-label="Name for certificate" maxlength="60" placeholder="Your name (optional)" autocomplete="off"><button id="certificate" class="btn">Print or save PDF</button></div>
        </section>`)

@@ -1,9 +1,8 @@
 import {library} from './assessments'
 import {passages,vocabulary,snippets} from './passages'
 import {programming} from './programming'
-import {createElement,GraduationCap,Gamepad2} from 'lucide'
 import {play} from './session'
-import {$,main,link,data} from './state'
+import {$,main,data} from './state'
 const words='light deep blue moon star sky wave coast desk map home type signal quiet lake after spring rain train ocean bird radio cloud glass paper green red car yellow little call under sea keep walk look night summer fast still story near the last open read far dream water word from here land down wind turn new coast west hand sound door carry chair day only one way line hill first sun warm when go'.split(' ')
 const sentences=[
  'The first radio on the island belonged to a cook.',
@@ -34,7 +33,26 @@ function deck(pool:string[],count:number){
  }
  return output.join(' ')
 }
-const modes=['Words','Sentences','Paragraphs','Code','Tricky spelling','Story','Professional','Blind typing','Custom','Benchmark (2 min)',...programming.map(x=>x.name)]
+const scenarios=[...programming,
+ {name:'Customer support',examples:[
+   'Hi Kai, thanks for sending the photos.','Could you check the address on the return label?',
+   'I can hold a replacement until Friday.','Your order is ready for collection at the front desk.',
+   'The last train leaves at 9:10 pm.','Let me know if you need a different time.'
+ ]},
+ {name:'Interview notes',examples:[
+   'Q: Who called first?', 'A: The keeper at the north tower.', 'Q: What time did you leave the office?',
+   'A: I left after the second bell.', 'Q: Did you see a light?', 'A: Yes, three short flashes.'
+ ]},
+ {name:'Travel & bookings',examples:[
+   'Flight OP 306, seat 12C.','Platform 9, carriage 4, window seat.','Leave by 06:45 for the 07:30 ferry.',
+   'Gate B-12 closes at 17:05.', 'Route 22 via the old coast road.', 'Check in at 14:00 on Monday.'
+ ]},
+ {name:'Data entry',examples:[
+   'INV-2026-031, 18 units, $4.95', 'Dept. 041 / shelf G7 / bin 13', 'Lot #279, 45.25 kg', 'Tax 7.5%, paid $86.00',
+   'Qty: 216, rate: 0.075', 'SKU: HP-4008 / stock: 54'
+ ]}
+]
+const modes=['Words','Sentences','Paragraphs','Code','Tricky spelling','Story','Professional','Blind typing','Custom','Benchmark (2 min)',...scenarios.map(x=>x.name)]
 const times=[15,30,60,120,180,300,600]
 const extras=[
  'accommodate rhythm necessary definitely conscience privilege separate pronunciation embarrass queue parallel occasion maintenance mischievous calendar exaggerate tomorrow receipt recommend vacuum beginning experience'.split(' '),
@@ -61,7 +79,7 @@ export function tests(){
  <small id="best"></small></div>
  <div class="previewBox"><div class="row"><small>TEXT PREVIEW</small><button id="shuffle">↻ New sample</button></div><p id="sample"></p>
  <p>Time starts with your first key. Press Esc to pause.</p>
- <div class="related">${link('course',createElement(GraduationCap).outerHTML+'Lessons','')}${link('games',createElement(Gamepad2).outerHTML+'Arcade','')}</div></div>
+ </div>
  </div></section>`
  const area=$<HTMLTextAreaElement>('textarea')
  const type=$<HTMLSelectElement>('#mode'),timer=$<HTMLSelectElement>('#duration')
@@ -85,7 +103,7 @@ export function tests(){
    const [punctuation,numbers,capitals]=flags.map(f=>f.checked)
    if(deal){
      const prose=passages(level,numbers)
-     const pool=mode>=10?programming[mode-10].examples:[level===1?words:vocabulary(level),level===1?sentences:prose.flatMap(s=>s.split(/(?<=[.!?]) /)),prose,snippets[level],...extras,vocabulary(level)][mode]
+     const pool=mode>=10?scenarios[mode-10].examples:[level===1?words:vocabulary(level),level===1?sentences:prose.flatMap(s=>s.split(/(?<=[.!?]) /)),prose,snippets[level],...extras,vocabulary(level)][mode]
      text=benchmark?Array(32).fill(passages(1).join(' ')).join(' '):custom?area.value.replace(/\s+/g,' ').trim():deck(pool,mode===0||mode===4||mode===7?3500:400)
      if(mixable){
        if(standard&&numbers&&!/\d/.test(text)){

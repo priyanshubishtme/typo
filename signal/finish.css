@@ -1,0 +1,43 @@
+/* Keep the target position stable as successive letters light up. */
+body[data-page] main .console:not(:has(.viewport)) #line{color:#d4c9d4}
+body[data-page] main .console:not(:has(.viewport)) #line span{color:#77e2c3}
+body[data-page] main .console:not(:has(.viewport)) #line mark{color:white;background:#a83851;border-bottom:2px solid #ff97ac}
+body[data-page] main .console:not(:has(.viewport)) #line strong{color:#191526;background:#ffce79;box-shadow:0 0 12px #ffb34732}
+@media(prefers-reduced-motion:no-preference){
+ body[data-page] main .console #line span i{animation:flashGlyph .19s ease-out}
+}
+@keyframes flashGlyph{from{color:white;text-shadow:0 0 .45em #90efd0}to{color:inherit;text-shadow:none}}
+.demoCopy mark{background:#ffcc80;color:#181423;outline:3px solid #ffcc80}
+.demoCopy b{letter-spacing:.1em;line-height:1.6}
+.blocks code,#shelf code{font:14px/1.5 var(--mono);color:#c8bccc;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.blocks code{-webkit-line-clamp:1}
+@media(min-width:920px){
+ body[data-page=test]:has(.panel.trials) main:not(:has(.console)),body[data-page=course]:has(.library.exercises) main:not(:has(.console)){width:min(92vw,1480px);max-width:none}
+ main .panel.trials,main .library.exercises{max-width:none;width:100%}
+ body #shelf{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1vw,24px)}
+ #shelf button{grid-template-rows:auto auto 1fr auto;min-height:min(19vh,220px)}
+ #shelf button:hover{transform:translateY(-2px)}
+}
+@media(max-height:775px){
+ #shelf code{-webkit-line-clamp:1}
+ body #shelf button{gap:5px;padding:12px}
+}
+.awardBrand,.awardScores,.ribbon{display:flex;justify-content:center;align-items:center;gap:12px;color:#ffd18b}
+.awardBrand{font:700 22px var(--mono);letter-spacing:-1px;margin:0 auto 8px}
+.awardBrand svg{width:30px;height:30px}
+.awardScores{margin:16px auto;font:14px var(--mono);gap:0;color:inherit}
+.awardScores div{padding:0 clamp(7px,2.5vw,44px)}
+.awardScores div+div{border-left:1px solid #937350}
+.awardScores b{color:#ffd18b;font:600 clamp(18px,2vw,31px) var(--mono);margin:0 0 4px}
+.ribbon svg{width:40px;height:40px}
+.ribbon:before,.ribbon:after{content:"";width:18%;border-bottom:3px double #a38560}
+@media screen{
+ main .award{border:1px solid #e7bd7d;outline:1px solid #b99b68;outline-offset:-7px;padding:26px 16px;background:radial-gradient(ellipse at 50% 0,#513741,transparent 69%),#211d2b}
+ main .award h4{font:clamp(26px,3vw,42px) Georgia,serif}
+ .recipient:not(:empty){font:italic 29px Georgia,serif}
+}
+@media print{
+ body .report .award{margin:0;padding:7mm}
+ .award p{margin:4px auto}
+ .awardScores b{font-size:22pt}
+}

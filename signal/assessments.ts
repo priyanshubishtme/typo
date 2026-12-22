@@ -1,4 +1,4 @@
-import {main,data,$} from './state'
+import {main,data,$,esc} from './state'
 import {play} from './session'
 
 const stories=[
@@ -54,7 +54,7 @@ export function library(){
    $<HTMLButtonElement>('#prev').disabled=page===0
    $<HTMLButtonElement>('#nextPage').disabled=page+1>=pages
    $('#shelf').innerHTML=list.slice(page*n,page*n+n).map(b=>`<button data-trial="${b.id}"><small>${b.number} · ${b.skill}</small><strong>${b.theme}</strong>
-   <span>${b.text.length} characters · ${b.name in data.best?data.best[b.name].toFixed(1)+' WPM':'Start →'}</span></button>`).join('')||'<p>All caught up for this skill.</p>'
+   <code>${esc(b.text.slice(0,48))}…</code><span>${b.text.length} characters · ${b.name in data.best?data.best[b.name].toFixed(1)+' WPM':'Start →'}</span></button>`).join('')||'<p>All caught up for this skill.</p>'
  }
  skill.onchange=remaining.onchange=()=>{page=0;filter()}
  $('#shelf').onclick=e=>{

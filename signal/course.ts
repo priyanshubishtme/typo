@@ -10,9 +10,9 @@ import {$,main,data,save,pad,clear,cleanups,esc} from './state'
 import {keyboard} from './keyboard'
 import {speak} from './sound'
 const lessons=[
- ['Home row','asdf jkl;','sad lad flask ask fall dad salad;','Feel the bumps on F and J. Keep both index fingers there between reaches.'],
- ['Top row','qwer tyui op','quiet water pretty tower power light flight radio jet sky','Reach up with one finger, then return it to the home row.'],
- ['Bottom row','zxcv bnm','mix velvet boxes zoom back calm cabin menu signal voice','Curl your fingers toward your palms. Keep your wrists level.'],
+ ['Home row','asdf jkl; fg jh','ask lad sad fall; flag glass flash glad dash flask salad;','Feel the bumps on F and J. Keep both index fingers there between reaches.'],
+ ['Top row','fr ju de ki sw lo aq ;p ft jy','quiet water pretty tower power light flight radio jet sky','Reach up with one finger, then return it to the home row.'],
+ ['Bottom row','fv jm dc kn sx lb az fb jn','mix velvet boxes zoom back calm cabin menu signal voice','Curl your fingers toward your palms. Keep your wrists level.'],
  ['Capitals & punctuation','Aa Jj , . ? !','Mira, can you hear me? Yes, Kabir!','Hold Shift with the hand opposite the letter.'],
  ['Numbers','12345 67890','gate 27 bus 109 dock 845 at 0630','Reach above each letter column. Use your index fingers for 4 through 7.'],
  ['Symbols','!@#$ %^&* ()','send #4 @ 50% (a+b) * $2 & ^3!','Hold Shift for the upper symbol on each number key.'],
@@ -22,7 +22,7 @@ export function course(){
  const weak=analyze(data.stats).weak.filter(k=>k!==' ').slice(0,6)
  const focus=Number(location.hash.split('/')[1])-1
  const current=Number.isInteger(focus)&&focus>=0&&focus<7?focus:Math.min(6,data.lesson)
- if(location.hash==='#course/library'){library(lessons,drill);return}
+ if(location.hash.startsWith('#course/library')){library(lessons,drill);return}
  const technique=[
    'Rest A S D F under the left little, ring, middle and index fingers. Mirror them on J K L ;. Start with F and J, then add one pair at a time.',
    'Move F up to R and J up to U. Let the index fingers also reach T and Y. Practise the return trip before joining words.',
@@ -73,22 +73,25 @@ function drill(i:number,j:number){
 function lesson(i:number){
  clear()
  const [name,demo,target,tip]=lessons[i]
- main.innerHTML=`<small>LESSON ${pad(i+1)} · ${SYSTEMS[i].name} · DEMO</small><h2>${name}</h2><p>${tip}</p>
- <div class="row"><button class="btn hot" id="guide">Guided practice →</button><button id="watch" class="btn">Hold demo</button><label>Speed <select id="tempo" aria-label="Demo speed"><option value="950">Slow</option><option value="520">Normal</option><option value="270">Fast</option></select></label><code></code></div>
- <div class="demoCopy">${demo} <span>Type ${demo[0]} to start</span></div><div class="actions prep"><button id="allDrills">All 6 exercises →</button>${drills[i].map(([title],j)=>`<button data-practice="${j}">${title} ↗</button>`).join('')}</div><div id="desk"></div>`
+ main.innerHTML=`<small>LESSON ${pad(i+1)} · ${SYSTEMS[i].name} · FOLLOW THE HIGHLIGHT</small><h2>${name}</h2><p>${tip}</p>
+ <div class="row"><button class="btn hot" id="guide">Guided practice →</button><button id="watch" class="btn">Pause demo</button><label>Speed <select id="tempo" aria-label="Demo speed"><option value="950">Slow</option><option value="520">Normal</option><option value="270">Fast</option></select></label><code></code></div>
+ <div class="demoCopy"><b></b><span>Watch the finger guide or press ${demo[0]} to start</span></div><div class="actions prep"><button id="allDrills">All 6 exercises →</button>${drills[i].map(([title],j)=>`<button data-practice="${j}">${title} ↗</button>`).join('')}</div><div id="desk"></div>`
  $('#allDrills').onclick=()=>{
-   if(location.hash==='#course/library')window.dispatchEvent(new Event('hashchange'))
-   else location.hash='course/library'
+   const route='#course/library/'+(i+1)
+   if(location.hash===route)window.dispatchEvent(new Event('hashchange'))
+   else location.hash=route
  }
  speak('Vela',tip)
  const update=keyboard($('#desk'))
  let index=0,hold=false
- $('#watch').onclick=()=>{hold=!hold;track();$('#watch').textContent=hold?'Play demo':'Hold demo'}
+ $('#watch').onclick=()=>{hold=!hold;track();$('#watch').textContent=hold?'Play demo':'Pause demo'}
  main.querySelectorAll<HTMLButtonElement>('[data-practice]').forEach(b=>b.onclick=()=>drill(i,Number(b.dataset.practice)))
  function show(){
    if(hold||document.hidden)return
-   const k=demo[index++%demo.length]
-   $('code').textContent=update('',k)
+   const step=index++%demo.length,k=demo[step]
+   const visible=(v:string)=>esc(v.replaceAll(' ','␣'))
+   $('.demoCopy b').innerHTML=visible(demo.slice(0,step))+'<mark>'+visible(k)+'</mark>'+visible(demo.slice(step+1))
+   $('code').textContent=(step+1)+' / '+demo.length+'  ·  '+update('',k)
  }
  show()
  if(!data.motion){hold=true;$('#watch').textContent='Play demo'}
@@ -127,7 +130,9 @@ function lesson(i:number){
  }
  window.addEventListener('keydown',ready)
  cleanups.add(()=>window.removeEventListener('keydown',ready))
- $('#guide').onclick=()=>play({name:name+' · Guided',text:Array(data.placement.startsWith('Accuracy')?3:2).fill(demo).join(' '),guide:true,strict:true,
+ $('#guide').onclick=()=>play({name:name+' · Guided',text:[demo,...(data.placement.startsWith('Accuracy')?[demo]:[]),[
+   'fad sad ask; hall dash flag', 'pet jet queue write power', 'cab van mix zinc box', 'Go, Jo! May I?', '10 20 35 48 69 71 82', '5% $8 #1 (abc) @home', 'look ahead and keep a steady pace'
+ ][i]].join(' '),guide:true,strict:true,
  stage:'Follow the highlighted key. Mistakes wait for you.',button:'Take challenge',
  next:()=>play({name:name+' · Challenge',text:target,repair:i,stage:'Reach 95% accuracy to restore '+SYSTEMS[i].name+'.',
  pass:r=>r.accuracy>=95,after:(_,pass)=>{

@@ -1,4 +1,4 @@
-import {data,main,pad} from './state'
+import {esc,data,main,pad} from './state'
 import {play} from './session'
 import {drills} from './drills'
 
@@ -44,7 +44,7 @@ export function library(lessons:string[][],open:(i:number,j:number)=>void){
  ${lessons.map(([lesson],i)=>`<article><h4>${lesson}</h4><div class="blocks">${entriesFor(i).map(([title,text],j)=>{
    const result=data.extra[i+'-'+j]
    const stars=j<3?data.medals[i+'-'+j]||0:result?result===100?3:result>=95?2:1:0
-   return `<button data-block="${i*6+j}" title="${text.length} keystrokes"><small>${pad(i*6+j+1)}</small><span>${title}</span>
+   return `<button data-block="${i*6+j}" title="${text.length} keystrokes"><small>${pad(i*6+j+1)}</small><span>${title}</span><code>${esc(text.slice(0,22))}${text.length>22?'…':''}</code>
    <span class="stars">${'★'.repeat(stars)}<i>${'☆'.repeat(3-stars)}</i></span></button>`
  }).join('')}</div></article>`).join('')}`
  main.append(section)
@@ -57,7 +57,8 @@ export function library(lessons:string[][],open:(i:number,j:number)=>void){
  tabs.forEach((b,i)=>b.onclick=()=>{
    section.querySelectorAll('article').forEach((a,k)=>{a.hidden=k!==i;tabs[k].ariaPressed=String(i===k)})
  })
- tabs[Math.min(data.lesson,6)].click()
+ const topic=Number(location.hash.split('/')[2])-1
+ ;(tabs[topic]||tabs[Math.min(data.lesson,6)]).click()
 }
 function startPractice(i:number,j:number,lesson:string){
  const entries=entriesFor(i)

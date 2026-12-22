@@ -142,3 +142,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 24b - Open Story on the island, expand seven chapters and require evidence for eight Titan cases
 - [x] 24c - Put captions under both players, enable manual 3D steering and add two licensed Blender films
 - [x] 24d - Chart activity history, explain key transitions and extend Flight log to daily and seven-year views
+- [x] 24e - Teach finger transitions, preview practice passages and print branded certificates with both accuracies

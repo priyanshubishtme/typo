@@ -52,3 +52,4 @@ No known failing release checks remain. If development continues, use this check
 11b - Anchor touch typing to the wrists and animate the cabin and key travel. Next — Continue on beta only. Check production speech, positions and input timing before publishing.
 11c - Specify the invitation beta and isolate its private workspace. Next — Use BETA.md for the study plan and release boundaries. The studio is a separate local Git repository.
 11d - Stage a four-line diner reunion and carry Norman through reaction shots. Next — Validate both Titan outcomes, stage Luma invitations and publish only the isolated preview
+11e - Ship the Luma private desktop gate, controlled packaging and separate tester guide. Next — Open private invitations in LOCALAPPDATA Typo-Luma and confirm the hosted day one workspace. Studio beta 5558cf4 passed the full 90-day simulation locally.

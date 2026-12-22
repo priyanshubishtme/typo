@@ -77,3 +77,4 @@ No known failing release checks remain. If development continues, use this check
 19b - Type to a song playlist or video and rehearse lines in sync. Next — Keep media local and recheck on the published HTTPS origin
 19c - Play HLS streams on demand from the arcade and media console. Next — Recheck playback and media permissions on HTTPS
 19d - Publish player instructions, project syllabus and server data flows. Next — Check the public preview against the release files and keep server enrollment private
+20a - Curate 100 English songs, 11 Hindi songs and 20 videos with original drills. Next — Connect the shelf to the official embedded player and local caption editor

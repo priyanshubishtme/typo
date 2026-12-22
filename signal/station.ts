@@ -49,7 +49,10 @@ export function stationView(next:StationView){
    if(station.getGraphics()!==quality)station.setGraphics(quality)
    station.setReducedMotion(!data.motion)
    station.setHandsVisible(data.hands&&next==='operator')
+   station.hands.setReduced(!data.motion)
    station.setView(next)
+   if(next==='operator')station.lookFrom([0,1.76,1.38],[0,.97,.32],56)
+   if(next==='home')station.lookFrom([-.6,1.88,3.44],[-.63,1.11,0],44)
    if(next==='window'&&inspect>=0)aim(inspect)
    station.setExpectedChar(expected)
  }else if(enabled&&!pending){

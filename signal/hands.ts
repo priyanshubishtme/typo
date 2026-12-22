@@ -41,7 +41,7 @@ const skin='#e5a27b'
 const dims=[.12,.46,.79,.95,1,.98,.91,.96,.98,1,.95,.95,1]
 function digit(hand:Group,name:FingerId,home:string,x:number,y:number,z:number,width:number){
  const thumb=name==='th'
- const surface=new MeshStandardMaterial({color:skin,roughness:.9,transparent:true,opacity:.58,depthWrite:false})
+ const surface=new MeshStandardMaterial({color:skin,roughness:.9,transparent:false})
  const updateSkin=loft(hand,dims.length,surface)
  const tint=new Color(FINGERS[name].color)
  const nail=new Mesh(new SphereGeometry(1,10,8),new MeshStandardMaterial({color:'#efbe99',roughness:.55}))
@@ -52,22 +52,36 @@ function digit(hand:Group,name:FingerId,home:string,x:number,y:number,z:number,w
  const tip=rest.clone()
  const start=new Vector3(x,y,z)
  const aim=rest.clone()
- let force=0,correct=true
+ const velocity=new Vector3()
+ const hit=new Vector3()
+ let pressed=0,force=0,correct=true
  return {
-   name,
+   name,rest,hit,
+   get pressing(){return pressed>0},
    reach:(goal:Vector3|null,dt:number,shift:number,forward:number,guide:boolean)=>{
+     const down=pressed>0
+     pressed=Math.max(0,pressed-dt)
      force=Math.max(0,force-dt*6)
-     const focus=!!goal
-     aim.copy(goal??rest)
+     const focus=down||!!goal
+     aim.copy(down?hit:goal??rest)
      aim.x-=shift*(focus?1:.36)
      aim.z-=forward*(focus?1:.29)
-     aim.y+=force*-.035
-     tip.lerp(aim,1-Math.exp(-28*dt))
+     if(down)aim.y-=.022*Math.sin(Math.PI*pressed/.095)
+     // Critically damped spring, keeping velocity across target changes.
+     const omega=down?68:36
+     const decay=Math.exp(-omega*dt)
+     for(const axis of ['x','y','z'] as const){
+       const dist=tip[axis]-aim[axis]
+       const slope=velocity[axis]+omega*dist
+       tip[axis]=aim[axis]+(dist+slope*dt)*decay
+       velocity[axis]=(velocity[axis]-slope*omega*dt)*decay
+     }
+     const clearance=Math.min(.024,Math.hypot(velocity.x,velocity.z)*.012)
      const rings:Ring[]=[]
      for(let i=0;i<dims.length;i++){
        const t=i/(dims.length-1)
        const arc=Math.sin(t*Math.PI)
-       const lift=thumb?.005:.051
+       const lift=(thumb?.005:.048)+clearance
        const bend=t*t*(3-2*t)
        rings.push([
          tip.x+(start.x-tip.x)*bend,
@@ -87,9 +101,14 @@ function digit(hand:Group,name:FingerId,home:string,x:number,y:number,z:number,w
        nail.material.emissive.set(correct?'#37ffac':'#ff3c38')
        nail.material.emissiveIntensity=force
      }
-     surface.opacity=focus?.96:.75
+     nail.rotation.y=Math.atan2(start.x-tip.x,start.z-tip.z)*.45
    },
-   tap:(ok:boolean)=>{force=1;correct=ok}
+   tap:(ok:boolean,x:number,z:number)=>{
+     hit.set(thumb?rest.x:x,.062,z+.018)
+     pressed=.095
+     force=1
+     correct=ok
+   }
  }
 }
 function model(parent:Group,side:number){
@@ -133,9 +152,8 @@ export class Hands3D{
  private assistant:FingerId|null=null
  private modifier=new Vector3()
  private restTime=0
- private pressed:FingerId|null=null
- private hit=new Vector3()
- private ttl=0
+ private reduced=false
+ setReduced(b:boolean){this.reduced=b}
  setExpectedFinger(k:FingerId|null,p?:{x:number,z:number}|null,ch=''){
    const shift=shiftSideForChar(ch)
    this.assistant=shift?(shift==='ShiftLeft'?'l1':'r1'):null
@@ -147,30 +165,33 @@ export class Hands3D{
  }
  tap(f:FingerId,ok:boolean,id?:string){
    const pos=id?keyLocalPosition(id):null
-   if(pos){
-     this.pressed=f
-     this.hit.set(pos.x,.06,pos.z+.018)
-     this.ttl=.105
-     this.restTime=0
+   if(!pos||this.reduced)return
+   this.restTime=0
+   for(const h of this.hands)for(const d of h.digits){
+     if(d.name===f&&(f!=='th'||h.side<0))d.tap(ok,pos.x,pos.z)
    }
-   for(const h of this.hands)for(const d of h.digits)if(d.name===f)d.tap(ok)
  }
  setVisible(b:boolean){this.group.visible=b}
  setGuide(b:boolean){this.guide=b}
  update(dt:number){
    if(!this.group.visible||this.restTime>1)return
    this.restTime+=Math.min(.05,dt)
-   this.ttl=Math.max(0,this.ttl-dt)
+   dt=this.reduced?1:Math.min(dt,.045)
    for(const h of this.hands){
-     const assist=!this.ttl&&this.assistant?.startsWith(h.side<0?'l':'r')
-     const active=this.ttl?this.pressed:assist?this.assistant:this.active
-     const goal=this.ttl?this.hit:assist?this.modifier:this.point
-     const chosen=h.digits.some(d=>d.name===active)&&(active!=='th'||h.side===-1)
-     const reach=chosen?Math.min(0,goal.z*.56):0
-     const dx=chosen?(goal.x-h.center)*.24:0
-     h.body.position.x+=(dx-h.body.position.x)*(1-Math.exp(-dt*15))
-     h.body.position.z+=(reach-h.body.position.z)*(1-Math.exp(-dt*15))
-     for(const d of h.digits)d.reach(chosen&&active===d.name?goal:null,dt,h.body.position.x,h.body.position.z,this.guide)
+     const assist=this.assistant?.startsWith(h.side<0?'l':'r')
+     const active=assist?this.assistant:this.active
+     const goal=assist?this.modifier:this.point
+     const next=h.digits.find(d=>d.name===active&&(active!=='th'||h.side<0))
+     const pressed=h.digits.find(d=>d.pressing)
+     const digit=pressed??next
+     const aim=pressed?pressed.hit:goal
+     const reach=digit?Math.min(.044,(aim.z-digit.rest.z)*.5):0
+     const dx=digit&&digit.name!=='th'?(aim.x-digit.rest.x)*.54:0
+     const ease=1-Math.exp(-dt*16)
+     h.body.position.x+=(dx-h.body.position.x)*ease
+     h.body.position.z+=(reach-h.body.position.z)*ease
+     h.body.rotation.z+=(-dx*.45-h.body.rotation.z)*ease
+     for(const d of h.digits)d.reach(d===next?(active==='th'?d.rest:goal):null,dt,h.body.position.x,h.body.position.z,this.guide)
    }
  }
 }

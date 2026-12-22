@@ -45,3 +45,25 @@ body:not(.immersive) .console:has(.viewport) #desk{margin-top:4vh}
  .cabinet .row{gap:12px}
  .cabinet #launch{width:auto}
 }
+.viewChoice{display:inline-flex;gap:4px;border:1px solid #ffffff32;border-radius:10px;background:#101420db;padding:4px;margin-top:22px}
+.viewChoice button{font:13px var(--mono);border-radius:6px;padding:8px 13px;color:#cccbe1}
+.viewChoice button[aria-pressed=true]{color:#16121e;background:#ffcd88}
+.viewChoice button:hover{outline:1px solid #ffcd88}
+.hero .repairs{margin-top:3vh}
+body[data-page=home],body[data-page=games],body[data-page=test],body[data-page=story],body[data-page=course]{--mint:#ffce8c;--cream:#fff3de;--line:#b9bcda42}
+body:not([data-page=progress]) header{background:#0d101cf7;border-color:#ffffff25}
+body:not([data-page=progress]) nav{color:#d0cfdb}
+body:not([data-page=progress]) .tools>*{background:#1d2030;border-color:#c6c6dc38}
+body:not([data-page=progress]) .btn.hot{color:#19121a;border-color:#ffdeb1;box-shadow:0 3px #8d5636}
+body[data-page=games]:before{background:radial-gradient(ellipse at 60% 10%,#41233b,#18142b 52%,#0a0c18)}
+body.immersive[data-page=games]:not(:has(.console)):before{background:linear-gradient(125deg,#0a1021ea,#2a1326a6)}
+.machine{background:linear-gradient(150deg,#4a4856,#272537 55%,#383243);gap:20px;padding:20px}
+.machine button.cartridge{background:linear-gradient(#242336,#171827);padding:15px 18px}
+.machine .cabinet{background:#0e1020;padding:clamp(16px,2.25vw,36px)}
+.machine .cabinet select{background:#232438}
+#rules{color:#cecadb}
+@media(max-width:760px){
+ .viewChoice{display:none}
+ .machine{padding:10px}
+}
+

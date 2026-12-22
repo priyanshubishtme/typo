@@ -187,7 +187,7 @@ export class StationScene {
     this.setView(options.view ?? 'operator', true)
 
     const listener = (event: { deltaTime?: number; time?: number }) => {
-      this.update(event.deltaTime ?? 0.016, this.reducedMotion ? 0 : event.time ?? 0)
+      this.update((event.deltaTime ?? 16) / 1000, this.reducedMotion ? 0 : (event.time ?? 0) / 1000)
     }
     this.viewer.addEventListener('preFrame' as never, listener as never)
     this.frameEvents = 1
@@ -1151,7 +1151,7 @@ export class StationScene {
 
     if (this.shake > 0) {
       this.shake = Math.max(0, this.shake - step * (this.reducedMotion ? 8 : 2.8))
-      const s = this.reducedMotion ? 0 : this.shake * 0.035
+      const s = this.reducedMotion || this.currentView === 'operator' ? 0 : this.shake * 0.035
       this.camPos.x += Math.sin(time * 46) * s
       this.camPos.y += Math.cos(time * 39) * s
     }

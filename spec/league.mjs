@@ -15,14 +15,14 @@ try{
  p.on('console',m=>{if(m.type()==='error'){errors.push(m.text());log({error:m.text()})}})
  await p.addInitScript(()=>localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]??=JSON.stringify({graphics:'2D',motion:true,mute:true}))
  await p.goto(base+'#games')
- for(const game of [0,1,4,3,2]){
+ for(const game of [0,1,4,3,2,5]){
    await p.locator('.cartridge').nth(game).click()
    for(let level=1;level<=9;level++){
      await p.waitForSelector('#playfield')
      const name=await p.textContent('.console small')
      assert.ok(name.includes('Lv 0'+level))
-     const target=game===2?(30+level*10)*1000:0
-     const interval=game===2?460:game===1?119:179
+     const target=120000
+     const interval=game===1?119:179
      const began=Date.now()
      const input=await p.evaluate(async({interval,game,target})=>{
        const start=performance.now()
@@ -57,8 +57,8 @@ try{
  await p.waitForSelector('.cartridge')
  await p.reload()
  const d=await p.evaluate(()=>JSON.parse(localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]))
- assert.equal(d.history.length,45)
- assert.equal(Object.keys(d.arcade).length,5)
+ assert.equal(d.history.length,54)
+ assert.equal(Object.keys(d.arcade).length,6)
  assert.deepEqual(errors,[])
  log({finished:true,levels:d.history.length})
 }finally{await browser.close()}

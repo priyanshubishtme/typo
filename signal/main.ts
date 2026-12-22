@@ -1,6 +1,6 @@
 import {vista} from './landscape'
 import {cleanups} from './state'
-import {pageView,SYSTEMS,inspectSystem} from './station'
+import {adjust,pageView,SYSTEMS,inspectSystem} from './station'
 import './station.css'
 import {settings,credits} from './settings'
 import {story,world} from './story'
@@ -39,11 +39,19 @@ function home(){
  <p class="pitch">${data.chapter===7?'Mira is home. Keep the link alive.':'A voice cuts through the static.<br>Type to bring Mira home.'}</p>
  <div class="actions">${link('story',icon(Play)+(data.chapter?'Continue story':'Start story'),'btn hot')}
  ${link('course',icon(GraduationCap)+(data.lesson?'Resume course':'Learn to type'))}</div>
+ <div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D · Focus</button><button id="roomMode">3D · Station</button></div>
  <div class="repairs">${link('course',`SYSTEMS ONLINE · ${data.lesson}/7 ↗`,'tag')}
  <div>${SYSTEMS.map((s,i)=>`<a href="#systems/${i+1}" aria-label="${s.name}" title="${s.name}" style="--system:${i<data.lesson?s.color:'#676b5a'}">${s.short}</a>`).join('')}</div></div>
  </section>
  <footer><span><i></i> ${permanent?'Local save':'Session only'}</span><a href="#map">ISLAND CHART · ${pad(data.chapter)}/07 &nbsp; ↗</a>
  <a href="#credits">Credits</a></footer>`
+ const display=()=>{
+   $('#flatMode').ariaPressed=String(data.graphics==='2D')
+   $('#roomMode').ariaPressed=String(data.graphics!=='2D')
+ }
+ $('#flatMode').onclick=()=>{data.graphics='2D';save();adjust();display()}
+ $('#roomMode').onclick=()=>{if(data.graphics==='2D')data.graphics='High';save();adjust();display()}
+ display()
  const art=vista()
  art.canvas.className='fallbackVista'
  art.canvas.ariaHidden='true'

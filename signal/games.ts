@@ -77,7 +77,7 @@ export function gamesPage(){
    b.onkeydown=e=>{
      if(!['ArrowUp','ArrowDown'].includes(e.key))return
      e.preventDefault()
-     controls[(i+(e.key==='ArrowUp'?4:1))%controls.length].focus()
+     controls[(i+(e.key==='ArrowUp'?controls.length-1:1))%controls.length].focus()
    }
  })
  select(0)

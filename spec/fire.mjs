@@ -25,17 +25,19 @@ try{
  assert.equal(await p.textContent('#live'),'Paused')
  await click('#pause')
  await p.clock.fastForward(14000)
+ assert.equal(await p.locator('#back').count(),0)
+ await p.clock.fastForward(106000)
  await p.waitForSelector('#back')
  assert.ok((await p.innerText('body')).includes('Almost there'))
  await click('#restart')
- for(let sec=0;sec<40;sec++){
+ for(let sec=0;sec<120;sec++){
    if(await p.locator('#back').count())break
    const key=await p.textContent('#line strong')
    await p.keyboard.type(key)
    await p.clock.fastForward(1000)
  }
  await p.waitForSelector('#next')
- assert.equal((await save()).history[0].ms,40000)
+ assert.equal((await save()).history[0].ms,120000)
  console.log('Fire capped, pause excluded, idle shift lost, steady shift passed')
  assert.deepEqual(errors,[])
 }finally{await browser.close()}

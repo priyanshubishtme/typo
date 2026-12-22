@@ -1,3 +1,4 @@
+import {round} from './round.mjs'
 import {chromium} from 'playwright-core'
 import {mkdirSync} from 'node:fs'
 import assert from 'node:assert/strict'
@@ -10,19 +11,24 @@ try{
  p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  const base=process.env.TYPO_URL||'http://127.0.0.1:5297/'
  const click=selector=>p.locator(selector).first().click()
- const enter=async()=>p.keyboard.type(await p.locator('#line').textContent())
+ const enter=()=>round(p)
  const save=()=>p.evaluate(()=>JSON.parse(localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]))
  const snap=name=>p.screenshot({path:'.tmp/'+name+'.png'})
  await p.addInitScript(()=>{localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]??=JSON.stringify({graphics:'2D',mute:true,motion:false})})
  p.setDefaultTimeout(8500)
 
+ await p.clock.install()
  await p.goto(base+'#games')
  await p.locator('.cartridge').first().focus()
+ await p.keyboard.press('ArrowUp')
+ assert.equal(await p.innerText('.cabinet h3'),'Sky mail')
  await p.keyboard.press('ArrowUp')
  assert.equal(await p.innerText('.cabinet h3'),'Orbit lock')
  await p.selectOption('#level','6')
  await click('#launch')
  await p.keyboard.type('aaa')
+ assert.equal(await p.locator('#back').count(),0)
+ await p.clock.fastForward(120100)
  await p.waitForSelector('#back')
  assert.equal((await save()).arcade['Orbit lock'].next,5)
  await click('#restart')
@@ -41,6 +47,7 @@ try{
  await click('.exit')
  await p.locator('.cartridge').nth(1).click()
  await p.keyboard.type('r')
+ await p.clock.fastForward(120100)
  await p.waitForSelector('#back',{timeout:14000})
  assert.ok((await p.innerText('body')).includes('Almost there'))
  console.log('Keyboard selection, missed digit review, docking failure, difficulty, race timeout and persistence passed')

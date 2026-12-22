@@ -1,3 +1,4 @@
+import {round} from './round.mjs'
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 const browser=await chromium.launch({executablePath:process.env.BROWSER_EXE||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',args:['--enable-unsafe-swiftshader']})
@@ -58,14 +59,15 @@ try{
  await p.waitForSelector('.numbers',{timeout:18000})
  await check('15s')
  console.log('Tests OK')
- for(let i=0;i<5;i++){
+ await p.clock.install()
+ for(let i=0;i<6;i++){
    await go('games')
    await p.locator('.cartridge').nth(i).click()
    await p.waitForSelector('#playfield')
    await type('x')
    await click('#restart')
    if(i===0){
-     await type('star glow wave moon home sky')
+     await round(p)
      await click('#next')
      await check('Lv 02')
    }
@@ -127,14 +129,11 @@ try{
  }
  assert.equal(await p.locator('.tile:enabled').count(),7)
  console.log('All lessons OK')
- for(const [i,title] of ['Static swarm','Night express','Camp relay','Key keeper','Orbit lock'].entries()){
+ for(const [i,title] of ['Static swarm','Night express','Camp relay','Key keeper','Orbit lock','Sky mail'].entries()){
    await go('games')
    await p.locator('.cartridge').nth(i).click()
    await check(title)
-   const text=(await p.locator('#line').textContent()).slice(0,i===2?50:150)
-   if(i===2)await p.keyboard.type(text,{delay:680})
-   else await type(text)
-   if(i===2)await p.waitForSelector('#next',{timeout:45000})
+   await round(p)
    await check('Transmission sent')
    await click('#back')
  }
@@ -144,7 +143,6 @@ try{
    await go(page)
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),page)
  }
- await p.clock.install()
  for(const [i,sec] of [60,180,300].entries()){
    await p.locator('.mode').nth(i+1).click()
    await p.locator('.duration').nth(i+1).click()

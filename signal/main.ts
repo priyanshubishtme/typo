@@ -109,6 +109,11 @@ function route(){
  if(name==='credits')return credits()
  if(name==='settings')return settings()
 
+ if(name!=='home'){
+   document.title='Typo • Page not found'
+   main.innerHTML=`<section class="panel"><small>404 · OFF FREQUENCY</small><h2>Page not found</h2><p>Choose a destination to reconnect.</p><div class="actions">${link('home','Back to Station','btn hot')}${link('games','Open Arcade')}</div></section>`
+   return
+ }
  home()
 }
 document.addEventListener('click',e=>{
@@ -117,3 +122,4 @@ document.addEventListener('click',e=>{
 })
 window.onhashchange=route
 route()
+

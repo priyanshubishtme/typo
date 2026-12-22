@@ -1,4 +1,3 @@
-import {storage} from './vault'
 import {speak,silence} from './sound'
 import {$,main,cleanups,clock,esc,data} from './state'
 import {captions,lrc,targetAt,type Cue} from './captions'
@@ -7,7 +6,7 @@ import {transcribe} from './listen'
 import {library,type Track} from './library'
 import {practice} from './prompts'
 import {shell,glyph} from './media-shell'
-import {MediaSession,historyKey,recent,saveRound} from './media-session'
+import {MediaSession,saveRound} from './media-session'
 import './airplay.css'
 
 export function airplay(){
@@ -55,7 +54,8 @@ export function airplay(){
  }
  function present(){
    const active=three&&!!rig&&!song.live
-   const wide=active&&!!song.video
+   const wide=!!song.video
+   $('.airplay').classList.toggle('physical',active)
    $('.airplay').classList.toggle('watching',wide)
    if(!wide)setCinema(false)
    $('#wideTV').hidden=!wide
@@ -63,6 +63,7 @@ export function airplay(){
    toggle.textContent=three?'2D player':'3D player'
    toggle.title='Switch to the '+toggle.textContent
    tape.hidden=!!song.video||active
+   video.controls=false
    video.hidden=!song.video||active
    host.hidden=!active
    rig?.show(song.title,!!song.video,active)
@@ -70,7 +71,7 @@ export function airplay(){
      loadingDeck=true
      import('./stereo').then(({stereo})=>{
        if(disposed)return
-       rig=stereo(host,video,action,fallback)
+       rig=stereo(host,video,action,fallback,jump)
        present()
      }).catch(()=>{if(!disposed)fallback()}).finally(()=>loadingDeck=false)
    }
@@ -293,6 +294,7 @@ export function airplay(){
  speed.onchange=()=>{video.playbackRate=Number(speed.value);stage.focus()}
  hold.onchange=()=>{stage.focus();if(waiting&&!hold.checked)void play(false)}
  function key(e:KeyboardEvent){
+   if($('.airplay').hidden)return
    if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||main.querySelector('dialog[open]'))return
    if(e.key==='Escape'){waiting=false;video.pause();playback();render();return}
    if(e.target!==stage||e.key.length!==1&&!['Backspace','Enter'].includes(e.key))return
@@ -402,21 +404,15 @@ export function airplay(){
    }catch{if(work===job)note('Could not transcribe. Try a shorter English clip or drop captions.')}
    finally{if(work===job)stopWork()}
  }
- $('#past').onclick=()=>{
-   modal('log');save()
-   $('#sessions').textContent=''
-   for(const m of recent()){
-     const row=document.createElement('p')
-     row.textContent=new Date(m.date).toLocaleString()+' · '+m.name+' · '+clock(Math.round(m.ms/1000))+' · '+m.raw+' raw WPM'+(m.lines?' · '+m.wpm+' WPM · '+m.accuracy+'% · '+m.errors+' errors · '+m.complete+'/'+m.lines+' lines':' · Dictation')
-     $('#sessions').append(row)
-   }
-   if(!$('#sessions').childElementCount)$('#sessions').textContent='Type a line to start your history.'
- }
- $('#erase').onclick=()=>{
-   if(confirm('Clear all media practice history on this device?')){
-     try{storage.removeItem(historyKey());erased=run;$('#sessions').textContent='History cleared.'}catch{note('Storage unavailable.')}
-   }
- }
+ $('#past').onclick=()=>{location.hash='music/history'}
+ const pauseForReport=()=>{video.pause();session.pause();save();silence()}
+ const eraseCurrent=()=>{erased=run}
+ window.addEventListener('mediapause',pauseForReport)
+ window.addEventListener('mediaclear',eraseCurrent)
+ cleanups.add(()=>{
+   window.removeEventListener('mediapause',pauseForReport)
+   window.removeEventListener('mediaclear',eraseCurrent)
+ })
  const mute=()=>{video.muted=data.mute}
  mute();$('header').addEventListener('click',mute)
  window.addEventListener('pagehide',save)

@@ -5,7 +5,7 @@ import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeomet
 import {data} from './state'
 
 // The HTML controls and the 3D transport use the same media clock and actions.
-export function stereo(host:HTMLElement,video:HTMLVideoElement,action:(id:string)=>void,lost:()=>void){
+export function stereo(host:HTMLElement,video:HTMLVideoElement,action:(id:string)=>void,lost:()=>void,seek:(seconds:number)=>void){
  const canvas=document.createElement('canvas')
  const renderer=new WebGLRenderer({canvas,antialias:data.graphics!=='Low',alpha:true})
  renderer.setPixelRatio(Math.min(devicePixelRatio,data.graphics==='High'?1.6:1))
@@ -90,6 +90,9 @@ export function stereo(host:HTMLElement,video:HTMLVideoElement,action:(id:string
  }
  plate(cassette,0,-.16,1.055,1.65,.16,'TYPE  I   •   90',dark)
  box(cassette,0,-.56,1,2.26,.36,.095,graphite)
+ const tapeHit=box(cassette,0,.3,1.23,3.7,2.2,.01,dark)
+ tapeHit.material.visible=false
+ pick(tapeHit,'Drag to seek · Click to play')
  const texture=new VideoTexture(video)
  texture.colorSpace=SRGBColorSpace
  const screen=new Mesh(new PlaneGeometry(1,1),new MeshBasicMaterial({map:texture,toneMapped:false}))
@@ -146,7 +149,7 @@ export function stereo(host:HTMLElement,video:HTMLVideoElement,action:(id:string
    const rect=canvas.getBoundingClientRect()
    cursor.set((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2)
    ray.setFromCamera(cursor,camera)
-   return ray.intersectObjects(targets.filter(m=>m.parent?.visible&&m.visible),false)[0]?.object as Mesh|undefined
+   return ray.intersectObjects(targets.filter(m=>m.parent?.visible&&m.visible&&(!tv||m!==tapeHit)),false)[0]?.object as Mesh|undefined
  }
  function highlight(mesh?:Mesh){
    if(hover&&hover!==screen)(hover.material as MeshStandardMaterial).emissive.set(0)
@@ -156,9 +159,28 @@ export function stereo(host:HTMLElement,video:HTMLVideoElement,action:(id:string
    canvas.style.cursor=mesh?'pointer':'default'
    dirty=true
  }
- canvas.onpointermove=e=>{highlight(hit(e));if(data.motion)rotation=cursor.x*(tv?.028:.14)}
+ let scrub:{x:number,time:number}|undefined,moved=false
+ canvas.onpointerdown=e=>{
+   moved=false
+   if(hit(e)===tapeHit&&Number.isFinite(video.duration)){
+     scrub={x:e.clientX,time:video.currentTime};canvas.setPointerCapture(e.pointerId)
+   }
+ }
+ canvas.onpointerup=canvas.onpointercancel=()=>scrub=undefined
+ canvas.onpointermove=e=>{
+   if(scrub){
+     const dx=e.clientX-scrub.x
+     if(Math.abs(dx)>4||moved){
+       moved=true
+       seek(scrub.time+dx*video.duration/(canvas.clientWidth*.56))
+       for(const reel of spindles)reel.rotation.z=-video.currentTime*2.7
+       dirty=true
+     }
+     return
+   }
+   highlight(hit(e));if(data.motion)rotation=cursor.x*(tv?.028:.14)}
  canvas.onpointerleave=()=>{rotation=0;highlight()}
- canvas.onclick=e=>{const button=hit(e);if(button)action(button.name)}
+ canvas.onclick=e=>{const button=hit(e);if(button&&!moved)action(button===tapeHit?'playMusic':button.name)}
  canvas.addEventListener('webglcontextlost',lost)
  host.append(canvas);observer.observe(host);resize()
  function draw(t:number){

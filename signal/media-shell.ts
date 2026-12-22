@@ -38,7 +38,7 @@ export function shell(){
  <section class="lyricPanel">
  <div class="lyricHead"><span id="source"></span><div>
  <button id="listen" hidden>${icon(Mic)} Transcribe</button>
- <button id="readLine" title="Pause and read this line aloud">Read aloud</button><button id="editText">${icon(FileText)} Lyrics</button></div></div>
+ <button id="readLine" title="Pause and read this line aloud">Hear line</button><button id="editText">${icon(FileText)} Lyrics</button></div></div>
  <div id="typingStage" tabindex="0" role="region" aria-label="Typing area. Escape pauses playback.">
  <div id="nowLine"></div><div id="upNext"></div><progress id="pace" max="1" value="0"></progress></div>
  <div class="airMetrics"><span><b id="wpm">—</b>WPM</span><span><b id="raw">—</b>Raw WPM</span>
@@ -64,8 +64,6 @@ export function shell(){
  <textarea id="lines" rows="6" aria-label="Timed lyrics" placeholder="[00:03.00] First line&#10;[00:07.50] Second line"></textarea>
  <div class="actions"><label>${icon(Settings2)} Shift lyrics <input type="number" step=".1" value="0" min="-300" max="300" id="offset"> s</label>
  <button id="apply">Apply & return</button></div><p class="warning" role="alert"></p>`)}
- ${dialog('log','Practice history',`<p>Last 30 attempts in this browser. Audio, filenames, captions and what you type stay out of history. Export edited captions before leaving.</p><div id="sessions"></div>
- <p>WPM uses correct words. Raw WPM counts every typed character. Corrections still count as errors. Pauses stop the clock. Dictation has no reference score.</p><button id="erase">Clear practice history</button>`)}
  ${dialog('credits','Recording credits','<div id="creditText"></div>')}
  </section>`
 }

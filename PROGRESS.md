@@ -133,3 +133,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 23c - Separate guided lessons and free exercises and paginate the fixed test library
 - [x] 23d - Split activity reports and show both keypress and corrected text accuracy
 - [x] 23e - Add three original scored pixel films with synchronized practice prompts
+- [x] 23f - Support tape scrubbing, expandable playback and separate media reports

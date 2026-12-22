@@ -160,6 +160,57 @@ body[data-page=music] main{width:min(1200px,94%);padding:clamp(12px,2.5vh,28px) 
  .cinema .airMetrics{margin-top:10px}
  body[data-page=music]:has(.cinema) header{display:none}
 }
+.airplay[hidden]{display:none!important}
+.reelStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin:22px auto}
+.reelStats>div{display:grid;gap:8px;padding:22px;background:#181722;border-radius:12px;color:#cfc1cb}
+.reelStats strong{font:24px var(--mono);color:#ffcb91}
+.reelLog #erase{margin-top:20px}.reelLog .row{justify-content:space-between}
+.airplay .airMetrics b,.watching:not(.cinema) .airMetrics b{font-weight:600;font-size:clamp(19px,1.65vw,28px);color:#ffcd97}
+.airplay .airMetrics span{font-size:14px}
+.airplay .airMetrics{flex-wrap:wrap}
+.airplay #nowLine{font-size:clamp(23px,2.5vw,38px);line-height:1.36;max-height:2.8em}
+.airplay .lyricPanel{background:linear-gradient(145deg,#322a3c,#201f2d)}
+.airplay #nowLine .caret{border-bottom:3px solid #ffc684}
+.airplay.physical .transport :is(#repeatLine,#restartTrack,#nextLine):not(:focus-visible){position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.airplay.physical #stereo canvas{cursor:grab}
+.airplay.cinema video{height:min(67vh,62vw)}
+@media(min-width:1000px){
+ body[data-page=music] main{width:min(95%,1520px);padding-top:9px}
+ .airGrid{grid-template-columns:minmax(0,1fr) clamp(292px,24vw,369px);gap:16px}
+ .airDeck{gap:12px}
+ .airplay.watching:not(.cinema) .airGrid{grid-template-columns:minmax(0,1fr) clamp(336px,29vw,492px);grid-template-rows:auto 1fr}
+ .airplay.watching:not(.cinema) #nowLine{font-size:clamp(23px,1.95vw,34px);min-height:3em;max-height:5.52em}
+ .watching:not(.cinema) #library{min-height:266px}
+ .watching:not(.cinema) .airMetrics{display:grid;grid-template-columns:repeat(3,1fr)}
+ .airplay.watching:not(.cinema) .airTV video{height:min(61vh,40vw)}
+ .airplay.watching:not(.cinema) #stereo{height:min(61vh,41vw)}
+ .airHead h2{font-size:27px}.airHead{margin-bottom:10px}
+ .airplay:not(.watching) #stereo{height:clamp(180px,calc(100vh - 526px),400px)}
+ .airplay:not(.watching) .faceplate{padding:6px 13px}
+ .airplay:not(.watching) .maker{padding-bottom:5px}
+ .airplay:not(.watching) .lyricPanel{padding:12px 20px}
+ .airplay:not(.watching) #library{padding-inline:15px}
+}
+@media(min-width:1000px) and (max-height:800px){
+ .airplay .airHead h2{font-size:24px}
+ .airplay .airHead{margin-bottom:6px}
+ .watching:not(.cinema) .airMetrics span{font-size:12px}
+ .watching:not(.cinema) .airMetrics{gap:3px}
+ .watching:not(.cinema) #airNote{font-size:12px}
+ .watching:not(.cinema) #library{min-height:226px}
+ .airplay.watching:not(.cinema) #nowLine{min-height:2.8em;max-height:2.8em}
+}
+body[data-page=music]:has(.airplay:not(.watching)) main{padding-bottom:5px}
+@media(min-width:1000px){
+ .airplay:not(.watching) #stereo{height:clamp(156px,calc(100vh - 560px),400px)}
+ .airplay:not(.watching) #nowLine{min-height:1.36em}
+ .airplay:not(.watching) #pace{margin:8px 0}
+ .airplay:not(.watching) #airNote{margin-top:5px}
+ .airplay:not(.watching) .airTV{background:radial-gradient(ellipse at 50% 110%,#7c4934,#171421 80%)}
+}
+body:has(.reelLog) header{display:flex!important}
+
+
 
 
 

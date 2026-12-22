@@ -1,3 +1,4 @@
+import {mediaHistory} from './media-history'
 import {resultPage} from './session'
 import {account} from './account'
 import {user} from './vault'
@@ -110,6 +111,16 @@ function gallery(){
  </section>`
 }
 function route(){
+ const sub=location.hash.match(/^#music\/history(?:\/(\d+))?$/)
+ const player=document.querySelector<HTMLElement>('.airplay')
+ if(player&&(sub||location.hash==='#music')){
+   main.querySelector('.reelLog')?.remove()
+   player.hidden=!!sub
+   if(sub){window.dispatchEvent(new Event('mediapause'));mediaHistory(Number(sub[1]))}
+   document.title=sub?'Typo • Media history':'Typo • Type to the beat'
+   window.scrollTo(0,0)
+   return
+ }
  silence();clear()
  const [page='home']=location.hash.slice(1).split('/')
  const path=location.hash.slice(1)
@@ -128,6 +139,7 @@ function route(){
  if(name==='systems')return gallery()
  if(name==='course')return course()
  if(name==='test')return tests()
+ if(sub)return mediaHistory(Number(sub[1]))
  if(name==='music'){document.title='Typo • Type to the beat';return airplay()}
  if(name==='insights'){document.title='Typo • Insights';return insights()}
  if(name==='progress')return progress()

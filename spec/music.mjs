@@ -29,7 +29,7 @@ try{
  await p.keyboard.press('Escape')
  await click('#past')
  assert.match(await p.innerText('#sessions'),/WPM/)
- await click('#log [data-close]')
+ await click('.reelLog a[href="#music"]')
  await p.locator('.libPick').filter({hasText:'Night orbit'}).click()
  await ready()
  await p.evaluate(async()=>{
@@ -59,7 +59,7 @@ try{
  assert.equal(await p.innerText('#score'),'100.0%')
  await click('#past')
  assert.ok(!(await p.innerText('#sessions')).includes('my.wav'))
- await click('#log [data-close]')
+ await click('.reelLog a[href="#music"]')
  await shelf('Videos')
  await p.locator('.libPick').first().click()
  await ready()

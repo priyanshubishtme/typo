@@ -19,7 +19,7 @@ export function tourCamera(landing:boolean){
  const nav=document.querySelector('.deskTools')!
  nav.insertAdjacentHTML('beforeend','<button id="resetRoom" title="Drag the room to turn. Scroll to zoom.">Reset view</button>')
  document.querySelector<HTMLButtonElement>('#resetRoom')!.onclick=clear
- const inRoom=(e:MouseEvent)=>document.body.classList.contains('immersive')&&!(e.target as Element).closest('a,header,button,dialog,.introText,.discovery')
+ const inRoom=(e:MouseEvent)=>document.body.classList.contains('immersive')&&!(e.target as Element).closest('#dialPopup,a,header,button,dialog,.introText,.discovery')
  window.addEventListener('pointerdown',e=>{
    if(e.button||!inRoom(e))return
    moved=false;drag=true;x=e.clientX;y=e.clientY
@@ -36,7 +36,7 @@ export function tourCamera(landing:boolean){
  window.addEventListener('pointercancel',()=>{drag=false;moved=false},{signal})
  window.addEventListener('click',e=>{if(moved&&inRoom(e)){e.stopImmediatePropagation();e.preventDefault()}moved=false},{capture:true,signal})
  window.addEventListener('wheel',e=>{
-   if(landing||!inRoom(e)||e.ctrlKey)return
+   if(e.defaultPrevented||landing||!inRoom(e)||e.ctrlKey)return
    e.preventDefault();scale=clamp(scale+Math.sign(e.deltaY)*.07,.69,1.35);apply()
  },{signal,passive:false})
  for(const event of ['stationready','resize','scroll'])window.addEventListener(event,apply,{signal})

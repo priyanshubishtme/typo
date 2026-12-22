@@ -107,3 +107,4 @@ No known failing release checks remain. If development continues, use this check
 23d - Split activity reports and show both keypress and corrected text accuracy. Next — Check the changed screen sizes, arcade feedback and test report links
 23e - Add three original scored pixel films with synchronized practice prompts. Next — Verify transport, scrubbing and media history after routing changes
 23f - Support tape scrubbing, expandable playback and separate media reports. Next — Refine stage feedback, radio controls and responsive presentation
+23g - Wire station wheel tuning, music level and physical receiver controls. Next — Check animated arcade and validate production reports

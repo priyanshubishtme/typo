@@ -46,7 +46,7 @@ try{
  await type('abcdef')
  await check('85.7')
  await go('progress')
- await click('summary')
+ await click('#history summary')
  await check('Fastest finger')
  await go('test')
  await p.selectOption('#duration','15 seconds')

@@ -20,7 +20,7 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
    return (['home','welcome'].includes(document.body.dataset.page||'')||!!document.querySelector('.console'))&&document.body.classList.contains('immersive')
  }
  function find(e:MouseEvent){
-   if(!active()||(e.target as Element).closest('button,a,header,.introText,.discovery,footer,.console>.row,.viewport,.crt,dialog'))return
+   if(!active()||(e.target as Element).closest('#dialPopup,button,a,header,.introText,.discovery,footer,.console>.row,.viewport,.crt,dialog'))return
    cursor.set(2*e.clientX/innerWidth-1,1-2*e.clientY/innerHeight)
    ray.setFromCamera(cursor,scene.viewer.scene.mainCamera)
    if(document.querySelector('.console')){
@@ -84,32 +84,73 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
  })
  window.addEventListener('hashchange',leave)
  document.documentElement.addEventListener('pointerleave',leave)
+ const panel=document.createElement('aside')
+ panel.id='dialPopup'
+ panel.hidden=true
+ panel.innerHTML=`<div class="row"><b>Station radio</b><button aria-label="Close tuner">×</button></div>
+ <label>Music <output></output><input aria-label="Music volume" type="range" min="0" max="100"></label>
+ ${['108.4 · Night shift','96.2 · Late bus','88.5 · First light'].map((text,i)=>'<button data-preset="'+i+'">'+text+'</button>').join('')}
+ <small>Scroll over a station to tune, or over the slider to change volume.</small>`
+ document.body.append(panel)
+ const slider=panel.querySelector('input')!
+ const presets=panel.querySelectorAll<HTMLButtonElement>('[data-preset]')
+ function close(){panel.hidden=true}
+ panel.querySelector('button')!.onclick=close
+ window.addEventListener('hashchange',close)
+ document.addEventListener('pointerdown',e=>{if(!panel.contains(e.target as Node))close()})
+ window.addEventListener('keydown',e=>{
+   if(!panel.hidden&&e.key==='Escape'){e.stopImmediatePropagation();close()}
+ },true)
+ function adjust(preset?:number,value?:number){
+   if(data.mute){
+     const unmute=document.querySelector<HTMLButtonElement>('#soundRound')||document.querySelector<HTMLButtonElement>('#mute')
+     if(unmute)unmute.click()
+     else data.mute=false
+   }
+   if(preset!==undefined){
+     data.radio=(preset+3)%3
+     data.volume[2] ||= 25
+     tune()
+   }
+   if(value!==undefined)data.volume[2]=Math.min(100,Math.max(0,value))
+   mix();save()
+   slider.value=String(data.volume[2])
+   panel.querySelector('output')!.textContent=slider.value+'%'
+   presets.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===data.radio)))
+   panel.hidden=false
+ }
+ slider.oninput=()=>adjust(undefined,+slider.value)
+ presets.forEach((b,i)=>b.onclick=()=>adjust(i))
+ let tick=-Infinity
+ window.addEventListener('wheel',e=>{
+   if(!active()||e.ctrlKey||!e.deltaY)return
+   const hit=find(e)
+   const inPanel=panel.contains(e.target as Node)
+   const volume=inPanel?!!(e.target as Element).closest('label'):hit?.label.startsWith('Volume')||hit?.label==='Speaker'
+   if(!volume&&!inPanel&&hit?.page!=='settings'&&hit?.label!=='Tune station')return
+   e.preventDefault()
+   if(e.timeStamp-tick<95)return
+   tick=e.timeStamp
+   const delta=Math.sign(e.deltaY)
+   if(volume)adjust(undefined,data.volume[2]-delta*5)
+   else adjust(data.radio+delta)
+ },{passive:false,capture:true})
  window.addEventListener('click',e=>{
    if(!e.detail||e.defaultPrevented||e.ctrlKey||e.metaKey)return
    const hit=find(e)
    if(hit){
      leave()
-     if(hit.page&&e.defaultPrevented)return
+     if(hit.page==='settings'||hit.label==='Tune station')return adjust(data.radio)
      if(hit.page){location.hash=hit.page;return}
      const action=hit.label
      const click=(q:string)=>document.querySelector<HTMLButtonElement>(q)?.click()
      if(action.startsWith('key-'))window.dispatchEvent(new CustomEvent('deskkey',{detail:action.slice(4)}))
      if(action==='Pause or resume')click('#pause')
      if(action==='Speaker')click('#soundRound')
-     if(action==='Tune station'||action.startsWith('Volume')){
-       if(data.mute)click('#soundRound')
-       if(action==='Tune station'){
-         data.radio=(data.radio+1)%3
-         data.volume[2] ||= 20
-       }else data.volume[2]=Math.min(100,Math.max(0,data.volume[2]+(action==='Volume up'?10:-10)))
-       mix();tune();save()
-       tip.hidden=false
-       tip.textContent=['108.4','96.2','88.5'][data.radio]+' MHz · '+data.volume[2]+'%'
-       setTimeout(()=>tip.hidden=true,1200)
-     }
+     if(action.startsWith('Volume'))adjust(undefined,data.volume[2]+(action==='Volume up'?10:-10))
    }
  })
  window.addEventListener('keydown',e=>{
-   if(active()&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&e.key.length===1)scene.onKey(e.key,true)
+   if(active()&&!document.querySelector(".console")&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&e.key.length===1)scene.onKey(e.key,true)
  })
 }

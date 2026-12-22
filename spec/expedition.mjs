@@ -41,6 +41,7 @@ try{
  await p.getByText('The keeper’s journal').waitFor()
  assert.equal(await p.locator('.board .found').count(),7)
  await p.click('#routeTab')
+ await p.waitForSelector('.board .here')
  assert.equal(await p.locator('.board button:enabled').count(),1)
  assert.deepEqual(errors,[])
  console.log('3D map, 2D switch, all seven caches, saved reward and independent story gates passed')

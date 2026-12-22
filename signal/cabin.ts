@@ -165,7 +165,9 @@ export function cabin(scene:StationScene){
  for(let i=0;i<3;i++){
    const knob=cylinder(radio,.239-i*.115,.111,.27,.045,.068,'#a79376',true)
    knob.name=['Tune station','Volume up','Volume down'][i]
-   box(radio,.24-i*.115,.132,.306,.006,.032,.005,dark).rotation.z=-.25
+   const needle=box(radio,.24-i*.115,.132,.306,.006,.032,.005,dark)
+   needle.rotation.z=-.25
+   needle.name=knob.name
  }
  for(let i=0;i<8;i++)box(radio,-.176,.06+i*.015,.248,.2,.005,.01,'#806952')
  // Coffee cup, stacked books, plant.

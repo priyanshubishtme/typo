@@ -4,7 +4,7 @@ import {tune,speak,silence,mix,keySound,fx} from './sound'
 export function settings(){
  main.innerHTML=`<small>STATION CONTROL</small><h2>Settings</h2>
  <div class="grid"><div class="panel"><h3>Picture</h3>
- <label>Graphics <select id="graphics">${['High','Medium','Low','2D'].map(g=>`<option ${g===data.graphics?'selected':''}>${g}</option>`).join('')}</select></label>
+ <label>Graphics <select id="graphics">${['High','Medium','2D'].map(g=>`<option ${g===data.graphics?'selected':''}>${g}</option>`).join('')}</select></label>
  <label>Reduce motion <input type="checkbox" id="motion" ${data.motion?'':'checked'}></label>
  <label>3D hand guides <input type="checkbox" id="hands" ${data.hands?'checked':''}></label>
  <label>Live speed and accuracy <input type="checkbox" id="showRate" ${data.liveRating?'checked':''}></label>
@@ -44,7 +44,7 @@ export function settings(){
    tune()
    music()
  }
- dial.onchange=()=>{data.radio=dial.selectedIndex;save();if(!data.mute)change()}
+ dial.onchange=()=>{data.radio=dial.selectedIndex;change()}
  music()
  $('#stop').onclick=silence
  $('#music').onclick=()=>{

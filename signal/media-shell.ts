@@ -23,7 +23,7 @@ export function shell(){
  <div class="airGrid"><div class="airDeck">
  <section class="receiver">
  <div class="faceplate">
- <div class="maker"><span>TYPO &nbsp; <b>HI-FI</b></span><button id="deckMode" type="button">3D player</button><span class="grate"></span><span id="onAir">STANDBY</span></div>
+ <div class="maker"><span>TYPO &nbsp; <b>HI-FI</b></span><button id="deckMode" type="button">3D player</button><button id="wideTV" type="button" hidden>Expand TV</button><span class="grate"></span><span id="onAir">STANDBY</span></div>
  <div class="airTV"><div id="stereo" hidden></div>${deck}<video id="movie" playsinline preload="metadata" controls hidden></video></div>
  <div class="display"><div class="trackID"><b id="airTitle"></b><span id="artist"></span></div>
  <button id="credit" hidden>Credits</button><span id="timing"></span></div>

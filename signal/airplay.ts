@@ -54,6 +54,10 @@ export function airplay(){
  }
  function present(){
    const active=three&&!!rig&&!song.live
+   const wide=active&&!!song.video
+   $('.airplay').classList.toggle('watching',wide)
+   if(!wide)setCinema(false)
+   $('#wideTV').hidden=!wide
    toggle.hidden=!!song.live
    toggle.textContent=three?'2D player':'3D player'
    toggle.title='Switch to the '+toggle.textContent
@@ -70,6 +74,12 @@ export function airplay(){
      }).catch(()=>{if(!disposed)fallback()}).finally(()=>loadingDeck=false)
    }
  }
+ function setCinema(wide:boolean){
+   $('.airplay').classList.toggle('cinema',wide)
+   $('#wideTV').textContent=wide?'Show library':'Expand TV'
+   $('#wideTV').setAttribute('aria-pressed',String(wide))
+ }
+ $('#wideTV').onclick=()=>{setCinema(!$('.airplay').classList.contains('cinema'));stage.focus({preventScroll:true})}
  toggle.onclick=()=>{three=!three;present();stage.focus({preventScroll:true})}
  $('#readLine').onclick=()=>{
    const line=session.cues[active]||session.cues.find(c=>c.start>=video.currentTime)

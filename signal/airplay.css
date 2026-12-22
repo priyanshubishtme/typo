@@ -126,5 +126,41 @@ body[data-page=music] main{width:min(1200px,94%);padding:clamp(12px,2.5vh,28px) 
  .lyricPanel{padding:10px 16px}.airDeck{gap:11px}
  #pace{margin:6px 0}#airNote{margin-top:5px}
 }
+.airplay #wideTV{padding:4px 11px;font-size:13px;color:#ffce98}
+.airplay.watching #stereo{height:clamp(190px,min(56vh,56vw),760px);background:radial-gradient(ellipse at 45% 120%,#654031,#13101b 78%)}
+.airplay.cinema .airGrid{display:block}
+.airplay.cinema :is(#library,.airHead){display:none}
+.airplay.cinema #stereo{height:min(67vh,60vw)}
+.airplay.watching .maker{flex-wrap:wrap;gap:5px}
+@media(min-width:1000px){
+ body[data-page=music]:has(.watching) main{width:min(96%,1800px);padding-top:8px}
+ .watching .airGrid{grid-template-columns:minmax(0,1fr) clamp(277px,22vw,364px);gap:16px}
+ .watching .faceplate{padding:5px 10px 8px}
+ .watching .maker{padding-bottom:5px}
+ .watching .airHead{margin-bottom:8px}
+ .watching .airDeck{gap:10px}
+ .watching .display{padding-top:5px}
+ .watching .lyricPanel{padding:10px 16px}
+}
+@media(max-width:839px){.airplay.watching #stereo{height:58vw}}
+@media(min-width:1000px){
+ .watching:not(.cinema) .airGrid{grid-template-columns:minmax(0,1fr) clamp(320px,26vw,430px);grid-template-rows:auto 1fr}
+ .watching:not(.cinema) .airDeck{display:contents}
+ .watching:not(.cinema) .receiver{grid-row:1/3;align-self:start}
+ .watching:not(.cinema) #library{min-height:305px;padding:14px}
+ .watching:not(.cinema) #stereo{height:min(61vh,43vw)}
+ .watching:not(.cinema) #nowLine{font-size:23px;max-height:4.4em}
+ .watching:not(.cinema) .airMetrics{flex-wrap:wrap}
+ .watching:not(.cinema) .airMetrics b{font-size:16px}
+ .watching:not(.cinema) .lyricHead{gap:6px}
+ .watching:not(.cinema) .lyricHead button{padding:6px 8px}
+ .cinema #typingStage{order:-1}
+ .cinema .lyricPanel{display:flex;flex-direction:column}
+ .cinema #nowLine{margin-top:0}
+ .cinema .airMetrics{margin-top:10px}
+ body[data-page=music]:has(.cinema) header{display:none}
+}
+
+
 
 

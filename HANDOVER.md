@@ -95,3 +95,4 @@ No known failing release checks remain. If development continues, use this check
 22a - Chart key transition accuracy and per-mode progress. Next — Fit the live console to the station monitor
 22b - Mount games and practice inside the 3D monitor with working desk controls. Next — Add a 3D media deck with playback and speaker controls
 22c - Build a playable WebGL tape deck and television with caption narration. Next — Review the new player alongside the home and test updates
+22d - Widen the 3D television and add a cinema view with physical transport keys. Next — Verify widescreen playback and caption placement in the production bundle

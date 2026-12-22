@@ -38,17 +38,17 @@ export function stereo(host:HTMLElement,video:HTMLVideoElement,action:(id:string
    parent.add(m);m.position.set(x,y,z)
    const print=(s:string)=>{
      ctx.clearRect(0,0,512,128);ctx.font='bold 93px monospace'
-     ctx.textAlign='center';ctx.fillStyle=ink;ctx.fillText(s,256,96,490);map.needsUpdate=true
+     ctx.textAlign='center';ctx.fillStyle=ink;ctx.save();ctx.translate(256,96);ctx.scale(Math.min(4,4*h/w),1);ctx.fillText(s,0,0,490/Math.min(4,4*h/w));ctx.restore();map.needsUpdate=true
    }
    print(title)
    return print
  }
  function pick(mesh:Mesh,id:string){mesh.name=id;targets.push(mesh)}
- const speakers:Mesh[]=[]
+ const speakers:Mesh[]=[],sides:Group[]=[]
  for(const sign of [-1,1]){
    const side=new Group()
    side.position.x=sign*3.79;side.rotation.y=-sign*.21
-   rig.add(side)
+   rig.add(side);sides.push(side)
    box(side,0,0,0,1.68,3.32,1.35,'#744633',.09)
    box(side,0,.01,.68,1.51,3.14,.11,graphite)
    for(const y of [-.55,.83]){
@@ -62,11 +62,13 @@ export function stereo(host:HTMLElement,video:HTMLVideoElement,action:(id:string
    hit.material.visible=false;pick(hit,sign<0?'Volume down':'Volume up')
    plate(side,0,-1.39,.81,.91,.19,sign<0?'VOL −':'VOL +','#ffdb99')
  }
- box(rig,0,0,0,5.72,3.42,1.55,cream,.16)
- box(rig,0,.31,.78,5.38,2.55,.14,graphite,.09)
- box(rig,0,.31,.86,5.23,2.43,.12,dark,.09)
+ const deck=new Group(),monitor=new Group()
+ rig.add(deck,monitor)
+ box(deck,0,0,0,5.72,3.42,1.55,cream,.16)
+ box(deck,0,.31,.78,5.38,2.55,.14,graphite,.09)
+ box(deck,0,.31,.86,5.23,2.43,.12,dark,.09)
  const cassette=new Group()
- rig.add(cassette)
+ deck.add(cassette)
  box(cassette,0,.32,.94,3.66,2.18,.12,'#5d5864',.08)
  box(cassette,0,.48,1,3.34,1.57,.06,'#f8e3c0')
  const stripe=['#ffb031','#ec7740','#de5041','#95415a']
@@ -91,16 +93,41 @@ export function stereo(host:HTMLElement,video:HTMLVideoElement,action:(id:string
  const texture=new VideoTexture(video)
  texture.colorSpace=SRGBColorSpace
  const screen=new Mesh(new PlaneGeometry(1,1),new MeshBasicMaterial({map:texture,toneMapped:false}))
- screen.position.set(0,.31,.94)
- rig.add(screen);screen.visible=false
+ screen.position.set(0,.31,.99)
+ monitor.add(screen);screen.visible=false
  const keys=['restartTrack','repeatLine','playMusic','nextLine','liveTV']
  const names=['Restart','Retry line','Play / pause','Next line','Live TV']
  keys.forEach((key,i)=>{
    const x=(i-2)*1.054
-   const k=box(rig,x,-1.276,.87,.976,.455,.25,i===2?orange:graphite,.05)
+   const k=box(deck,x,-1.276,.87,.976,.455,.25,i===2?orange:graphite,.05)
    pick(k,key)
-   plate(rig,x,-1.27,1.005,.914,.265,['↺','◀◀','▶ Ⅱ','▶▶','TV'][i],i===2?dark:'#fff3dd')
+   plate(deck,x,-1.27,1.005,.914,.265,['↺','◀◀','▶ Ⅱ','▶▶','TV'][i],i===2?dark:'#fff3dd')
  })
+ // The wide set has its own cabinet, recessed glass and a lower control rail.
+ box(monitor,0,0,0,7.46,4.83,1.6,'#664433',.14)
+ box(monitor,0,.01,.785,7.36,4.73,.12,'#c4ad8a',.104)
+ box(monitor,0,.31,.864,7.14,4.01,.093,'#403c40',.084)
+ box(monitor,0,.31,.93,7.02,3.89,.104,'#09090b',.074)
+ box(monitor,0,-1.985,.87,7.12,.55,.09,dark)
+ plate(monitor,-2.84,-1.98,.925,1.03,.256,'T Y P O','#ffddb3')
+ for(const sign of [-1,1]){
+   for(let i=0;i<12;i++)box(monitor,sign*(1.86+i*.047),-1.98,.924,.019,.326,.014,'#514a50',.004)
+ }
+ for(let i=0;i<2;i++){
+   const x=2.68+.54*i
+   drum(monitor,x,-1.98,.945,.228,'#0f0e13')
+   const knob=drum(monitor,x,-1.98,1.018,.18,cream,.145)
+   pick(knob,i?'Volume up':'Volume down')
+   plate(monitor,x,-1.98,1.094,.27,.29,i?'+':'−',dark)
+ }
+ const lamp=drum(monitor,-2.14,-1.98,.928,.053,'#f57437')
+ keys.forEach((key,i)=>{
+   const x=(i-2)*.696
+   const k=box(monitor,x,-1.981,.966,.645,.387,.195,i===2?orange:graphite,.038)
+   pick(k,key)
+   plate(monitor,x,-1.975,1.068,.555,.234,['↺','◀◀','▶ Ⅱ','▶▶','TV'][i],i===2?dark:'#fff3dd')
+ })
+ pick(screen,'playMusic')
  const cursor=new Vector2(),ray=new Raycaster()
  let hover:Mesh|undefined,frame=0,last=0,enabled=true,tv=false,rotation=0,dirty=true
  const resize=()=>{
@@ -108,7 +135,9 @@ export function stereo(host:HTMLElement,video:HTMLVideoElement,action:(id:string
    if(!w||!h)return
    renderer.setSize(w,h,false)
    camera.aspect=w/h
-   camera.position.z=Math.max(7.85,18.1/camera.aspect)
+   monitor.scale.x=Math.max(1,Math.min(1.24,camera.aspect/1.58))
+   camera.position.y=tv?.18:.48
+   camera.position.z=tv?Math.max(9.28,13.36*monitor.scale.x/camera.aspect+1):Math.max(7.85,18.1/camera.aspect)
    camera.lookAt(0,0,0);camera.updateProjectionMatrix()
    dirty=true
  }
@@ -117,17 +146,17 @@ export function stereo(host:HTMLElement,video:HTMLVideoElement,action:(id:string
    const rect=canvas.getBoundingClientRect()
    cursor.set((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2)
    ray.setFromCamera(cursor,camera)
-   return ray.intersectObjects(targets,false)[0]?.object as Mesh|undefined
+   return ray.intersectObjects(targets.filter(m=>m.parent?.visible&&m.visible),false)[0]?.object as Mesh|undefined
  }
  function highlight(mesh?:Mesh){
-   if(hover)(hover.material as MeshStandardMaterial).emissive.set(0)
+   if(hover&&hover!==screen)(hover.material as MeshStandardMaterial).emissive.set(0)
    hover=mesh
-   if(mesh)(mesh.material as MeshStandardMaterial).emissive.set(new Color('#67392c'))
+   if(mesh&&mesh!==screen)(mesh.material as MeshStandardMaterial).emissive.set(new Color('#67392c'))
    canvas.title=mesh?names[keys.indexOf(mesh.name)]||mesh.name:''
    canvas.style.cursor=mesh?'pointer':'default'
    dirty=true
  }
- canvas.onpointermove=e=>{highlight(hit(e));if(data.motion)rotation=cursor.x*.14}
+ canvas.onpointermove=e=>{highlight(hit(e));if(data.motion)rotation=cursor.x*(tv?.028:.14)}
  canvas.onpointerleave=()=>{rotation=0;highlight()}
  canvas.onclick=e=>{const button=hit(e);if(button)action(button.name)}
  canvas.addEventListener('webglcontextlost',lost)
@@ -137,9 +166,11 @@ export function stereo(host:HTMLElement,video:HTMLVideoElement,action:(id:string
    if(!enabled||document.hidden||t-last<(data.graphics==='Low'?50:30))return
    if(Math.abs(rig.rotation.y-rotation)>.001){rig.rotation.y+=(rotation-rig.rotation.y)*.22;dirty=true}
    if(tv){
+     lamp.material.emissive.set(video.paused?0:'#ff5f28')
      const ratio=video.videoWidth/video.videoHeight
+     const width=6.92*monitor.scale.x
      screen.visible=!!ratio&&video.readyState>=2
-     if(screen.visible)screen.scale.set(Math.min(5.1,2.35*ratio),Math.min(2.35,5.1/ratio),1)
+     if(screen.visible)screen.scale.set(Math.min(width,3.82*ratio)/monitor.scale.x,Math.min(3.82,width/ratio),1)
    }
    if(!dirty&&video.paused)return
    if(!data.motion&&!tv&&!dirty)return
@@ -157,7 +188,9 @@ export function stereo(host:HTMLElement,video:HTMLVideoElement,action:(id:string
  return {
    show(name:string,isVideo:boolean,show:boolean){
      tv=isVideo;enabled=show;dirty=true;title(name)
-     cassette.visible=!tv;screen.visible=false
+     highlight();rotation=0;rig.rotation.y=0
+     deck.visible=!tv;monitor.visible=tv;sides.forEach(side=>side.visible=!tv)
+     screen.visible=false
      host.hidden=!show
      resize()
    },

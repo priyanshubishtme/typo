@@ -26,9 +26,11 @@ import './expedition.css'
 import './copper.css'
 import './dusk.css'
 import './workspace.css'
+import './bridge.css'
+import {tourCamera} from './tour-camera'
 import {silence,mix} from './sound'
-import {createElement,Settings,Volume2,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,MonitorDot,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
-import {$,main,data,clear,link,save,pad,permanent} from './state'
+import {createElement,Settings,Menu,Compass,HelpCircle,ArrowDown,User,Volume2,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,MonitorDot,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
+import {$,main,data,clear,link,save,pad} from './state'
 const icon=(i:typeof Settings)=>createElement(i).outerHTML
 const nav=[
  ['home','Station',House],['story','Story',BookOpen],['course','Course',GraduationCap],
@@ -36,31 +38,41 @@ const nav=[
 ] as const
 function header(page:string){
  $('header').innerHTML=`<a class="brand" href="#home">${icon(MonitorDot)}typo</a>
- <nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,page===id?'active':'')).join('')}</nav>
+ ${page==='welcome'?`<div class="signActions">${link("account/login","Sign in","")}${link("account/signup","Sign up","btn hot")}</div>`:`<nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,page===id?'active':'')).join('')}</nav>
  <div class="tools"><button aria-label="Toggle sound" aria-pressed="${data.mute}" title="Toggle sound" id="mute">${icon(data.mute?VolumeX:Volume2)}</button>
- <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`
+ <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`}
+ <details class="drawer"><summary title="Menu" aria-label="Menu">${icon(Menu)}</summary>
+ <div>${nav.map(([id,name,i])=>link(id,icon(i)+name,'shortcut')).join('')}
+ ${link('missions',icon(Compass)+'Missions','shortcut')}${link('account',icon(User)+'Account','shortcut')}
+ ${link('welcome','About Typo','shortcut')}${link('credits','Credits','shortcut')}
+ ${document.querySelector('meta[name=luma]')?'<a class="shortcut" href="./studio/">Veyra OS ↗</a>':''}</div></details>`
+ if(!$('#mute'))return
  $('#mute').onclick=()=>{data.mute=!data.mute;silence();mix();save();header(page);if($('#music'))$('#music').textContent=data.mute?'Unmute & play music':!data.volume[2]?'Play music':'Stop music'}
 }
-function home(){
- main.innerHTML=`<section class="hero">
-
- <h1 class="title">TYPO<span>THE LAST SIGNAL</span></h1>
- <div class="spectrum" aria-hidden="true">${['#ef6641','#ffa348','#f2d073','#9acc73','#53b8a9'].map(c=>`<b style="background:${c}"></b>`).join('')}</div>
- <p class="pitch">${data.chapter===7?'Mira is home. Keep the link alive.':'Learn to type. Restore the station.<br>Guide Mira home, one message at a time.'}</p>
- <div class="actions">${link('story',icon(Play)+(data.chapter?'Continue story':'Start story'),'btn hot')}
- ${link('course',icon(GraduationCap)+(data.lesson?'Resume course':'Learn to type'))}</div>
- <div class="quickStart"><button id="firstTour">${icon(Keyboard)} ${data.intro?'How to play':'New here? Try the guide'}</button>
- ${link('test',icon(Keyboard)+'Take a test','huntLink')} ${link('settings',icon(Radio)+'Radio','radioLink')}</div>
- <div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D · Focus</button><button id="roomMode">3D · Station</button></div>
+function missions(){
+ main.innerHTML=`<div class="missionList"><small>THE LAST SIGNAL</small><h2>Choose a mission</h2>
+ ${[['map','Rescue route','Help Mira reach Earth through seven story chapters.',data.chapter,7],['map/hunt','Treasure hunt','Trace the missing lighthouse keeper through seven hidden caches.',data.treasure,7],['titan','Titan Hunt','Search the desktop and run recovery commands to solve four cases.',data.titan,4]].map(([route,name,desc,count,total])=>`<a href="#${route}"><span><b>${name}</b>${desc}</span><strong>${count} / ${total} ↗</strong></a>`).join('')}
+ ${link('home','← Back to station','btn')}</div>`
+}
+function home(landing=false){
+ main.innerHTML=`<div class="cockpit">
+ <section class="introText">
+ ${landing?`<small>TYPO &nbsp; / &nbsp; TOUCH TYPING</small><h1>Learn to type.<br>Find your <em>rhythm.</em></h1>
+ <p>Take the pilot’s seat. Practise with guided lessons, play arcade games and help a stranded astronaut get home.</p>
+ <div class="actions">${link('home',icon(Play)+'Enter as guest','btn hot')}</div>
+ <button id="learnMore">${icon(ArrowDown)} Explore Typo</button>`:`
+ <small><i></i> ${data.chapter===7?'RESCUE COMPLETE':'STORY MODE'}</small>
+ <h1>The Last<br><em>Signal</em></h1>
+ <p>${data.chapter===7?'Mira is home. Replay the story or choose another mission.':'Type each transmission to guide Mira back to Earth.'}</p>
+ <div class="actions">${link('story',icon(Play)+(data.chapter?'Continue story':'Start story'),'btn hot')}${link('missions',icon(Compass)+'Missions')}</div>`}
  </section>
- <section class="pathsHome" aria-label="Choose a mission">
- ${[['map','Rescue route','Follow seven story chapters to bring Mira home.',data.chapter,7],['map/hunt','Treasure hunt','Recover a lost lighthouse keeper’s journal from seven caches.',data.treasure,7],['titan','Titan Hunt','Search files, tune the radio and solve four terminal cases.',data.titan,4]].map(([route,name,desc,count,total])=>`<a href="#${route}"><span>${name} ↗ <small>${count} / ${total}</small></span>${desc}</a>`).join('')}
- </section><section class="repairs">${link('course',`SYSTEMS ONLINE · ${data.lesson}/7 ↗`,'tag')}
- <div>${SYSTEMS.map((s,i)=>`<a href="#systems/${i+1}" aria-label="${s.name}" title="${s.name}" style="--system:${i<data.lesson?s.color:'#676b5a'}">${s.short}</a>`).join('')}</div></div>
- </section>
- <footer><span><i></i> ${permanent?'Local save':'Session only'}</span><a href="#map">ISLAND CHART · ${pad(data.chapter)}/07 &nbsp; ↗</a>
- ${document.querySelector('meta[name=luma]')?'<a class="studioLink" href="./studio/" title="Open the coding desktop in this window">Veyra OS · Beta ↗</a>':''}
- <a href="#credits">Credits</a></footer>`
+ <div class="deskTools"><div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D</button><button id="roomMode">3D</button></div>
+ <button id="firstTour">${icon(HelpCircle)} Guide</button></div></div>
+ ${landing?`<section class="discovery"><small>YOUR PRACTICE ROUTINE</small><h2>From the home row to orbit</h2>
+ ${[['course','01','Learn','Find your starting level, then master one row at a time with a finger guide.'],['test','02','Measure','Compare a timed run with a repeatable passage. See which mistakes you corrected.'],['games','03','Play','Chase the night bus, clear static or play along with your own soundtrack.'],['insights','04','Improve','Compare sessions, find weak transitions and practise those keys.']].map(([id,n,t,d])=>`<a href="#${id}"><b>${n}</b><strong>${t}</strong><span>${d}</span>↗</a>`).join('')}
+ <div class="actions">${link('home','Enter station','btn hot')}${link('credits','Credits')}</div></section>`:''}`
+ if(landing)$('#learnMore').onclick=()=>$('.discovery').scrollIntoView({behavior:data.motion?'smooth':'instant'})
+ tourCamera(landing)
  welcome()
  const display=()=>{
    $('#flatMode').ariaPressed=String(data.graphics==='2D')
@@ -97,13 +109,16 @@ function gallery(){
 function route(){
  silence();clear()
  const [page='home']=location.hash.slice(1).split('/')
- const name=page||'home'
+ const path=location.hash.slice(1)
+ const name=path.includes('/')&&!/^(course\/(?:[1-7]|place|library|practice)|map\/(?:hunt|inbox)|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-5]|insights\/\d+|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
  document.body.dataset.page=name
  document.title='Typo • '+({music:'Type to the beat',insights:'Insights',titan:'Titan Hunt',home:'The Last Signal',course:'Course',test:'Typing test',story:'Story',progress:'Flight log',games:'Arcade',map:'Island map',systems:'Station tour',settings:'Settings',credits:'Credits'}[name]||'The Last Signal')
  document.body.classList.toggle('still',!data.motion)
  pageView()
  header(name==='map'?'story':name==='titan'?'home':name==='systems'?'home':name)
  document.querySelector('nav .active')?.setAttribute('aria-current','page')
+ if(name==='welcome')return home(true)
+ if(name==='missions')return missions()
  if(name==='titan')return desktop()
  if(name==='systems')return gallery()
  if(name==='course')return course()
@@ -124,7 +139,10 @@ function route(){
  }
  home()
 }
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$<HTMLDetailsElement>('.drawer').open=false})
 document.addEventListener('click',e=>{
+ const menu=$<HTMLDetailsElement>('.drawer')
+ if(menu&&!(e.target as Element).closest('summary'))menu.open=false
  const a=(e.target as Element).closest<HTMLAnchorElement>('header a')
  if(a&&a.hash===location.hash)route()
 })

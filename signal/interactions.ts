@@ -17,10 +17,10 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
  tip.hidden=true
  document.body.append(tip)
  function active(){
-   return (document.body.dataset.page==='home'||!!document.querySelector('.console'))&&document.body.classList.contains('immersive')
+   return (['home','welcome'].includes(document.body.dataset.page||'')||!!document.querySelector('.console'))&&document.body.classList.contains('immersive')
  }
  function find(e:MouseEvent){
-   if(!active()||(e.target as Element).closest('button,a,header,footer,.console>.row,.viewport,.crt,dialog'))return
+   if(!active()||(e.target as Element).closest('button,a,header,.introText,.discovery,footer,.console>.row,.viewport,.crt,dialog'))return
    cursor.set(2*e.clientX/innerWidth-1,1-2*e.clientY/innerHeight)
    ray.setFromCamera(cursor,scene.viewer.scene.mainCamera)
    if(document.querySelector('.console')){
@@ -89,6 +89,7 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
    const hit=find(e)
    if(hit){
      leave()
+     if(hit.page&&e.defaultPrevented)return
      if(hit.page){location.hash=hit.page;return}
      const action=hit.label
      const click=(q:string)=>document.querySelector<HTMLButtonElement>(q)?.click()

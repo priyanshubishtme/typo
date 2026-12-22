@@ -1,0 +1,65 @@
+body[data-page] header{height:66px;gap:16px;padding:0 4vw;flex-wrap:nowrap;position:relative;z-index:12}
+body[data-page] header nav{flex:1;order:0;width:auto;align-self:stretch;justify-content:center;gap:clamp(12px,1.55vw,28px);overflow:visible;flex-wrap:nowrap}
+body[data-page] header nav a{height:100%;padding:0;font-size:clamp(13px,1.08vw,16px)}
+body[data-page] header .tools{margin-left:auto}
+header .drawer{position:relative}
+header .drawer summary{display:flex;cursor:pointer;padding:7px}
+header .drawer>div{position:absolute;right:0;top:46px;width:220px;padding:10px;border:1px solid #63505d;border-radius:15px;background:#211e2b;box-shadow:0 20px 54px #08050fcc;max-height:calc(100svh - 80px);overflow:auto}
+.drawer .shortcut{padding:9px 13px;font-size:15px;gap:11px;border-radius:8px}
+.drawer .shortcut:hover{background:#433544;color:#ffce8c}
+.drawer .shortcut svg,.deskTools svg,.cockpit svg{width:18px;height:18px}
+.signActions{display:flex;gap:20px;margin-left:auto}
+.signActions .btn{padding:9px 15px}
+@media(max-width:1220px){body[data-page] header nav svg{display:none}body[data-page] header{padding-inline:2.5vw;gap:9px}}
+@media(max-width:970px){body[data-page] header nav a:nth-last-child(-n+2){display:none}}
+@media(max-width:760px){body[data-page] header nav{display:none}body[data-page] header{height:58px;padding-inline:4vw}.signActions{font-size:14px;gap:12px}.signActions .btn{padding:7px;font-size:13px}}
+body[data-page=home] main,body[data-page=welcome] main{display:block;width:100%;margin:0;padding:0;min-height:0}
+body.immersive:is([data-page=home],[data-page=welcome]):before{background:linear-gradient(90deg,#100e1bec 0%,#140e1cd6 23%,transparent 55%),linear-gradient(transparent 69%,#0e0b17d9)}
+.cockpit{display:flex;align-items:center;position:relative;min-height:calc(100svh - 66px);padding:34px 0 94px 6.8vw}
+.introText{width:min(37vw,590px);color:#fff3df}
+.introText small,.discovery small,.missionList small{font:600 13px var(--mono);color:#ffc388;letter-spacing:.18em}
+.introText i{display:block;width:8px;height:8px;border-radius:50%;background:#ffae67;box-shadow:0 0 14px #f77139}
+.introText h1{margin:27px 0 20px;font:clamp(26px,min(4.18vw,7vh),84px)/1.28 var(--pixel);letter-spacing:-.075em;text-shadow:0 5px #754255}
+.introText em{color:#ffbd80;font-style:normal}
+.introText p{max-width:380px;font:600 clamp(17px,1.35vw,23px)/1.5 'Space Grotesk';color:#efe2e0;margin:0 0 30px}
+.introText .btn{padding:14px 20px}
+.introText .actions{gap:12px;flex-wrap:wrap}
+.deskTools{display:flex;align-items:center;position:absolute;bottom:4vh;left:6.8vw;gap:22px}
+.deskTools .viewChoice{margin:0}
+.deskTools>button,#learnMore{color:#f5e5db;font-size:14px;gap:7px}
+body:not(.immersive) #resetRoom{display:none}
+body[data-page=welcome] .introText h1{font:600 clamp(40px,4.6vw,80px)/1.03 'Space Grotesk';letter-spacing:-.06em;text-shadow:none}
+body[data-page=welcome] .deskTools{display:none}
+#learnMore{margin-top:28px}
+.discovery{position:relative;background:#171520ed;padding:10vh 9vw;min-height:85svh}
+.discovery a:not(.btn),.missionList>a:not(.btn){padding:24px 12px;gap:30px;border-top:1px solid #ffffff29;color:#dfd4df}
+.discovery a b,.missionList strong{color:#ffc68e;font:15px var(--mono);white-space:nowrap}
+.discovery strong,.missionList b{display:block;min-width:21%;font-size:24px;color:#fff5ed}
+.discovery span,.missionList span{flex:1}
+.discovery a:hover,.missionList a:hover{background:#ffbe8810}
+.missionList{max-width:780px;margin:0 auto}
+.missionList b{margin-bottom:8px}
+@media(max-width:1000px){.introText .btn{padding:12px;font-size:14px}}
+@media(max-width:760px){.cockpit{min-height:calc(100svh - 58px);padding:24svh 6vw 100px;background:linear-gradient(transparent,#13101bed 44%)}.introText{width:100%}.introText h1{font-size:9vw}.discovery a:not(.btn){flex-wrap:wrap;gap:10px}.discovery span{flex-basis:100%}.deskTools{gap:12px}}
+@media(max-height:560px){.cockpit{padding-bottom:85px}.introText h1{margin:10px 0}}
+body header nav a.active:after{bottom:0}
+body[data-page=map] main:not(:has(.console)){padding-block:3vh;width:min(1220px,93vw)}
+.manifest .letters{margin-bottom:16px}
+.manifest .letters[hidden]{display:none}
+.manifest .actions{gap:8px;flex-wrap:wrap}
+.manifest .actions .btn{font-size:14px;padding:9px 12px;min-height:38px}
+.manifest .actions svg,.mapTools svg{height:18px;width:18px}
+body .case .mapTools{justify-content:center;gap:7px}
+.mapTools #chartType{margin-right:auto;font-size:13px}
+body .case .mapTools button{background:#46394a;border:1px solid #806775;padding:8px 12px}
+body .case .mapTools button:hover{color:#ffd897;border-color:currentColor}
+body[data-page=map] .case{grid-template-columns:minmax(0,1fr) minmax(325px,34%);gap:18px}
+body .case .manifest{padding:17px}
+body .manifest h3{font-size:22px;margin-block:9px}
+body .manifest .board{display:grid;gap:6px}
+body .manifest .board button{font-size:14px;padding:7px 10px;min-height:32px}
+body .manifest p{min-height:auto;margin:6px 0 12px}
+@media(max-width:800px){body[data-page=map] .case{grid-template-columns:1fr}.mapTools #chartType{display:none}}
+@media(max-height:760px) and (min-width:800px){body[data-page=map] .case .island{max-height:58vh}.chartHeader h2{font-size:30px}.chartHeader{margin-bottom:10px}}
+
+

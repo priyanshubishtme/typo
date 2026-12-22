@@ -44,7 +44,7 @@ const narrow=matchMedia('(max-width: 760px)')
 narrow.addEventListener('change',()=>stationView(view))
 
 function needsRoom(){
- return !(view==='overview'&&['map','insights','progress','credits','titan','music'].includes(document.body.dataset.page||''))&&data.graphics!=='2D'&&!unavailable&&!narrow.matches
+ return !(view==='overview'&&['map','welcomeInfo','course','test','account','results','missions','insights','progress','credits','titan','music'].includes(document.body.dataset.page||''))&&data.graphics!=='2D'&&!unavailable&&!narrow.matches
 }
 export function stationView(next:StationView){
  view=next
@@ -63,7 +63,7 @@ export function stationView(next:StationView){
    station.setView(next)
    if(next==='operator')station.lookFrom([0,1.76,1.38],[0,1.052,.32],56)
    if(next==='story'&&chapter>=0)characters?.frame(shot.name,shot.line,shot.wide)
-   if(next==='home')station.lookFrom([-.6,1.88,3.44],[-.63,1.11,0],44)
+   if(next==='home')window.dispatchEvent(new Event('stationready'))
    if(next==='window'&&inspect>=0)aim(inspect)
    station.setExpectedChar(expected)
  }else if(enabled&&!pending){
@@ -114,7 +114,7 @@ export function adjust(){stationView(view)}
 export function pageView(){
  inspect=-1
  const page=document.body.dataset.page
- stationView(page==='home'?'home':page==='test'?'window':'overview')
+ stationView(page==='home'||page==='welcome'?'home':page==='test'?'overview':'overview')
 }
 const targets:[number,number,number,number,number][]=[
  [-2.75,1.05,-3.57,3.48,.24],[3,4.25,-14.2,6.7,.28],[-.95,.85,-4.25,2.9,.31],

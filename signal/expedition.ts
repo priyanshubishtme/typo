@@ -1,3 +1,5 @@
+import {createElement,RotateCcw,RotateCw,ZoomIn,ZoomOut,Focus,Mail} from 'lucide'
+const glyph=(i:typeof Mail)=>createElement(i).outerHTML
 import {memory,points} from './memories'
 import {data,$,main,save,cleanups,pad,link} from './state'
 import {chapters,earthMessages} from './transcript'
@@ -18,6 +20,11 @@ const hunt=[
 ] as const
 
 export function expedition(open:(index:number)=>void){
+ if(location.hash==='#map/inbox'){
+   main.innerHTML=`<section class="panel"><div class="row">${link('map','← Rescue route')}${link('test','Send transmission')}</div><h2>Inbox from Earth</h2>
+   ${data.mail.map(i=>`<p>${pad(i+1)} · ${earthMessages[i]}</p>`).join('')||'<p>Type ten correct characters in a test to receive a message from Earth.</p>'}</section>`
+   return
+ }
  const step=data.treasure
  const finished=step===hunt.length
  let search=false
@@ -27,9 +34,12 @@ export function expedition(open:(index:number)=>void){
  <div class="case"><div><div class="island">${locations.map((name,i)=>`<button title="${name}" aria-label="${i+1} · ${name}" data-id="${i}">${i+1}</button>`).join('')}</div>
  <div class="mapTools"><span id="chartType">Island chart</span><button id="leftTurn" aria-label="Rotate left">↶</button><button id="resetView">Reset</button><button id="rightTurn" aria-label="Rotate right">↷</button><button id="zoomMap">Zoom</button><button id="mapMode">2D</button></div></div>
  <aside class="manifest"><small id="missionLabel"></small><h3 id="missionName"></h3><p id="missionGoal" aria-live="polite"></p><div class="board"></div></aside></div>
- <section class="panel letters"><small>INBOX / EARTH</small>
- ${data.mail.map(i=>`<p>${pad(i+1)} &nbsp; ${earthMessages[i]}</p>`).join('')||'<p>Send ten correct characters in a typing test to receive a message from Earth.</p>'}
- <div class="actions">${link('test','Send a transmission') }<button id="resumeStory" class="btn hot">${data.chapter===7?'See ending':'Continue story'}</button></div></section>`
+ <div class="letters"><div class="actions">${link('map/inbox',glyph(Mail)+'Inbox ('+data.mail.length+')')}${link('test','Send a transmission') }<button id="resumeStory" class="btn hot">${data.chapter===7?'See ending':'Continue story'}</button></div></div>`
+ $('.manifest').prepend($('.letters'))
+ for(const [id,label,icon] of [['leftTurn','Rotate left',RotateCcw],['rightTurn','Rotate right',RotateCw],['resetView','Reset view',Focus],['zoomMap','Zoom in',ZoomIn]] as const){
+   const b=$('#'+id)
+   b.title=b.ariaLabel=label;b.innerHTML=glyph(icon)
+ }
  const host=$('.island')
  const markers=Array.from(host.querySelectorAll('button'))
  const tools=$('.mapTools')
@@ -66,8 +76,15 @@ export function expedition(open:(index:number)=>void){
  $('#mapMode').onclick=()=>model?flat():void relief()
  $('#leftTurn').onclick=()=>model?.turn(-1)
  $('#rightTurn').onclick=()=>model?.turn(1)
- $('#resetView').onclick=()=>model?.turn(0)
- $('#zoomMap').onclick=()=>model?.turn(2)
+ 
+ let zoom=false
+ function zoomLabel(){
+   const b=$('#zoomMap')
+   b.title=b.ariaLabel=zoom?'Zoom out':'Zoom in'
+   b.innerHTML=glyph(zoom?ZoomOut:ZoomIn)
+ }
+ $('#zoomMap').onclick=()=>{model?.turn(2);zoom=!zoom;zoomLabel()}
+ $('#resetView').onclick=()=>{model?.turn(0);zoom=false;zoomLabel()}
  cleanups.add(()=>{disposed=true;model?.dispose();silence()})
  $('#resumeStory').onclick=()=>open(data.chapter)
  function choose(i:number){
@@ -98,7 +115,7 @@ export function expedition(open:(index:number)=>void){
    $('.chartHeader small').textContent=search?'THE MISSING KEEPER · '+step+'/7 CACHES':'THE LAST SIGNAL · '+data.chapter+'/7 CLUES'
    $('#routeTab').ariaPressed=String(!search)
    $('#huntTab').ariaPressed=String(search)
-   $('#missionLabel').textContent=search?'THE MISSING KEEPER · '+step+'/7':'CHAPTER '+pad(chapter+1)+' / 07'
+   $('#missionLabel').textContent=search?'A separate mystery · Follow the clues':'CHAPTER '+pad(chapter+1)+' / 07'
    $('#missionName').textContent=search?finished?'The last ferry':'Find the next cache':data.chapter===7?'Mira is home':chapters[chapter].name
    const instruction=search?finished?hunt[6][4]:hunt[step][1]:data.chapter===7?'Choose a stop to replay its mission.':chapters[chapter].objective
    $('#missionGoal').textContent=instruction
@@ -116,7 +133,7 @@ export function expedition(open:(index:number)=>void){
    }).join('')
    main.querySelectorAll<HTMLButtonElement>('.board button').forEach((b,i)=>b.onclick=()=>choose(i))
  }
- $('#huntTab').onclick=()=>{history.replaceState(null,'','#map/hunt');tab(true)}
- $('#routeTab').onclick=()=>{history.replaceState(null,'','#map');tab(false)}
+ $('#huntTab').onclick=()=>{location.hash='map/hunt'}
+ $('#routeTab').onclick=()=>{location.hash='map'}
  tab(location.hash==='#map/hunt')
 }

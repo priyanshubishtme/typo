@@ -128,3 +128,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 22h - Keep the number row and two caption lines clear on shorter screens
 - [x] 22i - Provide installable Linux tools and an optional private Windows VM template
 - [x] 22j - Document screen controls, scoring, local history and server requirements
+- [x] 23a - Separate the landing tour, station and mission hub and surface rescue actions

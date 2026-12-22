@@ -62,7 +62,7 @@ export function welcome(){
    silence()
    data.intro=1
    save()
-   button.textContent='How to play'
+   if(document.body.dataset.page==='home')button.textContent='How to play'
  }
  dialog.onclose=finish
  dialog.onclick=e=>{if((e.target as HTMLElement).closest('a'))dialog.close()}

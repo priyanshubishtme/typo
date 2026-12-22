@@ -1,5 +1,5 @@
 import {radar} from './radar'
-import {createElement,AudioLines,Gamepad2,ChartSpline,Terminal,GraduationCap,Keyboard,MonitorDot,ChevronRight} from 'lucide'
+import {createElement,AudioLines,Gamepad2,ChartSpline,Terminal,GraduationCap,Keyboard,MonitorDot,ChevronRight,Coffee,MapPinned,Compass,Disc3,FileBadge,ChartColumn} from 'lucide'
 import {data,$,main,link,pad} from './state'
 import {play} from './session'
 import {day} from './analytics'
@@ -64,11 +64,22 @@ export function arrival(){
  <div class="featureCopy" aria-live="polite"></div></section>
  <section id="radar"></section>
  <section id="routine"></section>
- <section class="crew"><div><small>STORY MODE &nbsp; / &nbsp; THE LAST SIGNAL</small>
+ <section class="crew" id="crew"><div><small>STORY MODE &nbsp; / &nbsp; THE LAST SIGNAL</small>
  <h2>One ship. Two voices.</h2><p>Kabir hears his sister Mira calling from orbit. A second signal repeats her words. Which one is real?</p>
  <div class="actions">${link('map','Explore the island','btn hot')}<button class="btn" id="guideHere">How to play</button></div></div>
  <div class="lineup">${['Mira','Kabir','Norman'].map(n=>`<figure><div></div><figcaption>${n}</figcaption></figure>`).join('')}</div></section>
- <footer><a href="#home" class="brand">${icon(MonitorDot)}typo</a>${link('test','Typing test','')}${link('progress','Flight log','')}${link('account','Account','')}${link('credits','Credits','')}<button data-jump="top">Back to top ↑</button></footer></div>`)
+ <section id="directory"><small>INSIDE THE STATION</small><h2>More to discover</h2>
+ <div class="directoryLinks">${([
+  [MonitorDot,'home','Interactive desk','Turn the radio dial, try the 3D keyboard or switch to a quiet 2D view.'],
+  [Compass,'map/hunt','Treasure hunt','Read the lighthouse keeper’s journal and track down seven hidden caches.'],
+  [Coffee,'diner','Night Owl diner','Walk to Booth 9. A receipt from tomorrow starts three After Hours mysteries.'],
+  [MapPinned,'titan','Titan Hunt','Search a desktop for evidence and solve eight cases with typed commands.'],
+  [Disc3,'music','Songs and film','Follow synced lyrics or mark lines in a recording of your own.'],
+  [FileBadge,'test/library','Test library','Choose a passage or drill. Print a certificate when you finish your test.'],
+  [ChartColumn,'progress','Flight log','Find slow letter pairs and practise the next key you tend to miss.'],
+  [ChartSpline,'insights','Insights','Compare runs by activity. Reopen your scores, attempts and media history.']
+ ] as const).map(([shape,url,name,desc])=>`<a href="#${url}">${icon(shape)}<span><b>${name}</b>${desc}</span>${icon(ChevronRight)}</a>`).join('')}</div></section>
+ <footer><a href="#home" class="brand">${icon(MonitorDot)}typo</a>${link('test','Typing test','')}${link('settings','Settings','')}${link('account','Account','')}${link('credits','Credits','')}<button data-jump="top">Back to top ↑</button></footer></div>`)
  document.querySelectorAll<HTMLElement>('.lineup figure').forEach(f=>portrait(f.querySelector('div')!)(f.querySelector('figcaption')!.textContent!))
  $('#guideHere').onclick=()=>$('#firstTour').click()
  rooftops($('.roofGame'),n=>{

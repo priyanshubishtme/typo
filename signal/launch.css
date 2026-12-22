@@ -1,0 +1,91 @@
+body[data-page=welcome]:has(.horizon){background:#0c0e20;--edge:max(6.7vw,(100vw - 1350px)/2);--display:'Jersey 10',var(--pixel)}
+body:has(.horizon):before{display:none}
+body:has(.horizon) header{height:76px;padding:0 var(--edge);background:#0c0e20;border-bottom:1px solid #ffffff15}
+body:has(.horizon) header .brand{color:#fff4dc;font:24px var(--pixel);gap:12px;letter-spacing:-.08em}
+body:has(.horizon) header .brand img{width:46px;height:40px}
+body:has(.horizon) .welcomeNav{display:flex;gap:clamp(20px,2.6vw,50px);font-size:16px;margin:0 auto;color:#dbdbea}
+body:has(.horizon) .signActions{margin:0;gap:25px;font-size:16px}
+body:has(.horizon) .signActions .hot{border:1px solid #ffc27b;color:#ffc27b;background:#ffb1720b;border-radius:8px;box-shadow:none;padding:9px 21px}
+body:has(.horizon) .signActions .hot:hover{background:#ffc27b;color:#14142c}
+body:has(.horizon) header .drawer{display:none}
+.horizon{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(475px,40.5vw,700px);display:flex;align-items:center;background:#111336;padding:48px var(--edge)}
+.horizon canvas{position:absolute;inset:0;z-index:-2;image-rendering:pixelated;width:100%;height:100%;object-fit:cover;object-position:72% 52%}
+.horizon:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0c0e20 0%,transparent 16%),linear-gradient(90deg,#0d0e25eb 0%,#0e1029cc 26%,#13103185 42%,transparent 60%)}
+.skyCopy{margin-bottom:1.7vw}
+.skyCopy h1{margin:0;color:#fff2d9;font:400 clamp(82px,8.5vw,148px)/.83 var(--display);letter-spacing:-.014em;text-shadow:0 .045em 0 #452a50}
+.skyCopy h1 em{font-style:normal;color:#ffbe72}
+.skyCopy h1 span{display:inline-block;background:#ffbe72;width:.32em;height:.084em;margin-left:.064em;box-shadow:0 .045em #452a50}
+.skyCopy p{max-width:min(38vw,520px);font:600 clamp(17px,1.38vw,22px)/1.55 'Space Grotesk',sans-serif;margin:24px 0 32px;color:#efebf9;text-wrap:balance}
+.skyCopy .actions{gap:16px;flex-wrap:wrap}
+body .skyCopy .btn{min-height:53px;padding:12px 25px;justify-content:center;gap:12px;font-size:17px;color:#fff2e7;background:#13142cdf;border:1px solid #797393;box-shadow:0 4px #070a19;border-radius:8px}
+body .skyCopy .hot{background:#ffbc71;border-color:#ffdc9f;color:#21182a;box-shadow:0 4px #c86a45}
+body .skyCopy .btn:hover{filter:brightness(1.13)}
+#skyMotion{position:absolute;bottom:8%;right:var(--edge);border-radius:50%;border:1px solid #ffefea7d;background:#100f27b8;color:#fff1d3;padding:11px}
+#skyMotion:hover{background:#332e51}
+#skyMotion svg{width:16px;height:16px;fill:currentColor}
+#modes{padding:clamp(28px,3.1vw,46px) var(--edge) 0;background:#0c0e20}
+.modeHeading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:23px}
+.modeHeading h2{font:400 clamp(36px,3.45vw,62px)/1 var(--display);letter-spacing:0;margin:0;color:#fff2dc}
+.modeHeading #learnMore{margin:0;color:#ffbf78;font-size:15px}
+.modeHeading #learnMore svg{width:17px}
+.modeGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.4vw,24px)}
+.modeGrid a{position:relative;gap:clamp(12px,1.2vw,16px);line-height:1.25;min-height:clamp(115px,8.9vw,125px);border:1px solid color-mix(in srgb,var(--tone) 34%,#181a32);border-radius:14px;padding:clamp(14px,1.45vw,20px);background:linear-gradient(112deg,color-mix(in srgb,var(--tone) 13%,#101125),#15162d);font-size:clamp(17px,1.35vw,20px);color:#fff5ec}
+.modeGrid a:hover{transform:translateY(-3px);border-color:var(--tone)}
+.modeGrid a>svg:first-child{color:var(--tone);width:clamp(42px,4.15vw,62px);height:auto;filter:drop-shadow(0 3px #03031655)}
+.modeGrid a>svg:last-child{width:16px;position:absolute;right:12px;top:10px;color:var(--tone)}
+.modeGrid small{font:500 clamp(12px,.94vw,16px)/1.4 var(--mono);color:var(--tone);letter-spacing:0;margin-top:6px}
+body:has(.horizon) .cityGuide{padding:0 var(--edge);background:#0c0e20}
+body:has(.horizon) .cityGuide>section,body:has(.horizon) .cityGuide footer{max-width:1350px}
+body:has(.horizon) .cityGuide h2{font:400 clamp(41px,4.5vw,76px)/.98 var(--display);letter-spacing:0}
+@media(max-width:1100px){
+ body[data-page=welcome]:has(.horizon){--edge:5vw}
+ .modeGrid{grid-template-columns:1fr 1fr}
+ .modeGrid a{min-height:94px;padding:16px 22px}
+ .skyCopy h1{font-size:8.8vw}
+ .skyCopy p{text-shadow:0 2px 3px #19132b}
+ .skyCopy .actions .btn{font-size:15px;padding:10px 16px}
+ .skyCopy p{max-width:40vw;text-wrap:initial}
+}
+@media(max-width:900px){
+ body:has(.horizon) header{height:66px}
+ body:has(.horizon) header .welcomeNav{display:none}
+ body:has(.horizon) .signActions{margin-left:auto}
+ body:has(.horizon) header .drawer{display:block}
+ .horizon{min-height:420px}
+ .skyCopy p{font-size:16px;max-width:42vw;margin:18px 0 22px}
+}
+@media(max-width:720px){
+ .horizon{align-items:start;text-align:center;justify-content:center;padding:44px var(--edge) max(345px,74vw);background:#101232}
+ .horizon canvas{height:max(365px,77vw);top:auto;object-position:82% 65%}
+ .horizon:after{top:auto;height:max(366px,77.1vw);background:linear-gradient(#101232,transparent 25%,transparent 80%,#0c0e20)}
+ .skyCopy{margin:0}
+ .skyCopy h1{font-size:clamp(57px,16vw,87px)}
+ .skyCopy p{max-width:390px;margin:20px auto 23px;text-wrap:balance}
+ .skyCopy .actions{justify-content:center;gap:12px}
+ #skyMotion{bottom:18px}
+ .modeGrid a{padding:12px;flex-direction:column;align-items:start;gap:6px}
+ .modeGrid a>svg:first-child{width:46px}
+ .modeGrid small{font-size:12px}
+ .modeHeading #learnMore{font-size:13px}
+ body:has(.horizon) .signActions{gap:13px;font-size:14px}
+ body:has(.horizon) .signActions .hot{padding:7px 11px}
+ body:has(.horizon) header .brand{font-size:19px;gap:7px}
+ body:has(.horizon) header .brand img{width:34px}
+ .skyCopy .actions .btn{min-height:46px;gap:7px;padding:9px 12px}
+}
+@media(max-width:365px){
+ .modeHeading h2{font-size:30px}
+ .modeGrid a{font-size:15px}
+ .skyCopy .actions .btn{font-size:14px;padding:9px}
+ body:has(.horizon) .signActions .hot{padding:6px}
+ body:has(.horizon) header .brand img{display:none}
+}
+
+.directoryLinks{display:grid;grid-template-columns:1fr 1fr;gap:0 6%}
+.directoryLinks a{border-top:1px solid #38364b;align-items:flex-start;gap:18px;padding:24px 0;line-height:1.54;font-size:16px;color:#c8c6da}
+.directoryLinks a b{font-size:20px;display:block;color:#fff0dd;margin-bottom:6px}
+.directoryLinks a:hover b,.directoryLinks a:hover svg{color:#ffba78}
+.directoryLinks svg{margin-top:4px;color:#ac9ffa;width:23px;height:23px}
+.directoryLinks svg:last-child{margin-left:auto;color:#b9b4cd}
+@media(max-width:760px){.directoryLinks{grid-template-columns:1fr}.directoryLinks a{font-size:15px;padding:18px 0}}
+@media(max-width:480px){.cityGuide footer{gap:16px}.cityGuide #radar{min-width:0}.cityGuide .featureCopy{min-height:225px}}

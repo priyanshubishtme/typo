@@ -44,7 +44,7 @@ const narrow=matchMedia('(max-width: 760px)')
 narrow.addEventListener('change',()=>stationView(view))
 
 function needsRoom(){
- return !(view==='overview'&&['map','after','diner','welcomeInfo','course','test','account','results','missions','insights','progress','credits','titan','music'].includes(document.body.dataset.page||''))&&data.graphics!=='2D'&&!unavailable&&!narrow.matches
+ return !(view==='overview'&&['welcome','map','after','diner','welcomeInfo','course','test','account','results','missions','insights','progress','credits','titan','music'].includes(document.body.dataset.page||''))&&data.graphics!=='2D'&&!unavailable&&!narrow.matches
 }
 export function stationView(next:StationView){
  view=next
@@ -119,7 +119,7 @@ export function adjust(){stationView(view)}
 export function pageView(){
  inspect=-1
  const page=document.body.dataset.page
- stationView(page==='home'||page==='welcome'?'home':page==='test'?'overview':'overview')
+ stationView(page==='home'?'home':'overview')
 }
 const targets:[number,number,number,number,number][]=[
  [-2.75,1.05,-3.57,3.48,.24],[3,4.25,-14.2,6.7,.28],[-.95,.85,-4.25,2.9,.31],

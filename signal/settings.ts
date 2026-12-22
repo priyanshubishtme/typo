@@ -60,6 +60,6 @@ export function credits(){
  <section class="panel"><h3>Story & artwork</h3>
  <p>Based on the original Typo story brief. The walnut cabin, keyboard, hands and cast use 3D geometry. The broadcast, island chart and arcade scenes are drawn live in code.</p>
  <h3>Sound</h3><p>Procedural Web Audio effects and music. Narration uses your browser’s speech synthesizer.</p>
- <h3>Tools & type</h3><p>Threepipe and WebGi plugins (Apache 2.0) · Three.js (MIT) · Lucide (ISC) · Press Start 2P, Space Grotesk and JetBrains Mono (SIL Open Font License).</p>
+ <h3>Tools & type</h3><p>Threepipe and WebGi plugins (Apache 2.0) · Three.js (MIT) · Lucide (ISC) · Jersey 10, Press Start 2P, Space Grotesk and JetBrains Mono (SIL Open Font License).</p>
  <p><a href="./licenses.txt">Third-party license notices ↗</a></p>${link('home','Return home','btn hot')}</section>`
 }

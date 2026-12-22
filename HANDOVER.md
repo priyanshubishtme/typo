@@ -139,3 +139,4 @@ Enable the optional synced songbook and add five more licensed vocal tracks. Nex
 Filter synced English vocals and protect account data from public asset paths. Next — Check remaining Hindi alignments and support accurate manual line timing
 Let listeners mark real lyric starts by ear with replay and undo. Next — Continue sourcing Hindi tracks with permission and checked line timings
 Sync eight sung recordings by ear and share Hindi timing with the music video. Next — Find another 22 cleared vocal performances and provision the public profile server
+Give Typo a lightweight animated landing page and direct routes into practice and story. Next — Expand arcade and review hand-timed song cues

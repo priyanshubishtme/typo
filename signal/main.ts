@@ -32,12 +32,13 @@ import './copper.css'
 import './dusk.css'
 import './workspace.css'
 import './bridge.css'
-import {arrival,dailyRun,routine} from './arrival'
+import {launch,planet} from './launch'
+import {dailyRun,routine} from './arrival'
 import './finish.css'
 import './palette.css'
 import {tourCamera} from './tour-camera'
 import {silence,mix} from './sound'
-import {createElement,Settings,Menu,Compass,HelpCircle,ArrowDown,User,Volume2,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,MonitorDot,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
+import {createElement,Settings,Menu,Compass,HelpCircle,User,Volume2,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,MonitorDot,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
 import {$,main,data,clear,link,save,pad} from './state'
 const icon=(i:typeof Settings)=>createElement(i).outerHTML
 const nav=[
@@ -45,16 +46,17 @@ const nav=[
  ['test','Typing test',Keyboard],['games','Arcade',Gamepad2],['music','Media',Radio],['progress','Flight log',ChartNoAxesColumn],['insights','Insights',ChartNoAxesColumn]
 ] as const
 function header(page:string){
- $('header').innerHTML=`<a class="brand" href="#home">${icon(MonitorDot)}typo</a>
- ${page==='welcome'?`<div class="welcomeNav"><button data-jump="explore">Explore</button><button data-jump="routine">Daily practice</button><button data-jump="guide">How to play</button><a href="#insights">Insights</a></div><div class="signActions">${user?link("account",user.name):link("account/login","Sign in","")+link("account/signup","Sign up","btn hot")}</div>`:`<nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,page===id?'active':'')).join('')}</nav>
+ $('header').innerHTML=`<a class="brand" href="#${page==='welcome'?'':'home'}">${page==='welcome'?planet:icon(MonitorDot)}typo</a>
+ ${page==='welcome'?`<div role="navigation" aria-label="Explore Typo" class="welcomeNav"><button data-jump="modes">Explore</button><button data-jump="routine">Daily practice</button><button data-jump="crew">Story</button><a href="#insights">Insights</a></div><div class="signActions">${user?link("account",user.name):link("account/login","Sign in","")+link("account/signup","Sign up","btn hot")}</div>`:`<nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,page===id?'active':'')).join('')}</nav>
  <div class="tools"><button aria-label="Toggle sound" aria-pressed="${data.mute}" title="Toggle sound" id="mute">${icon(data.mute?VolumeX:Volume2)}</button>
  <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`}
  <details class="drawer"><summary title="Menu" aria-label="Menu">${icon(Menu)}</summary>
  <div>${nav.map(([id,name,i])=>link(id,icon(i)+name,'shortcut mainLink')).join('')}
+ ${page!=='welcome'?link('',icon(House)+'Welcome page','shortcut'):''}
  ${link('account',icon(User)+(user?.name||'Account'),'shortcut')}
  ${link('credits','Credits','shortcut')}
  </div></details>`
- if(page==='welcome'){$('.drawer').remove();return}
+ if(page==='welcome')return
  $('#mute').onclick=()=>{data.mute=!data.mute;silence();mix();save();header(page);if($('#music'))$('#music').textContent=data.mute?'Unmute & play music':!data.volume[2]?'Play music':'Stop music'}
 }
 function missions(){
@@ -62,23 +64,18 @@ function missions(){
  ${[['map','Rescue route','Help Mira reach Earth through seven story chapters.',data.chapter,7],['map/hunt','Treasure hunt','Trace the missing lighthouse keeper through seven hidden caches.',data.treasure,7],['titan','Titan Hunt','Search the desktop and run recovery commands to solve eight cases.',data.titan,totalCases]].map(([route,name,desc,count,total])=>`<a href="#${route}"><span><b>${name}</b>${desc}</span><strong>${count} / ${total} ↗</strong></a>`).join('')}
  ${link('home','← Back to station','btn')}</div>`
 }
-function home(landing=false){
+function home(){
  main.innerHTML=`<div class="cockpit">
  <section class="introText">
- ${landing?`<small>TYPO &nbsp; / &nbsp; TOUCH TYPING</small><h1>Learn to type.<br><em>Play to grow.</em></h1>
- <p>Build speed in the arcade, type along to music and solve mysteries at a 3D desk.</p>
- <div class="actions">${link('home',icon(Play)+(user?'Enter station':'Enter as guest'),'btn hot')}</div>
- <button id="learnMore">${icon(ArrowDown)} See your practice plan</button>`:`
  <small><i></i> ${data.chapter===7?'RESCUE COMPLETE':'STORY MODE'}</small>
  <h1>The Last<br><em>Signal</em></h1>
  <p>${data.chapter===7?'Mira is home. Replay the story or choose another mission.':'Type the messages that guide Mira home.'}</p>
- <div class="actions">${link('story',icon(Play)+(data.chapter?'Continue story':'Story map'),'btn hot')}${link('titan',icon(Compass)+'Titan Hunt')}</div>`}
+ <div class="actions">${link('story',icon(Play)+(data.chapter?'Continue story':'Story map'),'btn hot')}${link('titan',icon(Compass)+'Titan Hunt')}</div>
  </section>
  <div class="deskTools"><div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D</button><button id="roomMode">3D</button></div>
  <a href="#diner">Night Owl ↗</a><button id="firstTour">${icon(HelpCircle)} Guide</button></div></div>
  `
- if(landing){arrival();$('#learnMore').onclick=()=>$('#routine').scrollIntoView({behavior:data.motion?'smooth':'instant'})}
- tourCamera(landing)
+ tourCamera(false)
  welcome()
  const display=()=>{
    $('#flatMode').ariaPressed=String(data.graphics==='2D')
@@ -153,7 +150,7 @@ function renderPage(){
    return
  }
  if(name==='account')return account()
- if(name==='welcome')return home(true)
+ if(name==='welcome')return launch()
  if(name==='missions')return missions()
  if(name==='titan')return desktop()
  if(name==='systems')return gallery()

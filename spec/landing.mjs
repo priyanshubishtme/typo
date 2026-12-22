@@ -1,0 +1,43 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({executablePath:process.env.BROWSER_EXE||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'})
+try{
+ const p=await browser.newPage({reducedMotion:'reduce'})
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+ p.setDefaultTimeout(7000)
+ await p.goto(process.env.TYPO_URL||'http://127.0.0.1:4391/')
+ await p.waitForSelector('.horizon')
+ await p.evaluate(()=>document.fonts.ready)
+ for(const width of [320,390,768,1024,1440,1920]){
+   await p.setViewportSize({width,height:width<500?844:width===1920?1080:900})
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
+   assert.equal(await p.locator('.modeGrid a').count(),4)
+   if([390,1920].includes(width))await p.screenshot({path:'.tmp/banner'+width+'.png'})
+ }
+ assert.equal(await p.locator('#skyMotion').getAttribute('aria-label'),'Animate landscape')
+ await p.click('#skyMotion')
+ await p.click('#skyMotion')
+ assert.equal(await p.locator('.immersive').count(),0)
+ await p.click('#firstTour')
+ await p.click('#nextTour')
+ await p.keyboard.type('fj jf')
+ assert.equal(await p.locator('#tourKeys .complete').count(),5)
+ await p.click('#skip')
+ await p.click('#learnMore')
+ await p.click('.tubeRow button:nth-child(1)')
+ await p.keyboard.press('ArrowRight')
+ assert.equal(await p.locator('.featureCopy a').getAttribute('href'),'#test')
+ await p.locator('.testDrive input').fill('the last train leaves at nine')
+ assert.match(await p.locator('.demoHelp').textContent(),/Line complete/)
+ await p.click('[data-jump="routine"]')
+ await p.click('.calendar button:nth-child(17)')
+ assert.equal(await p.locator('#routine .hot').getAttribute('href'),'#daily/17')
+ await p.click('[data-jump="crew"]')
+ assert.equal(await p.locator('.directoryLinks a').count(),8)
+ await p.click('.directoryLinks a[href="#titan"]')
+ await p.waitForURL('**/#titan')
+ assert.deepEqual(errors,[])
+ console.log('Responsive widths, motion, guide, mode previews, scoring demo, calendar and navigation passed')
+}finally{await browser.close()}

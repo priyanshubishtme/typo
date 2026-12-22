@@ -3,6 +3,8 @@ import { DatabaseSync } from 'node:sqlite'
 import { scrypt, randomBytes, timingSafeEqual } from 'node:crypto'
 import { promisify } from 'node:util'
 import { fileURLToPath } from 'node:url'
+import { dirname, relative, resolve, isAbsolute, sep } from 'node:path'
+import { mkdirSync, realpathSync, existsSync } from 'node:fs'
 import sirv from 'sirv'
 
 const port=Number(process.env.PORT||4391)
@@ -10,13 +12,22 @@ const origin=process.env.TYPO_ORIGIN||'http://127.0.0.1:'+port
 const local=origin==='http://127.0.0.1:'+port
 if(!local&&(!origin.startsWith('https://')||new URL(origin).origin!==origin||!process.env.TYPO_DB))
  throw Error('Set TYPO_ORIGIN to your HTTPS origin and TYPO_DB to a persistent file outside dist.')
-const db=new DatabaseSync(process.env.TYPO_DB||'.tmp/profiles.sqlite')
+const root=realpathSync(fileURLToPath(new URL('../../dist/',import.meta.url)))
+const file=resolve(process.env.TYPO_DB||'.tmp/profiles.sqlite')
+if(local&&!process.env.TYPO_DB)mkdirSync(dirname(file),{recursive:true,mode:0o700})
+// Refuse to create the database under the public assets, including linked folders.
+const parent=realpathSync(dirname(file))
+for(const candidate of existsSync(file)?[parent,realpathSync(file)]:[parent]){
+ const rel=relative(root,candidate)
+ if(!isAbsolute(rel)&&rel!=='..'&&!rel.startsWith('..'+sep))throw Error('Keep TYPO_DB outside dist.')
+}
+const db=new DatabaseSync(file)
 db.exec(`PRAGMA journal_mode=WAL;
 CREATE TABLE IF NOT EXISTS accounts (
  name TEXT PRIMARY KEY, salt BLOB NOT NULL, verifier BLOB NOT NULL,
  revision INTEGER NOT NULL, envelope TEXT NOT NULL
 ) STRICT`)
-const site=sirv(fileURLToPath(new URL('../../dist/',import.meta.url)),{etag:true})
+const site=sirv(root,{etag:true})
 const sessions=new Map(),attempts=new Map()
 const derive=promisify(scrypt)
 let busy=0,remaining=40

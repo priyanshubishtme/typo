@@ -56,3 +56,9 @@ Choose Media → Songs → Hindi, Spanish, English or another filter. Choose a t
 Synced tracks score the provided words. Timed drills score original phrases against the clock, including Roman Hindi practice on the new folk recordings. Open Credits for the recording source and licence. The source register is in public/vocals/CREDITS.md and signal/night-records.ts. MP3 conversions and the Binbataye video retain the source licences. Lyrics can be replaced locally with timed captions. Hear line pauses the recording and requests a browser voice when available.
 
 To use your own recording choose My files → Upload audio or video. Add a matching timed caption file or use Lyrics to edit cues. Keep stores the media on this device. Test imported words before a timed session, especially with non-English speech. Imported personal media is never published as part of the catalogue.
+
+## Noncommercial songbook edition
+
+Use npm run songbook for development or npm run build:songbook for the optional noncommercial distribution. See [credits and conditions](noncommercial/README.md). Choose Media → Songs → Synced lyrics only for all languages or English · synced to exclude the English drills. This build starts on the synced filter and adds 67 English vocal recordings with timed lyric lines. There are 70 English titles with synced lyrics including three pre-existing Jamendo recordings. The Hindi folk and pop items in All remain drills until their transcriptions and lyric rights have been checked. No generated words or instrumentals count toward the synced total.
+
+To check a production build use the account server on port 4391, then run node spec/songbook.mjs. The script checks every optional recording, cue bounds, first line and first-key score. Use node spec/library.mjs on the standard build. Browser tests run with isolated profiles.

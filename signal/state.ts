@@ -22,6 +22,7 @@ try{
      Object.assign(data,{[key]:prior[key]})
    }
  }
+ if(![0,1,2,3].includes(data.afterHours))data.afterHours=0
  if(![0,1,2].includes(data.radio))data.radio=0
  repairCases()
  data.history=data.history.filter(validEntry).slice(0,100)

@@ -25,8 +25,8 @@
         ↓ optional Keep
     separate browser IndexedDB for unencrypted local files
 
-The beta runs from static files. Local profile names are browser-specific. Sign-out and reload discard the active key. There is no cloud login, recovery or cross-device sync. Daily totals survive the 100-session detail limit. The typed certificate name is for printing. No database credentials are shipped. A future cloud deployment needs a dedicated API and database with authenticated ownership checks, retention controls and explicit migration consent.
+The default Pages preview runs from static files. For synced profiles see [the Node account server](server/profiles/README.md). Local profile names are browser-specific. Sign-out and reload discard the active key. The static preview has no cloud login, recovery or cross-device sync. Daily totals survive the 100-session detail limit. The typed certificate name is for printing. No database credentials are shipped. The optional Node deployment uses a separate SQLite database with session-bound, revision-checked profile saves.
 
 ## Follow-up
 
-Some interactions still run inside a page. The diner is part of the station and has no separate walkable room. Seven story chapters, eight Titan cases and six arcade titles remain. Cinema and Notes are optional tools. The media library has no commercial streaming embeds. Verify narrator quality with physical speakers. The production build warns about large Threepipe chunks and the dependency's Draco loader using eval.
+Some interactions still run inside a page. Open Station → Night Owl for the walkable restaurant and three After Hours chapters in addition to the seven rescue chapters. Move with WASD, drag to look and approach Booth 9. Use Enter to interact or click its sign. Escape returns to Station. Eight Titan cases and six arcade games are available. Cinema and Notes are optional tools. The media library has no commercial streaming embeds. Verify narrator quality with physical speakers. The production build warns about large Threepipe chunks and the dependency's Draco loader using eval.

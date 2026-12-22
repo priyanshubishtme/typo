@@ -1,6 +1,6 @@
 # Typo account server
 
-From the repository root with Node 24 or newer, run npm ci, npm ci --prefix server/profiles, npm run build, then node server/profiles/start.mjs. For local use create .tmp first. Visit http://127.0.0.1:4391/ and choose Cloud account in the sign-up form. Run node spec/cloud.mjs against a disposable local database to check two browser profiles.
+From the repository root with Node 24 or newer, run npm ci, npm ci --prefix server/profiles, npm run build, then node server/profiles/start.mjs. Local use creates .tmp automatically. For the noncommercial music edition replace npm run build with npm run build:songbook. The database must remain outside dist. Visit http://127.0.0.1:4391/ and choose Cloud account in the sign-up form. Run node spec/cloud.mjs against a disposable local database to check two browser profiles.
 
 For a public deployment use a single Node web service on beta with the same build and start commands. Set TYPO_ORIGIN to the exact public HTTPS origin without a trailing slash. Mount a private persistent disk and set TYPO_DB to an absolute SQLite file on that disk, outside dist. Never serve the database, logs or backups. Terminate TLS at the host and apply request and signup quotas at the proxy. Use at least 1 GB RAM. Monitor disk usage, configure backups and test restore. No cross-origin API or server on static Pages.
 

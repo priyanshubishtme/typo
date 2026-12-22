@@ -1,6 +1,7 @@
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
-const base='http://127.0.0.1:4391/'
+const base=process.env.TYPO_URL||'http://127.0.0.1:4391/'
+assert.equal(new URL(base).hostname,'127.0.0.1')
 const b=await chromium.launch({executablePath:process.env.BROWSER_EXE||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'})
 const handle='trial'+Date.now()
 const password=crypto.randomUUID()

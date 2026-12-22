@@ -163,3 +163,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] Add 28 attributed sung vocal lessons with 479 aligned phrases for noncommercial use
 - [x] Add 34 artist recordings with licensed karaoke timings and per-track attribution
 - [x] Enable the optional synced songbook and add five more licensed vocal tracks
+- [x] Filter synced English vocals and protect account data from public asset paths

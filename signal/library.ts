@@ -49,9 +49,17 @@ export function library(sample:Track,select:(t:Track)=>void){
  let current=music[0],shelf=0
  $('.shelves').innerHTML=groups.map(g=>'<button>'+g+'</button>').join('')
  const tabs=Array.from(document.querySelectorAll<HTMLButtonElement>('.shelves button'))
+ const aligned=new Set([...songs,...songbook].map(t=>t.id))
+ function matches(t:Track){
+   if(shelf!==0||!filter.value)return true
+   if(filter.value==='vocals')return aligned.has(t.id)
+   if(filter.value==='english-synced')return aligned.has(t.id)&&t.genre==='English'
+   return filter.value===t.genre
+ }
  function render(){
    const group=[music,videos,files,[...music,...videos].filter(t=>stars.includes(t.id))][shelf]
-   const picks=group.filter(p=>(shelf!==0||!filter.value||(filter.value==='vocals'?songs.some(t=>t.id===p.id)||!!p.cueFile:filter.value===p.genre))&&(p.title+' '+p.artist).toLowerCase().includes(search.value.toLowerCase().trim()))
+   const query=search.value.toLowerCase().trim()
+   const picks=group.filter(p=>matches(p)&&(p.title+' '+p.artist).toLowerCase().includes(query))
    $('#libCount').textContent=String(picks.length).padStart(2,'0')
    rows.innerHTML=picks.map(t=>`<div class="pickRow"><button class="libPick" aria-pressed="${t===current}">
     <span class="miniDisc" style="--hue:${t.id.charCodeAt(2)*41}">${t.video?glyph.video:glyph.disc}</span>
@@ -81,7 +89,7 @@ export function library(sample:Track,select:(t:Track)=>void){
  function change(i:number){
    shelf=i;search.value='';rows.scrollTop=0
    tabs.forEach((b,k)=>b.ariaPressed=String(i===k))
-   filter.replaceChildren(new Option('All',''),new Option('Synced lyrics only','vocals'),...Array.from(new Set(music.map(t=>t.genre)),t=>new Option(t,t)))
+   filter.replaceChildren(new Option('All',''),new Option('Synced lyrics only','vocals'),new Option('English · synced','english-synced'),...Array.from(new Set(music.map(t=>t.genre)),t=>new Option(t,t)))
    filter.hidden=i!==0
    if(i===0&&songbook.length)filter.value='vocals'
    render()

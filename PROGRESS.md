@@ -138,3 +138,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 23h - Animate the mail plane and camper, align orbital gates and smooth hand travel
 - [x] 23i - Validate stored records and verify profile isolation and saved certificates
 - [x] 23j - Document local accounts, navigation, controls and scoring after production checks
+- [x] 24a - Give Typo a rooftop explorer, 30 playable daily drills and a nine-step interactive guide

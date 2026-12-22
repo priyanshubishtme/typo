@@ -25,3 +25,4 @@
  .hero .viewChoice{margin-top:12px}
 }
 @media(max-width:760px){.quickStart{font-size:13px;gap:12px}}
+#tourJump{max-width:100%;background:#211d28;color:#ffe4bd;border:1px solid #625665;padding:11px;border-radius:8px;font:15px var(--mono)}

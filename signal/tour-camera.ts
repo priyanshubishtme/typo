@@ -8,6 +8,7 @@ export function tourCamera(landing:boolean){
  const clamp=(n:number,a:number,b:number)=>Math.max(a,Math.min(b,n))
  function apply(){
    if(!station||station.getView()!=='home')return
+   if(landing){station.viewer.enabled=scrollY<innerHeight&&!document.hidden;if(!station.viewer.enabled)return}
    const t=landing&&data.motion?clamp(scrollY/innerHeight,0,1):0
    const r=innerWidth/innerHeight
    const d=3.5*scale*Math.max(1,1.45/r)
@@ -19,7 +20,7 @@ export function tourCamera(landing:boolean){
  const nav=document.querySelector('.deskTools')!
  nav.insertAdjacentHTML('beforeend','<button id="resetRoom" title="Drag the room to turn. Scroll to zoom.">Reset view</button>')
  document.querySelector<HTMLButtonElement>('#resetRoom')!.onclick=clear
- const inRoom=(e:MouseEvent)=>document.body.classList.contains('immersive')&&!(e.target as Element).closest('#dialPopup,a,header,button,dialog,.introText,.discovery')
+ const inRoom=(e:MouseEvent)=>document.body.classList.contains('immersive')&&!(e.target as Element).closest('#dialPopup,a,header,button,dialog,.introText,.cityGuide')
  window.addEventListener('pointerdown',e=>{
    if(e.button||!inRoom(e))return
    moved=false;drag=true;x=e.clientX;y=e.clientY
@@ -39,7 +40,8 @@ export function tourCamera(landing:boolean){
    if(e.defaultPrevented||landing||!inRoom(e)||e.ctrlKey)return
    e.preventDefault();scale=clamp(scale+Math.sign(e.deltaY)*.07,.69,1.35);apply()
  },{signal,passive:false})
- for(const event of ['stationready','resize','scroll'])window.addEventListener(event,apply,{signal})
+ for(const event of ['stationready','resize','scroll','pageshow'])window.addEventListener(event,apply,{signal})
  apply()
+ document.addEventListener('visibilitychange',apply,{signal})
  cleanups.add(()=>controller.abort())
 }

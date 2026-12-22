@@ -20,7 +20,7 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
    return (['home','welcome'].includes(document.body.dataset.page||'')||!!document.querySelector('.console'))&&document.body.classList.contains('immersive')
  }
  function find(e:MouseEvent){
-   if(!active()||(e.target as Element).closest('#dialPopup,button,a,header,.introText,.discovery,footer,.console>.row,.viewport,.crt,dialog'))return
+   if(!active()||(e.target as Element).closest('#dialPopup,button,a,header,.introText,.cityGuide,footer,.console>.row,.viewport,.crt,dialog'))return
    cursor.set(2*e.clientX/innerWidth-1,1-2*e.clientY/innerHeight)
    ray.setFromCamera(cursor,scene.viewer.scene.mainCamera)
    if(document.querySelector('.console')){

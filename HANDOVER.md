@@ -111,3 +111,4 @@ No known failing release checks remain. If development continues, use this check
 23h - Animate the mail plane and camper, align orbital gates and smooth hand travel. Next — Verify the receiver from home and all course levels
 23i - Validate stored records and verify profile isolation and saved certificates. Next — Publish isolated preview after asset check
 23j - Document local accounts, navigation, controls and scoring after production checks. Next — Check the hosted build. Server identity and cross-device sync remain outside the static preview
+24a - Give Typo a rooftop explorer, 30 playable daily drills and a nine-step interactive guide. Next — Extend the island story and track terminal cases by completed command

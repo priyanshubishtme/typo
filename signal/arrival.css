@@ -1,0 +1,62 @@
+.welcomeNav{display:flex;align-items:center;gap:2.3vw;margin-left:5vw;font-size:15px}
+.welcomeNav button:hover,.cityGuide footer a:hover{color:#ffc283}
+body[data-page=welcome] .introText em{color:#ffc484}
+body[data-page=welcome] .introText h1{letter-spacing:-.054em;font-size:clamp(43px,5vw,94px)}
+.cityGuide{position:relative;background:#141320;color:#fff5e4;padding:0 7vw}
+.cityGuide>section,.cityGuide footer{max-width:1260px;margin:auto;padding:clamp(50px,6vw,110px) 0}
+.cityGuide>section+section,.cityGuide footer{border-top:1px solid #41384d}
+.cityGuide small{color:#ffc588;font:600 13px var(--mono);letter-spacing:.13em}
+.cityGuide h2{font:600 clamp(34px,4vw,62px)/1.12 'Space Grotesk';letter-spacing:-.05em;margin:16px 0 30px}
+.cityGuide h3{font:600 clamp(24px,2vw,35px)/1.25 'Space Grotesk';letter-spacing:-.025em;margin:10px 0}
+.cityGuide p{font-size:clamp(16px,1.26vw,21px);max-width:64ch;margin:10px 0;color:#cdc9db;line-height:1.6}
+.roofGame{position:relative;border:1px solid #514158;border-radius:20px;overflow:hidden;background:#191726}
+.roofGame canvas{width:100%;display:block;image-rendering:pixelated}
+.tubeRow{display:grid;grid-template-columns:repeat(6,1fr);position:absolute;inset:29% 0 auto}
+.tubeRow button{width:82%;justify-self:center;aspect-ratio:1.4;flex-direction:column;gap:8px;border-radius:10%;color:#b6e9ff;background:radial-gradient(#24415b,#102137);font:600 clamp(11px,1.35vw,22px) var(--mono);box-shadow:0 -3px #71627e,0 5px #100d1f,0 18px 30px #100e24aa,inset 0 0 0 3px #171126;border:5px solid #383249}
+.tubeRow button[aria-pressed=true],.tubeRow button:hover{background:radial-gradient(#fffed9,#ffb665);box-shadow:0 0 28px #ff9f4766;color:#2f1e33;border-color:#825050}
+.tubeRow svg{width:27%;height:auto}
+.cityGuide .featureCopy,.cityGuide footer,.crew,.lineup{display:flex;justify-content:space-between;gap:26px;align-items:center}
+.featureCopy{margin-top:22px;min-height:150px}
+.cityGuide .btn{white-space:nowrap}
+#routine{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
+#routine section{padding:clamp(20px,3vw,44px);background:#211f31;border:1px solid #443b54;border-radius:22px}
+#routine section a:not(.btn){gap:18px;display:flex;align-items:center;padding:14px 0;border-bottom:1px solid #403951;color:#c9c3d1;font-size:15px}
+#routine section b{display:block;color:white;font-size:18px;margin-bottom:4px}
+#routine section svg{margin-left:auto}
+#routine .btn,.crew .actions{margin-top:28px}
+.calendar{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:25px 0}
+.calendar button{justify-content:center;border-radius:7px;aspect-ratio:1;background:#2b2839;font:14px var(--mono)}
+.calendar button.cleared{background:#215453;color:#adfff3}
+.calendar button:hover,.calendar button[aria-pressed=true]{color:#211828;background:#ffd298}
+.crew p{max-width:44ch}
+.lineup{gap:1vw}
+.lineup figure{margin:0;text-align:center}
+.lineup figure:nth-child(2){transform:translateY(-18px)}
+.lineup canvas{width:clamp(88px,11vw,175px);image-rendering:pixelated;background:#29283f;border-radius:18px;border:1px solid #67597a}
+.lineup figcaption{margin-top:10px;font-size:16px}
+body .cityGuide footer{position:static;display:flex;flex-wrap:wrap;background:none;box-shadow:none;font:16px 'Space Grotesk';width:auto;padding:36px 0}
+body .cityGuide footer .brand{margin-right:auto}
+body[data-page=account] .signForm{padding:clamp(22px,4vw,44px);border:1px solid #554964;background:linear-gradient(145deg,#302a3e,#1c1a2b);box-shadow:0 24px 80px #06051450;border-radius:22px}
+.signForm .actions{justify-content:space-between}
+.signForm a.asGuest{display:block;text-align:center;margin-top:24px;color:#ffce8e}
+@media(max-width:960px){
+ .welcomeNav{margin-left:0;gap:12px;font-size:14px}
+ .cityGuide{padding:0 5vw}
+ #routine{gap:26px}
+ .calendar{grid-template-columns:repeat(6,1fr)}
+}
+@media(max-width:760px){
+ .welcomeNav{display:none}
+ .tubeRow{position:static;padding:12px;grid-template-columns:repeat(3,1fr);gap:10px}
+ .tubeRow button{width:100%;gap:4px}
+ .cityGuide .featureCopy,.crew{align-items:flex-start;flex-direction:column}
+ #routine{grid-template-columns:1fr}
+ .lineup{margin:25px auto 0;gap:10px}
+ .calendar{grid-template-columns:repeat(6,1fr)}
+ .calendar button{max-height:44px}
+ .cityGuide footer .brand{width:100%}
+}
+@media(min-width:971px){body:not([data-page=welcome]) .drawer .mainLink{display:none}}
+@media(min-width:761px) and (max-width:970px){body:not([data-page=welcome]) .drawer .mainLink:nth-child(-n+6){display:none}}
+@media(max-width:760px){.welcomeNav{display:none}}
+

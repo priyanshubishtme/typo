@@ -5,6 +5,8 @@
   "description": "The Last Signal - a touch typing adventure",
   "type": "module",
   "scripts": {
+    "songbook": "vite --mode songbook --host 127.0.0.1 --port 5299",
+    "build:songbook": "tsc --noEmit && vite build --mode songbook",
     "dev": "vite --host 127.0.0.1 --port 5173",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173",

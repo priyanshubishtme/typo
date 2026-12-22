@@ -225,7 +225,7 @@ export function airplay(){
    if(loading){
      reset();note('Loading synced lyrics…')
      try{
-       const response=await fetch(item.subtitles||'./vocals/'+item.id+'.json')
+       const response=await fetch(item.subtitles||item.cueFile||'./vocals/'+item.id+'.json')
        if(!response.ok)throw Error()
        const cues:Cue[]=item.subtitles?captions(await response.text(),Infinity):(await response.json()).cues
        if(!cues.length)throw Error()

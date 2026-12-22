@@ -1,4 +1,5 @@
 import {localRecords} from './local-records'
+import {songbook} from './songbook'
 import {archive} from './night-records'
 import {storage} from './vault'
 import {esc,$} from './state'
@@ -7,7 +8,7 @@ import {type Cue} from './captions'
 import {glyph} from './media-shell'
 import './library.css'
 
-export type Track=PickItem&{subtitles?:string,file?:File,video?:boolean,live?:boolean,lines?:string,cues?:Cue[],kind?:string,offset?:number}
+export type Track=PickItem&{cueFile?:string,subtitles?:string,file?:File,video?:boolean,live?:boolean,lines?:string,cues?:Cue[],kind?:string,offset?:number}
 export function library(sample:Track,select:(t:Track)=>void){
  const videos:Track[]=[
    {title:'Tears of Steel',artist:'Blender Institute',genre:'Video',id:'steel',video:true,
@@ -43,14 +44,14 @@ export function library(sample:Track,select:(t:Track)=>void){
  let stars:string[]=[]
  try{const ids=JSON.parse(storage.getItem(key)||'[]');if(Array.isArray(ids))stars=ids}catch{}
  const groups=['Songs','Videos','My files','Saved']
- const music:Track[]=[...songs,...archive.filter(t=>!t.video),sample,...records]
+ const music:Track[]=[...songs,...songbook,...archive.filter(t=>!t.video),sample,...records]
  const filter=$<HTMLSelectElement>('.libSearch select'),search=$<HTMLInputElement>('.libSearch input'),rows=$('.picks')
  let current=music[0],shelf=0
  $('.shelves').innerHTML=groups.map(g=>'<button>'+g+'</button>').join('')
  const tabs=Array.from(document.querySelectorAll<HTMLButtonElement>('.shelves button'))
  function render(){
    const group=[music,videos,files,[...music,...videos].filter(t=>stars.includes(t.id))][shelf]
-   const picks=group.filter(p=>(!filter.value||filter.value===p.genre)&&(p.title+' '+p.artist).toLowerCase().includes(search.value.toLowerCase().trim()))
+   const picks=group.filter(p=>(shelf!==0||!filter.value||(filter.value==='vocals'?songs.some(t=>t.id===p.id)||!!p.cueFile:filter.value===p.genre))&&(p.title+' '+p.artist).toLowerCase().includes(search.value.toLowerCase().trim()))
    $('#libCount').textContent=String(picks.length).padStart(2,'0')
    rows.innerHTML=picks.map(t=>`<div class="pickRow"><button class="libPick" aria-pressed="${t===current}">
     <span class="miniDisc" style="--hue:${t.id.charCodeAt(2)*41}">${t.video?glyph.video:glyph.disc}</span>
@@ -74,14 +75,15 @@ export function library(sample:Track,select:(t:Track)=>void){
        rows.querySelectorAll<HTMLButtonElement>('.libStar')[i]?.focus({preventScroll:true})
      }
    })
-   const tip=['Synced = lyrics · Timed drill = practice phrases · E = explicit.','Timed drills use original practice text. Elephants Dream has dialogue excerpts.','Keep saves an unencrypted copy and captions in this browser. Unsaved files disappear when you leave.','Favorites are saved in this browser.'][shelf]
+   const tip=['Use Synced lyrics only for singing. Timed drills are separate. E = explicit.','Timed drills use original practice text. Elephants Dream has dialogue excerpts.','Keep saves an unencrypted copy and captions in this browser. Unsaved files disappear when you leave.','Favorites are saved in this browser.'][shelf]
    tipBox.innerHTML=shelf===2?'<p>'+esc(warning||tip)+'</p><label class="addLocal" for="tracks">'+glyph.upload+' Upload audio or video</label>':tip
  }
  function change(i:number){
    shelf=i;search.value='';rows.scrollTop=0
    tabs.forEach((b,k)=>b.ariaPressed=String(i===k))
-   filter.replaceChildren(new Option('All',''),...Array.from(new Set(music.map(t=>t.genre)),t=>new Option(t,t)))
+   filter.replaceChildren(new Option('All',''),new Option('Synced lyrics only','vocals'),...Array.from(new Set(music.map(t=>t.genre)),t=>new Option(t,t)))
    filter.hidden=i!==0
+   if(i===0&&songbook.length)filter.value='vocals'
    render()
  }
  tabs.forEach((b,i)=>b.onclick=()=>change(i))

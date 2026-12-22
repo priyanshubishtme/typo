@@ -7,3 +7,9 @@ input{display:block;width:100%;margin:6px 0 0;background:#151421}form{align-item
 button{cursor:pointer}form button,button:hover{background:#b7a1ff;color:#171429}button:disabled{opacity:.6}
 #desk{width:fit-content;max-width:100%;margin:auto}#console{background:#11101c;border-radius:16px;padding:14px;overflow:auto;border:1px solid #ffffff30}
 #bar{margin-top:15px;font:14px monospace}#end{color:#ffbaa0;margin-left:auto}#end:hover{background:#75354a}
+.choices{display:flex;gap:14px;flex-wrap:wrap;width:100%}
+select{display:block;margin-top:6px;width:100%;font:inherit;color:inherit;padding:11px;background:#151421;border:1px solid #ffffff33;border-radius:10px}
+#login{margin:2vh auto;max-width:650px;padding:clamp(16px,3vh,30px)}
+form{gap:15px}form button,.import{width:100%}form small{line-height:1.5}
+#install{padding:16px;background:#211e35;border:1px solid #ffffff20;border-radius:12px;max-width:850px;overflow-wrap:anywhere}
+#bar{max-width:900px}#desk{max-width:min(940px,100%)}code{color:#ffcc95}

@@ -2,8 +2,26 @@ const el=s=>document.querySelector(s)
 const form=el('form'),field=el('input')
 const direct=location.hash.slice(1)
 if(direct)history.replaceState(null,'','/')
-form.onsubmit=e=>{
+const ram=el('#ram'),disk=el('#disk'),app=el('#app')
+fetch('/limits').then(r=>r.json()).then(options=>{
+ for(const field of [ram,disk]){
+   for(const n of options[field.id])field.add(new Option(n?n+' MiB':'Temporary',n))
+   try{const old=Number(localStorage['lab.'+field.id]);if(options[field.id].includes(old))field.value=String(old)}catch{}
+ }
+ el('form button').disabled=false
+}).catch(()=>el('#note').textContent='Unable to load host limits. Reload to retry.')
+form.onsubmit=async e=>{
  e.preventDefault()
+ const file=app.files[0]
+ const size=file?.size||0
+ if(file&&(!size||size>8388608||/\.(exe|msi|bat|com)$/i.test(file.name))){
+   el('#note').textContent='Choose a compatible Linux program between 1 byte and 8 MiB.'
+   return
+ }
+ const spec={ram:+ram.value,disk:+disk.value,size}
+ try{localStorage['lab.ram']=ram.value;localStorage['lab.disk']=disk.value}catch{}
+ let bytes
+ try{if(file)bytes=await file.arrayBuffer()}catch{el('#note').textContent='Cannot read the selected file.';return}
  const password=field.value
  field.value=''
  const socket=new WebSocket(location.origin.replace(/^http/,'ws')+'/console')
@@ -11,7 +29,11 @@ form.onsubmit=e=>{
  el('form button').disabled=true
  el('#status').textContent='Connecting'
  let term
- socket.onopen=()=>socket.send(password)
+ socket.onopen=()=>{
+   socket.send(JSON.stringify({...spec,password}))
+   for(let i=0;i<size;i+=8192)socket.send(bytes.slice(i,i+8192))
+   bytes=undefined
+ }
  socket.onmessage=e=>{
    if(!term){
      el('#status').textContent='Connected'
@@ -24,7 +46,19 @@ form.onsubmit=e=>{
      for(const b of document.querySelectorAll('#bar button:not([id])')){
        b.onclick=()=>{socket.send(b.textContent+'\r');term.focus()}
      }
-     el('#end').onclick=()=>{if(confirm('End this VM and discard its files?'))socket.close()}
+     el('#config').textContent=spec.ram+' MiB RAM · '+(spec.disk?spec.disk+' MiB disk · Save under ~/Drive, then run sync. Select the same drive size next time.':'Temporary session · Files vanish at disconnect.')
+     el('#install').hidden=!file
+     if(file){
+       const prefix=/\.py$/i.test(file.name)?'python3 ': /\.sh$/i.test(file.name)?'sh ':'./'
+       const send=cmd=>{socket.send(cmd+'\r');term.focus()}
+       el('#filename').textContent=file.name
+       const target='Drive/app-'+file.name.replace(/[^a-zA-Z0-9_.-]/g,'_').slice(0,60)
+       el('#instructions').textContent='Wait for the $ prompt. Run only trusted code. '+(spec.disk?'To open an installed copy later, type '+prefix+target:'Select a persistent disk to keep your app.')
+       el('#keep').hidden=!spec.disk
+       el('#keep').onclick=()=>send("grep -q ' /home/student/Drive ' /proc/mounts && cp -i imported "+target+" && sync")
+       el('#run').onclick=()=>send(prefix+'imported')
+     }
+     el('#end').onclick=()=>{if(confirm('Disconnect? Files outside the mounted Drive will be lost.'))socket.close()}
      el('#save').onclick=()=>{
        const buf=term.buffer.active, lines=[]
        for(let i=0;i<buf.length;i++)lines.push(buf.getLine(i).translateToString(true))
@@ -45,4 +79,4 @@ form.onsubmit=e=>{
    el('#login').hidden=false
  }
 }
-if(direct){field.value=direct;form.requestSubmit()}
+if(direct){field.value=direct;el('#note').textContent='Private key loaded. Choose your resources, then boot.'}

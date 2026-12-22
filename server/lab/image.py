@@ -13,12 +13,30 @@ for line in (src / "downloads.sha256").read_text().splitlines():
     path = dest / name
     if not path.exists():
         sub = "main/x86_64/" if name.endswith(".apk") else "releases/x86_64/"
-        if name == "vmlinuz-virt":
+        if name in ("vmlinuz-virt", "initramfs-virt"):
             sub += "netboot/"
         path.write_bytes(urllib.request.urlopen(base + sub + name, timeout=90).read())
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         sys.exit("Review updated upstream release before repinning " + name)
     if name == "vmlinuz-virt":
+        continue
+    if name == "initramfs-virt":
+        # Extract matching guest drivers from the pinned newc archive.
+        drivers = {"virtio_blk.ko", "fat.ko", "vfat.ko", "nls_cp437.ko", "nls_iso8859-1.ko"}
+        raw = gzip.decompress(path.read_bytes())
+        i = 0
+        files["drivers"] = (0o40755, b"")
+        while raw[i:i+6] == b"070701":
+            size = int(raw[i+54:i+62], 16)
+            length = int(raw[i+94:i+102], 16)
+            key = raw[i+110:i+109+length].decode().split("/")[-1]
+            start = (i+110+length+3) & ~3
+            i = (start+size+3) & ~3
+            if key in drivers:
+                files["drivers/"+key] = (0o100644, raw[start:start+size])
+                drivers.remove(key)
+        if drivers:
+            sys.exit("Missing guest modules " + str(drivers))
         continue
     with tarfile.open(path, ignore_zeros=True) as tar:
         for entry in tar:

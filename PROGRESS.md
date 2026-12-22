@@ -99,3 +99,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 17c - Add a missing page route with clear return links
 - [x] 17d - Make the arcade screen switchable and remember the round length
 - [x] 17e - Document the managed desktop and add local restart shortcuts
+- [x] 18a - Boot a resource-limited Linux VM with selectable private disks and program import

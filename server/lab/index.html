@@ -5,14 +5,20 @@
 <header><b>◈ &nbsp; Veyra &nbsp; / &nbsp; Linux lab</b><span id="status">Offline</span></header>
 <main>
 <section id="login"><small>ALPINE LINUX &nbsp; • &nbsp; PYTHON 3</small>
-<h1>Start a Linux session</h1>
-<p>Your shell runs on a virtual machine. Closing this tab or disconnecting destroys its files. Save your work before leaving.</p>
+<h1>Configure your machine</h1>
+<p>One virtual CPU · read-only boot image · private terminal. Only files saved in <code>~/Drive</code> on a persistent disk survive a restart.</p>
 <form><label>Linux lab password<input type="password" required autocomplete="current-password"></label>
-<button>Boot Linux →</button></form>
+<div class="choices"><label>Memory<select id="ram"></select></label>
+<label>Project drive<select id="disk"></select></label></div>
+<label class="import">Import one trusted app · optional<input type="file" id="app"></label>
+<small>Python, shell or compatible x86-64 Linux command-line files up to 8 MiB. No Windows or graphical installers. Imports go to the lab server for this boot only.</small>
+<button disabled>Boot Linux →</button></form>
 <p id="note" role="status">Use the server password from the host. Veyra invitations are separate.</p></section>
 <section id="desk" hidden><div id="console"></div>
 <div id="bar"><button>uname -a</button><button>ls -l</button><button>python3 hello.py</button><button>python3 server.py</button>
 <button>python3 redis_lab.py</button><button>python3 shell_lab.py</button>
 <button id="save">Save transcript</button><button id="end">Disconnect</button></div>
-<p>192 MiB • 20 min idle limit • No external network. Try <code>vi hello.py</code> or <code>python3</code>. Ctrl+D exits Python.</p></section>
+<p id="config"></p>
+<div id="install" hidden><strong id="filename"></strong><p id="instructions"></p><button id="keep">Install on drive</button> <button id="run">Run import</button></div>
+<p>20 min idle limit · No external network. Try <code>vi hello.py</code> or <code>python3</code>. Ctrl+D exits Python.</p></section>
 </main><script src="/xterm.js"></script><script src="/ui.js"></script></html>

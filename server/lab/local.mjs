@@ -8,6 +8,8 @@ const dir=join(process.env.LOCALAPPDATA||homedir(),'Typo-Veyra')
 mkdirSync(dir,{recursive:true})
 const dist=resolve(import.meta.dirname,'../../.tmp/linux')
 process.env.LAB_IMAGE??=dist
+process.env.LAB_STORAGE??=join(dir,'drives')
+process.env.LAB_MAX_RAM??='512'
 if(existsSync(join(dist,'qemu/qemu-system-x86_64.exe'))){
  process.env.QEMU=join(dist,'qemu/qemu-system-x86_64.exe')
  process.env.QEMU_SHARE=join(dist,'qemu/share')

@@ -61,5 +61,11 @@ body .manifest .board button{font-size:14px;padding:7px 10px;min-height:32px}
 body .manifest p{min-height:auto;margin:6px 0 12px}
 @media(max-width:800px){body[data-page=map] .case{grid-template-columns:1fr}.mapTools #chartType{display:none}}
 @media(max-height:760px) and (min-width:800px){body[data-page=map] .case .island{max-height:58vh}.chartHeader h2{font-size:30px}.chartHeader{margin-bottom:10px}}
+.signForm{width:min(480px,94%);margin:auto}
+.signForm label{display:grid;gap:7px;margin:16px 0}
+.signForm input{color:#fff5e5;background:#141320;border:1px solid #74687a;border-radius:9px;font:16px 'Space Grotesk';padding:13px;width:100%}
+.asGuest{margin-top:22px;color:#ffc58d}
+body[data-save-error=true]:after{content:'Save failed. Check storage or other open sessions.';position:fixed;bottom:10px;left:10px;z-index:100;color:white;background:#97394a;padding:10px}
+
 
 

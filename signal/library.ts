@@ -1,3 +1,4 @@
+import {storage} from './vault'
 import {esc,$} from './state'
 import {songs,records,type PickItem} from './catalog'
 import {type Cue} from './captions'
@@ -15,7 +16,7 @@ export function library(sample:Track,select:(t:Track)=>void){
  const files:Track[]=[]
  const key='typo.library.stars.'+location.pathname
  let stars:string[]=[]
- try{const ids=JSON.parse(localStorage[key]);if(Array.isArray(ids))stars=ids}catch{}
+ try{const ids=JSON.parse(storage.getItem(key)||'[]');if(Array.isArray(ids))stars=ids}catch{}
  const groups=['Songs','Videos','My files','Saved']
  const music:Track[]=[...songs,sample,...records]
  const filter=$<HTMLSelectElement>('.libSearch select'),search=$<HTMLInputElement>('.libSearch input'),rows=$('.picks')
@@ -38,7 +39,7 @@ export function library(sample:Track,select:(t:Track)=>void){
        const id=picks[i].id
        stars=stars.includes(id)?stars.filter(k=>k!==id):[...stars,id]
        render()
-       try{localStorage.setItem(key,JSON.stringify(stars))}catch{$('.libTip').textContent='Favorites available this session only.'}
+       try{storage.setItem(key,JSON.stringify(stars))}catch{$('.libTip').textContent='Favorites available this session only.'}
        rows.querySelectorAll<HTMLButtonElement>('.libStar')[i]?.focus({preventScroll:true})
      }
    })

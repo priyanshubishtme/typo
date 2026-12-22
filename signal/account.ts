@@ -1,0 +1,29 @@
+import {main,$,data,fresh,save,link} from './state'
+import {unlock,user,logout} from './vault'
+export function account(){
+ const signup=location.hash.endsWith('/signup')
+ if(user){
+   main.innerHTML=`<section class="panel signForm"><small>LOCAL PROFILE</small><h2>${user.name}</h2><p>Your results, saved tracks and course progress are encrypted in this browser. Reloading signs you out.</p>
+   <div class="actions">${link('insights','Insights')}<button class="btn hot" id="logout">Sign out</button></div></section>`
+   $('#logout').onclick=logout
+   return
+ }
+ main.innerHTML=`<form class="panel signForm"><small>ON THIS DEVICE</small><h2>${signup?'Sign up':'Sign in'}</h2>
+ <p>${signup?'Start a separate profile. Guest progress stays with the guest.':'Return to your private practice history.'} Saved only in this browser. Reloading signs you out. Clearing site data removes profiles. There is no password reset.</p>
+ <label>Username<input id="handle" autocomplete="username" required pattern="[a-zA-Z0-9_\\-]{3,24}" maxlength="24" placeholder="3–24 letters, numbers, _ or -"></label>
+ <label>Password<input type="password" id="pass" required autocomplete="${signup?'new':'current'}-password" minlength="12" maxlength="128" placeholder="At least 12 characters"></label>
+ <p role="status" id="authStatus"></p>
+ <div class="actions"><button class="btn hot">${signup?'Create profile':'Sign in'}</button>
+ ${link(signup?'account/login':'account/signup',signup?'Sign in':'Sign up')}</div>${link('home','Continue as guest','asGuest')}</form>`
+ const form=$<HTMLFormElement>('.signForm'),status=$('#authStatus')
+ form.onsubmit=async e=>{
+   e.preventDefault()
+   const button=form.querySelector('button')!
+   button.disabled=true;status.textContent='Opening profile…'
+   try{
+     const profile=await unlock($<HTMLInputElement>('#handle').value.toLowerCase(),$<HTMLInputElement>('#pass').value,signup,fresh())
+     Object.assign(data,profile);save()
+     location.hash='home'
+   }catch(err){status.textContent=err instanceof Error?err.message:'Storage unavailable.';button.disabled=false}
+ }
+}

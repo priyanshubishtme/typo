@@ -1,3 +1,4 @@
+import {storage} from './vault'
 import {speak,silence} from './sound'
 import {$,main,cleanups,clock,esc,data} from './state'
 import {captions,lrc,targetAt,type Cue} from './captions'
@@ -413,7 +414,7 @@ export function airplay(){
  }
  $('#erase').onclick=()=>{
    if(confirm('Clear all media practice history on this device?')){
-     try{localStorage.removeItem(historyKey());erased=run;$('#sessions').textContent='History cleared.'}catch{note('Storage unavailable.')}
+     try{storage.removeItem(historyKey());erased=run;$('#sessions').textContent='History cleared.'}catch{note('Storage unavailable.')}
    }
  }
  const mute=()=>{video.muted=data.mute}

@@ -1,3 +1,4 @@
+import {storage} from './vault'
 import {type Cue,lineScore,stamp} from './captions'
 
 // Credit complete correct words and their spaces, including words after a typo.
@@ -78,7 +79,7 @@ export type MediaSummary=ReturnType<MediaSession['report']>&{date:number,name:st
 export function historyKey(){return 'typo.media.1.'+location.pathname}
 export function recent():MediaSummary[]{
  try{
-   const list=JSON.parse(localStorage.getItem(historyKey())||'[]')
+   const list=JSON.parse(storage.getItem(historyKey())||'[]')
    return Array.isArray(list)?list.filter(x=>x&&typeof x.name==='string'&&typeof x.date==='number'):[]
  }catch{return []}
 }
@@ -86,7 +87,7 @@ export function saveRound(s:MediaSession,name:string,run:string){
  if(!s.hits)return true
  const summary={date:Date.now(),name,run,...s.report()}
  try{
-   localStorage.setItem(historyKey(),JSON.stringify([summary,...recent().filter(x=>x.run!==run)].slice(0,30)))
+   storage.setItem(historyKey(),JSON.stringify([summary,...recent().filter(x=>x.run!==run)].slice(0,30)))
    return true
  }catch{return false}
 }

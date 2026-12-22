@@ -1,3 +1,4 @@
+import {user,persist} from './vault'
 import {migrate,type Log} from './analytics'
 import type {Stats,Result} from './engine'
 export type Entry=Result & {name:string,date:number,score:number,passed?:boolean}
@@ -9,7 +10,8 @@ const defaults={
 }
 // GitHub Pages previews share an origin. Never read or write the other build's profile.
 const slot='typo.radio.1'+new URL('.',location.href).pathname.slice(1)
-export const data={...defaults}
+export const fresh=()=>structuredClone(defaults)
+export const data=fresh()
 export let permanent=true
 try{
  const prior=JSON.parse(localStorage.getItem(slot)||'{}')
@@ -21,12 +23,14 @@ try{
  if(![0,1,2].includes(data.radio))data.radio=0
  if(!Number.isInteger(data.titan)||data.titan>4||data.titan<0)data.titan=0
  if(!prior.log)data.log=migrate(data.history)
- if(!['High','Medium','Low','2D'].includes(data.graphics))data.graphics=defaults.graphics
+ if(data.graphics==='Low')data.graphics='Medium'
+ if(!['High','Medium','2D'].includes(data.graphics))data.graphics=defaults.graphics
  for(const k of ['lesson','chapter','storyLine','treasure'] as const)if(!Number.isInteger(data[k])||data[k]<0||data[k]>7)data[k]=0
  data.volume=defaults.volume.map((s,i)=>Number.isFinite(data.volume[i])?Math.max(0,Math.min(data.volume[i],100)):s)
  localStorage.setItem(slot,JSON.stringify(data))
 }catch{permanent=false}
 export function save(){
+  if(user){persist(data);return}
   try{localStorage.setItem(slot,JSON.stringify(data));permanent=true}
   catch{permanent=false;document.querySelector('header')!.title='Storage unavailable. This session is temporary.'}
 }

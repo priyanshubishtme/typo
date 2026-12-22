@@ -1,3 +1,5 @@
+import {account} from './account'
+import {user} from './vault'
 import {insights} from './insights'
 import {desktop} from './titan'
 import {welcome} from './welcome'
@@ -38,12 +40,12 @@ const nav=[
 ] as const
 function header(page:string){
  $('header').innerHTML=`<a class="brand" href="#home">${icon(MonitorDot)}typo</a>
- ${page==='welcome'?`<div class="signActions">${link("account/login","Sign in","")}${link("account/signup","Sign up","btn hot")}</div>`:`<nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,page===id?'active':'')).join('')}</nav>
+ ${page==='welcome'?`<div class="signActions">${user?link("account",user.name):link("account/login","Sign in","")+link("account/signup","Sign up","btn hot")}</div>`:`<nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,page===id?'active':'')).join('')}</nav>
  <div class="tools"><button aria-label="Toggle sound" aria-pressed="${data.mute}" title="Toggle sound" id="mute">${icon(data.mute?VolumeX:Volume2)}</button>
  <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`}
  <details class="drawer"><summary title="Menu" aria-label="Menu">${icon(Menu)}</summary>
  <div>${nav.map(([id,name,i])=>link(id,icon(i)+name,'shortcut')).join('')}
- ${link('missions',icon(Compass)+'Missions','shortcut')}${link('account',icon(User)+'Account','shortcut')}
+ ${link('missions',icon(Compass)+'Missions','shortcut')}${link('account',icon(User)+(user?.name||'Account'),'shortcut')}
  ${link('welcome','About Typo','shortcut')}${link('credits','Credits','shortcut')}
  ${document.querySelector('meta[name=luma]')?'<a class="shortcut" href="./studio/">Veyra OS ↗</a>':''}</div></details>`
  if(!$('#mute'))return
@@ -117,6 +119,7 @@ function route(){
  pageView()
  header(name==='map'?'story':name==='titan'?'home':name==='systems'?'home':name)
  document.querySelector('nav .active')?.setAttribute('aria-current','page')
+ if(name==='account')return account()
  if(name==='welcome')return home(true)
  if(name==='missions')return missions()
  if(name==='titan')return desktop()

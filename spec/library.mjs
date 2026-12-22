@@ -25,9 +25,11 @@ try{
  assert.equal(await p.locator('.libPick').count(),1)
  await shelf('Songs')
  await p.selectOption('.libSearch select','English')
- assert.equal(await p.locator('.libPick').count(),3)
+ assert.equal(await p.locator('.libPick').count(),6)
+ await p.selectOption('.libSearch select','Hindi')
+ assert.equal(await p.locator('.libPick').count(),2)
  await p.selectOption('.libSearch select','')
- for(const [group,count] of [['Songs',16],['Videos',3]]){
+ for(const [group,count] of [['Songs',21],['Videos',5]]){
    await shelf(group)
    const picks=p.locator('.libPick')
    assert.equal(await picks.count(),count)
@@ -36,8 +38,8 @@ try{
      await ready()
      const source=await video.evaluate(v=>v.currentSrc)
      assert.ok(source.startsWith(base)||source.startsWith('blob:'))
-     if((group==='Songs'&&i<10)||(group==='Videos')){
-       assert.match(await p.innerText('#source'),/synced/i)
+     if((group==='Songs'&&i<15)||(group==='Videos')){
+       assert.match(await p.innerText('#source'),i>=(group==='Songs'?10:3)?/Timed drill/i:/synced/i)
        await click('#editText')
        const lines=(await p.inputValue('#lines')).trim().split('\n')
        assert.ok(lines.length>5)
@@ -68,5 +70,5 @@ try{
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  assert.ok(await p.locator('.picks').evaluate(e=>e.scrollHeight>e.clientHeight))
  assert.deepEqual(errors,[])
- console.log('All 19 local sources, cue starts, 3D tilt, mobile width, favorites and credits passed')
+ console.log('All 26 local sources, cue starts, 3D tilt, mobile width, favorites and credits passed')
 }finally{await b.close()}

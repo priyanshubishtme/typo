@@ -1,3 +1,4 @@
+import {archive} from './night-records'
 import {storage} from './vault'
 import {esc,$} from './state'
 import {songs,records,type PickItem} from './catalog'
@@ -15,12 +16,13 @@ export function library(sample:Track,select:(t:Track)=>void){
    {title:'Elephants Dream',artist:'Blender Foundation / NIMk',genre:'Video',id:'dream',video:true,
     record:'./films/dream.mp4',subtitles:'./films/dream.lrc',source:'https://orange.blender.org/download/',license:'https://creativecommons.org/licenses/by/2.5/'}
  ]
+ videos.push(...archive.filter(t=>t.video))
  const files:Track[]=[]
  const key='typo.library.stars.'+location.pathname
  let stars:string[]=[]
  try{const ids=JSON.parse(storage.getItem(key)||'[]');if(Array.isArray(ids))stars=ids}catch{}
  const groups=['Songs','Videos','My files','Saved']
- const music:Track[]=[...songs,sample,...records]
+ const music:Track[]=[...songs,...archive.filter(t=>!t.video),sample,...records]
  const filter=$<HTMLSelectElement>('.libSearch select'),search=$<HTMLInputElement>('.libSearch input'),rows=$('.picks')
  let current=music[0],shelf=0
  $('.shelves').innerHTML=groups.map(g=>'<button>'+g+'</button>').join('')
@@ -45,7 +47,7 @@ export function library(sample:Track,select:(t:Track)=>void){
        rows.querySelectorAll<HTMLButtonElement>('.libStar')[i]?.focus({preventScroll:true})
      }
    })
-   const tip=['Synced vocals first · E marks explicit content.','Three open films · Elephants Dream uses selected dialogue.','Files stay in this tab. Export captions before leaving.','Favorites are saved in this browser.'][shelf]
+   const tip=['Synced = lyrics · Timed drill = practice phrases · E = explicit.','Timed drills use original practice text. Elephants Dream has dialogue excerpts.','Files stay in this tab. Export captions before leaving.','Favorites are saved in this browser.'][shelf]
    $('.libTip').innerHTML=shelf===2?'<p>'+tip+'</p><label class="addLocal" for="tracks">'+glyph.upload+' Upload audio or video</label>':tip
  }
  function change(i:number){

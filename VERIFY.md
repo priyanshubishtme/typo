@@ -95,3 +95,17 @@ All four samples accepted all keys. High was slower in this run. Performance dep
 Hosted checks passed for the seven-cache hunt, view switching, saved rewards, guide, 21 new exercises, transcript scrolling, six timed games and profile isolation. All 54 level combinations passed with accelerated time on the local production bundle. The longer real-time endurance and league suites were not rerun for this release.
 
 The course and test flow drew on [TypingMaster](https://www.typingmaster.com/typing-tutor/), [TypingClub](https://www.typingclub.com/) and [Typing.com](https://www.typing.com/student/tests). The user supplied reading, balloon and results references. Passage text, projected HTML controls, terrain geometry and game stages are authored in this checkout.
+
+## Veyra standalone beta · preview 3198071
+
+Game and packaging source 04486df on beta. Private desktop runtime 2fd4063 with updated checks in 0485919, also on beta. The local Typo-Veyra folder holds the owner launcher, private invitations and versioned source bundles. Keep this folder private.
+
+Using disposable Edge profiles on the hosted site, both studio/editions.mjs and studio/test.mjs completed without browser console errors. The owner launcher opened the deployed Creator workspace. The learner check advanced the start date in the temporary profile to exercise all 90 installations and 270 reference cases. This simulates the schedule. It does not measure outcomes over 90 real days.
+
+- Verified incorrect key denial, the next-day lock, reload, private link handling, tab lock, starter checks, bad JavaScript, time limits, reference preview and profile separation.
+- Verified the shell workshop and installed filters, concurrent window focus, minimize and maximize, drag and drop, file search, IndexedDB photos and notes, calendar persistence, export and restore.
+- Verified Focus, Board, Sketch PNG export, Calculator keyboard input, Keys and Soundscape playback controls. Audio quality was not evaluated.
+- Verified offline reload and calculator launch after offline preparation. Tested manifest and service worker delivery. Browser installation prompts and OS shortcuts depend on the device and were not tested.
+- An additional hosted probe selected all six palettes and five font stacks, switched workspace layers and confirmed an incorrect submission produced a Daily review suggestion.
+
+The workspace is a browser simulation. It runs its own catalog and learner JavaScript. The static beta has no account backend, cross-device sync or identity-based authorization. Local storage is shared across learner invitations within the same browser profile.

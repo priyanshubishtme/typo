@@ -42,7 +42,7 @@ const managed=!!document.querySelector('meta[name=managed]')
 if(bundled)document.querySelector('#windows').remove()
 if(!managed&&!bundled&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})
 const slot='veyra.invite'
-const secret=location.hash.slice(1)
+const secret=location.hash.startsWith('#app/')?'':location.hash.slice(1)
 if(secret)history.replaceState(null,'',location.pathname)
 const entry=document.querySelector('#entry'),field=document.querySelector('#invite')
 const submit=document.querySelector('button'),status=document.querySelector('output')

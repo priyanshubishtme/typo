@@ -65,3 +65,4 @@ No known failing release checks remain. If development continues, use this check
 15e - Run a RESP socket lab and pipeline interpreter inside Alpine. Next — Retest the live image on Render
 16a - Control desktop downloads with per-seat server checks and a UTC calendar. Next — Connect managed desktop client and exercise live permissions
 16b - Require authenticated package requests on managed Veyra servers. Next — Start the private desktop with the new gate
+16e - Support private deep links for desktop apps. Next — Verify the course route on the preview

@@ -119,3 +119,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] Publish the local media library, licensed film, and responsive player to isolated beta preview
 - [x] 21i - Add a dedicated upload control to My files
 - [x] 21i - Add a dedicated upload control to My files
+- [x] 22a - Chart key transition accuracy and per-mode progress

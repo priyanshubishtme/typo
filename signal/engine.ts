@@ -13,12 +13,16 @@ export function finger(key:string){
   const id=["`1qaz","2wsx","3edc","45rtfgvb"," ","67yuhjnm","8ik,","9ol."].findIndex(s=>s.includes(c))
   return id<0?8:id
 }
-export type Stats=Record<string,{hits:number,errors:number,pairs:Record<string,[number,number]>}>
+export type Stats=Record<string,{hits:number,errors:number,attempts?:Record<string,[number,number]>,pairs:Record<string,[number,number]>}>
 export function combine(to:Stats,from:Stats){
   for(const [key,s] of Object.entries(from)){
     const total=to[key]??={hits:0,errors:0,pairs:{}}
     total.hits+=s.hits
     total.errors+=s.errors
+    for(const [before,[hits,errors]] of Object.entries(s.attempts||{})){
+      const pair=(total.attempts??={})[before]??=[0,0]
+      pair[0]+=hits;pair[1]+=errors
+    }
     for(const [before,[ms,n]] of Object.entries(s.pairs)){
       const pair=total.pairs[before]??=[0,0]
       pair[0]+=ms
@@ -90,6 +94,13 @@ export class Run {
     this.hits++
     const s=this.stats[base(want)]??={hits:0,errors:0,pairs:{}}
     s.hits++
+    const prior=this.input.at(-1)
+    if(prior&&this.last>=0){
+      const entry:Stats[string]=s
+      const attempts=(entry.attempts??={})[base(prior)]??=[0,0]
+      attempts[0]++
+      if(k!==want)attempts[1]++
+    }
     if(k!==want){
       this.errors++
       s.errors++

@@ -50,6 +50,7 @@ export function keymap(){
  <aside id="binding" aria-live="polite"></aside></div>
  <div class="logRow pairHeading"><h4 id="pairTitle"></h4>
  <div class="pairModes"><button>After</button><button>Before</button></div></div>
+ <div class="pairGrid"></div><p class="logNote">Accuracy on the intended second key after a correct first key. A dash means no recorded attempts. Click a pair to practise.</p>
  <section id="nextPairs"></section>
  <div class="logRow pairHeading"><h4>Slow pairs</h4>${weak.length?'<button class="btn" id="weak">Practise missed keys →</button>':''}</div>
  <section id="slowPairs"></section>
@@ -90,7 +91,8 @@ export function keymap(){
  }
  function drawPairs(q:string,list:typeof pairs){
    const host=$(q)
-   host.innerHTML=list.map(p=>`<button class="${q==='#nextPairs'?'transition':'slowPair'}">${pairLabel(p.key)} <b>${ms(p.time)}</b> ×${p.n} ↗</button>`).join('')||
+   const max=Math.max(1,...list.map(p=>p.time))
+   host.innerHTML=list.map(p=>`<button style="--ratio:${100*p.time/max}%" class="${q==='#nextPairs'?'transition':'slowPair'}">${pairLabel(p.key)} <b>${ms(p.time)}</b> ×${p.n} ↗</button>`).join('')||
      '<span class="logNote">No clean pairs recorded yet.</span>'
    host.querySelectorAll('button').forEach((button,j)=>{
      const pair=list[j].key
@@ -103,6 +105,15 @@ export function keymap(){
  function showPairs(){
    const k=keys[selected]
    $('#pairTitle').textContent=(before?'Keys before ':'Keys after ')+label(k)
+   const grid=$('.pairGrid')
+   const labels=[...keys].map(other=>before?other+k:k+other)
+   grid.innerHTML=labels.map(pair=>{
+     const [hits,misses]=data.stats[pair[1]]?.attempts?.[pair[0]]||[0,0]
+     const score=hits?100*(hits-misses)/hits:null
+     const tint=score===null?'#363141':heat[score>=98?0:score>=95?1:score>=90?2:3]
+     return '<button style="--tint:'+tint+'" class="'+(hits?'sampled':'')+'" title="'+(hits-misses)+' of '+hits+' correct">'+pairLabel(pair)+'<b>'+pct(score)+'</b></button>'
+   }).join('')
+   grid.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>play({name:'Pair drill · '+labels[i],guide:true,strict:true,text:Array(10).fill('f'+labels[i]+'j').join(' ')}))
    drawPairs('#nextPairs',pairs.filter(p=>p.key[before?1:0]===k))
  }
  function inspect(i:number){

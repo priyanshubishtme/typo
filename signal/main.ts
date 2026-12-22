@@ -1,3 +1,4 @@
+import {insights} from './insights'
 import {desktop} from './titan'
 import {welcome} from './welcome'
 import './welcome.css'
@@ -30,7 +31,7 @@ import {$,main,data,clear,link,save,pad,permanent} from './state'
 const icon=(i:typeof Settings)=>createElement(i).outerHTML
 const nav=[
  ['home','Station',House],['story','Story',BookOpen],['course','Course',GraduationCap],
- ['test','Typing test',Keyboard],['games','Arcade',Gamepad2],['music','Media',Radio],['progress','Flight log',ChartNoAxesColumn]
+ ['test','Typing test',Keyboard],['games','Arcade',Gamepad2],['music','Media',Radio],['progress','Flight log',ChartNoAxesColumn],['insights','Insights',ChartNoAxesColumn]
 ] as const
 function header(page:string){
  $('header').innerHTML=`<a class="brand" href="#home">${icon(MonitorDot)}typo</a>
@@ -104,6 +105,7 @@ function route(){
  if(name==='course')return course()
  if(name==='test')return tests()
  if(name==='music'){document.title='Typo • Type to the beat';return airplay()}
+ if(name==='insights'){document.title='Typo • Insights';return insights()}
  if(name==='progress')return progress()
  if(name==='games')return gamesPage()
  if(name==='story')return story()

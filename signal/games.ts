@@ -15,7 +15,7 @@ import {type Run} from './engine'
 import {$,main,data,pad,save} from './state'
 import {cue} from './sound'
 import './arcade.css'
-const games=[
+export const games=[
  ['Static swarm','Accuracy','Type each word, then Space. Keep the air meter above the target.'],
  ['Night express','Burst speed','Beat the red bus in 20-second sprints. Win at least half.'],
  ['Camp relay','Endurance','Each key fuels the camp. Keep the fire lit until sunrise.'],
@@ -103,7 +103,7 @@ export function gamesPage(){
      controls[(i+(e.key==='ArrowUp'?controls.length-1:1))%controls.length].focus()
    }
  })
- select(0)
+ select(Number(location.hash.split("/")[1]) in games?Number(location.hash.split("/")[1]):0)
  $('#launch').onclick=()=>game(selected,undefined,+level.value,+length.value)
  if(data.motion){
    const timer=setInterval(()=>{if(!document.hidden)render()},80)

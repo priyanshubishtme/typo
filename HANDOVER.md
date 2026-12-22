@@ -92,3 +92,4 @@ No known failing release checks remain. If development continues, use this check
 21h Next — Gather beta feedback on the Media page.
 21i - Add a dedicated upload control to My files. Next — Verify the shelf upload and publish its preview
 21i - Add a dedicated upload control to My files. Next — Verify the shelf upload and publish its preview
+22a - Chart key transition accuracy and per-mode progress. Next — Fit the live console to the station monitor

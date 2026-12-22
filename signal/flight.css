@@ -176,3 +176,17 @@
  .keyHighlights button{padding:10px 8px}
  #history summary span+span{line-height:1.5;font-size:12px}
 }
+.pairGrid,.journeys{display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:7px}
+.pairGrid button{border:1px solid #63596c;background:#302938;color:#bdb6cc;display:grid;gap:5px;padding:8px 2px;border-radius:7px;font:13px var(--mono)}
+.pairGrid .sampled{background:var(--tint);color:#231b27}.pairGrid button:hover{outline:2px solid var(--mint)}
+#nextPairs button,#slowPairs button{background:linear-gradient(90deg,#f7b17c35 var(--ratio),#17141e var(--ratio))}
+.journeys{grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px}
+.journeys article{padding:22px;background:#242030;border-radius:15px;border:1px solid #d8bfff22}
+.journeys h3{margin:0}.journeys p,.journeys small{font:14px/1.5 'Space Grotesk';color:#ccc1d8}
+.journeys details{max-height:180px;overflow:auto;margin-top:12px}.journeys summary,.openMode{cursor:pointer;color:#ffc18d}
+.runChart{height:76px;display:flex;align-items:end;gap:4px;margin:16px 0;border-bottom:1px solid #726883;background:repeating-linear-gradient(#ffffff0a 0 1px,transparent 1px 25%)}
+.runChart i{flex:1;max-width:31px;background:#bc9bef;border-radius:4px 4px 0 0}.runChart i:last-child{background:#ffbf89}
+body[data-page=insights] main{width:min(92%,1230px)}
+header nav{gap:clamp(9px,1.55vw,32px)}
+@media(max-width:1160px){header nav svg{display:none}}
+@media(max-width:900px){body header nav{overflow-x:auto;gap:15px;justify-content:start}}

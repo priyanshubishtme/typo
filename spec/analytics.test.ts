@@ -1,3 +1,4 @@
+import {combine as mergeStats} from '../signal/engine'
 import {expect,it} from 'vitest'
 import {Run,shiftKey,base} from '../signal/engine'
 import {keys,record,totals,day,offset,series,migrate,keyProfile,ranked,type Log} from '../signal/analytics'
@@ -31,4 +32,14 @@ it('maps shifted keys, drops breaks and requires three clean incoming intervals 
  expect(ranked(profile).map(p=>[p.key,p.time])).toEqual([['b',90],['a',110]])
  expect(profile.find(p=>p.key==='1')?.time).toBe(30)
  expect(profile.at(-1)?.count).toBe(0)
+})
+it('counts intended transitions independently from clean speed samples',()=>{
+ const r=new Run('Tq tw tq')
+ ;[...'Tx tw tq'].forEach((key,i)=>r.key(key,i*100))
+ expect(r.stats.q.attempts?.t).toEqual([2,1])
+ expect(r.stats.q.pairs.t).toEqual([100,1])
+ expect(r.stats.w.attempts?.t).toEqual([1,0])
+ const total:typeof r.stats={q:{hits:1,errors:0,pairs:{t:[54,1]}}}
+ mergeStats(total,r.stats)
+ expect(total.q.attempts?.t).toEqual([2,1])
 })

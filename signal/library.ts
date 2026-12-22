@@ -7,11 +7,16 @@ import './library.css'
 
 export type Track=PickItem&{subtitles?:string,file?:File,video?:boolean,live?:boolean,lines?:string,cues?:Cue[],kind?:string,offset?:number}
 export function library(sample:Track,select:(t:Track)=>void){
+ const short=(id:string,title:string,script:string):Track=>({
+   id,title,artist:'Typo Originals',genre:'Video',video:true,record:'./films/'+id+'.mp4',kind:'Story prompts',
+   cues:script.split('|').map((text,i)=>({start:i*4,end:(i+1)*4,text}))
+ })
  const videos:Track[]=[
    {title:'Tears of Steel',artist:'Blender Institute',genre:'Video',id:'steel',video:true,
     record:'./films/steel.mp4',subtitles:'./films/steel.srt',source:'https://mango.blender.org/about/',license:'https://creativecommons.org/licenses/by/3.0/'},
-   {title:'First flight',artist:'Typo walkthrough',genre:'Video',id:'flight',record:'./first-flight.webm',video:true},
-   {title:'First build',artist:'Veyra walkthrough',genre:'Video',id:'build',record:'./studio/first-build.webm',video:true}
+   short('harbor','The last ferry','Dusk at the pier.|One boat left.|A lamp swings.|The waves glow.|Two shadows pass.|I see a friend.|Ring the bell.|We made it.'),
+   short('summit','Above the pines','Lift the basket.|Up we go.|The trees blur.|A cold breeze.|We clear the hill.|Look down now.|A sea of green.|The sky is ours.'),
+   short('midnight','Midnight express','Catch the bus.|Two seats left.|The engine hums.|Neon on glass.|Count the lights.|My stop is near.|Wake me up.|Home at last.')
  ]
  const files:Track[]=[]
  const key='typo.library.stars.'+location.pathname
@@ -43,7 +48,7 @@ export function library(sample:Track,select:(t:Track)=>void){
        rows.querySelectorAll<HTMLButtonElement>('.libStar')[i]?.focus({preventScroll:true})
      }
    })
-   const tip=['Synced vocals first · E marks explicit content.','English film with captions · Walkthroughs for dictation.','Files stay in this tab. Export captions before leaving.','Favorites are saved in this browser.'][shelf]
+   const tip=['Synced vocals first · E marks explicit content.','One captioned film and three original typing stories.','Files stay in this tab. Export captions before leaving.','Favorites are saved in this browser.'][shelf]
    $('.libTip').innerHTML=shelf===2?'<p>'+tip+'</p><label class="addLocal" for="tracks">'+glyph.upload+' Upload audio or video</label>':tip
  }
  function change(i:number){

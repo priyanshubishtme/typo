@@ -105,3 +105,4 @@ No known failing release checks remain. If development continues, use this check
 23b - Add browser sign-up with separate encrypted profiles and guest saves. Next — Split guided practice and timed trials into focused pages
 23c - Separate guided lessons and free exercises and paginate the fixed test library. Next — Review results, history navigation and in-room controls
 23d - Split activity reports and show both keypress and corrected text accuracy. Next — Check the changed screen sizes, arcade feedback and test report links
+23e - Add three original scored pixel films with synchronized practice prompts. Next — Verify transport, scrubbing and media history after routing changes

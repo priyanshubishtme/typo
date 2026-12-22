@@ -8,7 +8,7 @@
 |---|---|---|
 | Try the latest website | Open Typo above. Choose Veyra or go directly to [Courses](https://priyanshubishtme.github.io/typo/nightshift/studio/#app/courses). Paste a tester link from `%LOCALAPPDATA%\Typo-Veyra\Invitations.html`. | The static preview uses encrypted packages and local progression. Only send a tester their own link. |
 | Manage a learner’s app downloads | Open `Veyra Server.html` in the same private folder for Creator. For a learner visit [the local desktop](http://127.0.0.1:4391/) and paste their invitation. If offline, start `Start-Veyra.cmd` in the beta checkout first. | The [managed desktop](server/desktop/README.md) checks the seat, exercise outputs, sequence and UTC date before serving protected apps. |
-| Run Linux commands | Open `Linux Lab.html` in the private folder. If offline run `Start-Linux.cmd` in the checkout, then reopen the file for the new secret. | A [separate VM](server/lab/README.md) allows one trusted browser connection. Files disappear on disconnect. |
+| Run Linux programs | Open `Linux Lab.html` in the private folder. If offline run `Start-Linux.cmd` in the checkout, then reopen the file for the new secret. | A [separate VM](server/lab/README.md) allows one trusted browser connection. Select RAM and a persistent disk. Save under `~/Drive` and reopen the same disk size. |
 
 These launchers assume the prepared owner machine. Keep each server console open and press Ctrl+C there to stop it. Never share the private folder. Saves are separate across website addresses, browser profiles and the Windows app. Use Creator for inspection and a different tester seat for a paced trial.
 

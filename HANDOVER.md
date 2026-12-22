@@ -72,3 +72,4 @@ No known failing release checks remain. If development continues, use this check
 17d - Make the arcade screen switchable and remember the round length. Next — Run the cabinet and full screen checks on the production assets
 17e - Document the managed desktop and add local restart shortcuts. Next — Use private enrollment before inviting learners to a protected deployment
 18a - Boot a resource-limited Linux VM with selectable private disks and program import. Next — Check host storage and a private enrollment policy before cloud use
+18b - Explain VM resources, installation and recovery across days. Next — Back up Drive while the VM is stopped

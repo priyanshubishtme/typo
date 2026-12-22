@@ -100,3 +100,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 17d - Make the arcade screen switchable and remember the round length
 - [x] 17e - Document the managed desktop and add local restart shortcuts
 - [x] 18a - Boot a resource-limited Linux VM with selectable private disks and program import
+- [x] 18b - Explain VM resources, installation and recovery across days

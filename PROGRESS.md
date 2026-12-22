@@ -109,3 +109,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 20b - Connect searchable music and video shelves to the retro screen
 - [x] 20c - Include five attributed Kevin MacLeod recordings for the turntable
 - [x] 20d - Play the records shelf and pair a private local file with any listing
+- [x] 21a - Add attributed English recordings with aligned words

@@ -161,3 +161,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] Serve optional encrypted cloud profiles with server-owned sessions and revision checks
 - [x] Model diner fixtures seating and a jukebox beside the walkable aisle
 - [x] Add 28 attributed sung vocal lessons with 479 aligned phrases for noncommercial use
+- [x] Add 34 artist recordings with licensed karaoke timings and per-track attribution

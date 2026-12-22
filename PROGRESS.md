@@ -81,3 +81,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 11c - Specify the invitation beta and isolate its private workspace
 - [x] 11d - Stage a four-line diner reunion and carry Norman through reaction shots
 - [x] 11e - Ship the Luma private desktop gate, controlled packaging and separate tester guide
+- [x] 12a - Launch Veyra Creator and learner editions with encrypted app downloads and a shell lab

@@ -53,3 +53,4 @@ No known failing release checks remain. If development continues, use this check
 11c - Specify the invitation beta and isolate its private workspace. Next — Use BETA.md for the study plan and release boundaries. The studio is a separate local Git repository.
 11d - Stage a four-line diner reunion and carry Norman through reaction shots. Next — Validate both Titan outcomes, stage Luma invitations and publish only the isolated preview
 11e - Ship the Luma private desktop gate, controlled packaging and separate tester guide. Next — Open private invitations in LOCALAPPDATA Typo-Luma and confirm the hosted day one workspace. Studio beta 5558cf4 passed the full 90-day simulation locally.
+12a - Launch Veyra Creator and learner editions with encrypted app downloads and a shell lab. Next — Private source is at studio 51d5a43. Keep keys and the creator link outside Git. Verify the published Veyra beta and downloads.

@@ -1,4 +1,4 @@
-# Luma · invitation beta
+# Veyra · invitation beta
 
 ## Product
 Use a working desktop to build a second, programmable desktop in 90 daily sessions. The first system stays usable when a program breaks. Day one needs a current desktop browser, a keyboard, and basic familiarity with functions and strings. Aim for up to 30 minutes with an external reference and 15–30 minutes writing and checking a feature. A reference implementation shows the end state from the start.
@@ -17,10 +17,10 @@ Use a working desktop to build a second, programmable desktop in 90 daily sessio
 3. Implement the host desktop, launcher, progress, code lab, files and tester access. Check storage, drag and drop, settings and browser rendering.
 4. Publish only encrypted application packages and the entry gate to nightshift/studio. Check signed-out and invited paths, then rerun Typo production probes.
 
-The OS is a browser simulation, with no kernel or host shell access. Only the owner’s local checkout contains the separate studio source repository. Keep its Git history and the local Typo-Luma folder backed up privately. The public game build never imports studio.
+The OS is a browser simulation, with no kernel or host shell access. Only the owner’s local checkout contains the separate studio source repository. Keep its Git history and the local Typo-Veyra folder backed up privately. The public game build never imports studio.
 ## Packaging and QA
 
-The separate [tester guide](LUMA.md) covers setup and daily use. Use a current Node version with native TypeScript stripping. Run `npm ci` in the beta checkout and use `npm run build` for a standalone game. To include Luma, restore the private studio repository into the ignored studio directory on branch beta. Ensure the studio checkout is clean. Then run the following from the parent checkout.
+The separate [tester guide](VEYRA.md) covers setup and daily use. Use a current Node version with native TypeScript stripping. Run `npm ci` in the beta checkout and use `npm run build` for a standalone game. To include Veyra, restore the private studio repository into the ignored studio directory on branch beta. Ensure the studio checkout is clean. Then run the following from the parent checkout.
 
 ```sh
 npm test
@@ -31,9 +31,18 @@ node tools-beta/package.mjs
 npm run preview -- --port 4297 --strictPort
 ```
 
-In a second terminal, run `node studio/test.mjs` and `node spec/acting.mjs`. Edge on Windows is the default. BROWSER_EXE can point to another Chromium executable. TYPO_URL selects a different site root with trailing slash. Use only a trusted deployment. The studio test uses a private invite. Avoid recording traces or raw invitation URLs.
+In a second terminal, run `node studio/editions.mjs`, `node studio/test.mjs` and `node spec/acting.mjs`. Edge on Windows is the default. BROWSER_EXE can point to another Chromium executable. TYPO_URL selects a different site root with trailing slash. Use only a trusted deployment. The studio test uses a private invite. Avoid recording traces or raw invitation URLs.
 
-The packaging script writes the public entry screen and six authenticated encrypted copies in dist/studio and marks the game HTML so the invitation link appears. Each tester downloads one copy. No studio JavaScript is requested by the game. Only publish dist into nightshift on codex/typo-preview. A plain game rebuild clears the packaged studio and its link.
+The packaging script writes the public entry screen and six authenticated encrypted copies in dist/studio and marks the game HTML so the invitation link appears. Each tester downloads one copy. Individual encrypted app modules load on demand and use the browser Cache API. If package code changes, increment the package cache version in studio/library.ts. No studio JavaScript is requested by the game. Only publish dist into nightshift on codex/typo-preview. A plain game rebuild clears the packaged studio and its link.
 
-The private directory is Typo-Luma under LOCALAPPDATA or the home directory. Invitations.html has an owner link and five tester links. keys.json is reused for future packages. Keep both files and the versioned private Git bundle outside public repositories and deployments. An invitation grants access to the program. Browser storage is per origin and profile, independent of invitation. This design does not provide accounts, server-side access control or isolated per-tester data within a shared browser.
+The private directory is Typo-Veyra under LOCALAPPDATA or the home directory. Open Veyra.html launches the Creator edition directly. Invitations.html has an owner link and five tester links. keys.json is reused for future packages. Keep both files and the versioned private Git bundle outside public repositories and deployments. An invitation grants access to the program. Browser storage is per origin and profile, independent of invitation. This design does not provide accounts, server-side access control or isolated per-tester data within a shared browser.
+
+
+## Two editions
+
+The owner package includes editable reference programs and boots directly into Orbit. The other five packages open Academy with calendar-based progression. Local state and IndexedDB file stores are separate by edition. Original learner storage keys are retained for upgrades. The edition does not provide administrator access to the host computer.
+
+The [CodeCrafters shell project](https://app.codecrafters.io/courses/shell/overview) inspired the pipeline workshop. Veyra connects the parser and argument exercises to a user-editable loop and executes it in the same constrained runtime. The host owns input and display. The project evaluates a small text pipeline and has no native command execution.
+
+Creator workspaces keep edits between releases. Choose a fresh browser profile to inspect a clean build. The static beta includes an App Store for six first-party tools. Arbitrary third-party packages cannot be installed. The public source branch only has the gate, packaging and game code. The separate private source repository and bundle are required to rebuild Veyra.
 

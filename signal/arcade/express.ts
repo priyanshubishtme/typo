@@ -79,6 +79,7 @@ export const express:PixelStage=(p,f)=>{
    sparks(x,93,f.burst,'#9beac6')
    label('YOU',x+21,83,'#bcffd8',9)
    r(12,6,98,16,'#100f24df')
+   if(f.clock>0)label(Math.ceil(20*(1-f.clock))+'s',445,17,'#fff6e9',11)
    label(f.progress>=f.clock?'ON SCHEDULE':'CATCH UP',60,17,'#ffe5aa',10)
  }
 }

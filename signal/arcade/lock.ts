@@ -68,7 +68,6 @@ export const lock:PixelStage=({r,c,label,sprite,sparks},f)=>{
    r(8,5,93,15,'#151328')
    label('HULL',29,16,'#dbdae8',10)
    for(let j=0;j<3;j++)r(50+15*j,9,11,7,j<3-f.misses?'#9aecb6':'#ef4663')
-   const coordinates=f.text.slice(f.at).trim().split(' ')[0]
-   label('LOCK '+coordinates,225,15,'#fff4be',11)
+   label('GATE '+Math.min(4,1+Math.floor(progress*4))+' / 4',362,16,'#fff4be',10)
  }
 }

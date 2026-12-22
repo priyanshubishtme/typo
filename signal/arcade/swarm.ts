@@ -58,13 +58,17 @@ export const swarm:PixelStage=({c,r,sprite,label,sparks},f)=>{
      for(let k=0;k<3;k++)r(x-6+5*k,y-7,3,3,f.hurt<1?'#ff6771':'#ffd681')
    }
    sprite(x-15,y,bug,{a:active&&f.hurt<1?'#ff3049':color,x:'#1a1230',w:'#fff5ca',d:'#6b396a','.':'#fffaf1'},2)
-   label(tokens[i],x,86,active?'#191532':'#fff6e6',13,57)
-   if(active)r(x-29,90,58*sent.at(-1)!.length/tokens[i].length,2,'#45b78a')
+   if(f.showcase||!active)label(tokens[i],x,86,active?'#191532':'#fff6e6',13,57)
+   if(active){
+     const done=sent.at(-1)!.length
+     r(x-29,90,58*done/tokens[i].length,2,'#45b78a')
+     if(done===tokens[i].length)label('SPACE',x,65,'#fffdd4',10)
+   }
  }
  if(!f.showcase){
    r(0,0,480,17,'#100c21de')
    label('WAVE '+(1+Math.floor(n/6)),40,12,'#c9b4fa',10)
-   label(n+' / '+tokens.length+' CLEAR',424,12,'#ffebbf',10)
-   for(let i=0;i<20;i++)r(139+i*10,5,8,6,i<20-f.misses?'#a9e98d':'#a34562')
+   label(n+' CLEAR',424,12,'#ffebbf',10)
+   for(let i=0;i<20;i++)r(139+i*10,5,8,6,i<20*f.energy?'#a9e98d':'#a34562')
  }
 }

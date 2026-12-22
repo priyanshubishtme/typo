@@ -78,6 +78,10 @@ export function play(o:Round){
    }
    const finger=guide(k,o.guide?ch:'',ok)
    hint.textContent=finger
+   if(o.visual){
+     $('#keyCue').textContent=ok?finger:'Retry · '+finger
+     $('#keyCue').classList.toggle('warning',!ok)
+   }
    line.dataset.cursor=String(pos)
    if(!k)return
    if(!limit||o.strict)bar.value=pos/o.text.length
@@ -134,9 +138,14 @@ export function play(o:Round){
  function tick(){
    if(ended||paused)return
    const ms=elapsed()
-   if(limit&&ms>=limit||o.stop?.(run,ms/1000))return finish()
+   if(o.stop?.(run,Math.min(ms,limit||ms)/1000)||limit&&ms>=limit)return finish()
    const r=run.result(ms)
    live.textContent=clock(limit?Math.ceil((limit-ms)/1000):Math.floor(ms/1000))+'  ·  '+(ms<1000?'—':Math.round(r.wpm))+' WPM  ·  '+r.accuracy.toFixed(1)+'%'
+   if(o.visual){
+     $('#gameTime').textContent=limit?clock(Math.ceil((limit-ms)/1000)):clock(Math.floor(ms/1000))
+     o.animate?.(run,ms/1000)
+     return
+   }
    const misses=weakKeys(run.stats).slice(0,3).map(k=>k===' '?'Space':k).join(' ')
    $('#metrics').textContent=`Raw ${ms<1000?'—':Math.round(r.raw)} WPM   ·   Consistency ${Math.round(r.consistency)}%   ·   Characters ${r.correct}✓ ${r.incorrect}✗   ·   Errors ${r.errors}   ·   Weak keys ${misses||'—'}`
    if(limit&&!o.strict)bar.value=ms/limit
@@ -149,6 +158,7 @@ export function play(o:Round){
    run.last=-1
    fx('pause')
    $('#pause').textContent=paused?'Resume':'Pause'
+   $('.console').classList.toggle('halted',paused)
    line.style.visibility=paused?'hidden':'visible'
    live.textContent=paused?'Paused':''
    if(!paused)tick()
@@ -161,7 +171,7 @@ export function play(o:Round){
    if(e.key==='Escape'){e.preventDefault();return pause()}
    if(paused||(e.key.length!==1&&e.key!=='Backspace'))return
    e.preventDefault()
-   if(limit&&elapsed()>=limit)return finish()
+   if(limit&&elapsed()>=limit){o.stop?.(run,limit/1000);return finish()}
    const t=now()
    const ok=run.key(e.key,t,o.strict)
    if(o.strict&&!ok&&e.key!=='Backspace'){

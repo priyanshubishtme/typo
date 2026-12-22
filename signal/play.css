@@ -1,0 +1,47 @@
+body:has(.console) header{display:none}
+body:has(.console) main{padding:2vh 0 0;width:min(92%,1300px)}
+.console{--glass:#14182b;--snow:#f7f3ed;--gold:#ffce7e}
+body .console>.row,body.immersive .console>.row{background:#14182bf7;border-radius:12px 12px 0 0;margin:0;padding:12px 22px;color:var(--snow);gap:20px;font:600 15px 'Space Grotesk',sans-serif}
+.console>.row small{color:#c9cbee;letter-spacing:.05em}
+.console>.row button:hover,.console>.row a:hover{color:var(--gold)}
+body:has(.viewport) main{width:min(94%,163vh,1500px)}
+.console:has(.viewport){box-shadow:0 9px 36px #04031070;border-radius:14px}
+.viewport{background:var(--glass);border-radius:0 0 12px 12px;color:var(--snow);overflow:hidden}
+.instruments,.directive{display:flex;align-items:center;justify-content:space-between;font:clamp(12px,1.06vw,16px) var(--mono);padding:9px 22px;gap:10px;flex-wrap:wrap}
+.instruments{border-top:1px solid #ffffff24;background:#0b0e1d}
+#goal{color:var(--snow);white-space:pre}
+#gameTime,#keyCue,.viewport #score{color:var(--accent);margin:0}
+#gameTime{font-size:1.2em}
+.viewport .warning,.viewport #goal.warning{color:#ff8f89}
+.directive{font:600 clamp(13px,1.15vw,17px) 'Space Grotesk',sans-serif}
+#keyCue{font:13px var(--mono)}
+.field{position:relative;container-type:inline-size}
+body .console .viewport #playfield{max-height:none;height:auto;margin:0;width:100%;border-radius:0}
+#target{position:absolute;left:50%;top:9%;transform:translateX(-50%);font:500 2.65cqw/1.45 var(--mono);color:#fff5df;padding:.25em .65em;white-space:pre;border-radius:.4em;background:#100e21ed;box-shadow:0 3px 0 #090919}
+#target span{color:#7febcd}
+#target b{background:var(--gold);color:#101424}
+#target em{color:#b3b1d7;font-size:.77em}
+.game1 #target,.game2 #target{left:55%;top:4%}
+.game4 #target{top:2%;font-size:2.25cqw}
+:is(.game0,.game3,.game5) #target{top:76%;transform:translate(-50%,-50%);padding:0;box-shadow:none;background:none;color:#221833;font-weight:700;line-height:1.15;font-size:3cqw}
+.game0 #target span{color:#32746a}
+.game0 #target b{background:#372051;color:#fff5bc}
+.game5 #target{color:white;font-size:3.7cqw;text-shadow:1px 2px #362059}
+.game3 #target{top:75%}
+.game1 #target,.game2 #target{font-size:2.45cqw}
+.console:has(.viewport) #target b{border-radius:2px}
+.console:has(.viewport) .crt{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden;white-space:nowrap;padding:0}
+.freeze{display:none;position:absolute;inset:0;place-items:center;background:#151323df;font:clamp(16px,2vw,30px) var(--pixel)}
+.halted .freeze{display:grid}
+body:not(.immersive) .console:has(.viewport){box-shadow:none}
+body:not(.immersive):has(.viewport) main{width:min(94%,184vh,1440px)}
+body:not(.immersive) .console:has(.viewport) #desk{margin-top:4vh}
+.cabinet select{padding:7px}
+@media(max-width:760px){
+ body .console>.row{padding:9px;gap:12px}
+ .directive,.instruments{padding:9px;font-size:12px}
+ #goal{order:3;width:100%}
+ #keyCue{font-size:12px}
+ .cabinet .row{gap:12px}
+ .cabinet #launch{width:auto}
+}

@@ -63,7 +63,7 @@ export const keeper:PixelStage=({c,r,label,sprite,sparks},f)=>{
    r(x-2,92,5,6,'#efbc6e')
    if(i<at){
      sprite(x-11,75,['.aaa.......','a...a......','a...aaaaaaa','a...a...a.a','.aaa....a..'],{a:'#ffe7af'},2)
-   }else label(target[i]===' '?'SPC':target[i].toUpperCase(),x,86,live?'#392139':'#ffecd9',16)
+   }else if(!live||f.showcase)label(target[i]===' '?'SPC':target[i],x,86,live?'#392139':'#ffecd9',16)
  }
  const x=33+59*at
  const bounce=f.t?Math.sin(f.t*3)*1.3:0
@@ -72,6 +72,6 @@ export const keeper:PixelStage=({c,r,label,sprite,sparks},f)=>{
  if(!f.showcase){
    sparks(x,65,f.burst,'#fcda96')
    r(176,4,127,17,'#21182f')
-   label(f.at+' / '+f.text.length+' FOUND',239,16,'#f8d296',11)
+   label(f.at+' KEYS FOUND',239,16,'#f8d296',11)
  }
 }

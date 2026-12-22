@@ -63,3 +63,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 08c - Build selectable key and finger rankings, four keyboard maps and targeted pair drills
 - [x] 08d - Verify Flight log migration and reload timing and keep empty date ranges readable
 - [x] 08e - Record live Flight log checks for release d5023cf on preview 194833b
+- [x] 09a - Move targets into six playable arcade scenes and add timed rounds with recoverable mistakes

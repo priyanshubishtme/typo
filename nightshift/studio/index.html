@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Luma · Private beta</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236448ea'/%3E%3Cpath d='M8 21L14 9M16 21L22 9M6 25H24' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<title>Veyra · Private beta</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236448ea'/%3E%3Cpath d='M6 7L15 25L26 7M15 7L19 14' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <style id="entry">
 *{box-sizing:border-box}
 body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 10% 30%,#f6daf0,transparent 49%),radial-gradient(ellipse at 85% 84%,#7471dd,transparent 60%),linear-gradient(133deg,#bdb4fb,#fbf1ed);font:16px/1.55 system-ui;color:#161636}
@@ -25,8 +25,8 @@ a{color:#5446ab;text-decoration:none}
 </head>
 <body>
 <main>
-<strong><svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 21L14 9M16 21L22 9M6 25H24" stroke="white" stroke-width="3"/></svg> Luma <small>Private beta</small></strong>
-<h1>Build your own OS</h1>
+<strong><svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 7L15 25L26 7M15 7L19 14" stroke="white" stroke-width="3"/></svg> Veyra <small>Private beta</small></strong>
+<h1>Your desktop awaits</h1>
 <p>90 days of JavaScript challenges. Start with a boot message and work up to a desktop you can run in your browser.</p>
 <form><label>Invitation link or code<input type="password" required autocomplete="off" spellcheck="false" id="invite" placeholder="Paste your invitation"></label>
 <button type="submit">Open workspace →</button>
@@ -34,7 +34,7 @@ a{color:#5446ab;text-decoration:none}
 <a href="../#home">← Back to Typo</a>
 </main>
 <script type="module">
-const slot='luma.invite'
+const slot='veyra.invite'
 const secret=location.hash.slice(1)
 if(secret)history.replaceState(null,'',location.pathname)
 const entry=document.querySelector('#entry'),field=document.querySelector('#invite')
@@ -56,7 +56,7 @@ async function enter(token){
    const data=new Uint8Array(await response.arrayBuffer())
    message=retry
    const js=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12))
-   message='Could not start Luma. Allow browser storage and refresh.'
+   message='Could not start Veyra. Allow browser storage and refresh.'
    sessionStorage.setItem(slot,token)
    const url=URL.createObjectURL(new Blob([js],{type:'text/javascript'}))
    try{await import(url);entry.remove()}finally{URL.revokeObjectURL(url)}

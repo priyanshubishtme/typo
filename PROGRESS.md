@@ -104,3 +104,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 19a - Parse timed lyrics and captions and add optional local speech recognition
 - [x] 19b - Type to a song playlist or video and rehearse lines in sync
 - [x] 19c - Play HLS streams on demand from the arcade and media console
+- [x] 19d - Publish player instructions, project syllabus and server data flows

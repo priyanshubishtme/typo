@@ -1,5 +1,18 @@
 # System architecture and release notes
 
+## Browser beta 19
+
+- Typo runs from a static Vite build. [Music practice](MEDIA.md) uses the HTML media clock, local file URLs and an optional speech worker. It does not send scores to Flight Log. HLS playback loads a separate chunk. Model downloads are independent of the game and occur only on request.
+- The Veyra web package is built from private source revision `080df61`. See [Courses](COURSES.md) for the six tracks. On the owner machine, package the studio after the Vite build, then use `node server/desktop/prepare.mjs` to refresh the separate [managed desktop](server/desktop/README.md). Copying the public files alone does not provide server authorization. Browser device tests use simulated streams and verify capture, the microphone meter, test-tone playback state, stopping devices and viewing a local photo. Check real hardware and browser permissions separately.
+- The [Linux service](server/lab/README.md) uses a separate WebSocket connection, host authentication and a single guest. The boot configuration and import bytes travel to that host. Disk persistence requires LAB_STORAGE. Private launchers, keys, SQLite state and raw disks do not belong in the public repository. The owner PC checks covered oversized RAM rejection, a Python import and a second boot from a saved drive. Cloud builds and public multitenant use remain unverified.
+- Publish only the generated nightshift subtree on the isolated preview branch. Keep the earlier Windows installer if a fresh native build has not been tested. The installer in this release is the prior version. Use the browser for current features. The desktop and Linux endpoints have separate lifecycles. A public preview update cannot migrate saved browser profiles or provision a Render account.
+
+### Release checks
+
+Run `npm test` and `npm run build` before private packaging. Set TYPO_URL to the served root including the trailing slash. Run `node spec/programming.mjs`, `node spec/retro-display.mjs` and `node spec/music.mjs`. For a trusted HTTPS playlist set HLS_SAMPLE and run `node spec/hls.mjs`. Test speech recognition manually with a short spoken recording. The local check used synthetic English speech. The model can mishear singing.
+
+Run `node server/desktop/test.mjs` for the simulated Academy calendar and invalid requests. Run `node server/lab/check.mjs` with the prepared local VM service running. For `node server/lab/drive-check.mjs`, set LAB_IMAGE, QEMU and QEMU_SHARE to absolute paths for the prepared guest, emulator and firmware folder. It uses a separate temporary disk and localhost port 4398. A simulated 90-day calendar cannot establish host uptime.
+
 [Owner and learner guide](SYSTEM.md) · [Technical background](BETA.md) · [Typing verification](VERIFY.md)
 
 ## Why this architecture

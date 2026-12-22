@@ -1,5 +1,7 @@
 # Typo • The Last Signal
 
+[Type to the beat](https://priyanshubishtme.github.io/typo/nightshift/#music) · [Song and video guide](MEDIA.md) · [Veyra courses](COURSES.md) · [Managed desktop](server/desktop/README.md) · [Linux VM](server/lab/README.md)
+
 [Veyra beta and invitation guide](SYSTEM.md) · [Windows installer](https://priyanshubishtme.github.io/typo/nightshift/VeyraSetup.exe) · [Architecture, privacy and deployment](RELEASE.md)
 
 [Titan Hunt](https://priyanshubishtme.github.io/typo/nightshift/#titan) · [Treasure hunt](https://priyanshubishtme.github.io/typo/nightshift/#map/hunt) · [Play Night Shift](https://priyanshubishtme.github.io/typo/nightshift/) · [Training](https://priyanshubishtme.github.io/typo/nightshift/#course) · [Arcade](https://priyanshubishtme.github.io/typo/nightshift/#games)

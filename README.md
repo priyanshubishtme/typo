@@ -1,11 +1,48 @@
 # Typo • The Last Signal
 
-The operator's console is a Threepipe scene. HTML handles text input, course stages, Earth transmissions, arcade emergencies, local progress and seven story chapters.
+[Play Night Shift](https://priyanshubishtme.github.io/typo/nightshift/) · [Training](https://priyanshubishtme.github.io/typo/nightshift/#course) · [Arcade](https://priyanshubishtme.github.io/typo/nightshift/#games)
 
-Use Node 24+, npm ci and npm run dev. Run npm test and npm run build for release checks.
-The app lives in signal/. Its active station imports legacy/src/three plus shared system and keyboard definitions. Earlier entry points and historical screenshots are context only.
-See HANDOVER.md and PROGRESS.md for verification, setup and remaining checks.
+You’re Kabir on the night desk aboard Kestrel 09. Mira’s capsule is drifting. Repair the station, follow memories from Earth and decide which signal will bring her home.
 
-For a portable build, copy scripts/serve.mjs alongside dist/index.html and run node serve.mjs in that directory. The server binds only to localhost and requires no dependencies.
+## Getting started
 
-[Play the published preview](https://priyanshubishtme.github.io/typo/)
+Use a desktop browser with a physical US QWERTY keyboard. The home screen doubles as a menu. The CRT opens the story, the keyboard opens transmissions, the receiver opens settings, the books open your flight log and the mug opens the arcade. The seven system lights open the station tour. All destinations also have keyboard-accessible links.
+
+- **Course** offers placement, optional warm-ups and seven graded challenges. A 95% challenge restores a system. That repair lowers the corresponding story transmission threshold from 90% to 85%. The course threshold stays at 95%.
+- **Typing test** starts on the first character. Choose words, sentences, paragraphs, code or custom text. Custom passages use printable ASCII and combine whitespace. A transmission with ten correct characters unlocks a letter on the island chart.
+- **Arcade** offers nine levels per game. Choose a game with Up or Down and launch it with Enter. Each game suggests a level based on your last result.
+- **Story** saves the current line and successful transmissions. Reopen a chapter from the island chart. Replay voice or open the transcript to check a clue.
+- **Flight log** keeps 100 recent sessions, personal bests and aggregate key statistics. Select a key, then a recorded pair to drill it. Finger speeds estimate the time into a key from standard finger assignments. No camera or actual finger tracking is used.
+
+Use Escape to pause or resume and Backspace to correct. A correction preserves the original error for accuracy. A guided exercise waits for the requested key. The four audio channels have independent volume controls and zero switches a channel off. Narration uses browser speech synthesis, which depends on available voices. Headphones are optional.
+
+No login is needed. Saves stay in the browser under the deployment path. Clearing site data clears them. The hosted Night Shift profile is separate from the original preview. For reduced GPU use, select Low or 2D in Settings. Narrow screens and browsers without WebGL2 use 2D automatically.
+
+## Run locally
+
+Use Node.js 24 or later in this checkout. The separate ports avoid collisions with other builds.
+
+```powershell
+npm.cmd ci
+npm.cmd run dev -- --port 5297 --strictPort
+```
+
+Open [the development server](http://127.0.0.1:5297/). To run the release build, use the following commands in a second shell.
+
+```powershell
+npm.cmd test
+npm.cmd run build
+npm.cmd run preview -- --port 4297 --strictPort
+```
+
+Open [the release server](http://127.0.0.1:4297/). Vite emits relative asset URLs. A portable copy can also be served with Node by copying `scripts/serve.mjs` beside the built `index.html` and running `node serve.mjs` from that directory.
+
+## Code and checks
+
+- `signal/main.ts` owns page changes. `signal/engine.ts` owns scoring. `signal/session.ts` keeps printable characters in the DOM.
+- `signal/cabin.ts`, `hands.ts`, `hardware.ts` and `cast.ts` extend the Threepipe renderer and keyboard definitions in `legacy/src`. Animated CRT memories, portraits and arcade scenes use native canvas drawing.
+- `spec` contains engine, playthrough, layout, timing and accessibility checks. See [verification](VERIFY.md) for commands and [progress](PROGRESS.md) for the design references.
+- [Third-party notices](public/licenses.txt) cover the pinned libraries, icons and fonts. The story, scene geometry, pixel drawings and synthesized effects were created for Typo.
+
+The source branch is `codex/nightshift`. [Handover](HANDOVER.md) records the isolated preview location and outstanding work.
+

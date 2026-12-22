@@ -39,3 +39,4 @@ Station → guided course or story → emergency arcade → transmission test �
 - [x] 07e - give flat mode a speaking cast and a dedicated radio layout
 - [x] 07f - namespace profile saves by deployment and label active pages
 - [x] 07g - persist earned clues at victory and update only the active keycaps
+- [x] 07h - document the controls and add an isolated frame probe

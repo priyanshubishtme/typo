@@ -51,6 +51,8 @@ export function analyze(stats:Stats){
 }
 export class Run {
   input=''
+  missed=new Set<number>()
+  repaired=new Set<number>()
   hits=0
   errors=0
   stats:Stats={}
@@ -81,6 +83,7 @@ export class Run {
   constructor(text:string){this.target=text}
   key(k:string,t:number,strict=false){
     if(k==='Backspace'){
+      this.repaired.delete(this.input.length-1)
       this.input=this.input.slice(0,-1)
       if(this.started!==null)this.credits[Math.floor((t-this.started)/1000)]=this.scored()
       this.last=-1
@@ -102,6 +105,7 @@ export class Run {
       if(k!==want)attempts[1]++
     }
     if(k!==want){
+      this.missed.add(this.input.length)
       this.errors++
       s.errors++
       this.last=-1
@@ -117,6 +121,7 @@ export class Run {
       pair[1]++
     }
     this.last=t
+    if(this.missed.has(this.input.length))this.repaired.add(this.input.length)
     this.push(k,true)
     this.credits[bucket]=this.scored()
     return true
@@ -138,7 +143,7 @@ export class Run {
       amount=this.credits[i]??amount
       return Math.round(12*amount/Math.max(.001,Math.min(i+1,ms/1000)))
     })
-    return {pace,mistakes,correct,incorrect:this.input.length-correct,errors:this.errors,ms,series,
+    return {pace,mistakes,corrections:this.repaired.size,correct,incorrect:this.input.length-correct,errors:this.errors,ms,series,
       accuracy:this.hits?100*(this.hits-this.errors)/this.hits:100,
       consistency:100*(1-Math.tanh(c+c**3/3+c**5/5)),wpm:rate(earned),raw:rate(this.hits)}
   }

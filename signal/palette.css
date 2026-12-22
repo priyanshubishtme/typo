@@ -21,3 +21,7 @@ body :is(button,a,input,select,textarea):focus-visible{outline:3px solid var(--r
 body.still,.still *{--ease:0s}
 .signForm .asGuest:first-child{display:block;margin:0 auto 16px;text-align:right}
 @media(prefers-reduced-motion:reduce){:root{--ease:0s}}
+
+#line span{color:var(--teal)}
+#line mark{background:#641b35;color:#fff1f3;border-bottom:3px solid var(--error)}
+#line .fixedKey{color:var(--repair);text-decoration:underline dotted;text-underline-offset:4px}

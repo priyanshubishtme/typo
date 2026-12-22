@@ -38,7 +38,7 @@ export function graph(r:Result){
 export function summary(r:Result){
  const item=(label:string,n:number,unit='')=>`<div>${label}<b>${+n.toFixed(1)}${unit}</b></div>`
  return `<section class="breakdown"><div class="headlines">${item('WPM',r.wpm)}${item('Keypress accuracy',r.accuracy,'%')}</div>${graph(r)}
- <p class="accuracyNote"><b>Adjusted accuracy · ${r.correct+r.incorrect?(100*r.correct/(r.correct+r.incorrect)).toFixed(1)+'%':'—'}</b> &nbsp; Final text after edits. Keypress accuracy includes every mistake, even after Backspace.</p>
+ <p class="accuracyNote"><b>Adjusted accuracy · ${r.correct+r.incorrect?(100*r.correct/(r.correct+r.incorrect)).toFixed(1)+'%':'—'}</b> &nbsp; Final text after edits. ${r.corrections!=null?r.corrections+' corrected positions.':''} Keypress accuracy includes every mistake, even after Backspace.</p>
  <div class="numbers">${item('Raw WPM',r.raw)}${item('Consistency',r.consistency,'%')}${item('Correct',r.correct)}${item('Incorrect',r.incorrect)}${item('Errors',r.errors)}${item('Time',r.ms/1000,' s')}</div></section>`
 }
 function control(target:string,title:string,shape:typeof Pause){
@@ -184,7 +184,7 @@ export function play(o:Round){
    const stride=Math.max(1,windowChars)
    const chunk=pos<stride*2?0:(Math.floor(pos/stride)-1)*stride
    const left=chunk?Math.max(chunk-16,o.text.lastIndexOf(' ',chunk)+1):0
-   const prev=run.input.slice(o.visual?Math.max(0,pos-32):left).split('').map((c,i)=>o.blind?'•':o.visual||c===o.text[left+i]?esc(c):`<mark>${esc(o.text[left+i])}</mark>`).join('')
+   const prev=run.input.slice(o.visual?Math.max(0,pos-32):left).split('').map((c,i)=>o.blind?'•':o.visual?esc(c):c===o.text[left+i]?run.repaired.has(left+i)?`<u class="fixedKey">${esc(c)}</u>`:esc(c):`<mark>${esc(o.text[left+i])}</mark>`).join('')
    line.innerHTML=`<span>${prev}</span><strong>${esc(ch)}</strong>${esc(o.text.slice(pos+1,pos+(o.visual?160:660)))}`
    if(!o.visual&&!follow)follow=requestAnimationFrame(scrollCaret)
    if(!o.visual&&data.motion&&k&&k.length===1&&(!o.strict||ok)){

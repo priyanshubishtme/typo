@@ -66,7 +66,7 @@ let selection:{mode:number,time:number,level:number,flags:boolean[]}|undefined
 export function tests(){
  if(location.hash==='#test/library')return library()
  let text='',name=''
- main.innerHTML=`<section class="testing"><div class="row"><h2>Typing test</h2><a href="#test/library" class="btn">Browse 100 tests →</a></div>
+ main.innerHTML=`<section class="testing"><div class="row"><h2>Typing test</h2><a href="#test/library" class="btn">150 passages + 100 drills →</a></div>
  <div class="quickTests"><strong>Quick start</strong>${[60,120,180,300,600].map(t=>`<button data-time="${t}">${t/60} min</button>`).join('')}</div>
  <div class="testGrid">
  <div class="setup">

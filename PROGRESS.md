@@ -151,3 +151,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] Separate welcome and account routes and simplify the room menu
 - [x] Unify contrast focus and panel tokens with section accents
 - [x] Add interactive diner pendants counter seating and ambient light motes to the station
+- [x] Add graded reading passages and separate repaired positions from first-pass errors

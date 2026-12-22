@@ -61,3 +61,12 @@ it('keeps a running net pace over empty seconds and rewinds on deletion',()=>{
  r.key('Backspace',2400)
  expect(r.result(3000).pace).toEqual([48,24,12])
 })
+
+it('counts each repaired position once and preserves first-pass errors',()=>{
+ const run=new Run('abc')
+ let t=0
+ for(const k of ['a','x','Backspace','b','Backspace','b','d','Backspace','c'])run.key(k,t+=100)
+ expect(run.result(1000)).toMatchObject({errors:2,correct:3,corrections:2})
+ run.key('Backspace',1200)
+ expect(run.result(1300).corrections).toBe(1)
+})

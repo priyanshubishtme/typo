@@ -13,8 +13,15 @@ const stories=[
  ['Cloud lab','Rain drummed on the glass roof of the lab.','Our gauge began to fill faster than we could record it.','By noon the sky had cleared and the city looked freshly painted.'],
  ['Film club','The projector clicked once and went quiet.','A strip of film spilled onto the wooden floor.','We held a frame up to the light and saw the very street we lived on.']
 ]
+stories.push(
+ ['City library','Our cat fell asleep on a large atlas.','Her tail covered the only road out of town.','We chose the river instead and arrived by boat before noon.'],
+ ['Rail yard','A red box arrived on track nine.','The label carried a date from the next century.','Inside we found a photo of this very platform under a glass dome.'],
+ ['Bakery window','The window fogged up before sunrise.','A child drew a smiling face on the glass.','By noon the baker had made a tray of biscuits with the same smile.'],
+ ['Film festival','The projector stopped during the final scene.','A voice from the front row supplied the missing lines.','When the lights came on we saw the director taking a bow.'],
+ ['River bridge','A bell rang beneath the bridge.','An old bicycle rose slowly out of the water.','Two divers waved from below and pointed to a shiny brass nameplate.']
+)
 const drills=['Word flow','Short words','Letter pairs','Capital letters','Sentences','Questions','Paragraph','Numbers','Symbols','Code']
-export const bank=stories.flatMap(([theme,a,b,c],i)=>{
+export const bank=stories.slice(0,10).flatMap(([theme,a,b,c],i)=>{
  const words=(a+' '+b+' '+c).toLowerCase().replace(/[.,]/g,'').split(' ')
  const tags=theme.toLowerCase().split(' ')
  const n=37+i*59
@@ -36,8 +43,23 @@ export const bank=stories.flatMap(([theme,a,b,c],i)=>{
    return {text,id,number,theme,skill:drills[j],name:'Test · '+number+' · '+theme+' · '+drills[j]}
  })
 })
+// Preserve saved IDs for the first hundred skill drills.
+
+const levels=['Easy','Everyday','Advanced']
+drills.push(...levels)
+stories.forEach(([theme,a,b,c])=>{
+ const passages=[a,b,c,'At first the scene seemed ordinary. '+a+' '+b,b+' '+c,'Here is how it happened. '+a+' '+b+' '+c,
+   'In my notebook I wrote, "'+a+'" '+b,
+   'Do you remember what happened next? '+b+' '+c,
+   'At 07:30 we received this report from the field team: '+a+' '+b+' '+c,
+   'The editor marked the last line in red: "'+c+'" Could we confirm that detail before the evening edition?']
+ passages.forEach((text,k)=>{
+   const id=bank.length,number=String(id+1).padStart(3,'0'),skill=levels[k<3?0:k<6?1:2]
+   bank.push({text,id,number,theme,skill,name:'Test · '+number+' · '+theme+' · '+skill})
+ })
+})
 export function library(){
- main.innerHTML=`<section class="panel trials"><div class="row"><a href="#test">← Timed tests</a><small>100 FIXED PASSAGES</small></div>
+ main.innerHTML=`<section class="panel trials"><div class="row"><a href="#test">← Timed tests</a><small>150 PASSAGES + 100 DRILLS</small></div>
  <h2>Test library</h2><p>Practise one skill without a countdown. Repeat the same passage to beat your best speed and check your accuracy.</p>
  <div class="row"><label>Skill <select id="skill"><option>All skills</option>${drills.map(d=>'<option>'+d+'</option>').join('')}</select></label>
  <label><input id="remaining" type="checkbox"> Unfinished only</label><strong>${bank.filter(b=>b.name in data.best).length} / ${bank.length} completed</strong></div>
@@ -48,7 +70,7 @@ export function library(){
  $('#nextPage').onclick=()=>{page++;filter()}
  function filter(){
    // Rotate subjects between skills while retaining stable IDs and personal bests.
-   const list=Array.from({length:bank.length},(_,n)=>bank[((n+Math.floor(n/10))%10)*10+n%10]).filter(b=>(!remaining.checked||!(b.name in data.best))&&(!skill.selectedIndex||skill.value===b.skill))
+   const list=Array.from({length:bank.length},(_,n)=>bank[n<150?100+((n+Math.floor(n/10))%15)*10+n%10:((n+Math.floor((n-150)/10))%10)*10+n%10]).filter(b=>(!remaining.checked||!(b.name in data.best))&&(!skill.selectedIndex||skill.value===b.skill))
    const n=8
    const pages=Math.max(1,Math.ceil(list.length/n))
    $('#pages').textContent='Page '+(page+1)+' of '+pages

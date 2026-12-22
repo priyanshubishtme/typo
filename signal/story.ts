@@ -2,7 +2,7 @@ import {repeatPerformance,frameDialogue,sceneChapter,SYSTEMS} from './station'
 import {portrait} from './portraits'
 import {memory} from './memories'
 import {expedition} from './expedition'
-import {main,$,data,link,pad,save,clear,cleanups} from './state'
+import {main,$,data,pad,save,clear,cleanups} from './state'
 import {speak,fx,silence} from './sound'
 import {game} from './games'
 import {chapters} from './transcript'
@@ -30,7 +30,7 @@ export function story(index=data.chapter){
  let timer=0,awaiting=false,wide=false
  main.innerHTML=`<div class="sceneTitle"><div><small>${finale?'07 / 07 · SIGNAL RESTORED':'CHAPTER '+pad(index+1)+' / 07'}</small><h2>${chapter.name}</h2></div>
  <p class="missionBrief">${chapter.objective}</p>
- ${link('titan','Titan Hunt ↗','btn hot')}<button id="map" class="btn">Island map ↗</button></div>
+ <button id="map" class="btn">Rescue route ↗</button></div>
  <div class="monitor"></div>
  <section class="dialogue"><div class="portrait"></div><div class="row"><small id="who"></small>
  <span class="soundbars" aria-hidden="true">${Array.from({length:11},(_,i)=>`<i style="--bar:${i}"></i>`).join('')}</span>

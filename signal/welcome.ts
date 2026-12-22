@@ -4,9 +4,9 @@ import {speak,keySound,fx,silence} from './sound'
 
 const icon=(shape:typeof Map)=>createElement(shape).outerHTML
 const steps=[
- ['Take the night shift','You’re Kabir, the radio operator. Your sister Mira is stranded. Answer her calls in Story or open Titan Hunt on the desk computer. Read the evidence, enter your answer in Terminal and type the recovery command.'],
+ ['Welcome to Typo','You’re Kabir, the radio operator. Your sister Mira is stranded. Answer her calls in Story or open Titan Hunt on the desk computer. Read the evidence, enter your answer in Terminal and type the recovery command.'],
  ['Find your home keys','Feel the bumps on F and J. Rest an index finger on each. Type the glowing keys on your keyboard.'],
- ['Choose your first mission','In the arcade, type the highlighted target and press Space between words. Escape pauses a round. Your Flight log records your progress on this device.']
+ ['Choose your first mission','In the arcade, type the highlighted target and press Space between words. Escape pauses a round. Click the desk radio to tune it. Drag the mug or books to lift them. Flight log tracks individual keys. Insights compares your sessions.']
 ]
 export function welcome(){
  const button=$('#firstTour')

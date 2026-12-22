@@ -123,14 +123,32 @@ export function cabin(scene:StationScene){
  const tv=decal(crt,0,.69,.46,1.21,.767,art.canvas)
  tv.material.transparent=false
  tv.material.depthWrite=true
- const label=type(crt,-.47,.218,.418,.306,.043,'T Y P O  /  9','#3b2419')
+ const label=type(crt,-.47,.218,.43,.306,.043,'T Y P O','#3b2419')
  label.rotation.z=.004
  for(let i=0;i<5;i++)box(crt,-.26+i*.031,.217,.418,.028,.036,.012,[amber,'#efb73d','#72aa6f','#4baabe','#4778b4'][i])
  for(let i=0;i<13;i++)box(crt,-.037+i*.018,.218,.415,.008,.046,.01,dark)
- for(let i=0;i<2;i++)cylinder(crt,.43+.107*i,.216,.438,.039,.053,dark,true).name=i?'Speaker':'Pause or resume'
+ const switches:Mesh[]=[]
+ for(let i=0;i<2;i++){
+   const x=.43+.107*i,id=i?'Speaker':'Pause or resume'
+   const bezel=cylinder(crt,x,.216,.438,.045,.048,'#483531',true)
+   bezel.name=id
+   const cap=cylinder(crt,x,.216,.461,.037,.02,'#241f25',true)
+   cap.name=id
+   switches.push(bezel,cap)
+   for(const sign of [-1,1]){
+     const indicator=box(crt,x+sign*.005,.216,.475,.0038,i?(sign>0?.027:.012):.023,.003,'#ffeece',0,true)
+     indicator.name=id
+   }
+ }
+ for(const sign of [-1,1]){
+   for(let i=0;i<2;i++){
+     cylinder(crt,sign*.665,.213+i*.875,.413,.012,.012,'#977b66',true)
+     box(crt,sign*.665,.213+i*.875,.42,.015,.003,.002,dark)
+   }
+ }
  const lights=Array.from({length:7},(_,i)=>box(crt,.235+.023*i,.215,.424,.013,.021,.014,dark))
  for(let i=0;i<13;i++)box(crt,.737,.83,-.276+.029*i,.005,.397,.012,'#3e2c27')
- type(crt,-.34,.051,.38,.27,.033,'KESTREL SYSTEMS','#331f13')
+ type(crt,-.34,.051,.38,.27,.033,'TYPO SYSTEMS','#331f13')
  box(crt,.326,.057,.38,.481,.019,.018,dark)
  box(crt,.605,.057,.381,.036,.019,.019,green,0,true)
  const stand=crt.children.filter(child=>child.position.y<=.114)
@@ -229,18 +247,20 @@ export function cabin(scene:StationScene){
      if(aligned){
        crt.position.set(.07,.626,-.385);crt.rotation.set(0,-.115,0);crt.scale.setScalar(1)
        radio.position.set(-1.087,.633,-.14);books.position.set(1.21,.63,-.24)
+       for(const m of switches)m.scale.x=1
        tv.visible=true;aligned=false;stand.forEach(o=>o.visible=true);radio.scale.setScalar(1)
      }
      return
    }
    if(!aligned){
-     radio.position.set(-.95,.633,.36);radio.scale.setScalar(.64);stand.forEach(o=>o.visible=false);books.position.set(1.14,.63,-.08)
+     radio.position.set(-.95,.633,.39);radio.scale.setScalar(.64);stand.forEach(o=>o.visible=!panel.hasAttribute('data-cabinet'));books.position.set(1.14,.63,-.08)
      tv.visible=false;aligned=true
    }
    const box=panel.getBoundingClientRect(),cam=scene.viewer.scene.mainCamera
    const depth=1.32
    const unit=2*depth/cam.projectionMatrix.elements[5]/innerHeight
    crt.scale.set(box.width*unit/1.21,box.height*unit/.767,.48)
+   for(const m of switches)m.scale.x=crt.scale.y/crt.scale.x
    crt.quaternion.copy(cam.quaternion)
    point.set((box.left+box.width/2-innerWidth/2)*unit,(innerHeight/2-box.top-box.height/2)*unit,-depth)
    offset.set(0,.69,.46).multiply(crt.scale)

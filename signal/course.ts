@@ -40,6 +40,7 @@ export function course(){
  <section class="panel placement"><h3>Placement test</h3><p>${esc(data.placement)||'Check your pace. Reach 95% accuracy in each lesson challenge to unlock the next system.'}</p>
  <div class="actions"><button class="btn" id="place">${data.placement?'Retake':'Find my level'}</button>
  ${weak.length?`<button class="btn" id="review">Review ${esc(weak.join(' '))}</button>`:''}</div></section></aside></div>`
+ $('.syllabus').before($('.placement'))
  library(lessons,drill)
  const unlocked=Math.min(current,data.lesson)
  workshop(unlocked,lessons[unlocked][0],j=>drill(unlocked,j))
@@ -52,6 +53,7 @@ export function course(){
    save()
    return data.placement
  },next:()=>lesson(Math.min(data.lesson,6)),button:'Start lesson'})
+ if(location.hash==='#course/place'){history.replaceState(null,'','#course');$('#place').click()}
  if($('#review'))$('#review').onclick=()=>play({name:'Key review',text:reviewText(weak),guide:true,strict:true})
  main.querySelectorAll<HTMLButtonElement>('[data-l]').forEach(b=>b.onclick=()=>lesson(Number(b.dataset.l)))
 }

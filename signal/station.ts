@@ -61,7 +61,7 @@ export function stationView(next:StationView){
    station.setHandsVisible(data.hands&&next==='operator')
    station.hands.setReduced(!data.motion)
    station.setView(next)
-   if(next==='operator')station.lookFrom([0,1.76,1.38],[0,.97,.32],56)
+   if(next==='operator')station.lookFrom([0,1.76,1.38],[0,1.052,.32],56)
    if(next==='story'&&chapter>=0)characters?.frame(shot.name,shot.line,shot.wide)
    if(next==='home')station.lookFrom([-.6,1.88,3.44],[-.63,1.11,0],44)
    if(next==='window'&&inspect>=0)aim(inspect)

@@ -78,7 +78,7 @@ export function desktop(){
  const mission=cases[n]
  const solved=n===cases.length
  main.innerHTML=`<section class="terminalOS">
- <div class="osMenu"><b>${glyph(Monitor)} Titan Hunt</b><span>${pad(n)} / 04 solved</span>${link('story','Return to story ↗','')}</div>
+ <div class="osMenu"><b>${glyph(Monitor)} Titan Hunt</b><span>${pad(n)} / 04 solved</span>${link('home','Return to station ↗','')}</div>
  <div class="workspace">
  <div class="launchpad">${apps.map((a,i)=>`<button data-app="${i}">${glyph(icons[i])}${a}</button>`).join('')}
  ${link('games',glyph(Gamepad2)+'Arcade','') }${link('map',glyph(Map)+'Map','')}</div></div>

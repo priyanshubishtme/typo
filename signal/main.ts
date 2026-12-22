@@ -43,16 +43,19 @@ function header(page:string){
 }
 function home(){
  main.innerHTML=`<section class="hero">
- <small>${icon(Radio)} KESTREL 09 / NIGHT SHIFT</small>
+
  <h1 class="title">TYPO<span>THE LAST SIGNAL</span></h1>
  <div class="spectrum" aria-hidden="true">${['#ef6641','#ffa348','#f2d073','#9acc73','#53b8a9'].map(c=>`<b style="background:${c}"></b>`).join('')}</div>
- <p class="pitch">${data.chapter===7?'Mira is home. Keep the link alive.':'Learn to type on a silent space station.<br>Every message brings Mira closer to home.'}</p>
+ <p class="pitch">${data.chapter===7?'Mira is home. Keep the link alive.':'Learn to type. Restore the station.<br>Guide Mira home, one message at a time.'}</p>
  <div class="actions">${link('story',icon(Play)+(data.chapter?'Continue story':'Start story'),'btn hot')}
  ${link('course',icon(GraduationCap)+(data.lesson?'Resume course':'Learn to type'))}</div>
  <div class="quickStart"><button id="firstTour">${icon(Keyboard)} ${data.intro?'How to play':'New here? Try the guide'}</button>
- ${link('titan',icon(MonitorDot)+'Titan Hunt ↗','huntLink')} ${link('settings',icon(Radio)+'Radio','radioLink')}</div>
+ ${link('test',icon(Keyboard)+'Take a test','huntLink')} ${link('settings',icon(Radio)+'Radio','radioLink')}</div>
  <div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D · Focus</button><button id="roomMode">3D · Station</button></div>
- <div class="repairs">${link('course',`SYSTEMS ONLINE · ${data.lesson}/7 ↗`,'tag')}
+ </section>
+ <section class="pathsHome" aria-label="Choose a mission">
+ ${[['map','Rescue route','Follow seven story chapters to bring Mira home.',data.chapter,7],['map/hunt','Treasure hunt','Recover a lost lighthouse keeper’s journal from seven caches.',data.treasure,7],['titan','Titan Hunt','Search files, tune the radio and solve four terminal cases.',data.titan,4]].map(([route,name,desc,count,total])=>`<a href="#${route}"><span>${name} ↗ <small>${count} / ${total}</small></span>${desc}</a>`).join('')}
+ </section><section class="repairs">${link('course',`SYSTEMS ONLINE · ${data.lesson}/7 ↗`,'tag')}
  <div>${SYSTEMS.map((s,i)=>`<a href="#systems/${i+1}" aria-label="${s.name}" title="${s.name}" style="--system:${i<data.lesson?s.color:'#676b5a'}">${s.short}</a>`).join('')}</div></div>
  </section>
  <footer><span><i></i> ${permanent?'Local save':'Session only'}</span><a href="#map">ISLAND CHART · ${pad(data.chapter)}/07 &nbsp; ↗</a>
@@ -99,7 +102,7 @@ function route(){
  document.title='Typo • '+({titan:'Titan Hunt',home:'The Last Signal',course:'Course',test:'Typing test',story:'Story',progress:'Flight log',games:'Arcade',map:'Island map',systems:'Station tour',settings:'Settings',credits:'Credits'}[name]||'The Last Signal')
  document.body.classList.toggle('still',!data.motion)
  pageView()
- header(name==='map'||name==='titan'?'story':name==='systems'?'home':name)
+ header(name==='map'?'story':name==='titan'?'home':name==='systems'?'home':name)
  document.querySelector('nav .active')?.setAttribute('aria-current','page')
  if(name==='titan')return desktop()
  if(name==='systems')return gallery()

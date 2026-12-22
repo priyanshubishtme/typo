@@ -1,9 +1,9 @@
-body.immersive:has(.console) main{width:min(73vw,125vh);padding:0;margin:0 auto}
-body.immersive .console,body.immersive .console[data-cabinet]{position:fixed;top:7vh;left:50%;transform:translateX(-50%);width:min(73vw,125vh);padding:0;border:0;box-shadow:none;background:#1c1823;border-radius:14px;z-index:2}
+body.immersive:has(.console) main{width:min(78vw,132vh);padding:0;margin:0 auto}
+body.immersive .console,body.immersive .console[data-cabinet]{position:fixed;top:6vh;left:50%;transform:translateX(-50%);width:min(78vw,132vh);padding:0;border:0;box-shadow:none;background:#1c1823;border-radius:14px;z-index:2}
 body.immersive .console>.row,body.immersive .console[data-cabinet]>.row{border:0;box-shadow:none;padding:6px 14px;gap:8px;background:#211e2b}
 body.immersive .console[data-cabinet] .viewport{box-shadow:none;border:0}
-body.immersive .console:not(:has(.viewport)) .crt{box-shadow:none;padding:1vh 3%}
-body.immersive .console:not(:has(.viewport)) #line{font-size:clamp(17px,min(2vw,3.25vh),32px);margin:.75vh 0;line-height:1.55;height:4.65em}
+body.immersive .console:not(:has(.viewport)) .crt{box-shadow:none;padding:1.5vh 3%}
+body.immersive .console:not(:has(.viewport)) #line{font-size:clamp(17px,min(2.25vw,3.9vh),32px);margin:.75vh 0;line-height:1.55;height:6.2em}
 body .console.bigPrompt:not(:has(.viewport)) #line{font-size:clamp(22px,min(2.6vw,4.1vh),42px)}
 body.immersive .console #cue{margin:5px 0}
 body.immersive .console .instruments,body.immersive .console .directive{padding:5px 13px}
@@ -18,7 +18,24 @@ body:not(.immersive) #guideHands{display:none}
 body.immersive .console>.row small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0;flex:1}
 body.immersive .console>.row{flex-wrap:nowrap}
 body.immersive .console>.row :is(a,button){flex-shrink:0}
-body.immersive .console[data-cabinet]{top:5.5vh;width:min(71vw,115vh)}
+body.immersive .console[data-cabinet]{top:5.8vh;width:min(78vw,130vh)}
 @media(max-height:700px){body.immersive .console[data-cabinet] .directive{font-size:11px;flex-wrap:nowrap}body.immersive .console[data-cabinet] .instruments{font-size:11px}}
+.pathsHome{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(90%,1220px);margin:8px auto 12px}
+.pathsHome a{display:block;background:#211f2bef;border:1px solid #e8d4ff33;box-shadow:0 6px 18px #0b081733;border-radius:14px;padding:15px 20px;color:#cfc7df;font-size:14px}
+.pathsHome span{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;color:#fff1df;font-size:19px}
+.pathsHome a:hover{border-color:#ffc58e;background:#30283c}.pathsHome a:hover span{color:#ffbd88}
+.pathsHome small{font-size:12px;letter-spacing:0;color:#ffbb85}
+body[data-page=home] .hero{padding-left:5vw}
+body[data-page=home] .repairs{display:flex;justify-content:space-between;align-items:center;position:relative;margin:0 auto 16px;width:min(90%,1220px);flex-wrap:wrap;gap:8px}
+.repairs div{flex-wrap:wrap}
+body[data-page=course] main>.placement{display:flex;align-items:center;gap:16px;margin:14px 0;padding:16px 20px;flex-wrap:wrap}
+main>.placement p{flex:1;min-width:200px;margin:0;font-size:15px}
+main>.placement h3{margin:0}
+@media(max-width:820px){.pathsHome{grid-template-columns:1fr}.pathsHome a{padding:13px 16px}body footer{flex-wrap:wrap}}
+@media(max-height:780px) and (min-width:821px){body[data-page=home] .hero{padding-block:1vh}.hero .title{margin-top:2vh}.pathsHome a{padding:10px 14px}}
+body.immersive .console.bigPrompt:not(:has(.viewport)) #line,body.immersive .console:not(:has(.viewport)):has(#metrics:not([hidden]):not(:empty)) #line{height:4.65em}
+@media(max-height:700px){body.immersive .console:not(:has(.viewport)) #line{height:4.65em}}
+
+
 
 

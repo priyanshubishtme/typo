@@ -88,3 +88,5 @@ No known failing release checks remain. If development continues, use this check
 21e - Remove YouTube and put songs, videos and private imports in one library. Next — Verify the cassette controls and timing against hosted audio
 21f - Host the complete Blender film and its English subtitles with source credits. Next — Verify local playback with the new transport
 21g - Finish responsive media player and verify playback flows. Next — Publish tested media player preview
+21g production preview published to the isolated codex/typo-preview branch. Browser checks passed locally and on GitHub Pages.
+21h Next — Gather beta feedback on the Media page.

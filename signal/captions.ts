@@ -14,7 +14,7 @@ export function captions(input:string,duration:number):Cue[]{
      cues.push({start:time(span[1]),end:time(span[2]),text:parts.join(' ')})
    }else{
      const tags=[...line.matchAll(/\[(\d+:\d+(?:\.\d+)?)\]/g)]
-     for(const t of tags)cues.push({start:time(t[1]),end:Infinity,text:line.slice(line.lastIndexOf(']')+1)})
+     for(const t of tags)cues.push({start:time(t[1]),end:Infinity,text:line.slice(tags.at(-1)!.index!+tags.at(-1)![0].length)})
    }
  }
  if(!cues.length&&Number.isFinite(duration)&&duration>0){

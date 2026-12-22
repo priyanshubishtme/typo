@@ -10,7 +10,7 @@ try{
  p.on('pageerror',e=>errors.push(e.message))
  await p.goto((process.env.TYPO_URL||'http://127.0.0.1:4297/')+'#music')
  await p.locator('video').evaluate(v=>v.muted=true)
- await p.click('.airplay summary')
+ await p.click('#liveTV')
  await p.fill('#stream',url)
  await p.click('#tune')
  await p.waitForFunction(()=>document.querySelector('video').currentTime>0.1||document.querySelector('#airNote').textContent.includes('Cannot'),null,{timeout:27000})

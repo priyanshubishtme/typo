@@ -30,7 +30,7 @@ import {$,main,data,clear,link,save,pad,permanent} from './state'
 const icon=(i:typeof Settings)=>createElement(i).outerHTML
 const nav=[
  ['home','Station',House],['story','Story',BookOpen],['course','Course',GraduationCap],
- ['test','Typing test',Keyboard],['games','Arcade',Gamepad2],['progress','Flight log',ChartNoAxesColumn]
+ ['test','Typing test',Keyboard],['games','Arcade',Gamepad2],['music','Media',Radio],['progress','Flight log',ChartNoAxesColumn]
 ] as const
 function header(page:string){
  $('header').innerHTML=`<a class="brand" href="#home">${icon(MonitorDot)}typo</a>

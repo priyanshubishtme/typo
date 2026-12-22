@@ -115,3 +115,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 21d - Separate hosted audio from videos and measure timed typing independently
 - [x] 21e - Remove YouTube and put songs, videos and private imports in one library
 - [x] 21f - Host the complete Blender film and its English subtitles with source credits
+- [x] 21g - Finish responsive media player and verify playback flows

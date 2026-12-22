@@ -1,1 +1,1 @@
-Source branch codex/nightshift at c9fcb09. Rebuild with npm run build from that branch. Replace only the nightshift folder on codex/typo-preview. Keep all other previews unchanged.
+Source branch beta at 0bc6535. Follow BETA.md for the game and encrypted studio build. Replace only the nightshift folder on codex/typo-preview. Keep all other previews unchanged.

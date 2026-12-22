@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Luma · Private beta</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236448ea'/%3E%3Cpath d='M8 21L14 9M16 21L22 9M6 25H24' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<style id="entry">
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 10% 30%,#f6daf0,transparent 49%),radial-gradient(ellipse at 85% 84%,#7471dd,transparent 60%),linear-gradient(133deg,#bdb4fb,#fbf1ed);font:16px/1.55 system-ui;color:#161636}
+main{width:min(91vw,456px);background:#ffffffed;border:1px solid white;border-radius:28px;box-shadow:0 28px 90px #37267842;padding:clamp(24px,5vw,46px)}
+strong{font-size:20px;display:flex;align-items:center;gap:10px}
+svg{background:#6448ea;border-radius:10px}
+small{margin-left:auto;font-size:12px;border-radius:20px;color:#6941c9;background:#efeafd;padding:5px 10px}
+h1{font-size:32px;line-height:1.1;letter-spacing:-1.3px;margin:36px 0 12px}
+p{color:#555674;margin:0 0 24px}
+label,a{font-weight:550;font-size:14px}
+input,button{width:100%;font:inherit;padding:12px 16px;border:1px solid #cccde1;border-radius:10px;margin-top:8px;outline-color:#6243fa}
+button{background:#6043de;color:white;border:0;cursor:pointer;margin-top:14px}
+button:disabled{opacity:.6}
+output{display:block;color:#8f2e48;font-size:14px;margin:12px 0;min-height:22px}
+a{color:#5446ab;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<strong><svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 21L14 9M16 21L22 9M6 25H24" stroke="white" stroke-width="3"/></svg> Luma <small>Private beta</small></strong>
+<h1>Build your own OS</h1>
+<p>90 days of JavaScript challenges. Start with a boot message and work up to a desktop you can run in your browser.</p>
+<form><label>Invitation link or code<input type="password" required autocomplete="off" spellcheck="false" id="invite" placeholder="Paste your invitation"></label>
+<button type="submit">Open workspace →</button>
+<output aria-live="polite"></output></form>
+<a href="../#home">← Back to Typo</a>
+</main>
+<script type="module">
+const slot='luma.invite'
+const secret=location.hash.slice(1)
+if(secret)history.replaceState(null,'',location.pathname)
+const entry=document.querySelector('#entry'),field=document.querySelector('#invite')
+const submit=document.querySelector('button'),status=document.querySelector('output')
+const retry='This invitation isn’t valid. Paste the complete link.'
+async function enter(token){
+ submit.disabled=true
+ status.textContent='Opening workspace…'
+ field.value=''
+ let message=retry
+ try{
+   if(!/^[0-9]{2}\.[A-Za-z0-9_-]{43}$/.test(token))throw Error()
+   const [seat,raw]=token.split('.')
+   message='Check your connection and open this link in an up-to-date browser.'
+   const bytes=Uint8Array.from(atob(raw.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0))
+   const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt'])
+   const response=await fetch('./seat-'+seat+'.bin',{cache:'no-store'})
+   if(!response.ok)throw Error()
+   const data=new Uint8Array(await response.arrayBuffer())
+   message=retry
+   const js=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12))
+   message='Could not start Luma. Allow browser storage and refresh.'
+   sessionStorage.setItem(slot,token)
+   const url=URL.createObjectURL(new Blob([js],{type:'text/javascript'}))
+   try{await import(url);entry.remove()}finally{URL.revokeObjectURL(url)}
+ }catch{
+   sessionStorage.removeItem(slot)
+   status.textContent=message
+   submit.disabled=false
+   field.focus()
+ }
+}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();enter(field.value.trim().split('#').pop())}
+const token=secret||sessionStorage.getItem(slot)
+if(token)enter(token)
+</script>
+</body>
+</html>

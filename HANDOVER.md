@@ -127,3 +127,4 @@ Add interactive diner pendants counter seating and ambient light motes to the st
 Add graded reading passages and separate repaired positions from first-pass errors. Next — Expand exercise paths and Titan tools
 Extend practice to 100 exercises and add saved case notebooks and cinema to Titan. Next — Check arcade proportions and feedback
 Preserve arcade proportions and reward clean key streaks across six games. Next — Add cleared recordings and verify local playback
+Add eight attributed recordings with timed practice and show metrics only after input. Next — Check additional Hindi folk recordings and video rights

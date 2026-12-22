@@ -102,6 +102,7 @@ export function airplay(){
    if(song&&run!==erased&&!saveRound(session,song.file||song.live?'My media':song.title,run))note('History unavailable. This session is temporary.')
  }
  function metrics(){
+   $('.airMetrics').hidden=!session.hits
    const m=session.report()
    const set=(s:string,v:string)=>{const e=$(s);if(e.textContent!==v)e.textContent=v}
    set('#wpm',String(m.wpm??'—'));set('#raw',String(m.raw))
@@ -281,6 +282,7 @@ export function airplay(){
  video.onseeked=()=>{waiting=false;active=-2;tick()}
  video.onended=()=>{
    done=true;session.pause();session.commit();save();render()
+   $('.airMetrics').hidden=!session.hits
    const m=session.report()
    $('#airResult').textContent=m.lines?m.complete+' / '+m.lines+' lines · '+m.matched+' / '+m.total+' characters · '+Math.round(100*m.matched/m.total)+'% coverage':m.hits+' keystrokes · Open Lyrics to replay your timed lines.'
    note(m.hits?'Practice saved in History.':'Press Play to try again.')

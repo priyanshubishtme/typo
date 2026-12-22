@@ -240,3 +240,10 @@ body:has(.reelLog) header{display:flex!important}
 
 
 
+
+body .airplay .airMetrics[hidden]{display:none!important}
+@media(min-width:840px) and (max-height:920px){
+ body .airplay:not(.cinema) .airDeck{gap:8px}
+ body .airplay:not(.cinema) .airTV :is(#stereo,video){max-height:clamp(150px,calc(100svh - 580px),310px)}
+ body .airplay:not(.cinema) .lyricPanel{padding:8px 16px}
+}

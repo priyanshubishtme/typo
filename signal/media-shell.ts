@@ -41,7 +41,7 @@ export function shell(){
  <button id="readLine" title="Pause and read this line aloud">Hear line</button><button id="editText">${icon(FileText)} Lyrics</button></div></div>
  <div id="typingStage" tabindex="0" role="region" aria-label="Typing area. Escape pauses playback.">
  <div id="nowLine"></div><div id="upNext"></div><progress id="pace" max="1" value="0"></progress></div>
- <div class="airMetrics"><span><b id="wpm">—</b>WPM</span><span><b id="raw">—</b>Raw WPM</span>
+ <div class="airMetrics" hidden><span><b id="wpm">—</b>WPM</span><span><b id="raw">—</b>Raw WPM</span>
  <span><b id="score">—</b>Accuracy</span><span><b id="errors">—</b>Errors</span><span><b id="linesDone">—</b>Lines</span></div>
  <div id="airNote" role="status"></div><div id="airResult" role="status"></div>
  </section></div>

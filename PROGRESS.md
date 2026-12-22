@@ -154,3 +154,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] Add graded reading passages and separate repaired positions from first-pass errors
 - [x] Extend practice to 100 exercises and add saved case notebooks and cinema to Titan
 - [x] Preserve arcade proportions and reward clean key streaks across six games
+- [x] Add eight attributed recordings with timed practice and show metrics only after input

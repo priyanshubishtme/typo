@@ -8,7 +8,7 @@ export function progress(){
  main.innerHTML=`<div class="flight">
  <div class="logRow logHead"><div><small>OPERATOR RECORD &nbsp; / &nbsp; ${permanent?'LOCAL SAVE':'SESSION ONLY'}</small><h2>Flight log</h2></div>
  <div class="logStrip">
- <div><b>${best?best.toFixed(1):'—'}</b>Best test WPM</div><div><b>${tests[0]?tests[0].accuracy.toFixed(1)+'%':'—'}</b>Last test</div>
+ <div><b>${tests.length||best?best.toFixed(1):'—'}</b>Best test WPM</div><div><b>${tests[0]?tests[0].accuracy.toFixed(1)+'%':'—'}</b>Last test</div>
  <div><b>${data.lesson}/7</b>Lessons</div><div><b>${data.chapter}/7</b>Chapters</div></div></div>
  <div id="timePanels"></div>
  <section class="panel" id="keyboardLog"></section>
@@ -19,7 +19,7 @@ export function progress(){
  <div class="trend">${tests.slice(0,20).reverse().map(t=>`<div title="${esc(t.name)} · ${t.wpm.toFixed(1)} WPM" style="height:${Math.max(2,t.wpm*100/Math.max(best,1))}%"></div>`).join('')}</div>`:''}
  <p id="noResults" hidden>No sessions in this category.</p>
  ${data.history.map((h,i)=>`<details><summary><span>${new Date(h.date).toLocaleDateString()} · ${esc(h.name)}</span>
- <span>${h.passed===undefined?'':h.passed?'Passed':'Retry'} · ${duration(h.ms)} · ${h.wpm.toFixed(1)} WPM · ${h.accuracy.toFixed(1)}%</span></summary><div id="record${i}"></div></details>`).join('')||link('test','Take your first test','btn hot')}</section></div>`
+ <span>${h.passed===undefined?'Earlier':h.passed?'Passed':'Failed'} · ${duration(h.ms)} · ${h.wpm.toFixed(1)} WPM · ${h.accuracy.toFixed(1)}%</span></summary><div id="record${i}"></div></details>`).join('')||link('test','Take your first test','btn hot')}</section></div>`
  timeCharts()
  keymap()
  const filter=document.createElement('select')

@@ -79,12 +79,10 @@ export function timeCharts(){
    const area=$('#chartArea')
    const read=$('#reading')
    read.replaceChildren()
-   if(!list.some(d=>d.time)){
-     area.innerHTML=`<div class="noTrend">${days.length?'No practice in this period.':'Your first session will start this chart.'}${link('test','Take a typing test →')}</div>`
-     return
-   }
    const longest=Math.max(...list.map(d=>d.time))
-   const maximum=[( [1000,5000,15000,30000,60000,300000,900000,1800000,3600000,7200000,14400000,28800000].find(v=>4*v>=longest)??Math.ceil(longest/14400000)*3600000)*4,
+   const ticks=[1,5,15,30,60,300,900,1800,3600,7200,14400,28800]
+   const tick=ticks.find(seconds=>4000*seconds>=longest)??Math.ceil(longest/14400000)*3600
+   const maximum=[tick*4000,
      Math.max(100,Math.ceil(Math.max(...list.map(d=>d.wpm||0))/20)*20),100,100]
    const scale=(j:number)=>[4,3,2,1,0].map(step=>{
      const v=step*maximum[j]/4
@@ -113,15 +111,21 @@ export function timeCharts(){
      const d=list[i]
      return [duration(d.time),value(d.wpm,' WPM'),value(d.accuracy,'%'),value(d.coverage,'%')]
    }
-   area.innerHTML=`<div class="plotScroll"><div class="plot" style="min-width:${n*35+90}px">
+   area.innerHTML=`<div class="plotScroll"><div class="plot" style="min-width:${n*34+100}px">
     <div class="yTime">${visible[0]?scale(0):''}</div>
     <div class="yRate">${visible[1]?`<div style="color:${ink[1]}">${scale(1)}</div>`:''}
     ${visible[2]||visible[3]?`<div>${scale(2)}</div>`:''}</div>
     <div class="plotGrid"><svg viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">
     ${bars}${lines}</svg>
     ${list.map((d,i)=>`<button aria-label="${fmt(d.date)} · ${label(i).map((v,j)=>visible[j]?metrics[j]+' '+v:'').filter(Boolean).join(', ')}"><span>${fmt(d.date,true)}</span></button>`).join('')}
-    </div></div></div>`
+    </div></div></div>
+    ${longest?'':`<div class="noTrend">${days.length?'No practice in this period.':'Your first session will start this chart.'}${link('test','Take a typing test →')}</div>`}`
    const buttons=[...area.querySelectorAll('button')]
+   if(!longest){
+     buttons.forEach(b=>b.disabled=true)
+     $('.plotScroll').scrollLeft=$('.plotScroll').scrollWidth
+     return
+   }
    const set=(i:number)=>{
      buttons.forEach((b,j)=>b.classList.toggle('current',i===j))
      read.innerHTML=`<b>${fmt(list[i].date)}</b>`+label(i).map((v,j)=>visible[j]?`<span style="--swatch:${ink[j]}">${metrics[j]} <b>${v}</b></span>`:'').join('')

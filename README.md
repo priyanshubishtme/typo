@@ -12,7 +12,9 @@ Use a desktop browser with a physical US QWERTY keyboard. The home screen double
 - **Typing test** starts on the first character. Choose words, sentences, paragraphs, code or custom text. Custom passages use printable ASCII and combine whitespace. A transmission with ten correct characters unlocks a letter on the island chart.
 - **Arcade** offers nine levels per game. Choose a game with Up or Down and launch it with Enter. Each game suggests a level based on your last result.
 - **Story** saves the current line and successful transmissions. Reopen a chapter from the island chart. Replay voice or open the transcript to check a clue.
-- **Flight log** keeps 100 recent sessions, personal bests and aggregate key statistics. Select a key, then a recorded pair to drill it. Finger speeds estimate the time into a key from standard finger assignments. No camera or actual finger tracking is used.
+- **Flight log** keeps the 100 most recent finished sessions, personal bests, lifetime key statistics and a separate daily log. Toggle practice time, WPM, accuracy and key coverage on the chart. Hover or focus a date for exact values, then use the arrow keys to move between dates.
+- **Keyboard insights** shows finger assignments, speed, accuracy and usage. Select a physical key to see the Shift binding and its incoming and outgoing pairs. Click any pair to practise it. Rankings need three clean arrivals and exclude gaps over two seconds. Finger speed is estimated from US QWERTY assignments. Typo uses no camera or finger tracking.
+- **Time spent** includes completed attempts, active time before leaving an unfinished run and visible lesson demo playback. The local end date determines the day. WPM is weighted by duration, accuracy by character attempts and coverage by distinct keys correctly typed in finished runs. Older saves contribute the available results under Earlier sessions because the earlier format lacked outcomes and dated key counts.
 
 Use Escape to pause or resume and Backspace to correct. A correction preserves the original error for accuracy. A guided exercise waits for the requested key. The four audio channels have independent volume controls and zero switches a channel off. Narration uses browser speech synthesis, which depends on available voices. Headphones are optional.
 
@@ -31,6 +33,8 @@ Open [the development server](http://127.0.0.1:5297/). To run the release build,
 
 ```powershell
 npm.cmd test
+# With the local server on port 5297, or set TYPO_URL to its URL
+node spec/flight.mjs
 npm.cmd run build
 npm.cmd run preview -- --port 4297 --strictPort
 ```
@@ -45,4 +49,3 @@ Open [the release server](http://127.0.0.1:4297/). Vite emits relative asset URL
 - [Third-party notices](public/licenses.txt) cover the pinned libraries, icons and fonts. The story, scene geometry, pixel drawings and synthesized effects were created for Typo.
 
 The source branch is `codex/nightshift`. [Handover](HANDOVER.md) records the isolated preview location and outstanding work.
-

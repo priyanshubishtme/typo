@@ -1,4 +1,4 @@
-import {sceneChapter,SYSTEMS} from './station'
+import {repeatPerformance,frameDialogue,sceneChapter,SYSTEMS} from './station'
 import {portrait} from './portraits'
 import {memory} from './memories'
 import {expedition} from './expedition'
@@ -29,7 +29,7 @@ export function story(index=data.chapter){
  const chapter=chapters[index]
  const restored=data.lesson>index
  let line=index===data.chapter?Math.min(data.storyLine,chapter.lines.length-1):0
- let timer=0,awaiting=false
+ let timer=0,awaiting=false,wide=false
  main.innerHTML=`<div class="sceneTitle"><div><small>CHAPTER ${pad(index+1)} / 07</small><h2>${chapter.name}</h2></div>
  <p class="missionBrief">${chapter.objective}</p>
  ${link('titan','Titan Hunt ↗','btn hot')}<button id="map" class="btn">Island map ↗</button></div>
@@ -39,7 +39,7 @@ export function story(index=data.chapter){
  <small id="position"></small></div>
  <p id="words"></p><div class="actions">
  <button id="advance" class="btn hot"></button><button id="repeat">Replay voice</button><button id="stopVoice">Stop voice</button>
- <button id="log">Transcript</button><span class="online">${restored?SYSTEMS[index].name+' online · +5% assist':chapter.place}</span></div></section>
+ <button id="shot" aria-pressed="false">Wide shot</button><button id="log">Transcript</button><span class="online">${restored?SYSTEMS[index].name+' online · +5% assist':chapter.place}</span></div></section>
  <dialog class="paper"><form method="dialog"><button class="btn">Close ×</button></form><small>RADIO LOG / ${pad(index+1)}</small><article></article></dialog>`
  const display=portrait($('.portrait'))
  const log=$<HTMLDialogElement>('dialog')
@@ -72,7 +72,15 @@ export function story(index=data.chapter){
    const [who,text]=chapter.lines[line].split('|')
    $('.dialogue').dataset.speaker=who
    $('#position').textContent=pad(line+1)+' / '+pad(chapter.lines.length)
-   display(who)
+   const frame=()=>frameDialogue(who,line,wide)
+   $('#shot').onclick=()=>{
+     wide=!wide
+     $('#shot').ariaPressed=String(wide)
+     $('#shot').textContent=wide?'Close-up':'Wide shot'
+     frame()
+   }
+   frame()
+   display(who,index,line)
    $('#who').textContent=who
    const words=$('#words')
    $('#stopVoice').onclick=()=>{silence();clearInterval(timer);words.textContent=text}
@@ -86,7 +94,7 @@ export function story(index=data.chapter){
    },21)
    else words.textContent=text
    speak(who,text)
-   $('#repeat').onclick=()=>speak(who,text)
+   $('#repeat').onclick=()=>{repeatPerformance();speak(who,text)}
    $('#advance').textContent=line+1<chapter.lines.length?'Next →':chapter.puzzle?'Solve clue →':'Transmit →'
    $('#advance').onclick=()=>{
      if(line+1<chapter.lines.length){line++;show()}
@@ -97,6 +105,7 @@ export function story(index=data.chapter){
  function puzzle(){
    silence()
    awaiting=true
+   frameDialogue('Vela',line,true)
    clearInterval(timer)
    const [question,answers,right,hint]=chapter.puzzle!
    $('.dialogue').innerHTML=`<small>DECODE / ${chapter.place.toUpperCase()}</small><p id="answer" aria-live="polite">${question}</p>

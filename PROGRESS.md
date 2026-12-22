@@ -76,3 +76,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 10d - Add Titan Hunt with movable apps, four evidence puzzles and scored command missions
 - [x] 10e - Connect Norman and Mira across seven missions, animate Earth and add a working radio and benchmark
 - [x] 10f - Record hosted graphics timing and desktop, map and arcade verification
+- [x] 11a - Direct story close-ups and animate the cast with dialogue cues, articulated arms and facial expressions

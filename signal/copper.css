@@ -22,6 +22,10 @@ body .cabinet .arcadeTip{color:#d8bfaa;font:12px/1.6 var(--mono);margin-top:15px
  .launch .setup{padding:15px}
  .launch p{margin-bottom:12px}
 }
+body:not(.immersive) #shot{display:none}
+body.immersive .dialogue .actions{flex-wrap:wrap;gap:10px 18px}
+body.immersive #shot{color:#ffc272}
+body.immersive[data-view=story]:before{background:linear-gradient(#1a1014a1,transparent 30%,transparent 72%,#180d11bd)}
 /* Shared shell and test desk */
 body[data-page]{--mint:#ffbd60;--gold:#ffbf63;--cream:#fff4e4;--line:#ffdcac30;--orange:#ffac64;--type:#d6c7bb;--surface:#272321;--ink:#181615}
 body[data-page] header{background:#151313fa;border-color:var(--line)}

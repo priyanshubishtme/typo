@@ -1,3 +1,4 @@
+import {delivery} from './performance'
 import {talking} from './station'
 import {data} from './state'
 let ctx:AudioContext|undefined
@@ -10,6 +11,7 @@ const announce=(message:string)=>{
  if(status)status.textContent=message
 }
 function actor(name:string,active:boolean){
+ if(!active)delivery.end()
  speaking=active
  document.body.dataset.talking=String(active)
  talking(name,active)
@@ -141,9 +143,10 @@ export function silence(){
 export function speak(name:string,text:string){
  silence()
  fx('radio')
+ delivery.begin(text,performance.now())
  actor(name,true)
  const id=speech
- const fallback=window.setTimeout(()=>{if(id===speech)actor(name,false)},Math.max(900,text.length*52))
+ const fallback=window.setTimeout(()=>{if(id===speech)actor(name,false)},Math.max(900,text.length*68))
  if(!window.speechSynthesis||!data.volume[3]||data.mute){
    announce(data.mute||!data.volume[3]?'Voice muted':'Speech is unavailable. Captions stay on.')
    return
@@ -162,8 +165,12 @@ export function speak(name:string,text:string){
    u.pitch=pitch
    u.rate=rate
    u.volume=data.volume[3]/100
+   u.onboundary=e=>{
+     if(id===speech&&e.name==='word')delivery.word(e.charIndex,performance.now())
+   }
    u.onstart=()=>{
      if(id!==speech)return
+     delivery.begin(text,performance.now())
      clearTimeout(fallback)
      actor(name,true)
      announce('Speaking · '+(u.voice?.name||'System voice'))

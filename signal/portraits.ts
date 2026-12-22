@@ -1,3 +1,4 @@
+import {delivery,moodAt,poses} from './performance'
 import {data,cleanups} from './state'
 import {surface} from './landscape'
 
@@ -5,7 +6,7 @@ import {surface} from './landscape'
 export function portrait(host:HTMLElement){
  const g=surface(48,48)
  host.append(g.canvas)
- let speaker=''
+ let speaker='',mood=poses.warm
  function draw(){
    const t=data.motion?performance.now()/1000:0
    const blink=t%4.6>4.42
@@ -56,7 +57,10 @@ export function portrait(host:HTMLElement){
    r(17,11,6,2,'#462636')
    r(27,10,4,2,'#462636')
    for(const x of [16,27]){
-     r(x,21,5,1,hair)
+     const angle=Math.sign(mood[0])*(x===16?-1:1)
+     r(x,20+angle,3,1,hair)
+     r(x+2,20,3,1,hair)
+     r(x+4,20-angle,2,1,hair)
      r(x+2,24,2,blink?1:4,hair)
      if(!pilot&&!cook&&!engineer){
        r(x-2,22,10,1,hair);r(x-2,29,10,1,hair)
@@ -65,7 +69,10 @@ export function portrait(host:HTMLElement){
      }
    }
    r(23,27,2,2,bronze)
-   r(21,32,6,speaking?Math.round(2+Math.cos(t*14)):1,hair)
+   const [open,spread]=speaking?delivery.sample(performance.now()):[0,1]
+   const width=Math.round(spread*3)
+   r(24-width,32,2*width,1+Math.round(open*3),hair)
+   for(const s of [-1,1])r(24+s*width,32-Math.sign(mood[2]),1,1,hair)
    if(engineer){
      r(10,10,28,6,'#793d27');r(8,14,32,3,'#f69b4e')
      r(9,19,4,10,hair);r(35,19,4,10,hair)
@@ -80,5 +87,5 @@ export function portrait(host:HTMLElement){
  }
  const id=data.motion?setInterval(()=>{if(!document.hidden&&!document.body.classList.contains('immersive'))draw()},95):undefined
  cleanups.add(()=>clearInterval(id))
- return (name:string)=>{speaker=name;draw()}
+ return (name:string,chapter=2,line=1)=>{speaker=name;mood=poses[moodAt(chapter,line)];draw()}
 }

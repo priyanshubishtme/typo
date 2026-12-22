@@ -12,6 +12,12 @@ export function sceneChapter(i:number){
  if(i>=0)stationView('story')
  else pageView()
 }
+let shot={name:'',line:0,wide:false}
+export function frameDialogue(name:string,line:number,wide:boolean){
+ shot={name,line,wide}
+ characters?.frame(name,line,wide)
+}
+export function repeatPerformance(){characters?.replay()}
 export function talking(name:string,on:boolean){
  voice=name
  speaking=on
@@ -56,6 +62,7 @@ export function stationView(next:StationView){
    station.hands.setReduced(!data.motion)
    station.setView(next)
    if(next==='operator')station.lookFrom([0,1.76,1.38],[0,.97,.32],56)
+   if(next==='story'&&chapter>=0)characters?.frame(shot.name,shot.line,shot.wide)
    if(next==='home')station.lookFrom([-.6,1.88,3.44],[-.63,1.11,0],44)
    if(next==='window'&&inspect>=0)aim(inspect)
    station.setExpectedChar(expected)

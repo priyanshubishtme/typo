@@ -72,6 +72,6 @@ export const lock:PixelStage=({r,c,label,sprite,sparks},f)=>{
    label(progress>=1?'DOCKED':'GATES '+gates+'/3',362,16,'#fff4be',10)
    r(15,99,450,3,'#31233e')
    r(15,99,450*progress,3,'#ffbe72')
-   label(Math.round(progress*100)+'%',240,95,'#fff8df',10)
+   label(Math.floor(progress*100)+'%',240,95,'#fff8df',10)
  }
 }

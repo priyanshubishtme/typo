@@ -47,7 +47,8 @@ export function library(){
  $('#prev').onclick=()=>{page--;filter()}
  $('#nextPage').onclick=()=>{page++;filter()}
  function filter(){
-   const list=bank.filter(b=>(!remaining.checked||!(b.name in data.best))&&(!skill.selectedIndex||skill.value===b.skill))
+   // Rotate subjects between skills while retaining stable IDs and personal bests.
+   const list=Array.from({length:bank.length},(_,n)=>bank[((n+Math.floor(n/10))%10)*10+n%10]).filter(b=>(!remaining.checked||!(b.name in data.best))&&(!skill.selectedIndex||skill.value===b.skill))
    const n=8
    const pages=Math.max(1,Math.ceil(list.length/n))
    $('#pages').textContent='Page '+(page+1)+' of '+pages

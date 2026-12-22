@@ -26,7 +26,10 @@ export function targetView(host:HTMLElement,game:number,text:string){
      host.style.left=(40+80*(step%6))/4.8+'%'
      host.style.fontSize=Math.min(2.8,19/(wordEnd-start))+'cqw'
    }else{
-     ahead.textContent=' '+text.slice(wordEnd+1,wordEnd+21).split(' ',2).join(' ')
+     const words=text.slice(wordEnd+1,wordEnd+40).split(' ',2)
+     const budget=(game===4?16:24)-(wordEnd-start)
+     const sample=words.join(' ')
+     ahead.textContent=sample.length<=budget?' '+sample:words[0].length<=budget?' '+words[0]:''
    }
    typed.textContent=text.slice(start,count)
    cursor.textContent=count===wordEnd?(game===0?'':'␣'):text[count]

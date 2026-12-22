@@ -1,4 +1,5 @@
 import {createElement,MonitorDot,Award,Pause,Play,RotateCcw,ChartColumn,Keyboard,X,Volume2,VolumeX} from 'lucide'
+import {displayZoom} from './display-zoom'
 import {cabinet} from './cabinet'
 import {plan} from './coach'
 import {record} from './analytics'
@@ -104,7 +105,7 @@ export function play(o:Round){
  const run=new Run(o.text)
  const limit=(o.seconds||0)*1000
  main.innerHTML=`<section class="console ${data.largeText?'bigPrompt':''}"><div class="row">
- <small>${esc(o.name)}</small>${o.visual?'<button id="cabinetMode"></button><button id="expandGame"></button>':''}<button id="guideHands" aria-label="Show or hide hands" title="Show or hide hands">Hands</button><button id="soundRound"></button><button id="pause"></button><button id="restart"></button>
+ <small>${esc(o.name)}</small>${o.visual?'<button id="cabinetMode"></button><button id="expandGame"></button>':''}<button id="displayZoom"></button><button id="guideHands" aria-label="Show or hide hands" title="Show or hide hands">Hands</button><button id="soundRound"></button><button id="pause"></button><button id="restart"></button>
  ${o.visual?'':'<button id="hideKeys" aria-pressed="false"></button><button id="details" aria-pressed="false"></button>'}
  ${link(o.back||location.hash.slice(1),'','exit')}</div>
  ${o.visual||''}
@@ -126,6 +127,7 @@ export function play(o:Round){
  }
  $('.exit').onclick=()=>{if(!o.back)window.dispatchEvent(new Event('hashchange'))}
  const guide=keyboard($('#desk'))
+ displayZoom()
  $('#guideHands').ariaPressed=String(data.hands)
  $('#guideHands').onclick=()=>{
    data.hands=!data.hands

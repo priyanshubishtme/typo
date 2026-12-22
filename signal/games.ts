@@ -161,8 +161,12 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
      damage=r.errors
      hitAt=t
    }
-   const fraction=mission?r.input.length/text.length:i===2?t/seconds:
-     Math.min(1,r.input.length/quota)
+   const elapsed=seconds?Math.min(1,t/seconds):0
+   const quotaProgress=Math.min(1,r.input.length/quota)
+   // A sprint is a checkpoint on one continuous trip. Banking extra keys
+   // can build a lead, but only the last second opens the finish gate.
+   const fraction=mission?r.input.length/text.length:i===2?elapsed:
+     (i===1||i===4) ? .65*elapsed+.35*quotaProgress:quotaProgress
    const step=i===5?r.input.length:boundaries[r.input.length]
    if(step>lastStep){clearedAt=t;cue(i)}
    lastStep=step
@@ -180,8 +184,9 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
      }
      const race=i===1&&!mission
      targetDisplay(count,step,data.motion?t:0)
-     stages[i](paintBoard,{energy:i===0?pct/100:energy,text,tokens,step,at:count,misses:i===4?3-shield:r.errors,progress:race?Math.min(1,(count-base)/Math.floor(quota/legs)):fraction,
-       clock:race?t%sprint/sprint:seconds?t/seconds:0,time:t,t:data.motion?t:0,
+     stages[i](paintBoard,{energy:i===0?pct/100:energy,text,tokens,step,at:count,misses:i===4?3-shield:r.errors,progress:fraction,
+       sprint:race?{number:leg+1,keys:Math.max(0,count-base),target:Math.floor(quota/legs),remaining:Math.ceil(sprint-t%sprint)}:undefined,
+       clock:elapsed,time:t,t:data.motion?t:0,
        hurt:data.motion?(t-hitAt)/.34:1,burst:data.motion?(t-clearedAt)/.55:1,showcase:false,level:lv})
    }
  }

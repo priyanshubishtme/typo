@@ -42,6 +42,13 @@ export const balloons:PixelStage=({c,r,circle,label,sparks,sprite},f)=>{
      if(i+start===f.at-1)sparks(x,y,f.burst,'#fff790')
      continue
    }
+   if(active&&!f.showcase){
+     // A trail of signal lights makes the next delivery legible above the plane.
+     for(let j=0;j<5;j++){
+       const lit=(f.t*5+j)%5
+       r(x-1,y+41+(89-y-41)*j/5,2,2,lit<2?'#fffcb5':'#ffee9444')
+     }
+   }
    if(active)circle(x,y,27,f.hurt<1?'#ff524c':'#fffab1')
    for(const side of [-1,1])for(let j=0;j<22;j++)r(x+side*(16-j*.52),y+12+j,1,1,'#594363')
    r(x-6,y+33,13,7,'#714047')
@@ -51,6 +58,10 @@ export const balloons:PixelStage=({c,r,circle,label,sparks,sprite},f)=>{
    circle(x-10,y-12,5,'#ffffff4a')
    circle(x-12,y-13,2,'#fff9cf')
    if(!active||f.showcase)label(f.text[start+i]||'',x,y+6,'#fffbe1',19)
-   if(active)label('▼',x,y-25,'#fffacd',12)
+   if(active){
+     const pulse=2*Math.sin(f.t*5)
+     for(const d of [-1,1])r(x+d*(29+pulse)-1,y-3,3,7,'#fffacd')
+     label('▼',x,y-25,'#fffacd',12)
+   }
  }
 }

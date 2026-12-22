@@ -42,19 +42,27 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
    return hit
  }
  let drag:{body:Group,origin:Vector3,x:number,y:number}|undefined
+ let moved=false
+ const displacement=new Vector3()
+ // Claim a prop drag before the free-look handler starts turning the whole desk.
+ window.addEventListener('click',e=>{
+   if(moved&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
+   moved=false
+ },true)
  function release(){
    if(drag)drag.body.position.copy(drag.origin)
    drag=undefined
  }
  window.addEventListener('pointerdown',e=>{
-   if(!document.querySelector('.console'))return
+   moved=false
+   if(e.button!==0)return
    const hit=find(e)
-   if(hit?.body&&hit.label.startsWith('Lift')){
+   if(hit?.body&&(hit.label.startsWith('Lift')||hit.page==='games'||hit.page==='progress')){
      drag={body:hit.body,origin:hit.body.position.clone(),x:e.clientX,y:e.clientY}
      hit.body.position.y+=.12
      e.preventDefault()
    }
- })
+ },true)
  window.addEventListener('pointerup',release)
  window.addEventListener('pointercancel',release)
  window.addEventListener('blur',release)
@@ -68,8 +76,16 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
    if(!active())return
    if(drag){
      const {body,origin,x,y}=drag
-     body.position.x=origin.x+Math.min(.52,Math.max(-.52,(e.clientX-x)*1.6/innerHeight))
-     body.position.y=origin.y+Math.min(.45,Math.max(.05,.12+(y-e.clientY)*1.6/innerHeight))
+     const dx=e.clientX-x,dy=e.clientY-y
+     if(Math.hypot(dx,dy)>5)moved=true
+     const cam=scene.viewer.scene.mainCamera
+     const depth=body.getWorldPosition(displacement).distanceTo(cam.position)
+     const unit=2*depth/(innerHeight*cam.projectionMatrix.elements[5])
+     displacement.set(dx*unit,-dy*unit,0).applyQuaternion(cam.quaternion)
+     body.position.copy(origin)
+     body.position.x+=Math.max(-1.7,Math.min(1.7,displacement.x))
+     body.position.y+=Math.max(.05,Math.min(.88,.12+displacement.y))
+     body.position.z+=Math.max(-.42,Math.min(.5,displacement.z))
      return
    }
    const hit=find(e)
@@ -79,6 +95,7 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
    tip.hidden=!hit
    if(!hit){tip.textContent='';return}
    tip.textContent=hit.label.replace('key-','Press ').replace('Lift ','Hold and drag ')
+   if(hit.page==='games'||hit.page==='progress')tip.textContent+=' · Drag to lift'
    tip.style.left=Math.min(innerWidth-195,e.clientX+18)+'px'
    tip.style.top=Math.max(12,e.clientY-46)+'px'
  })

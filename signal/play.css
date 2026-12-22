@@ -21,7 +21,8 @@ body .console .viewport #playfield{max-height:none;height:auto;margin:0;width:10
 #target span{color:#ffc46c}
 #target b{background:var(--gold);color:#1f1611}
 #target em{color:#c9b9b0;font-size:.77em}
-.game1 #target,.game2 #target{left:55%;top:4%}
+.game1 #target{left:49%;top:4%}
+.game2 #target{left:55%;top:4%}
 .game4 #target{top:2%;font-size:2.25cqw}
 :is(.game0,.game3,.game5) #target{top:76%;transform:translate(-50%,-50%);padding:0;box-shadow:none;background:none;color:#28201c;font-weight:700;line-height:1.15;font-size:3cqw}
 .game0 #target span{color:#796052}

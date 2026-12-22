@@ -1,6 +1,6 @@
 import {surface} from '../landscape'
 export type Frame={
- tokens?:string[],step?:number,
+ sprint?:{number:number,keys:number,target:number,remaining:number},tokens?:string[],step?:number,
  energy:number,text:string,at:number,misses:number,progress:number,clock:number,
  time:number,t:number,hurt:number,burst:number,showcase:boolean,level:number
 }

@@ -41,3 +41,10 @@ body[data-page] main .console:not(:has(.viewport)) #line strong{color:#191526;ba
  .award p{margin:4px auto}
  .awardScores b{font-size:22pt}
 }
+body:not(.immersive) #displayZoom{display:none}
+body.immersive main .console,body.immersive main .console[data-cabinet]{transform-origin:50% 0;transform:translateX(-50%) scale(var(--magnify,1))}
+@media(min-width:920px){
+ body:not(.immersive) main .console[data-cabinet] #desk{--unit:min(5.8vw,6.25vh,78px);margin:2vh auto 0}
+ body.immersive main .console[data-cabinet] .field:after{opacity:.58}
+}
+@media(max-width:860px){body.immersive main .console,body.immersive main .console[data-cabinet]{width:79vw}}

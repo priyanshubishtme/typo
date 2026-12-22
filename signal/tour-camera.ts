@@ -22,7 +22,7 @@ export function tourCamera(landing:boolean){
  document.querySelector<HTMLButtonElement>('#resetRoom')!.onclick=clear
  const inRoom=(e:MouseEvent)=>document.body.classList.contains('immersive')&&!(e.target as Element).closest('#dialPopup,a,header,button,dialog,.introText,.cityGuide')
  window.addEventListener('pointerdown',e=>{
-   if(e.button||!inRoom(e))return
+   if(e.defaultPrevented||e.button||!inRoom(e))return
    moved=false;drag=true;x=e.clientX;y=e.clientY
  },{signal})
  window.addEventListener('pointermove',e=>{

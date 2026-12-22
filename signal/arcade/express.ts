@@ -71,7 +71,14 @@ export const express:PixelStage=(p,f)=>{
    for(let j=0;j<102;j++)r(a+j,36+Math.sin(j*Math.PI/102)*7,1,1,'#21172e')
  }
  for(let i=0;i<25;i++)r(i*22-f.t*74%22,82,10,1,'#dc9685')
- for(let i=0;i<10;i++)for(let j=0;j<2;j++)r(453+j*4,65+i*4,4,4,(i+j)%2?'#f5d9a7':'#252238')
+ // Bring the flag into the last stretch, then let the bumper cross it.
+ const flag=450+Math.max(0,.94-f.clock)*530
+ if(f.sprint&&flag<480)for(let i=0;i<10;i++)for(let j=0;j<2;j++)r(flag+j*4,65+i*4,4,4,(i+j)%2?'#f5d9a7':'#252238')
+ for(let j=0;j<35;j++){
+   const rx=(j*71+480-f.t*29%480)%480,ry=(j*39+f.t*88)%108
+   r(rx,ry,1,3,'#edcacc50')
+   if(ry>99)r(rx-2,ry,5,1,'#ffad8777')
+ }
  const x=9+f.progress*394
  vehicle(p,9+394*f.clock,61,'#cd596d',f.t)
  vehicle(p,x,84,f.hurt<1?'#ef4f41':'#53c6ab',f.t)
@@ -79,10 +86,16 @@ export const express:PixelStage=(p,f)=>{
    sparks(x,93,f.burst,'#9beac6')
    label('YOU',x+21,83,'#bcffd8',9)
    r(12,6,98,16,'#100f24df')
-   if(f.clock>0)label(Math.ceil(20*(1-f.clock))+'s',445,17,'#fff6e9',11)
-   if(f.progress>=1){
-     r(370,44,99,16,'#173a3c')
-     label('LEG CLEAR',420,56,'#bcffd8',11)
+   if(f.sprint){
+     const {number,keys,target,remaining}=f.sprint
+     const clear=keys>=target
+     r(353,5,117,23,clear?'#163039':'#17142ee8')
+     r(353,28,117*Math.min(1,keys/target),2,clear?'#a0ffe2':'#ffce88')
+     label('SPRINT '+number+'   '+remaining+'s',411,15,'#ffdfa1',9)
+     label(clear?'WIN +'+(keys-target):keys+'/'+target+' KEYS',411,25,clear?'#b9ffe7':'#fff',9)
+     if(clear){
+       for(let k=0;k<6;k++)r(x-(f.t*98+17*k)%64,87+k*3,6,1,'#8fffe6')
+     }
    }
    label(f.progress>=f.clock?'ON SCHEDULE':'CATCH UP',60,17,'#ffe5aa',10)
  }

@@ -58,3 +58,4 @@ No known failing release checks remain. If development continues, use this check
 12c - Record hosted desktop, offline, app catalog and 90-day beta verification. Next — Use the local Typo-Veyra launcher. Keep studio private. For the next iteration, collect tester feedback across devices and check the native install prompt.
 13a - Coach the next drill from missed keys and repeated slow transitions. Next — Verify drill in the integrated desktop walkthrough
 13d - Install Veyra and Typo in a per-user Windows WebView2 host with explicit native app launch. Next — Ship installer beside the invitation gate and document Windows limits
+13e - Document invitations, data handling, project-based study and Windows delivery. Next — Verify live beta, installer checksum and hosted round trip

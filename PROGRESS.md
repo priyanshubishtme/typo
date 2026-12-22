@@ -86,3 +86,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 12c - Record hosted desktop, offline, app catalog and 90-day beta verification
 - [x] 13a - Coach the next drill from missed keys and repeated slow transitions
 - [x] 13d - Install Veyra and Typo in a per-user Windows WebView2 host with explicit native app launch
+- [x] 13e - Document invitations, data handling, project-based study and Windows delivery

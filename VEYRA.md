@@ -1,5 +1,7 @@
 # Veyra · tester guide
 
+See the [owner guide](SYSTEM.md) for invitation codes, Windows installation and the two editions. Start in **Academy → Today → Lecture & quiz**, then open the host Terminal and enter `practice` for a guided introduction.
+
 Open your complete private link in a current desktop browser. The Veyra OS button at the bottom of [Typo](https://priyanshubishtme.github.io/typo/nightshift/) opens the [invitation screen](https://priyanshubishtme.github.io/typo/nightshift/studio/). Paste the link there if it did not open automatically. Treat it like a password. Use your own browser profile.
 
 ## Standalone mode

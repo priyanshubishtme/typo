@@ -1,1 +1,1 @@
-Staging licensed media for 909addf. Next publish the matching player and app assets.
+Source branch beta 909addf. Next remove previous hashed assets after switching the entry point.

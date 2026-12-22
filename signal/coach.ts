@@ -22,7 +22,7 @@ export function plan(stats:Stats){
    const sample=[pair,pair,...bank.filter(w=>w.includes(pair)).slice(0,4),pair].join(' ')
    return {name:'Pair · '+pair,tip:pair+' averaged '+slow.time+' ms. Join the two keys in one even motion.',prompt:[sample,sample,sample].join(' ')}
  }
- return {name:'Rhythm',tip:'Keep the spaces as steady as the letters. Let your speed follow.',prompt:'calm sea light rain clear sky slow tide dusk glow soft wave warm wind'}
+ return {name:'Even spacing',tip:'Keep the spaces as steady as the letters. Let your speed follow.',prompt:'calm sea light rain clear sky slow tide dusk glow soft wave warm wind'}
 }
 
 

@@ -1,3 +1,4 @@
+import {resultPage} from './session'
 import {account} from './account'
 import {user} from './vault'
 import {insights} from './insights'
@@ -112,13 +113,14 @@ function route(){
  silence();clear()
  const [page='home']=location.hash.slice(1).split('/')
  const path=location.hash.slice(1)
- const name=path.includes('/')&&!/^(course\/(?:[1-7]|place|library|practice)|map\/(?:hunt|inbox)|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-5]|insights\/\d+|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
+ const name=path.includes('/')&&!/^(course\/(?:[1-7]|place|library|practice)|map\/(?:hunt|inbox)|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-5]|insights\/(?:[0-9]|10|11)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
  document.body.dataset.page=name
  document.title='Typo • '+({music:'Type to the beat',insights:'Insights',titan:'Titan Hunt',home:'The Last Signal',course:'Course',test:'Typing test',story:'Story',progress:'Flight log',games:'Arcade',map:'Island map',systems:'Station tour',settings:'Settings',credits:'Credits'}[name]||'The Last Signal')
  document.body.classList.toggle('still',!data.motion)
  pageView()
  header(name==='map'?'story':name==='titan'?'home':name==='systems'?'home':name)
  document.querySelector('nav .active')?.setAttribute('aria-current','page')
+ if(name==='results'&&resultPage(Number(path.split('/')[1])))return
  if(name==='account')return account()
  if(name==='welcome')return home(true)
  if(name==='missions')return missions()

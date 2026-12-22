@@ -33,10 +33,10 @@ export function keyboard(el:HTMLElement){
       previous=next
       prevShift=shift
     }
-    if(!station?.viewer.enabled&&data.motion&&key)keys.get(base(key))?.animate([
+    if(!station?.viewer.enabled&&key&&(data.motion||!correct))keys.get(base(key))?.animate([
       {transform:'translateY(4px)',background:correct?'#ffcf72':'#ff756c'},
       {}
-    ],170)
+    ],correct?170:360)
     return ch?(shift?(shift==='ShiftLeft'?'L':'R')+' Shift + ':'')+fingers[finger(ch)]+' · '+(ch===' '?'Space':ch):''
   }
 }

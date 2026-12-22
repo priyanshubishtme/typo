@@ -980,11 +980,7 @@ export class StationScene {
   onKey(ch: string, correct: boolean): void {
     const hit = keyIdForChar(ch)
     if (hit) this.keyboard.pressKey(hit.key, correct)
-    if (!correct) {
-      // Also nudge the key the learner should have pressed.
-      const expectedKey = this.keyboard['strongExpected'] as Set<string>
-      for (const id of expectedKey) this.keyboard.pressKey(id, false)
-    }
+
     const finger = fingerForChar(ch)
     if (finger) this.hands.tap(finger, correct,hit?.key)
     this.vela.react(correct)

@@ -104,3 +104,4 @@ No known failing release checks remain. If development continues, use this check
 23a - Separate the landing tour, station and mission hub and surface rescue actions. Next — Add isolated account storage and the lesson and result routes
 23b - Add browser sign-up with separate encrypted profiles and guest saves. Next — Split guided practice and timed trials into focused pages
 23c - Separate guided lessons and free exercises and paginate the fixed test library. Next — Review results, history navigation and in-room controls
+23d - Split activity reports and show both keypress and corrected text accuracy. Next — Check the changed screen sizes, arcade feedback and test report links

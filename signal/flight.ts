@@ -1,12 +1,12 @@
 import {keymap} from './keymap'
 import {coach,summary} from './session'
-import {$,main,link,esc,data,permanent} from './state'
+import {$,main,link,esc,data} from './state'
 import {timeCharts,duration} from './trends'
 export function progress(){
  const tests=data.history.filter(h=>h.name.startsWith('Test'))
  const best=Math.max(0,...Object.entries(data.best).filter(([k])=>k.startsWith('Test')).map(([,v])=>v))
  main.innerHTML=`<div class="flight">
- <div class="logRow logHead"><div><small>OPERATOR RECORD &nbsp; / &nbsp; ${permanent?'LOCAL SAVE':'SESSION ONLY'}</small><h2>Flight log</h2>${link('insights','View insights ↗','openMode')}</div>
+ <div class="logRow logHead"><div><h2>Flight log</h2></div>
  <div class="logStrip">
  <div><b>${best?best.toFixed(1):'—'}</b>Best test WPM</div><div><b>${tests[0]?tests[0].accuracy.toFixed(1)+'%':'—'}</b>Last test</div>
  <div><b>${data.lesson}/7</b>Lessons</div><div><b>${data.chapter}/7</b>Chapters</div></div></div>
@@ -35,5 +35,5 @@ export function progress(){
   })
   $('#noResults').hidden=!!main.querySelector('details:not([hidden])')
  }
- main.querySelectorAll('details').forEach((d,i)=>d.ontoggle=()=>{$('#record'+i).innerHTML=d.open?summary(data.history[i]):''})
+ main.querySelectorAll('details').forEach((d,i)=>d.ontoggle=()=>{$('#record'+i).innerHTML=d.open?summary(data.history[i])+link("results/"+data.history[i].date,"Full report ↗"):''})
 }

@@ -104,6 +104,23 @@ body .manifest .letters{margin-top:0;background:none;padding:0}
 .manifest .letters .actions{margin:0}
 body .manifest .board{margin-top:6px}
 @media(max-height:770px) and (min-width:801px){body[data-page=map] main:not(:has(.console)){padding-block:12px}body .manifest .board button{padding-block:5px}body .chartHeader{margin-bottom:10px}}
+body[data-page] .console:not(:has(.viewport)) .crt{padding-inline:3%}
+body[data-page] .console:not(:has(.viewport)) #rating{display:flex;position:static;transform:none;align-items:baseline;justify-content:center;flex-direction:row;border:none;gap:9px;font-size:14px;width:auto;height:26px}
+body[data-page] .console:not(:has(.viewport)) #rating b{font-size:16px;margin:0}
+body[data-page] .console:not(:has(.viewport)) .crt:has(#rating[hidden]) #cue{margin-top:31px}
+body[data-page] .console:not(:has(.viewport)) .crt:has(#rating[hidden]) #rating{display:none}
+body .accuracyNote{font-size:15px;color:#d8cfdf}
+body .accuracyNote b{color:#ffc583}
+body .breakdown .headlines{font-size:15px}
+body #desk kbd.lit{background:#ffda61;color:#231422;box-shadow:0 0 14px #ffcc5299}
+.summaryLink{display:block;height:100%}.summaryLink article{height:100%}
+.summaryLink:hover article{border-color:#ffcc8a}
+.singleJourney{max-width:860px;margin-inline:auto}
+.singleJourney .runChart{height:155px}
+.sessionLink{padding:16px 5px;border-bottom:1px solid #453946;gap:14px;line-height:1.5;flex-wrap:wrap}
+.sessionLink:hover{color:#ffcc90}
+
+
 
 
 

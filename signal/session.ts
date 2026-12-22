@@ -4,7 +4,7 @@ import {plan} from './coach'
 import {record} from './analytics'
 import {power,SYSTEMS,pageView,station,stationView} from './station'
 import {speak} from './sound'
-import {shiftKey,Run,weakKeys,combine,analyze,type Result} from './engine'
+import {shiftKey,Run,combine,analyze,type Result} from './engine'
 import {keyboard} from './keyboard'
 import {fx,keySound,silence} from './sound'
 import {$,main,data,cleanups,clear,save,clock,esc,link} from './state'
@@ -36,7 +36,8 @@ export function graph(r:Result){
 }
 export function summary(r:Result){
  const item=(label:string,n:number,unit='')=>`<div>${label}<b>${+n.toFixed(1)}${unit}</b></div>`
- return `<section class="breakdown"><div class="headlines">${item('WPM',r.wpm)}${item('Accuracy',r.accuracy,'%')}</div>${graph(r)}
+ return `<section class="breakdown"><div class="headlines">${item('WPM',r.wpm)}${item('Keypress accuracy',r.accuracy,'%')}</div>${graph(r)}
+ <p class="accuracyNote"><b>Adjusted accuracy · ${r.correct+r.incorrect?(100*r.correct/(r.correct+r.incorrect)).toFixed(1)+'%':'—'}</b> &nbsp; Final text after edits. Keypress accuracy includes every mistake, even after Backspace.</p>
  <div class="numbers">${item('Raw WPM',r.raw)}${item('Consistency',r.consistency,'%')}${item('Correct',r.correct)}${item('Incorrect',r.incorrect)}${item('Errors',r.errors)}${item('Time',r.ms/1000,' s')}</div></section>`
 }
 function control(target:string,title:string,shape:typeof Pause){
@@ -63,7 +64,36 @@ export function coach(parent:HTMLElement,stats=data.stats){
  coach.append(caption,start)
  parent.append(coach)
 }
+function certificate(r:Result,name:string,date:number,short:boolean){
+ const ms=r.ms
+     if(!short){
+       const stars=1+[80,90,95,98].filter(v=>r.accuracy>=v).length
+       $('h3').insertAdjacentHTML('afterend',`<section class="award">
+         <small>TYPO &nbsp; / &nbsp; ${new Date(date).toLocaleDateString()}</small>
+         <h4>Certificate of typing practice</h4>
+         <strong aria-label="${stars} of 5 stars">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</strong>
+         <div class="recipient"></div>
+         <div>${esc(name)} · ${(ms/1000).toFixed(1)} seconds</div>
+         <b>${r.wpm.toFixed(1)} WPM &nbsp; · &nbsp; ${r.accuracy.toFixed(1)}% accuracy</b>
+         <p>One star for completion. Extra stars at 80%, 90%, 95% and 98% accuracy.</p>
+         <div class="actions"><input aria-label="Name for certificate" maxlength="60" placeholder="Your name (optional)" autocomplete="off"><button id="certificate" class="btn">Print or save PDF</button></div>
+       </section>`)
+       const field=$<HTMLInputElement>('.award input')
+       field.oninput=()=>$('.recipient').textContent=field.value.trim()
+       $('#certificate').onclick=()=>window.print()
+     }
+
+}
+export function resultPage(date:number){
+ const result=data.history.find(h=>h.date===date)
+ if(!result)return false
+ main.innerHTML=`<section class="panel report"><small>${esc(result.name)}</small><h2>Session report</h2><h3>${new Date(date).toLocaleString()}</h3>${summary(result)}
+ <div class="actions">${link('insights','Insights')}${link('test','New test')}</div></section>`
+ if(result.name.startsWith('Test'))certificate(result,result.name,date,result.ms<1000||result.correct+result.incorrect<5)
+ return true
+}
 export function play(o:Round){
+ const origin=location.hash
  clear()
  silence()
  fx('start')
@@ -87,7 +117,7 @@ export function play(o:Round){
  control('#restart','Restart',RotateCcw)
  control('.exit','Exit',X)
  if(!o.visual){
-   control('#details','Detailed stats',ChartColumn)
+   control('#details','Toggle live WPM and accuracy',ChartColumn)
    control('#hideKeys','Hide keyboard',Keyboard)
  }
  $('.exit').onclick=()=>{if(!o.back)window.dispatchEvent(new Event('hashchange'))}
@@ -102,12 +132,12 @@ export function play(o:Round){
  const line=$('#line'),hint=$('#hint'),live=$('#live'),bar=$<HTMLProgressElement>('progress')
  const metrics=$('#metrics'),rating=$('#rating')
  metrics.hidden=true
- if(rating)rating.hidden=!data.liveRating
+ if(rating){rating.hidden=!data.liveRating;$('#details').ariaPressed=String(data.liveRating)}
  const controls=(selector:string,el:HTMLElement)=>{
    const button=$(selector)
    if(button)button.onclick=()=>{
      el.hidden=!el.hidden
-     if(rating)rating.hidden=el.hidden&&!data.liveRating
+
      button.ariaPressed=String(!el.hidden)
      draw()
      tick()
@@ -121,7 +151,7 @@ export function play(o:Round){
    measure()
  }
 
- controls('#details',metrics)
+ if(rating)controls('#details',rating)
  let follow=0
  function scrollCaret(){
    follow=0
@@ -192,6 +222,10 @@ export function play(o:Round){
    if(!short)data.best[o.name]=best
    if(o.name.startsWith('Test')&&r.correct>=10&&!data.mail.includes(Math.min(data.chapter,6)))data.mail.push(Math.min(data.chapter,6))
    save()
+   if(o.name.startsWith('Test')){
+     history.pushState(null,'','#results/'+date)
+     document.title='Typo • Test results'
+   }
    clear()
    fx(passed?'win':'retry')
    const {weak,pairs}=analyze(run.stats)
@@ -207,22 +241,7 @@ export function play(o:Round){
      review.className='transmission'
      review.innerHTML='<summary>Review typed text</summary><p>'+[...run.input].map((c,i)=>c===o.text[i]?esc(c):`<mark>${esc(c)} → ${esc(o.text[i])}</mark>`).join('')+'</p>'
      $('.report').append(review)
-     if(!short){
-       const stars=1+[80,90,95,98].filter(v=>r.accuracy>=v).length
-       $('h3').insertAdjacentHTML('afterend',`<section class="award">
-         <small>TYPO &nbsp; / &nbsp; ${new Date().toLocaleDateString()}</small>
-         <h4>Certificate of typing practice</h4>
-         <strong aria-label="${stars} of 5 stars">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</strong>
-         <div class="recipient"></div>
-         <div>${esc(o.name)} · ${(ms/1000).toFixed(1)} seconds</div>
-         <b>${r.wpm.toFixed(1)} WPM &nbsp; · &nbsp; ${r.accuracy.toFixed(1)}% accuracy</b>
-         <p>One star for completion. Extra stars at 80%, 90%, 95% and 98% accuracy.</p>
-         <div class="actions"><input aria-label="Name for certificate" maxlength="60" placeholder="Your name (optional)" autocomplete="off"><button id="certificate" class="btn">Print or save PDF</button></div>
-       </section>`)
-       const field=$<HTMLInputElement>('.award input')
-       field.oninput=()=>$('.recipient').textContent=field.value.trim()
-       $('#certificate').onclick=()=>window.print()
-     }
+     certificate(r,o.name,date,short)
      stationView('window')
      station?.transmit()
      $('h2').textContent='Transmission sent'
@@ -241,8 +260,8 @@ export function play(o:Round){
    }
    if(!o.visual&&!o.name.startsWith('Chapter')&&!o.name.startsWith('Practice · '))coach($('.report'),run.stats)
    if($('#next'))$('#next').onclick=o.next!
-   $('#restart').onclick=()=>play(o)
-   $('#back').onclick=()=>window.dispatchEvent(new Event('hashchange'))
+   $('#restart').onclick=()=>{history.replaceState(null,'',origin);play(o)}
+   $('#back').onclick=()=>{if(o.back||origin!==location.hash)location.hash=o.back||origin;else window.dispatchEvent(new Event('hashchange'))}
  }
  function tick(){
    if(ended||paused)return
@@ -255,15 +274,9 @@ export function play(o:Round){
    }
    const pace=run.live(ms)
    live.textContent=clock(limit?Math.ceil((limit-ms)/1000):Math.floor(ms/1000))
-   const rate=ms<1000?'Ready':pace.accuracy<95?'Slow down':pace.wpm>=Math.max(40,data.best[o.name]||0)?'Flying':'Steady'
-   const value=`<b>${ms<1000?'—':Math.round(pace.wpm)}</b> WPM <b>${pace.accuracy.toFixed(1)}%</b> Accuracy <em>${rate}</em>`
+   const value=`<b>${ms<1000?'—':Math.round(pace.wpm)}</b> WPM <b>${pace.accuracy.toFixed(1)}%</b> Accuracy`
    if(rating.dataset.last!==value){rating.innerHTML=value;rating.dataset.last=value}
    if(limit&&!o.strict)bar.value=ms/limit
-   if(metrics.hidden)return
-   const r=run.result(ms)
-   const misses=weakKeys(run.stats).slice(0,3).map(k=>k===' '?'Space':k).join(' ')
-   $('#metrics').textContent=`Raw ${ms<1000?'—':Math.round(r.raw)} WPM   ·   Consistency ${Math.round(r.consistency)}%   ·   Characters ${r.correct}✓ ${r.incorrect}✗   ·   Errors ${r.errors}   ·   Weak keys ${misses||'—'}`
-
  }
  function pause(){
    if(paused)offset+=performance.now()-since

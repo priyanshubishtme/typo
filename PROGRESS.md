@@ -137,3 +137,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 23g - Wire station wheel tuning, music level and physical receiver controls
 - [x] 23h - Animate the mail plane and camper, align orbital gates and smooth hand travel
 - [x] 23i - Validate stored records and verify profile isolation and saved certificates
+- [x] 23j - Document local accounts, navigation, controls and scoring after production checks

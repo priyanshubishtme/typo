@@ -131,3 +131,4 @@ Add eight attributed recordings with timed practice and show metrics only after 
 Add five Hindi folk recordings and a licensed pop video and follow global graphics settings. Next — Verify guest transfer and release build
 Offer guest progress transfer and document the beta storage and media workflow. Next — See outstanding items in BETA-JOURNEY.md including server accounts and additional scenes
 Open a walkable Night Owl diner and three playable After Hours mysteries. Next — Integrate server accounts and licensed timed vocals
+Serve optional encrypted cloud profiles with server-owned sessions and revision checks. Next — Import timed recordings with per-track attribution

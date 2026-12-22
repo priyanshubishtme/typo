@@ -158,3 +158,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] Add five Hindi folk recordings and a licensed pop video and follow global graphics settings
 - [x] Offer guest progress transfer and document the beta storage and media workflow
 - [x] Open a walkable Night Owl diner and three playable After Hours mysteries
+- [x] Serve optional encrypted cloud profiles with server-owned sessions and revision checks

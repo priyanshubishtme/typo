@@ -4,13 +4,14 @@ export function account(){
  const plan=link('routine','Daily practice →','asGuest')
  const signup=location.hash.endsWith('/signup')
  if(user){
-   main.innerHTML=`<section class="panel signForm">${plan}<small>LOCAL PROFILE</small><h2>${user.name}</h2><p>Your results and course progress are encrypted in this browser. Kept media files use separate, unencrypted device storage. Reloading signs you out.</p>
+   main.innerHTML=`<section class="panel signForm">${plan}<small>${user.token?'CLOUD PROFILE':'LOCAL PROFILE'}</small><h2>${user.name}</h2><p>Your results and course progress are encrypted ${user.token?'and synced to the server':'in this browser'}. Kept media files use separate, unencrypted device storage. Reloading signs you out.</p>
    <div class="actions">${link('insights','Insights')}<button class="btn hot" id="logout">Sign out</button></div></section>`
    $('#logout').onclick=logout
    return
  }
- main.innerHTML=`<form class="panel signForm">${plan}<small>ON THIS DEVICE</small><h2>${signup?'Sign up':'Sign in'}</h2>
- <p>${signup?'Create a profile on this device.':'Return to your private practice history.'} Saved only in this browser. Reloading signs you out. Clearing site data removes profiles. There is no password reset.</p>
+ main.innerHTML=`<form class="panel signForm">${plan}<small>ACCOUNT</small><h2>${signup?'Sign up':'Sign in'}</h2>
+ <label hidden id="cloudChoice">Save to<select id="location"><option value="device">This device</option><option value="cloud">Cloud account</option></select></label>
+ <p id="privacy">${signup?'Create a profile on this device.':'Return to your private practice history.'} Saved only in this browser. Reloading signs you out. Clearing site data removes profiles. There is no password reset.</p>
  <label>Username<input id="handle" autocomplete="username" required pattern="[a-zA-Z0-9_\\-]{3,24}" maxlength="24" placeholder="3–24 letters, numbers, _ or -"></label>
  <label>Password<input type="password" id="pass" required autocomplete="${signup?'new':'current'}-password" minlength="12" maxlength="128" placeholder="At least 12 characters"></label>
  ${signup?'<label class="carryProgress"><input id="carry" type="checkbox"> Copy guest results, settings, practice and mission progress. Guest data stays on this device. Media history and files are separate.</label>':''}
@@ -18,12 +19,17 @@ export function account(){
  <div class="actions"><button class="btn hot">${signup?'Create profile':'Sign in'}</button>
  ${link(signup?'account/login':'account/signup',signup?'Sign in':'Sign up')}</div>${link('home','Continue as guest','asGuest')}</form>`
  const form=$<HTMLFormElement>('.signForm'),status=$('#authStatus')
+ const place=$<HTMLSelectElement>('#location'),info=$('#privacy'),local=info.textContent
+ if(location.pathname==='/')void fetch('/api/ready').then(r=>r.ok?r.json():null).then(r=>{
+   if(r?.profiles&&form.isConnected)$('#cloudChoice').hidden=false
+ }).catch(()=>{})
+ place.onchange=()=>{info.textContent=place.value==='cloud'?'Sign in on another device to resume. Progress syncs to this server. Kept recordings stay on this device. Reloading signs you out. No password reset.':local}
  form.onsubmit=async e=>{
    e.preventDefault()
    const button=form.querySelector('button')!
    button.disabled=true;status.textContent='Opening profile…'
    try{
-     const profile=await unlock($<HTMLInputElement>('#handle').value.toLowerCase(),$<HTMLInputElement>('#pass').value,signup,signup&&$<HTMLInputElement>('#carry').checked?structuredClone(data):fresh())
+     const profile=await unlock($<HTMLInputElement>('#handle').value.toLowerCase(),$<HTMLInputElement>('#pass').value,signup,signup&&$<HTMLInputElement>('#carry').checked?structuredClone(data):fresh(),place.value==='cloud')
      Object.assign(data,fresh(),profile);repairCases();save()
      location.hash='home'
    }catch(err){status.textContent=err instanceof Error?err.message:'Storage unavailable.';button.disabled=false}

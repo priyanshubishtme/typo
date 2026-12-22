@@ -1,7 +1,7 @@
 // One origin-local profile per handle. Keys stay in memory until reload.
 type Envelope={salt:Uint8Array<ArrayBuffer>,iv:Uint8Array<ArrayBuffer>,cipher:ArrayBuffer,revision:number}
 const enc=new TextEncoder()
-type User={name:string,key:CryptoKey,salt:Envelope['salt'],revision:number,extras:Record<string,string>}
+type User={token?:string,name:string,key:CryptoKey,salt:Envelope['salt'],revision:number,extras:Record<string,string>}
 export let user:User|undefined
 let pending=Promise.resolve(),failed=false
 function database(){
@@ -29,23 +29,43 @@ async function exchange(name:string,value?:Envelope){
    })
  }finally{db.close()}
 }
-async function write(u:User,json:string){
+async function request(action:string,body:object,token?:string){
+ const response=await fetch('/api/'+action,{method:'POST',redirect:'error',cache:'no-store',
+  headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)})
+ if(!response.ok)throw Error(response.status===429?'Too many attempts. Try again later.':response.status===409?'Profile already exists or changed on another device.':'Check your credentials and connection.')
+ return await response.json()
+}
+function encode(bytes:ArrayBuffer|Uint8Array){
+ const src=new Uint8Array(bytes),parts:string[]=[]
+ for(let n=0;n<src.length;n+=16384)parts.push(String.fromCharCode(...src.subarray(n,n+16384)))
+ return btoa(parts.join(''))
+}
+function unpack(e:Record<string,string>):Envelope{
+ const bytes=(s:string)=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+ return {salt:bytes(e.salt),iv:bytes(e.iv),cipher:bytes(e.cipher).buffer,revision:Number(e.revision)}
+}
+async function write(u:User,json:string,password?:string){
  const iv=crypto.getRandomValues(new Uint8Array(12))
  const revision=u.revision+1
  const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(u.name+'/'+revision)},u.key,enc.encode(json))
- await exchange(u.name,{iv,cipher,salt:u.salt,revision})
+ if(password||u.token){
+   const envelope={iv:encode(iv),cipher:encode(cipher),salt:encode(u.salt),revision}
+   if(password)u.token=(await request('signup',{name:u.name,password,envelope})).token
+   else await request('save',{envelope},u.token)
+ }else await exchange(u.name,{iv,cipher,salt:u.salt,revision})
  u.revision=revision
 }
-export async function unlock(name:string,password:string,signup:boolean,initial:object){
+export async function unlock(name:string,password:string,signup:boolean,initial:object,cloud=false){
  if(!/^[a-z0-9_-]{3,24}$/.test(name)||password.length<12||password.length>128)throw Error('Use a valid name and a password of 12–128 characters.')
- const old=await exchange(name)
+ const remote=cloud&&!signup?await request('login',{name,password}):null
+ const old=cloud?(remote?unpack(remote.envelope):undefined):await exchange(name)
  if(signup&&old)throw Error('This name already exists in this browser.')
  const salt=old?.salt??crypto.getRandomValues(new Uint8Array(16))
  const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey'])
  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
- const u:User={name,key,salt,revision:old?.revision||0,extras:{}}
+ const u:User={token:remote?.token,name,key,salt,revision:old?.revision||0,extras:{}}
  let profile=initial
- if(signup)await write(u,JSON.stringify({profile,extras:{}}))
+ if(signup)await write(u,JSON.stringify({profile,extras:{}}),cloud?password:undefined)
  else{
    try{
      if(!old)throw Error()
@@ -65,6 +85,8 @@ export function persist(profile:object){
  const json=JSON.stringify({profile,extras:current.extras})
  pending=pending.then(()=>write(current,json)).then(()=>{failed=false}).catch(()=>{
    failed=true
+   const notice=document.querySelector('#unsaved')||document.body.appendChild(document.createElement('div'))
+   notice.id='unsaved';notice.role='alert';notice.textContent='Save failed. Check your connection and sign in again before continuing.'
    document.body.dataset.saveError='true'
  })
 }
@@ -76,6 +98,7 @@ export const storage={
 export async function logout(){
  await pending
  if(failed&&!confirm('The last save failed. Discard unsaved changes?'))return
+ if(user?.token)await request('logout',{},user.token).catch(()=>{})
  location.replace(location.pathname+location.search+'#welcome')
  location.reload()
 }

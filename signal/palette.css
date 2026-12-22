@@ -34,3 +34,6 @@ body .console .viewport .field #playfield{aspect-ratio:480/108;object-fit:contai
 
 body .signForm label.carryProgress{display:block;line-height:1.55;color:var(--quiet);font-size:15px}
 body .signForm input#carry{display:inline-block;width:18px;height:18px;vertical-align:middle;margin:0 8px 0 0;accent-color:var(--accent)}
+
+#cloudChoice[hidden]{display:none}
+#unsaved{position:fixed;bottom:1rem;left:1rem;z-index:9999;background:#52142b;color:#fff;padding:1rem;border-radius:8px}

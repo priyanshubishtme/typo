@@ -11,7 +11,7 @@ const icon=(shape:typeof Keyboard)=>createElement(shape).outerHTML
 const districts=[
  ['Course','course','From two keys to full paragraphs','Start with F and J. The hand guide shows which finger to move. Pass each challenge with 95% accuracy to restore another station system.',GraduationCap],
  ['Tests','test','Measure your typing speed','Set a timer or pick one of 150 passages and 100 skill drills. Compare the keys you actually pressed with the text you kept after corrections.',Keyboard],
- ['Arcade','games','Catch the last bus','Race through the city in Night Express or keep a fire alive in Camp Relay. Six games train different skills in two to five minutes.',Gamepad2],
+ ['Arcade','games','Catch the last bus','Race through the city in Night Express or keep a fire alive in Camp Relay. Seven games train different skills in two to five minutes.',Gamepad2],
  ['Media','music','Type to the beat','Follow a song, film or your own recording. Type the highlighted line as it plays. Turn on Wait for me to hold the next line.',AudioLines],
  ['Titan','titan','Investigate a distress call','Norman denies sending a shutdown order. Search the launch records, tune the receiver and type the command that proves what happened.',Terminal],
  ['Insights','insights','See where you improved','Open an activity to compare speed, accuracy and time. Choose any run for the full report. Flight log goes deeper into individual keys.',ChartSpline]

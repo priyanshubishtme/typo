@@ -70,3 +70,7 @@ To check a production build use the account server on port 4391, then run node s
 3. Click Mark line or press Space with that button focused when each phrase begins. Scrub the audio bar to skip instrumental sections. Undo rewinds two seconds for another attempt.
 4. Choose Use timings. Save text exports a timestamped copy for your next visit. Apply & return restarts scoring with the new lines. Closing without applying discards your edits.
 5. To use saved timestamps later, import them alongside a recording in My files. Keep stores personal files on this device only. The preview does not send your lyrics to the account server.
+
+## Timing review
+
+The repeated opening of Binbataye starts 94 seconds later, verified against the audio waveform. The repeated timing now follows that interval. The same file serves the video. The second verse of Take Me Out to the Ball Game has revised line starts. Instrumental gaps in both recordings have explicit cue ends. All eight hand-timed song files have been checked for nonempty, ordered lines within the recording. Regional spellings and individual line timings remain approximate. The plain LRC export stores starts only.

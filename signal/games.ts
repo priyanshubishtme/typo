@@ -1,5 +1,7 @@
 import {targetView} from './arcade/target'
-import {challenge} from './arcade/rounds'
+import {courier} from './arcade/courier'
+import {deliveries} from './arcade/deliveries'
+import {challenge,goalFor} from './arcade/rounds'
 import {balloons} from './arcade/balloons'
 import {lock} from './arcade/lock'
 import {keeper} from './arcade/keeper'
@@ -7,7 +9,7 @@ import {camp} from './arcade/camp'
 import {express} from './arcade/express'
 import {swarm} from './arcade/swarm'
 import {painter,type PixelStage} from './arcade/paint'
-import {createElement,Bug,Bus,Flame,KeyRound,Orbit,Play,CloudSun} from 'lucide'
+import {createElement,Bug,Bus,Flame,KeyRound,Orbit,Play,CloudSun,Plane} from 'lucide'
 import {cleanups} from './state'
 import {station} from './station'
 import {play} from './session'
@@ -21,7 +23,8 @@ export const games=[
  ['Camp relay','Endurance','Each key fuels the camp. Keep the fire lit until sunrise.'],
  ['Key keeper','Weak keys','Type the keys under Dot to unlock the drawers.'],
  ['Orbit lock','Numbers & punctuation','A miss costs a shield. Finish a coordinate to repair one. Dock with a shield.'],
- ['Sky mail','Shift & symbols','Pop the gold target. Use the opposite Shift key for upper symbols.']
+ ['Sky mail','Shift & symbols','Pop the gold target. Use the opposite Shift key for upper symbols.'],
+ ['Comet courier','Capital letters','Type a city and Space without a miss to deliver cargo. Three clean cities trigger a boost.']
 ]
 const alarms=[
  ['Oxygen leak','Static has crossed the air sensors. Break each cluster with a clean word.','Air pressure steady.'],
@@ -29,18 +32,19 @@ const alarms=[
  ['Power failure','Keep the ground relay burning until sunrise.','Backup power is stable.'],
  ['Damaged circuits','Reconnect the keys that drop out most often.','Keyboard circuits restored.'],
  ['Docking alert','Enter the approach coordinates through the rings.','Docking clamps engaged.'],
- ['Weather window','Pop the highlighted balloon.','Air mail delivered.']
+ ['Weather window','Pop the highlighted balloon.','Air mail delivered.'],
+ ['Night freight','Route the next shipment to its city.','All shipments delivered.']
 ]
-const stages:PixelStage[]=[swarm,express,camp,keeper,lock,balloons]
-const samples=['star glow wave moon home sky','run fly go zip','the wind over the camp','fdjklspa','42.5 67:8','~_+[{]}']
-const colors=['#fa956b','#89ddce','#fcc774','#efa2da','#93b6f5','#83d8f1']
-const icons=[Bug,Bus,Flame,KeyRound,Orbit,CloudSun]
+const stages:PixelStage[]=[swarm,express,camp,keeper,lock,balloons,courier]
+const samples=['star glow wave moon home sky','run fly go zip','the wind over the camp','fdjklspa','42.5 67:8','~_+[{]}','Delhi Lima Oslo Pune']
+const colors=['#fa956b','#89ddce','#fcc774','#efa2da','#93b6f5','#83d8f1','#82e6d7']
+const icons=[Bug,Bus,Flame,KeyRound,Orbit,CloudSun,Plane]
 function difficulty(i:number){
  return data.arcade[games[i][0]]?.next??1
 }
 export function gamesPage(){
  let selected=0
- main.innerHTML=`<small>EMERGENCY SIMULATOR</small><h2>Typo Arcade</h2>
+ main.innerHTML=`<div class="arcadeHeading"><h2>Typo Arcade</h2><span>Pick a cartridge for quick play or set up a round.</span><a href="#insights">Scores ↗</a></div>
  <section class="machine">
  <div class="slots">${games.map(([title,skill],i)=>`<button class="cartridge" data-game="${i}" style="--rail:${colors[i]}">
  <canvas class="cover" aria-hidden="true"></canvas>${createElement(icons[i]).outerHTML}<span>${title}<small>${skill}</small></span>
@@ -50,18 +54,25 @@ export function gamesPage(){
  <select id="gameSelect" aria-label="Choose game">${games.map(([title],j)=>`<option value="${j}">${title}</option>`).join('')}</select></div>
  <div class="inset"><canvas></canvas></div>
  <div class="row"><h3></h3><code id="record"></code></div><p id="rules"></p>
+ <div id="roundTargets" aria-live="polite"></div>
  <div class="row gameOptions"><button class="btn hot" id="launch">${createElement(Play).outerHTML} Play</button>
  <label>Round <select id="length"><option value="120">2 min</option><option value="180">3 min</option><option value="300">5 min</option></select></label>
  <label>Level <select id="level">${Array.from({length:9},(_,i)=>`<option value="${i+1}">${pad(i+1)}</option>`).join('')}</select></label></div>
- <div class="screenOptions"><a href="#music">♫ Songs &amp; live TV ↗</a><label><input type="checkbox" id="bezel" ${data.arcadeFrame?'checked':''}> Retro frame</label>
+ <div class="screenOptions"><a id="myGame">My runs ↗</a><label><input type="checkbox" id="bezel" ${data.arcadeFrame?'checked':''}> Retro frame</label>
  <label><input type="checkbox" id="scan" ${data.scanlines?'checked':''}> Scanlines</label></div>
- <p class="arcadeTip">Select a game above to set your round, or press a cartridge for quick play.</p>
+
  </div></section>`
  const p=painter($<HTMLCanvasElement>('.inset canvas'))
  const level=$<HTMLSelectElement>('#level')
  const length=$<HTMLSelectElement>('#length')
  length.value=String([120,180,300].includes(data.roundLength)?data.roundLength:120)
- length.onchange=()=>{data.roundLength=Number(length.value);save()}
+ function targets(){
+   const {pace,quota,accuracy,required}=goalFor(selected,+level.value,+length.value)
+   const extra=selected===1?' · '+Math.ceil(+length.value/40)+' sprints':required?' · '+required+' deliveries':''
+   $('#roundTargets').textContent=pace+' WPM pace · '+quota+' keys · '+accuracy+'% accuracy'+extra
+ }
+ length.onchange=()=>{data.roundLength=Number(length.value);save();targets()}
+ level.onchange=()=>{targets();render()}
  const bezel=$<HTMLInputElement>('#bezel')
  const scan=$<HTMLInputElement>('#scan')
  function display(){
@@ -86,16 +97,16 @@ export function gamesPage(){
    $('.cabinet h3').textContent=title
    $('#rules').textContent=goal
    $('#record').textContent='BEST  '+high+' PTS'
+   $<HTMLAnchorElement>('#myGame').href='#insights/'+(i===6?13:i+6)
    level.value=String(difficulty(i))
+   targets()
    controls.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
    render()
  }
  controls.forEach((b,i)=>{
    stages[i](painter(b.querySelector('canvas')!),{energy:.8,text:samples[i],at:0,misses:0,progress:.5,clock:.5,time:0,t:0,hurt:1,burst:1,showcase:true,level:difficulty(i)})
    b.onfocus=()=>{if(i!==selected)select(i)}
-   b.onpointermove=e=>{
-     if(e.pointerType==='mouse'&&i!==selected&&(e.movementX||e.movementY))select(i)
-   }
+   b.title='Quick play · '+games[i][0]
    b.onclick=()=>game(i,undefined,i===selected?+level.value:difficulty(i),+length.value)
    b.onkeydown=e=>{
      if(!['ArrowUp','ArrowDown'].includes(e.key))return
@@ -115,8 +126,10 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
  const [title,,goal]=games[i]
  const lv=level??difficulty(i)
  const seconds=mission?0:duration
- const {text:stream,quota,accuracy,pace}=challenge(i,lv,seconds,data.stats)
+ const {text:stream,quota,accuracy,pace,required}=challenge(i,lv,seconds,data.stats)
  const text=mission?.text??stream
+ let ledger=deliveries(text)
+ let delivery={total:0,chain:0,required}
  const boundaries=new Uint16Array(text.length+1)
  for(let j=0;j<text.length;j++)boundaries[j+1]=boundaries[j]+Number(text[j]===' ')
  const tokens=text.split(' ')
@@ -126,10 +139,12 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
  let energy=1,lastFuel=0,shield=3,lastMiss=0,lastTime=0
  function update(r:Run,t:number){
    if(!r.hits){
+     if(i===6&&lastFuel)ledger=deliveries(text)
      leg=won=base=lastFuel=lastMiss=lastTime=0
      shield=3
      energy=1
    }
+   if(i===6)delivery={...ledger(r.input.length,r.missed),required}
    if(!mission&&i===1){
      while(leg<legs&&t>=(leg+1)*sprint){
        if(r.input.length-base>=Math.floor(quota/legs))won++
@@ -178,7 +193,7 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
    // can build a lead, but only the last second opens the finish gate.
    const fraction=mission?r.input.length/text.length:i===2?elapsed:
      (i===1||i===4) ? .65*elapsed+.35*quotaProgress:quotaProgress
-   const step=i===5?r.input.length:boundaries[r.input.length]
+   const step=i===5||i===3?r.input.length:boundaries[r.input.length]
    if(step>lastStep){clearedAt=t;cue(i)}
    lastStep=step
    const board=$<HTMLCanvasElement>('#playfield')
@@ -195,7 +210,7 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
      }
      const race=i===1&&!mission
      targetDisplay(count,step,data.motion?t:0)
-     stages[i](paintBoard,{energy:i===0?pct/100:energy,text,tokens,step,at:count,misses:i===4?3-shield:r.errors,progress:fraction,
+     stages[i](paintBoard,{delivery,energy:i===0?pct/100:energy,text,tokens,step,at:count,misses:i===4?3-shield:r.errors,progress:fraction,
        sprint:race?{number:leg+1,keys:Math.max(0,count-base),target:Math.floor(quota/legs),remaining:Math.ceil(sprint-t%sprint)}:undefined,
        clock:elapsed,time:t,t:data.motion?t:0,
        hurt:data.motion?(t-hitAt)/.34:1,burst:data.motion?(t-clearedAt)/.55:1,showcase:false,level:lv})
@@ -211,7 +226,7 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
  stage:target,animate,
  stop:(r,t)=>{update(r,t);return false},
  pass:r=>r.accuracy>=minimum&&(mission?r.correct===text.length:
-   r.ms>=seconds*1000&&r.correct>=quota&&(i!==1||won>=Math.ceil(legs/2))&&(i!==2||energy>0)&&(i!==4||shield>0)),
+   r.ms>=seconds*1000&&r.correct>=quota&&(i!==1||won>=Math.ceil(legs/2))&&(i!==2||energy>0)&&(i!==4||shield>0)&&(i!==6||delivery.total>=required)),
  after:(r,ok)=>{
    if(ok)mission?.earn()
    if(!mission){
@@ -219,7 +234,7 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
        next:Math.max(1,Math.min(9,lv+(!ok?-1:r.accuracy>=95&&r.wpm>=15?1:0)))}
    }
    return ok?(mission?.reward||emergency[2]+' · '+Math.max(0,r.correct*10-r.errors*5)+' points'):
- mission?'Mira is still listening. Try a little slower.':r.correct<quota?'You reached '+r.correct+' of '+quota+' keys. Aim for '+pace+' WPM.':r.accuracy<minimum?'Slow down a little. Aim for '+minimum+'% accuracy.':i===1?'You won '+won+' sprints. Win '+Math.ceil(legs/2)+' to advance.':i===2?'Keep the fire lit until sunrise.':'Finish with at least one shield.'},
+ mission?'Mira is still listening. Try a little slower.':r.correct<quota?'You reached '+r.correct+' of '+quota+' keys. Aim for '+pace+' WPM.':r.accuracy<minimum?'Slow down a little. Aim for '+minimum+'% accuracy.':i===1?'You won '+won+' sprints. Win '+Math.ceil(legs/2)+' to advance.':i===2?'Keep the fire lit until sunrise.':i===6?'Delivered '+delivery.total+' of '+required+' packages. Try each city slowly, including Space.':'Finish with at least one shield.'},
  button:mission?'Continue story':lv===9?'Arcade':'Next level',
  next:mission?.complete||(()=>lv===9?gamesPage():game(i,undefined,lv+1,duration))})
 }

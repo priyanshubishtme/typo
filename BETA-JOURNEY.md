@@ -13,6 +13,8 @@ node server/profiles/start.mjs
 
 Visit [the local station](http://127.0.0.1:4391/). The [songbook](noncommercial/README.md) includes noncommercial and share-alike licences. Use npm run build instead for the standard catalogue. Restart the server after each build to refresh the asset list. For public hosting see [the service guide](server/profiles/README.md).
 
+[Design and arcade guide](docs/PLAY.md) · [Full HD landscape preview](docs/Typo-HD.png)
+
 ## First visit
 
 1. Open the landing page, try the guide, then enter as a guest. Choose 2D for a reading surface or 3D for the station.
@@ -43,4 +45,4 @@ The default Pages preview runs from static files. For synced profiles see [the N
 
 ## Follow-up
 
-Some interactions still run inside a page. Open Station → Night Owl for the walkable restaurant and three After Hours chapters in addition to the seven rescue chapters. Move with WASD, drag to look and approach Booth 9. Use Enter to interact or click its sign. Escape returns to Station. Eight Titan cases and six arcade games are available. Cinema and Notes are optional tools. The media library has no commercial streaming embeds. Verify narrator quality with physical speakers. The production build warns about large Threepipe chunks and the dependency's Draco loader using eval.
+Some interactions still run inside a page. Open Station → Night Owl for the walkable restaurant and three After Hours chapters in addition to the seven rescue chapters. Move with WASD, drag to look and approach Booth 9. Use Enter to interact or click its sign. Escape returns to Station. Eight Titan cases and seven arcade games are available. Cinema and Notes are optional tools. The media library has no commercial streaming embeds. Verify narrator quality with physical speakers. The production build warns about large Threepipe chunks and the dependency's Draco loader using eval.

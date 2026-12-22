@@ -140,3 +140,4 @@ Filter synced English vocals and protect account data from public asset paths. N
 Let listeners mark real lyric starts by ear with replay and undo. Next — Continue sourcing Hindi tracks with permission and checked line timings
 Sync eight sung recordings by ear and share Hindi timing with the music video. Next — Find another 22 cleared vocal performances and provision the public profile server
 Give Typo a lightweight animated landing page and direct routes into practice and story. Next — Expand arcade and review hand-timed song cues
+Seven timed rounds and 30 unit tests passed. Both builds passed. Review 3D Courier rendering when workspace credits permit. The HD landing preview predates the seventh cartridge. See docs/PLAY.md.

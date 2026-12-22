@@ -14,7 +14,7 @@ function timeline(title:string,_route:string,list:Sample[],note:string,id:number
  const first=scored[0],last=scored.at(-1)
  const delta=last&&first?last.wpm!-first.wpm!:0
  const dailyCount=Object.values(data.log).filter(d=>d.runs>0).length
- const completion=({1:[data.lesson,7],2:[data.chapter,7],3:[data.titan,totalCases],4:[data.treasure,7],12:[Math.min(30,dailyCount),30]} as Record<number,number[]>)[id]
+ const completion=({1:[data.lesson,7],2:[data.chapter,7],3:[data.titan,totalCases],4:[data.treasure,7],14:[data.afterHours,3],12:[Math.min(30,dailyCount),30]} as Record<number,number[]>)[id]
  const track=completion?`<progress class="routeProgress" value="${completion[0]}" max="${completion[1]}" aria-label="${title} completion"></progress>`:''
  const best=Math.max(0,...runs.map(r=>r.score??0))
  if(!detail)return `<a class="summaryLink" href="#insights/${id}"><article><div class="logRow"><h3>${title}</h3>↗</div><p>${note}</p>${track}
@@ -37,15 +37,20 @@ function timeline(title:string,_route:string,list:Sample[],note:string,id:number
  const ledger=id===3?'<h3>Case files</h3>'+cases.map((c,i)=>'<p>'+(data.caseDates[i]?'✓ '+new Date(data.caseDates[i]).toLocaleDateString():i===data.titan?'Open':'Locked')+' · '+esc(c.title)+'</p>').join(''):''
  return `<article><h3>${title}</h3><p>${note}</p>${track}
  <div class="reportStats">${widgets}</div>
- ${runs.length?`<div class="reportGraphs">${chart('Speed · WPM','wpm','#ffbb75')}${chart('Accuracy','accuracy','#71d9d4')}${chart('Active time','ms','#b79aff')}${id>=6&&id<12?chart('Points','score','#ef94ad'):''}</div>
+ ${runs.length?`<div class="reportGraphs">${chart('Speed · WPM','wpm','#ffbb75')}${chart('Accuracy','accuracy','#71d9d4')}${chart('Active time','ms','#b79aff')}${(id>=6&&id<12||id===13)?chart('Points','score','#ef94ad'):''}</div>
  <p>${scored.length>1?(delta>0?'+':'')+delta.toFixed(1)+' WPM across '+scored.length+' scored runs. ':''}Choose a bar for its report.</p>
  <h3>Session history</h3>${runs.slice().reverse().map(r=>`<a class="sessionLink" href="#${id===5?'music/history':'results'}/${r.date}"><span>${esc(r.name)} · ${new Date(r.date).toLocaleDateString()}</span><b>${duration(r.ms)} · ${r.wpm?.toFixed(1)??'—'} WPM · ${r.accuracy==null?'Dictation':r.accuracy.toFixed(1)+'%'} ↗</b></a>`).join('')}`:'<p>Finish a session here to start your timeline.</p>'}${ledger}</article>`
 }
 export function insights(){
- const [test,story,titan,treasure,course,daily]=[1,4,5,6,2,7].map(group=>data.history.filter(h=>activity(h.name)===group))
+ const [test,story,titan,treasure,course,daily]=[1,4,5,6,2,7].map(group=>data.history.filter(h=>activity(h.name)===group&&!h.name.startsWith('After hours ·')))
  const index=Number(location.hash.split('/')[1])
  let n=0
  const detail=Number.isInteger(index)
+ // Preserve the existing daily-practice link at index 12.
+ function gameCard(i:number){
+   const [title,skill]=games[i]
+   return card(title,'games/'+i,data.history.filter(h=>h.name.startsWith(title+' · Lv ')),skill+' · Next level '+(data.arcade[title]?.next||1))
+ }
  function card(t:string,r:string,s:Sample[],note:string){
    const id=n++
    return !detail||id===index?timeline(t,r,s,note,id,detail):''
@@ -59,7 +64,9 @@ export function insights(){
  ${card('Titan Hunt','titan',titan,data.titan+' / '+totalCases+' cases')}
  ${card('Treasure hunt','map/hunt',treasure,data.treasure+' / 7 caches')}
  ${card('Media','music',recent(),'Songs, video and dictation')}
- ${games.map(([title,skill],i)=>card(title,'games/'+i,data.history.filter(h=>h.name.startsWith(title+' · Lv ')),skill+' · Next level '+(data.arcade[title]?.next||1))).join('')}
+ ${games.slice(0,6).map((_,i)=>gameCard(i)).join('')}
  ${card('Daily practice','routine',daily,Math.min(30,Object.values(data.log).filter(d=>d.runs>0).length)+' / 30 active days · Daily drill reports')}
+ ${gameCard(6)}
+ ${card('After Hours','diner',data.history.filter(h=>h.name.startsWith('After hours ·')),data.afterHours+' / 3 mysteries solved')}
  </div></section>`
 }

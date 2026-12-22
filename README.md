@@ -1,5 +1,7 @@
 # Typo • The Last Signal
 
+[Beta setup](BETA-JOURNEY.md) · [Play guide](docs/PLAY.md) · [HD preview](docs/Typo-HD.png) · [Music licences](MEDIA.md)
+
 [Type to the beat](https://priyanshubishtme.github.io/typo/nightshift/#music) · [Song and video guide](MEDIA.md) · [Veyra courses](COURSES.md) · [Managed desktop](server/desktop/README.md) · [Linux VM](server/lab/README.md)
 
 [Veyra beta and invitation guide](SYSTEM.md) · [Windows installer](https://priyanshubishtme.github.io/typo/nightshift/VeyraSetup.exe) · [Architecture, privacy and deployment](RELEASE.md)

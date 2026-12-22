@@ -14,7 +14,7 @@ export const planet='<img width="46" height="40" src="./beacon.svg" alt="">'
 const modes=[
  ['course','Typing course','100 exercises','#93e2cd','keyboard'],
  ['test','Speed test','15 sec to 5 min','#ffbf70','clock'],
- ['games','Arcade','6 games','#c29bff','controller'],
+ ['games','Arcade','7 games','#c29bff','controller'],
  ['music','Type to the beat','Songs & videos','#ff91b3','cassette']
 ]
 function badge(name:string){

@@ -167,3 +167,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] Let listeners mark real lyric starts by ear with replay and undo
 - [x] Sync eight sung recordings by ear and share Hindi timing with the music video
 - [x] Give Typo a lightweight animated landing page and direct routes into practice and story
+- [x] Add Comet courier, goals, game and After Hours reports, lyric corrections and Full HD play guide.

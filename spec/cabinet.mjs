@@ -21,6 +21,8 @@ try{
  await p.goto(base+'#games')
  await p.locator('.cartridge').first().focus()
  await p.keyboard.press('ArrowUp')
+ assert.equal(await p.innerText('.cabinet h3'),'Comet courier')
+ await p.keyboard.press('ArrowUp')
  assert.equal(await p.innerText('.cabinet h3'),'Sky mail')
  await p.keyboard.press('ArrowUp')
  assert.equal(await p.innerText('.cabinet h3'),'Orbit lock')

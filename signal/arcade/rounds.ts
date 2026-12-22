@@ -9,6 +9,11 @@ const city=[
  'take the bridge down the lane cross the tracks just before dawn catch the next express east past the blue gate',
  'transfer junction station platform midnight passenger terminal reroute boulevard schedule downtown departure'
 ]
+const airways=[
+ 'rio lima oslo goa kyoto delhi rome agra pune doha muscat jaipur',
+ 'newark denver patna berlin london kochi tokyo dubai arusha mumbai',
+ 'chennai queensland glasgow nairobi singapore boston sydney seattle'
+]
 const campLines=[
  'the wind blows over our camp and we keep the fire alive until dawn',
  'after the rain we found a dry place under the old bridge to spend the night',
@@ -20,12 +25,19 @@ const campLines=[
  'every log we carried up the trail gave the radio another hour of life'
 ]
 const pick=(s:string)=>s[Math.floor(Math.random()*s.length)]
+export function goalFor(i:number,level:number,seconds:number){
+ const pace=[10,16,10,8,7,6,10][i]+(level-1)*[2,4,2,2,2,2,2][i]
+ const quota=Math.ceil(pace*seconds/12)
+ const accuracy=[95,88,90,90,88,88,90][i]+Math.floor((level-1)/3)*2
+ return {pace,quota,accuracy,required:i===6?Math.ceil(quota/10):0}
+}
 export function challenge(i:number,level:number,seconds:number,stats:Stats){
  const {weak,pairs}=analyze(stats)
  const target=weak.filter(k=>k!==' ').slice(0,6).join('')||'fjdk'
  const slow=pairs.filter(p=>/^[a-z]{2}$/.test(p.key)&&[...p.key].some(k=>target.includes(k))).slice(0,4)
  const digits='0123456789'
  const bank=(i===1?city:clouds).slice(0,Math.ceil(level/3)).join(' ').split(' ')
+ const destinations=airways.map(list=>list.split(' '))
  const chunks:string[]=[]
  let size=0
  // Reserve enough targets for an uninterrupted 300+ WPM run.
@@ -49,12 +61,15 @@ export function challenge(i:number,level:number,seconds:number,stats:Stats){
    }else if(i===4){
      const a=pick(digits)+pick(digits),b=pick(digits)
      s=a+pick(tier?'.,:/-':'.:')+b+(tier?pick(digits):'')+(tier>1?pick('%!?'):'')
+   }else if(i===6){
+     const codes=destinations[tier]
+     const port=codes[Math.floor(Math.random()*codes.length)]
+     s=port[0].toUpperCase()+port.slice(1)
+     if(tier>0&&n%3===2)s+='-'+pick(digits)+(tier===2?pick(digits):'')
+     if(chunks.at(-1)===s)continue
    }else s=pick(['.,;/[]1234567890','{}()!?<>:+_','~^$%#@&*|'][tier])
    chunks.push(s)
    size+=s.length
  }
- const pace=[10,16,10,8,7,6][i]+(level-1)*[2,4,2,2,2,2][i]
- const quota=Math.ceil(pace*seconds/12)
- const accuracy=[95,88,90,90,88,88][i]+Math.floor((level-1)/3)*2
- return {text:chunks.join(i===5?'':' '),quota,accuracy,pace}
+ return {text:chunks.join(i===5?'':' '),...goalFor(i,level,seconds)}
 }

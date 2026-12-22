@@ -12,7 +12,7 @@ try{
  const url=process.env.TYPO_URL||'http://127.0.0.1:5297/'
  await p.goto(url+'#games')
  p.setDefaultTimeout(9000)
- for(let i=0;i<6;i++){
+ for(let i=0;i<7;i++){
    const seconds=[120,180,300][i%3]
    await p.selectOption('#length',String(seconds))
    await p.click('[data-game="'+i+'"]')
@@ -30,7 +30,7 @@ try{
  }
  if(process.argv.includes('--levels')){
    await p.selectOption('#length','120')
-   for(let i=0;i<6;i++){
+   for(let i=0;i<7;i++){
      await p.selectOption('#gameSelect',String(i))
      await p.selectOption('#level','1')
      await p.click('#launch')
@@ -38,7 +38,7 @@ try{
        await p.waitForSelector('#playfield')
        const title=await p.textContent('.console small')
        assert.ok(title.includes('Lv 0'+level),title+' expected '+level)
-       assert.ok(title.startsWith(['Static swarm','Night express','Camp relay','Key keeper','Orbit lock','Sky mail'][i]),title)
+       assert.ok(title.startsWith(['Static swarm','Night express','Camp relay','Key keeper','Orbit lock','Sky mail','Comet courier'][i]),title)
        await round(p,120,55)
        await p.click('#next')
      }

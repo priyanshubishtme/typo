@@ -199,7 +199,7 @@ export function cast(station:StationScene){
    focus=name
    line=index
    const sign=name==='Mira'||name==='Cook'?1:-1
-   if(wide||name==='Vela'||!data.motion||innerWidth<850){
+   if(wide||name==='Vela'||innerWidth<850){
      station.clearLookFrom()
    }else{
      // Room for the other character's eyeline and the caption at the bottom.

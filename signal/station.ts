@@ -88,7 +88,7 @@ function loadRoom(){
      hardware(current)
      const render=cabin(current)
      current.viewer.addEventListener('preFrame' as never,((e:{deltaTime:number})=>{
-       if(view==='operator'&&data.motion&&!document.hidden&&current.getGraphics()!=='low'){
+       if((view==='operator'||view==='story')&&data.motion&&!document.hidden&&current.getGraphics()!=='low'){
          slowFrames=Math.max(0,slowFrames+(e.deltaTime>40?1:-1))
          if(slowFrames>=24){slowFrames=0;current.setGraphics('low')}
        }else slowFrames=0

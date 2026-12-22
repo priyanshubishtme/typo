@@ -1,12 +1,14 @@
-import {BufferGeometry,BufferAttribute,Color,Group,Mesh,MeshStandardMaterial,Vector3,SphereGeometry} from 'threepipe'
+import {PlaneGeometry,MeshBasicMaterial,CanvasTexture,Quaternion,BufferGeometry,BufferAttribute,Color,Group,Mesh,MeshStandardMaterial,Vector3,SphereGeometry} from 'threepipe'
+import {surface} from './landscape'
 import {FINGERS,shiftSideForChar,type FingerId} from '../legacy/src/engine/keyboard'
-import {keyLocalPosition} from '../legacy/src/three/keyboard3d'
+import {keyLocalPosition,KEY_TOP_Y} from '../legacy/src/three/keyboard3d'
 
 // A continuous skin over a tapered palm and individual bent fingers.
 // Coordinates are in keyboard space. Along +Z is towards the player.
 type Ring=[number,number,number,number,number]
-function loft(parent:Group,n:number,material:MeshStandardMaterial){
- const slices=14
+const circle=Array.from({length:16},(_,i)=>[Math.cos(i*Math.PI/8),Math.sin(i*Math.PI/8)])
+function loft(parent:Group,n:number,material:MeshStandardMaterial,digit=false){
+ const slices=circle.length
  const geo=new BufferGeometry()
  const attr=new BufferAttribute(new Float32Array(n*slices*3),3)
  const indices=[]
@@ -23,11 +25,13 @@ function loft(parent:Group,n:number,material:MeshStandardMaterial){
    for(let row=0;row<n;row++){
      const [x,y,z,w,h]=rings[row]
      const before=rings[Math.max(0,row-1)],after=rings[Math.min(n-1,row+1)]
-     const yaw=Math.atan2(after[0]-before[0],after[2]-before[2])
+     // Transport each cross section along the finger, including the steep fingertip.
+     const dx=after[0]-before[0],dz=after[2]-before[2],dy=digit?after[1]-before[1]:0
+     const flat=Math.max(.00001,Math.hypot(dx,dz)),length=Math.hypot(flat,dy)
+     const sx=dx/flat,cz=dz/flat,up=dy/length
      for(let i=0;i<slices;i++){
-       const angle=i*2*Math.PI/slices
-       const a=w*Math.cos(angle)
-       attr.setXYZ(row*slices+i,x+a*Math.cos(yaw),y+h*Math.sin(angle),z-a*Math.sin(yaw))
+       const a=w*circle[i][0],b=h*circle[i][1]
+       attr.setXYZ(row*slices+i,x+a*cz-b*sx*up,y+b*flat/length,z-a*sx-b*cz*up)
      }
    }
    attr.needsUpdate=true
@@ -37,85 +41,120 @@ function loft(parent:Group,n:number,material:MeshStandardMaterial){
 function shell(root:Group,color:string,rows:Ring[]){
  loft(root,rows.length,new MeshStandardMaterial({color,roughness:.81}))(rows)
 }
-const skin='#e5a27b'
-const dims=[.12,.46,.79,.95,1,.98,.91,.96,.98,1,.95,.95,1]
+const skin='#df9165'
+const dims=[.04,.48,.75,.88,.91,.89,.95,.99,.96,1,1.03,1.02,1.02]
+const axes=['x','y','z'] as const
+function damp(point:Vector3,velocity:Vector3,target:Vector3,dt:number,omega:number){
+ const decay=Math.exp(-omega*dt)
+ for(const axis of axes){
+   const d=point[axis]-target[axis]
+   const slope=velocity[axis]+omega*d
+   point[axis]=target[axis]+(d+slope*dt)*decay
+   velocity[axis]=(velocity[axis]-slope*omega*dt)*decay
+ }
+}
+function contactShadow(root:Group){
+ const ctx=surface(64,64)
+ const grad=ctx.createRadialGradient(32,32,0,32,32,32)
+ grad.addColorStop(0,'#2108089c')
+ grad.addColorStop(.55,'#21080856')
+ grad.addColorStop(1,'#21080800')
+ ctx.fillStyle=grad
+ ctx.fillRect(0,0,64,64)
+ const m=new Mesh(new PlaneGeometry(.485,.374),new MeshBasicMaterial({
+   map:new CanvasTexture(ctx.canvas),transparent:true,depthWrite:false,toneMapped:false
+ }))
+ m.rotation.x=-Math.PI/2
+ root.add(m)
+ return m
+}
 function digit(hand:Group,name:FingerId,home:string,x:number,y:number,z:number,width:number){
  const thumb=name==='th'
  const surface=new MeshStandardMaterial({color:skin,roughness:.9,transparent:false})
- const updateSkin=loft(hand,dims.length,surface)
+ const updateSkin=loft(hand,dims.length,surface,true)
  const tint=new Color(FINGERS[name].color)
- const nail=new Mesh(new SphereGeometry(1,10,8),new MeshStandardMaterial({color:'#efbe99',roughness:.55}))
- nail.scale.set(width*.59,.006,width*.74)
+ const nail=new Mesh(new SphereGeometry(1,18,12),new MeshStandardMaterial({color:'#efbe99',roughness:.55}))
+ nail.scale.set(width*.55,.004,width*.75)
  hand.add(nail)
  const pos=keyLocalPosition(home)!
- const rest=new Vector3(thumb?x*.39:pos.x,.067,thumb?.185:pos.z+.039)
+ const rest=new Vector3(thumb?x*.42:pos.x,.078,thumb?.19:pos.z+.045)
  const tip=rest.clone()
  const start=new Vector3(x,y,z)
  const aim=rest.clone()
+ const rings:Ring[]=dims.map(d=>[0,0,0,width*d,width*d*.88])
  const velocity=new Vector3()
+ const origin=new Vector3()
+ let curl=0
  const hit=new Vector3()
  let pressed=0,force=0,correct=true
  return {
    name,rest,hit,
    get pressing(){return pressed>0},
-   reach:(goal:Vector3|null,dt:number,shift:number,forward:number,guide:boolean)=>{
+   reach:(goal:Vector3|null,dt:number,pivot:Vector3,offset:Vector3,inverse:Quaternion,guide:boolean)=>{
      const down=pressed>0
      pressed=Math.max(0,pressed-dt)
      force=Math.max(0,force-dt*6)
      const focus=down||!!goal
-     aim.copy(down?hit:goal??rest)
-     aim.x-=shift*(focus?1:.36)
-     aim.z-=forward*(focus?1:.29)
-     if(down)aim.y-=.022*Math.sin(Math.PI*pressed/.095)
-     // Critically damped spring, keeping velocity across target changes.
-     const omega=down?55:30
-     const decay=Math.exp(-omega*dt)
-     for(const axis of ['x','y','z'] as const){
-       const dist=tip[axis]-aim[axis]
-       const slope=velocity[axis]+omega*dist
-       tip[axis]=aim[axis]+(dist+slope*dt)*decay
-       velocity[axis]=(velocity[axis]-slope*omega*dt)*decay
+     // Active tips are pinned in keyboard space. Resting fingers follow the palm.
+     if(focus){
+       aim.copy(down?hit:goal!)
+       aim.sub(offset).applyQuaternion(inverse).add(pivot)
+     }else{
+       origin.copy(rest).sub(offset).applyQuaternion(inverse).add(pivot)
+       aim.copy(rest).lerp(origin,.29)
      }
-     const clearance=Math.min(.024,Math.hypot(velocity.x,velocity.z)*.012)
-     const rings:Ring[]=[]
-     for(let i=0;i<dims.length;i++){
-       const t=i/(dims.length-1)
-       const arc=Math.sin(t*Math.PI)
-       const lift=(thumb?.005:.048)+clearance
-       const bend=t*t*(3-2*t)
-       rings.push([
-         tip.x+(start.x-tip.x)*bend,
-         tip.y+(start.y-tip.y)*t+lift*arc,
-         tip.z+(start.z-tip.z)*t,
-         width*dims[i],width*dims[i]*.88
-       ])
+     const phase=1-pressed/.104
+     const contact=down?Math.sin(Math.PI*phase):0
+     aim.y-=contact*.018
+     damp(tip,velocity,aim,dt,down?72:34)
+     const speed=Math.hypot(velocity.x,velocity.z)
+     const distance=Math.hypot(start.x-tip.x,start.z-tip.z)
+     const bend=Math.max(-.014,Math.min(.033,(.17-distance)*.32))
+     curl+=((thumb?.011:.056+bend)+Math.min(.028,speed*.016)-contact*.009-curl)*(1-Math.exp(-dt*30))
+     // Cubic profile with a steep distal phalanx and a relaxed knuckle at the palm.
+     for(let i=0;i<rings.length;i++){
+       const t=i/(rings.length-1),u=1-t
+       const arch=3*t*u*(1.63*u+1.08*t)
+       const path=thumb?t:t*(.46+t*(1.11-.57*t))
+       const r=rings[i]
+       r[0]=tip.x+(start.x-tip.x)*path
+       r[1]=tip.y+(start.y-tip.y)*t+curl*arch
+       r[2]=tip.z+(start.z-tip.z)*path
      }
      updateSkin(rings)
-     nail.position.set(rings[3][0],rings[3][1]+width*.77,rings[3][2])
-     nail.rotation.x=-.47
-     nail.material.color.set('#f4c0ac')
-     if(guide)nail.material.color.lerp(tint,focus?1:.42)
+     const normalAngle=Math.atan2(rings[4][1]-rings[2][1],Math.hypot(rings[4][0]-rings[2][0],rings[4][2]-rings[2][2]))
+     const heading=Math.atan2(start.x-tip.x,start.z-tip.z)
+     const radius=width*.78
+     const shift=Math.sin(normalAngle)*radius
+     nail.position.set(rings[3][0]-Math.sin(heading)*shift,rings[3][1]+Math.cos(normalAngle)*radius,rings[3][2]-Math.cos(heading)*shift)
+     nail.rotation.set(-normalAngle,heading,0,'YXZ')
+     nail.material.color.set('#efa797')
+     if(guide)nail.material.color.lerp(tint,focus?.86:.12)
      nail.material.emissive.copy(tint)
      nail.material.emissiveIntensity=focus?.47:0
      if(force>0){
-       nail.material.emissive.set(correct?'#37ffac':'#ff3c38')
+       nail.material.emissive.set(correct?'#ffd569':'#ff3c38')
        nail.material.emissiveIntensity=force
      }
-     const turn=Math.atan2(start.x-tip.x,Math.max(.01,start.z-tip.z))*.45
-     nail.rotation.y+=(turn-nail.rotation.y)*(1-Math.exp(-dt*23))
+
    },
    tap:(ok:boolean,x:number,z:number)=>{
-     hit.set(thumb?rest.x:x,.062,z+.018)
-     pressed=.095
+     hit.set(thumb?rest.x:x,KEY_TOP_Y+.022,z+.01)
+     pressed=.104
      force=1
      correct=ok
    }
  }
 }
 function model(parent:Group,side:number){
- const body=new Group()
- parent.add(body)
  const center=side<0?-.241:.232
+ const pivot=new Vector3(center,.103,.327)
+ const wrist=new Group(),body=new Group()
+ wrist.position.copy(pivot)
+ body.position.copy(pivot).negate()
+ wrist.add(body)
+ parent.add(wrist)
+ const shadow=contactShadow(parent)
  const parts=side<0?['a','s','d','f']:['j','k','l',';']
  const names:FingerId[]=side<0?['l1','l2','l3','l4']:['r4','r3','r2','r1']
  shell(body,skin,[
@@ -140,9 +179,9 @@ function model(parent:Group,side:number){
    [center+side*.056,.055,.49,.143,.086],
    [center+side*.15,.015,.79,.169,.105]
  ])
- const digits=parts.map((home,i)=>digit(body,names[i],home,center+(i-1.5)*.067,.132,.203+([.028,.002,0,.014][side<0?i:3-i]),.0285))
+ const digits=parts.map((home,i)=>digit(body,names[i],home,center+(i-1.5)*.067,.132,.203+([.028,.002,0,.014][side<0?i:3-i]),.0265))
  digits.push(digit(body,'th','Space',center-side*.098,.097,.268,.034))
- return {body,digits,center,side}
+ return {wrist,digits,pivot,side,shadow,inverse:new Quaternion(),target:new Vector3(),velocity:new Vector3()}
 }
 export class Hands3D{
  readonly group=new Group()
@@ -151,10 +190,11 @@ export class Hands3D{
  private active:FingerId|null=null
  private point=new Vector3()
  private assistant:FingerId|null=null
+ private lastHand=0
  private modifier=new Vector3()
  private restTime=0
  private reduced=false
- setReduced(b:boolean){this.reduced=b}
+ setReduced(b:boolean){this.restTime=0;this.reduced=b}
  setExpectedFinger(k:FingerId|null,p?:{x:number,z:number}|null,ch=''){
    const shift=shiftSideForChar(ch)
    this.assistant=shift?(shift==='ShiftLeft'?'l1':'r1'):null
@@ -169,14 +209,14 @@ export class Hands3D{
    if(!pos||this.reduced)return
    this.restTime=0
    for(const h of this.hands)for(const d of h.digits){
-     if(d.name===f&&(f!=='th'||h.side<0))d.tap(ok,pos.x,pos.z)
+     if(d.name===f&&(f!=='th'||h.side<0)){d.tap(ok,pos.x,pos.z);this.lastHand=h.side}
    }
  }
  setVisible(b:boolean){this.group.visible=b}
  setGuide(b:boolean){this.guide=b}
  update(dt:number){
    if(!this.group.visible||this.restTime>1)return
-   this.restTime+=Math.min(.05,dt)
+   this.restTime+=this.reduced?2:Math.min(.05,dt)
    dt=this.reduced?1:Math.min(dt,.045)
    for(const h of this.hands){
      const assist=this.assistant?.startsWith(h.side<0?'l':'r')
@@ -184,18 +224,26 @@ export class Hands3D{
      const goal=assist?this.modifier:this.point
      const next=h.digits.find(d=>d.name===active&&(active!=='th'||h.side<0))
      const pressed=h.digits.find(d=>d.pressing)
-     const digit=pressed??next
-     const aim=pressed?pressed.hit:goal
-     const reach=digit?Math.min(.044,(aim.z-digit.rest.z)*.5):0
-     const dx=digit&&digit.name!=='th'?(aim.x-digit.rest.x)*.54:0
-     const ease=1-Math.exp(-dt*13)
-     h.body.position.x+=(dx-h.body.position.x)*ease
-     h.body.position.z+=(reach-h.body.position.z)*ease
-     // Lift the wrist for the number row, then roll back into the resting pose.
-     h.body.position.y+=(-Math.min(0,reach)*.21-h.body.position.y)*ease
-     h.body.rotation.x+=(-reach*.48-h.body.rotation.x)*ease
-     h.body.rotation.z+=(-dx*.45-h.body.rotation.z)*ease
-     for(const d of h.digits)d.reach(d===next?(active==='th'?d.rest:goal):null,dt,h.body.position.x,h.body.position.z,this.guide)
+     const digit=next??pressed
+     const aim=next?goal:pressed?.hit
+     const stretch=!!digit&&!!aim&&digit.name!=='th'
+     const reach=stretch?Math.min(.056,(aim.z-digit.rest.z)*.63):0
+     const dx=stretch?(aim.x-digit.rest.x)*.65:0
+     const press=!!pressed&&this.lastHand===h.side
+     const lift=-Math.min(0,reach)*.205+(press?-.005:0)
+     h.target.copy(h.pivot)
+     h.target.x+=dx
+     h.target.y+=lift
+     h.target.z+=reach
+     damp(h.wrist.position,h.velocity,h.target,dt,23)
+     const ease=1-Math.exp(-dt*15)
+     const angles=h.wrist.rotation
+     angles.x+=(-reach*.47-angles.x)*ease
+     angles.y+=(-dx*.81-angles.y)*ease
+     angles.z+=(-dx*.37-angles.z)*ease
+     h.inverse.copy(h.wrist.quaternion).invert()
+     h.shadow.position.set(h.wrist.position.x,KEY_TOP_Y+.003,h.wrist.position.z-.164)
+     for(const d of h.digits)d.reach(d===next?(active==='th'?d.rest:goal):null,dt,h.pivot,h.wrist.position,h.inverse,this.guide)
    }
  }
 }

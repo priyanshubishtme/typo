@@ -51,7 +51,7 @@ interface KeyState {
 }
 
 const COL_KEY = new Color('#262729')
-const COL_FLASH_OK = new Color('#a9ffd6')
+const COL_FLASH_OK = new Color('#ffeabd')
 const COL_FLASH_BAD = new Color('#ff5d6c')
 
 export class Keyboard3D {
@@ -217,7 +217,7 @@ export class Keyboard3D {
       if (state.flash > 0) state.flash = Math.max(0, state.flash - dt * 4.2)
 
       // Pressed keys sink into the plate.
-      const pressDrop = Math.min(1, state.press) * 0.013
+      const pressDrop = Math.sin(Math.PI*Math.min(1,state.press)**1.52)*.012
       state.body.position.y = state.baseY - pressDrop
 
       // Emissive: finger guide + expected pulse + press flash.
@@ -233,9 +233,9 @@ export class Keyboard3D {
         target.copy(state.fingerColor)
       }
       state.mat.color.copy(state.baseColor)
-      if(isStrong) state.mat.color.set('#103933')
+      if(isStrong) state.mat.color.set('#c78124')
       if(state.flash>.05) state.mat.color.copy(state.flashColor)
-      if(isStrong && state.flash < .05)target.set('#00ff9d')
+      if(isStrong && state.flash < .05)target.set('#ffa620')
       state.mat.emissiveIntensity = emissive
     }
   }

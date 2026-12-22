@@ -1,5 +1,5 @@
 import {Group,Mesh,BoxGeometry,CylinderGeometry,SphereGeometry,TorusGeometry,MeshStandardMaterial,MeshBasicMaterial,
- CanvasTexture,PlaneGeometry,SRGBColorSpace,NearestFilter,PointLight,ExtrudeGeometry,Shape,Color} from 'threepipe'
+ TubeGeometry,CatmullRomCurve3,Vector3,CanvasTexture,PlaneGeometry,SRGBColorSpace,NearestFilter,PointLight,ExtrudeGeometry,Shape,Color} from 'threepipe'
 import {earth} from './earth'
 import {data} from './state'
 import {instrumentDesk} from './interactions'
@@ -61,10 +61,36 @@ export function cabin(scene:StationScene){
    c.fillStyle=grad;c.fillRect(0,0,128,128)
    decal(p,x,y,z,w,h,c.canvas).rotation.x=-Math.PI/2
  }
+ function wire(points:number[][],r:number,color:string){
+   const path=new CatmullRomCurve3(points.map(([x,y,z])=>new Vector3(x,y,z)))
+   const mesh=new Mesh(new TubeGeometry(path,48,r,7,false),new MeshStandardMaterial({color,roughness:.52,metalness:.17}))
+   parent.add(mesh)
+ }
  const sky=decal(parent,0,2,-5,14,7,nebula())
  sky.material.transparent=false
  sky.material.depthWrite=true
  const orbit=earth(parent)
+ // A service satellite passes the port window. Its beacon follows the receiver clock.
+ const surveyor=group(parent,0,0,-3.04)
+ box(surveyor,0,0,0,.152,.13,.13,'#f8c97d')
+ box(surveyor,0,0,0,.71,.016,.02,'#e3b66a')
+ const panels=surface(128,60)
+ panels.fillStyle='#2a304d'
+ panels.fillRect(0,0,128,60)
+ for(let y=0;y<3;y++)for(let x=0;x<6;x++){
+   panels.fillStyle=x%2?'#666a9d':'#565681'
+   panels.fillRect(1+x*21,1+y*20,19,18)
+ }
+ for(const s of [-1,1])decal(surveyor,s*.24,0,.012,.26,.121,panels.canvas)
+ cylinder(surveyor,0,.104,0,.008,.109,cream)
+ const beacon=solid(surveyor,new SphereGeometry(.017,8,6),0,.166,0,amber,true)
+ const halo=surface(96,96)
+ const haze=halo.createRadialGradient(48,48,0,48,48,48)
+ haze.addColorStop(0,'#ffbe766b');haze.addColorStop(.38,'#ff9c3b25');haze.addColorStop(1,'#ff904300')
+ halo.fillStyle=haze;halo.fillRect(0,0,96,96)
+ const sunbeam=decal(parent,-1.38,1.57,-.08,1.31,1.31,halo.canvas)
+ sunbeam.material.depthWrite=false
+
  // Brass window rails with rubber seals, rivets and side mullions.
  for(const x of [-3,-1.6,1.23,2.66]){
    box(parent,x,1.6,-1.71,.14,4,.3,dark)
@@ -82,6 +108,8 @@ export function cabin(scene:StationScene){
  box(parent,0,.622,.49,1.65,.007,.7,'#2c2827')
  shade(parent,0,.628,.47,1.95,.98)
  shade(parent,.1,.622,-.32,2.5,1.18)
+ wire([[-.69,.65,.41],[-.8,.645,.39],[-.86,.647,.311],[-.795,.646,.201],[-.63,.65,.17],[-.56,.7,.06]],.009,'#231c21')
+ wire([[.59,.634,.294],[.739,.638,.311],[.841,.648,.247],[.932,.649,.142],[1.6,.646,.055],[1.69,.68,-.446],[1.2,.695,-.61]],.012,'#3e2920')
  const crt=group(parent,.07,.626,-.385)
  crt.rotation.y=-.115
  box(crt,0,.055,0,1.49,.11,.75,'#9a7651',.024)
@@ -128,11 +156,32 @@ export function cabin(scene:StationScene){
  solid(mug,new TorusGeometry(.086,.016,8,24),.127,.158,0,'#dcb281')
  for(let i=0;i<3;i++)cylinder(mug,0,.06+i*.017,0,.117,.012,['#b13c25','#f28a32','#2c8a7d'][i])
  type(mug,0,.165,.118,.141,.044,'09','#422721')
+ const vapour=surface(96,128)
+ const steam=decal(mug,.01,.463,0,.24,.34,vapour.canvas)
+ steam.material.opacity=.53
+ function brew(t:number){
+   vapour.clearRect(0,0,96,128)
+   for(let i=0;i<3;i++){
+     for(let j=0;j<19;j++){
+       const u=(j/19+t*.41+i*.27)%1
+       vapour.globalAlpha=Math.sin(u*Math.PI)*.13
+       const size=12+45*u
+       const x=22+23*i+u*16*Math.sin(8*u+t*2+3*i)
+       vapour.drawImage(halo.canvas,x-size/2,(1-u)*130-size/2,size,size)
+     }
+   }
+   steam.material.map!.needsUpdate=true
+ }
  const books=group(parent,1.21,.63,-.24)
  for(let i=0;i<3;i++){
    const book=group(books,0,.045+.09*i,0)
    book.rotation.y=i*.09-.08
    box(book,0,0,0,.775,.087,.45,['#995238','#324b49','#863a2c'][i],.009)
+   for(const s of [-1,1]){
+     box(book,s*.313,0,.226,.009,.074,.003,'#cca66c')
+     box(book,s*.325,0,.226,.003,.074,.003,'#deb986')
+     box(book,s*.388,0,0,.004,.061,.414,'#bd946e')
+   }
    type(book,0,0,.23,.48,.048,['THE LONG WAY HOME','ORBITAL MECHANICS','FIELD NOTES'][i],'#f7ce98')
  }
  cylinder(books,.094,.426,0,.167,.315,'#bb6543')
@@ -143,12 +192,20 @@ export function cabin(scene:StationScene){
    leaf.rotation.z=Math.cos(j*2.4)*-.98
    leaf.rotation.x=Math.sin(j*2.4)*.84
  }
+ // Brass joints and a shaded cone of light on the wood.
+ shade(parent,1.27,.624,-.1,1.08,.77)
+ shade(parent,-1.44,.624,-.24,.61,.51)
+ const castLight=decal(parent,-1.17,.625,.435,1.6,1.34,halo.canvas)
+ castLight.rotation.x=-Math.PI/2
  const lamp=group(parent,-1.48,.63,-.36)
  cylinder(lamp,0,.032,0,.16,.064,dark)
+ cylinder(lamp,0,.065,0,.159,.012,'#ae7144')
+ cylinder(lamp,0,.126,0,.048,.118,'#cd905a')
  cylinder(lamp,0,.568,0,.027,1.06,'#83694c')
  solid(lamp,new CylinderGeometry(.09,.248,.268,32),.045,1.112,0,'#a74829').rotation.z=.32
  const bulb=cylinder(lamp,.087,.989,0,.213,.016,'#ffac59')
  bulb.rotation.z=.32;bulb.material.emissive.set('#ffd697')
+ solid(lamp,new TorusGeometry(.239,.009,8,32),.005,.986,.003,'#faaf57',true).rotation.set(Math.PI/2,.32,0)
  const warm=new PointLight('#ffaa57',2.15,3.3,1.8)
  warm.position.set(-1.17,1.53,-.17);parent.add(warm)
  const screenLight=new PointLight('#fc764f',.32,1.6,1.4)
@@ -166,14 +223,24 @@ export function cabin(scene:StationScene){
    parent.visible=show
    for(const o of old)o.visible=!show
    if(!show)return
-   orbit(t)
+   const deskView=scene.getView()==='operator'
+   surveyor.visible=!deskView
+   if(!deskView){
+     orbit(t)
+     surveyor.position.set((t*.16+2.52)%8-4,2.12+.24*Math.sin(t*.15),-3.04)
+     surveyor.rotation.set(-.25,.18*Math.cos(t*.24),.35*Math.cos(t*.32))
+     beacon.material.emissiveIntensity=Math.sin(t*4.1)>.6?3:.12
+     sunbeam.material.opacity=.83+.04*Math.cos(t*3)
+   }
+   steam.visible=scene.getView()!=='story'&&scene.getGraphics()!=='low'
    if(Math.floor(t*12)===tick&&lastPower===power&&feed===broadcast&&lastArea===document.body.dataset.page)return
    lastArea=document.body.dataset.page??''
    feed=broadcast
    lastPower=power
    tick=Math.floor(t*12)
+   if(steam.visible)brew(t)
    if(feed)art.canvas.getContext('2d')!.drawImage(feed,0,0)
-   else{
+   else if(!deskView){
      art.render(t)
      const screen=art.canvas.getContext('2d')!
      screen.fillStyle='#21161cdb'
@@ -188,7 +255,7 @@ export function cabin(scene:StationScene){
    screenLight.color.set(transmit?'#ffc081':train?'#ffde99':area==='games'?'#b575ff':'#fc764f')
    screenLight.intensity=transmit?.85:train?.52:.32
    warm.color.set(transmit?'#ffe5c2':train?'#ffd997':'#ffaa57')
-   tv.material.map!.needsUpdate=true
+   if(!deskView)tv.material.map!.needsUpdate=true
    dial.fillStyle='#071b18';dial.fillRect(0,0,320,96)
    dial.fillStyle='#ffbe6d'
    for(let j=0;j<60;j++){

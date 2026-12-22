@@ -42,7 +42,7 @@ export function earth(parent:Group){
    const texture=new CanvasTexture(c.canvas)
    texture.colorSpace=SRGBColorSpace
    const mesh=new Mesh(new SphereGeometry(r,48,28),new MeshBasicMaterial({map:texture,transparent:r>.6,toneMapped:false}))
-   mesh.position.set(.54,2.29,-3.59)
+   mesh.position.set(1.04,2.12,-3.59)
    mesh.rotation.z=.24
    parent.add(mesh)
    return mesh

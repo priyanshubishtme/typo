@@ -49,3 +49,4 @@ No known failing release checks remain. If development continues, use this check
 10e - Connect Norman and Mira across seven missions, animate Earth and add a working radio and benchmark. Next — Check the independent Pages release. The production browser passed four rendering modes, the desktop and the revised rescue.
 10f - Record hosted graphics timing and desktop, map and arcade verification. Next — Preview a62d138 contains c9fcb09. Retain branch isolation and use VERIFY.md for future hardware comparisons.
 11a - Direct story close-ups and animate the cast with dialogue cues, articulated arms and facial expressions. Next — Check production framing, timing and frozen poses after the hand and cabin changes. TypeScript and 16 unit tests passed.
+11b - Anchor touch typing to the wrists and animate the cabin and key travel. Next — Continue on beta only. Check production speech, positions and input timing before publishing.

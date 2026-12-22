@@ -113,3 +113,11 @@ footer .studioLink{color:#f8c37e}
 @media (max-width:849px){body.immersive #shot{display:none}}
 @media (max-width:540px){footer .studioLink{order:2}}
 
+
+.nextPractice{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:17px 22px;background:linear-gradient(105deg,#442e25,#201817);border:1px solid #75533b;border-radius:9px;gap:14px;margin:18px 0}
+.nextPractice small{color:#ffba72;font:12px var(--mono);letter-spacing:1.5px}
+.nextPractice strong{display:block;color:#fff2db;font-size:16px;margin-top:5px}
+.nextPractice .btn{border-color:#ae7750;color:#ffd696;padding:12px 16px}
+#coachSpot:empty{display:none}
+footer .studioLink{border-bottom:1px dotted currentColor}
+

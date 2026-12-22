@@ -84,3 +84,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 12a - Launch Veyra Creator and learner editions with encrypted app downloads and a shell lab
 - [x] 12b - Package the standalone Veyra desktop, encrypted offline tools and install icons
 - [x] 12c - Record hosted desktop, offline, app catalog and 90-day beta verification
+- [x] 13a - Coach the next drill from missed keys and repeated slow transitions

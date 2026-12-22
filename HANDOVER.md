@@ -56,3 +56,4 @@ No known failing release checks remain. If development continues, use this check
 12a - Launch Veyra Creator and learner editions with encrypted app downloads and a shell lab. Next — Private source is at studio 51d5a43. Keep keys and the creator link outside Git. Verify the published Veyra beta and downloads.
 12b - Package the standalone Veyra desktop, encrypted offline tools and install icons. Next — Studio 2fd4063. Verify both editions on Pages and the private local Creator launcher before closing.
 12c - Record hosted desktop, offline, app catalog and 90-day beta verification. Next — Use the local Typo-Veyra launcher. Keep studio private. For the next iteration, collect tester feedback across devices and check the native install prompt.
+13a - Coach the next drill from missed keys and repeated slow transitions. Next — Verify drill in the integrated desktop walkthrough

@@ -1,4 +1,5 @@
 import {createElement,Pause,Play,RotateCcw,ChartColumn,Keyboard,X,Volume2,VolumeX} from 'lucide'
+import {plan} from './coach'
 import {record} from './analytics'
 import {power,SYSTEMS,pageView,station,stationView} from './station'
 import {speak} from './sound'
@@ -42,6 +43,24 @@ function control(target:string,title:string,shape:typeof Pause){
  el.title=title
  el.setAttribute('aria-label',title)
  el.replaceChildren(createElement(shape))
+}
+export function coach(parent:HTMLElement,stats=data.stats){
+ const assignment=plan(stats)
+ const coach=document.createElement('aside')
+ coach.className='nextPractice'
+ const caption=document.createElement('div')
+ caption.innerHTML='<small>PERSONAL PRACTICE</small><strong>'+esc(assignment.tip)+'</strong>'
+ const start=document.createElement('button')
+ start.className='btn'
+ start.id='targeted'
+ start.textContent='Practise '+assignment.name+' →'
+ start.onclick=()=>play({
+   name:'Practice · '+assignment.name,text:assignment.prompt,strict:true,guide:true,
+   stage:'Follow the guide · Aim for 95% accuracy',pass:r=>r.accuracy>=95,
+   after:(_,passed)=>passed?'Practice complete. Try the next exercise in your course.':'Repeat slowly. Every corrected key still counts towards accuracy.'
+ })
+ coach.append(caption,start)
+ parent.append(coach)
 }
 export function play(o:Round){
  clear()
@@ -190,6 +209,7 @@ export function play(o:Round){
      speak('Vela',system.onlineLine)
      cleanups.add(()=>{silence();pageView()})
    }
+   if(!o.visual&&!o.name.startsWith('Chapter')&&!o.name.startsWith('Practice · '))coach($('.report'),run.stats)
    if($('#next'))$('#next').onclick=o.next!
    $('#restart').onclick=()=>play(o)
    $('#back').onclick=()=>window.dispatchEvent(new Event('hashchange'))

@@ -52,7 +52,7 @@ function home(){
  <div>${SYSTEMS.map((s,i)=>`<a href="#systems/${i+1}" aria-label="${s.name}" title="${s.name}" style="--system:${i<data.lesson?s.color:'#676b5a'}">${s.short}</a>`).join('')}</div></div>
  </section>
  <footer><span><i></i> ${permanent?'Local save':'Session only'}</span><a href="#map">ISLAND CHART · ${pad(data.chapter)}/07 &nbsp; ↗</a>
- ${document.querySelector('meta[name=luma]')?'<a class="studioLink" href="./studio/">Veyra OS · Beta ↗</a>':''}
+ ${document.querySelector('meta[name=luma]')?'<a class="studioLink" href="./studio/" title="Open the coding desktop in this window">Veyra OS · Beta ↗</a>':''}
  <a href="#credits">Credits</a></footer>`
  welcome()
  const display=()=>{

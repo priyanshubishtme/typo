@@ -4,9 +4,11 @@ import {type Cue} from './captions'
 import {glyph} from './media-shell'
 import './library.css'
 
-export type Track=PickItem&{file?:File,video?:boolean,live?:boolean,lines?:string,cues?:Cue[],kind?:string,offset?:number}
+export type Track=PickItem&{subtitles?:string,file?:File,video?:boolean,live?:boolean,lines?:string,cues?:Cue[],kind?:string,offset?:number}
 export function library(sample:Track,select:(t:Track)=>void){
  const videos:Track[]=[
+   {title:'Tears of Steel',artist:'Blender Institute',genre:'Video',id:'steel',video:true,
+    record:'./films/steel.mp4',subtitles:'./films/steel.srt',source:'https://mango.blender.org/about/',license:'https://creativecommons.org/licenses/by/3.0/'},
    {title:'First flight',artist:'Typo walkthrough',genre:'Video',id:'flight',record:'./first-flight.webm',video:true},
    {title:'First build',artist:'Veyra walkthrough',genre:'Video',id:'build',record:'./studio/first-build.webm',video:true}
  ]
@@ -30,7 +32,7 @@ export function library(sample:Track,select:(t:Track)=>void){
     ${files.includes(t)?'':'<button class="libStar" aria-label="Favorite '+esc(t.title).replaceAll('"','&quot;')+'" aria-pressed="'+stars.includes(t.id)+'">'+glyph.star+'</button>'}</div>`).join('')||
    '<p>'+(shelf===2?'Drop audio or video here. Add matching captions at the same time.':shelf===3?'Star a track to keep it here.':'No matches.')+'</p>'
    rows.querySelectorAll<HTMLElement>('.pickRow').forEach((row,i)=>{
-     row.querySelector<HTMLButtonElement>('.libPick')!.onclick=()=>{current=picks[i];render();select(current)}
+     row.querySelector<HTMLButtonElement>('.libPick')!.onclick=()=>{current=picks[i];render();select(current);if(innerWidth<840)$('.receiver').scrollIntoView()}
      const star=row.querySelector<HTMLButtonElement>('.libStar')
      if(star)star.onclick=()=>{
        const id=picks[i].id
@@ -40,7 +42,7 @@ export function library(sample:Track,select:(t:Track)=>void){
        rows.querySelectorAll<HTMLButtonElement>('.libStar')[i]?.focus({preventScroll:true})
      }
    })
-   $('.libTip').textContent=['Synced vocals first · E marks explicit content.','Play a walkthrough or import your own clip.','Files stay in this tab. Export captions before leaving.','Favorites are saved in this browser.'][shelf]
+   $('.libTip').textContent=['Synced vocals first · E marks explicit content.','English film with captions · Walkthroughs for dictation.','Files stay in this tab. Export captions before leaving.','Favorites are saved in this browser.'][shelf]
  }
  function change(i:number){
    shelf=i;search.value='';rows.scrollTop=0

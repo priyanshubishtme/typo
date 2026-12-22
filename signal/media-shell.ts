@@ -5,7 +5,7 @@ const selectFile=(id:string,label:string,accept:string)=>`<label class="fileKey"
 const reel='<div class="hub"><span></span></div>'
 const deck=`<div id="tape" aria-hidden="true">
  <div class="speaker"></div>
- <div class="cassette"><div class="paper">
+ <div class="cassette"><div class="tapePaper">
  <div class="paperTop"><b>A</b><span id="tapeName">Kestrel</span><b>90</b></div>
  <div class="stripe"></div>
  <div class="rollers">${reel}<div class="spool"><span></span></div>${reel}</div>
@@ -24,7 +24,7 @@ export function shell(){
  <section class="receiver">
  <div class="faceplate">
  <div class="maker"><span>KESTREL &nbsp; <b>FM</b></span><span class="grate"></span><span id="onAir">STANDBY</span></div>
- <div class="airTV">${deck}<div id="ytBox" hidden></div><video id="movie" playsinline preload="metadata" controls hidden></video></div>
+ <div class="airTV">${deck}<video id="movie" playsinline preload="metadata" controls hidden></video></div>
  <div class="display"><div class="trackID"><b id="airTitle"></b><span id="artist"></span></div>
  <button id="credit" hidden>Credits</button><span id="timing"></span></div>
  <input type="range" aria-label="Seek" min="0" max="1" step=".05" id="seek" value="0">
@@ -33,7 +33,7 @@ export function shell(){
  <button id="repeatLine" title="Retry current line" aria-label="Retry current line">${icon(Repeat1)}</button>
  <button id="nextLine" title="Jump to next line" aria-label="Jump to next line">${icon(StepForward)}</button>
  <select id="speed" aria-label="Playback speed">${[.25,.5,.75,1,1.25,1.5].map(r=>`<option value="${r}" ${r===1?'selected':''}>${r}×</option>`).join('')}</select>
- <label><input id="hold" type="checkbox"> Wait for me</label></div></div></section>
+ <label><input id="hold" type="checkbox" checked> Wait for me</label></div></div></section>
  <section class="lyricPanel">
  <div class="lyricHead"><span id="source"></span><div>
  <button id="listen" hidden>${icon(Mic)} Transcribe</button>

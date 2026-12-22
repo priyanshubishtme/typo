@@ -544,4 +544,10 @@ Sneaky Snitch — https://incompetech.com/music/royalty-free/index.html?isrc=USU
 Carefree — https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037
 Fluffing a Duck — https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100768
 Investigations — https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100646
-All other catalogue recordings and videos remain hosted by their respective publishers on YouTube.
+Vocal recordings and aligned lyrics — see vocals/CREDITS.md for individual sources, authors and licenses.
+Tears of Steel © Blender Foundation — www.tearsofsteel.org — CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+Full film including credits transcoded to H.264/AAC. English subtitles provided by Blender.
+https://mango.blender.org/about/
+https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov
+https://download.blender.org/demo/movies/ToS/subtitles/TOS-en.srt
+First flight, First build and Night orbit — original productions for this project.

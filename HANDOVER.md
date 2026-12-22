@@ -86,3 +86,4 @@ No known failing release checks remain. If development continues, use this check
 21c - Complete the multilingual set with four more licensed recordings. Next — Retain attribution and load only the selected recording
 21d - Separate hosted audio from videos and measure timed typing independently. Next — Wire the player to the dedicated sessions, library and imports
 21e - Remove YouTube and put songs, videos and private imports in one library. Next — Verify the cassette controls and timing against hosted audio
+21f - Host the complete Blender film and its English subtitles with source credits. Next — Verify local playback with the new transport

@@ -1,73 +1,56 @@
-import {catalog,records,isVideo,type PickItem} from './catalog'
-import {esc} from './state'
+import {esc,$} from './state'
+import {songs,records,type PickItem} from './catalog'
+import {type Cue} from './captions'
+import {glyph} from './media-shell'
 import './library.css'
 
-const shelves=['Songs','Videos','Records','Saved']
-const all=[...catalog,...records]
-const saveKey='typo.library.stars.'+location.pathname
-function favorites(){
- try{
-   const raw=JSON.parse(localStorage.getItem(saveKey)||'[]')
-   return new Set<string>(Array.isArray(raw)?raw:[])
- }catch{return new Set<string>()}
-}
-
-export function library(root:HTMLElement,select:(item:PickItem)=>void){
- const stars=favorites()
- let shelf=0,current=''
- root.innerHTML=`<div class="libHeading"><strong>Library</strong><small>KESTREL FM</small></div>
- <div class="shelves">${shelves.map(s=>`<button>${s}</button>`).join('')}</div>
- <div class="libSearch"><input type="search" placeholder="Title or artist" aria-label="Search library">
- <select aria-label="Filter collection"></select></div>
- <div class="libCount" role="status"></div><div class="picks"></div>
- <div class="libTip"></div>`
- const tips=root.querySelector<HTMLElement>('.libCount')!
- const results=root.querySelector<HTMLElement>('.picks')!
- const search=root.querySelector('input')!
- const filter=root.querySelector('select')!
- const tabs=root.querySelectorAll<HTMLButtonElement>('.shelves button')
- function inShelf(p:PickItem){
-   if(shelf===3)return stars.has(p.id)
-   if(shelf===2)return !!p.record
-   return !p.record&&isVideo(p)===(shelf===1)
- }
+export type Track=PickItem&{file?:File,video?:boolean,live?:boolean,lines?:string,cues?:Cue[],kind?:string,offset?:number}
+export function library(sample:Track,select:(t:Track)=>void){
+ const videos:Track[]=[
+   {title:'First flight',artist:'Typo walkthrough',genre:'Video',id:'flight',record:'./first-flight.webm',video:true},
+   {title:'First build',artist:'Veyra walkthrough',genre:'Video',id:'build',record:'./studio/first-build.webm',video:true}
+ ]
+ const files:Track[]=[]
+ const key='typo.library.stars.'+location.pathname
+ let stars:string[]=[]
+ try{const ids=JSON.parse(localStorage[key]);if(Array.isArray(ids))stars=ids}catch{}
+ const groups=['Songs','Videos','My files','Saved']
+ const music:Track[]=[...songs,sample,...records]
+ const filter=$<HTMLSelectElement>('.libSearch select'),search=$<HTMLInputElement>('.libSearch input'),rows=$('.picks')
+ let current=music[0],shelf=0
+ $('.shelves').innerHTML=groups.map(g=>'<button>'+g+'</button>').join('')
+ const tabs=Array.from(document.querySelectorAll<HTMLButtonElement>('.shelves button'))
  function render(){
-   const normalize=(s:string)=>s.toLowerCase().replace(/['’]/g,'').trim()
-   const query=normalize(search.value)
-   const picks=all.filter(p=>inShelf(p)&&(!filter.value||p.genre===filter.value)&&
-     normalize(p.title+' '+p.artist+' '+p.genre).includes(query))
-   tips.textContent=picks.length+' '+(picks.length===1?'title':'titles')+' · '+(filter.value||shelves[shelf])
-   results.innerHTML=picks.map(p=>`<div class="pickRow">
-    <button class="libPick" aria-pressed="${current===p.id}" data-id="${p.id}">
-     <i aria-hidden="true" class="${isVideo(p)?'film':'disc'}" style="--hue:${(p.id.charCodeAt(1)*17)%360}"></i>
-     <span>${esc(p.title)}<em>${esc(p.artist)}</em></span></button>
-    <button class="libStar" aria-label="Save ${esc(p.title)}" aria-pressed="${stars.has(p.id)}">${stars.has(p.id)?'★':'☆'}</button>
-   </div>`).join('')||`<p>${shelf===3&&!stars.size?'Star a song or video to find it here.':'No matches. Try a shorter search or change the collection.'}</p>`
-   results.querySelectorAll<HTMLButtonElement>('.libPick').forEach((b,i)=>b.onclick=()=>select(picks[i]))
-   results.querySelectorAll<HTMLButtonElement>('.libStar').forEach((b,i)=>b.onclick=()=>{
-     const p=picks[i]
-     if(stars.has(p.id))stars.delete(p.id)
-     else stars.add(p.id)
-     render()
-     results.querySelectorAll<HTMLButtonElement>('.libStar')[Math.min(i,results.childElementCount-1)]?.focus({preventScroll:true})
-     try{localStorage.setItem(saveKey,JSON.stringify([...stars]))}
-     catch{tips.textContent='Saved for this session only'}
+   const group=[music,videos,files,[...music,...videos].filter(t=>stars.includes(t.id))][shelf]
+   const picks=group.filter(p=>(!filter.value||filter.value===p.genre)&&(p.title+' '+p.artist).toLowerCase().includes(search.value.toLowerCase().trim()))
+   $('#libCount').textContent=String(picks.length).padStart(2,'0')
+   rows.innerHTML=picks.map(t=>`<div class="pickRow"><button class="libPick" aria-pressed="${t===current}">
+    <span class="miniDisc" style="--hue:${t.id.charCodeAt(2)*41}">${t.video?glyph.video:glyph.disc}</span>
+    <span>${esc(t.title)}${t.id==='1556580'?' · E':''}<em>${esc(t.artist)} · ${t.kind|| (t.source?'Synced':t.genre)}</em></span></button>
+    ${files.includes(t)?'':'<button class="libStar" aria-label="Favorite '+esc(t.title).replaceAll('"','&quot;')+'" aria-pressed="'+stars.includes(t.id)+'">'+glyph.star+'</button>'}</div>`).join('')||
+   '<p>'+(shelf===2?'Drop audio or video here. Add matching captions at the same time.':shelf===3?'Star a track to keep it here.':'No matches.')+'</p>'
+   rows.querySelectorAll<HTMLElement>('.pickRow').forEach((row,i)=>{
+     row.querySelector<HTMLButtonElement>('.libPick')!.onclick=()=>{current=picks[i];render();select(current)}
+     const star=row.querySelector<HTMLButtonElement>('.libStar')
+     if(star)star.onclick=()=>{
+       const id=picks[i].id
+       stars=stars.includes(id)?stars.filter(k=>k!==id):[...stars,id]
+       render()
+       try{localStorage.setItem(key,JSON.stringify(stars))}catch{$('.libTip').textContent='Favorites available this session only.'}
+       rows.querySelectorAll<HTMLButtonElement>('.libStar')[i]?.focus({preventScroll:true})
+     }
    })
+   $('.libTip').textContent=['Synced vocals first · E marks explicit content.','Play a walkthrough or import your own clip.','Files stay in this tab. Export captions before leaving.','Favorites are saved in this browser.'][shelf]
  }
  function change(i:number){
-   shelf=i;search.value=''
+   shelf=i;search.value='';rows.scrollTop=0
    tabs.forEach((b,k)=>b.ariaPressed=String(i===k))
-   root.querySelector('.libTip')!.textContent=i===2?'Full instrumentals hosted by Typo. Choose a record and press Play.':'Songs and videos connect to YouTube. Some contain mature language. Try Records for built-in audio.'
-   const genres=new Set(all.filter(p=>i===3||inShelf(p)).map(p=>p.genre))
-   filter.replaceChildren(new Option('All',''),...Array.from(genres,g=>new Option(g,g)))
-   results.scrollTop=0
+   filter.replaceChildren(new Option('All',''),...Array.from(new Set(music.map(t=>t.genre)),t=>new Option(t,t)))
+   filter.hidden=i!==0
    render()
  }
- search.oninput=filter.onchange=()=>{results.scrollTop=0;render()}
  tabs.forEach((b,i)=>b.onclick=()=>change(i))
+ search.oninput=filter.onchange=()=>{rows.scrollTop=0;render()}
  change(0)
- return (id='')=>{
-   current=id
-   results.querySelectorAll<HTMLButtonElement>('.libPick').forEach(b=>b.ariaPressed=String(id===b.dataset.id))
- }
+ return {initial:current,render,add(items:Track[]){files.unshift(...items);current=items[0];change(2);select(current)}}
 }

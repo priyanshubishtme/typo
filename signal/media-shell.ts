@@ -1,0 +1,66 @@
+import {createElement,Radio,AudioLines,Upload,History,Tv,Settings2,RotateCcw,Play,Pause,Repeat1,StepForward,FileText,Music2,Disc3,Star,X,Search,Mic,FolderOpen} from 'lucide'
+const icon=(i:typeof Radio)=>createElement(i).outerHTML
+export const glyph={play:icon(Play),pause:icon(Pause),star:icon(Star),song:icon(Music2),video:icon(Tv),disc:icon(Disc3),folder:icon(FolderOpen)}
+const selectFile=(id:string,label:string,accept:string)=>`<label class="fileKey">${label}<input type="file" id="${id}" accept="${accept}" ${id==='tracks'?'multiple':''}></label>`
+const reel='<div class="hub"><span></span></div>'
+const deck=`<div id="tape" aria-hidden="true">
+ <div class="speaker"></div>
+ <div class="cassette"><div class="paper">
+ <div class="paperTop"><b>A</b><span id="tapeName">Kestrel</span><b>90</b></div>
+ <div class="stripe"></div>
+ <div class="rollers">${reel}<div class="spool"><span></span></div>${reel}</div>
+ <div class="tapeType">STEREO &nbsp; / &nbsp; NORMAL POSITION</div></div>
+ <div class="trap"><span>•</span><span>●</span><span>●</span><span>•</span></div></div>
+ <div class="speaker"></div></div>`
+const dialog=(id:string,title:string,body:string)=>`<dialog id="${id}" aria-label="${title}"><div class="dialogHead"><h3>${title}</h3><button data-close aria-label="Close">${icon(X)}</button></div>${body}</dialog>`
+
+export function shell(){
+ return `<section class="airplay">
+ <div class="airHead"><h2>${icon(AudioLines)} Type to the beat</h2>
+ <div class="airTools"><button id="findPicks">Library</button><button id="liveTV">${icon(Radio)} Live TV</button>
+ <button id="past">${icon(History)} History</button>
+ ${selectFile('tracks',icon(Upload)+' Import files','audio/*,video/*,.lrc,.srt,.vtt,.txt')}</div></div>
+ <div class="airGrid"><div class="airDeck">
+ <section class="receiver">
+ <div class="faceplate">
+ <div class="maker"><span>KESTREL &nbsp; <b>FM</b></span><span class="grate"></span><span id="onAir">STANDBY</span></div>
+ <div class="airTV">${deck}<div id="ytBox" hidden></div><video id="movie" playsinline preload="metadata" controls hidden></video></div>
+ <div class="display"><div class="trackID"><b id="airTitle"></b><span id="artist"></span></div>
+ <button id="credit" hidden>Credits</button><span id="timing"></span></div>
+ <input type="range" aria-label="Seek" min="0" max="1" step=".05" id="seek" value="0">
+ <div class="transport"><button id="playMusic">${glyph.play} Play</button>
+ <button id="restartTrack" title="Restart track" aria-label="Restart track">${icon(RotateCcw)}</button>
+ <button id="repeatLine" title="Retry current line" aria-label="Retry current line">${icon(Repeat1)}</button>
+ <button id="nextLine" title="Jump to next line" aria-label="Jump to next line">${icon(StepForward)}</button>
+ <select id="speed" aria-label="Playback speed">${[.25,.5,.75,1,1.25,1.5].map(r=>`<option value="${r}" ${r===1?'selected':''}>${r}×</option>`).join('')}</select>
+ <label><input id="hold" type="checkbox"> Wait for me</label></div></div></section>
+ <section class="lyricPanel">
+ <div class="lyricHead"><span id="source"></span><div>
+ <button id="listen" hidden>${icon(Mic)} Transcribe</button>
+ <button id="editText">${icon(FileText)} Lyrics</button></div></div>
+ <div id="typingStage" tabindex="0" role="region" aria-label="Typing area. Escape pauses playback.">
+ <div id="nowLine"></div><div id="upNext"></div><progress id="pace" max="1" value="0"></progress></div>
+ <div class="airMetrics"><span><b id="wpm">—</b>WPM</span><span><b id="raw">—</b>Raw WPM</span>
+ <span><b id="score">—</b>Accuracy</span><span><b id="errors">—</b>Errors</span><span><b id="linesDone">—</b>Lines</span></div>
+ <div id="airNote" role="status"></div><div id="airResult" role="status"></div>
+ </section></div>
+ <aside id="library"><div class="libHead"><h3>Library</h3><span id="libCount"></span></div>
+ <div class="shelves"></div>
+ <div class="libSearch"><label>${icon(Search)}<input type="search" placeholder="Find a track" aria-label="Search library"></label>
+ <select aria-label="Filter collection"></select></div>
+ <div class="picks"></div><div class="libTip"></div></aside></div>
+ <div class="dropNotice">Drop audio, video or captions here</div>
+ ${dialog('live','Live TV',`<p>Paste a direct HTTPS video or HLS playlist (.m3u8). Website links and protected channels won’t play. The provider receives your connection.</p>
+ <input type="url" id="stream" placeholder="https://…" aria-label="Direct stream address"><p class="warning" role="alert"></p>
+ <button id="tune">Tune in</button>`)}
+ ${dialog('editor','Lyrics & timing',`<div class="actions">${selectFile('lyrics','Import captions','.srt,.lrc,.vtt,.txt')}
+ <button id="exportLines">Save text ↓</button><button id="dictate">Use my typing</button></div>
+ <p>Drop LRC, SRT or VTT here, or paste one line per cue. Plain text is spaced evenly. Applying edits starts a new attempt.</p>
+ <textarea id="lines" rows="6" aria-label="Timed lyrics" placeholder="[00:03.00] First line&#10;[00:07.50] Second line"></textarea>
+ <div class="actions"><label>${icon(Settings2)} Shift lyrics <input type="number" step=".1" value="0" min="-300" max="300" id="offset"> s</label>
+ <button id="apply">Apply & return</button></div><p class="warning" role="alert"></p>`)}
+ ${dialog('log','Practice history',`<p>Last 30 attempts in this browser. Audio, filenames, captions and what you type stay out of history. Export edited captions before leaving.</p><div id="sessions"></div>
+ <p>WPM uses correct words. Raw WPM counts every typed character. Corrections still count as errors. Pauses stop the clock. Dictation has no reference score.</p><button id="erase">Clear practice history</button>`)}
+ ${dialog('credits','Recording credits','<div id="creditText"></div>')}
+ </section>`
+}

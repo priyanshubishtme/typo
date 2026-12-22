@@ -1,12 +1,10 @@
 import {expect,it} from 'vitest'
-import {catalog,songs,records,isVideo} from '../signal/catalog'
+import {songs,records} from '../signal/catalog'
 import {MediaSession} from '../signal/media-session'
 import {captions} from '../signal/captions'
-it('uses the embedded player exclusively for videos',()=>{
- const all=[...songs,...records,...catalog]
+it('serves all catalogue tracks as local assets',()=>{
+ const all=[...songs,...records]
  expect(new Set(all.map(x=>x.id)).size).toBe(all.length)
- expect(catalog.filter(isVideo)).toHaveLength(20)
- expect(catalog.every(isVideo)).toBe(true)
  expect(songs.length).toBeGreaterThanOrEqual(10)
  for(const item of [...songs,...records])expect(item.record).toMatch(/^\.\/(vocals|records)\/.+\.mp3$/)
 })

@@ -113,3 +113,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 21b - Add three licensed international recordings and cue sheets
 - [x] 21c - Complete the multilingual set with four more licensed recordings
 - [x] 21d - Separate hosted audio from videos and measure timed typing independently
+- [x] 21e - Remove YouTube and put songs, videos and private imports in one library

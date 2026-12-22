@@ -158,17 +158,24 @@ export function cabin(scene:StationScene){
    {page:'games',label:'Arcade break',body:mug},
    {page:'progress',label:'Flight log',body:books}
  ])
- let tick=-1,lastPower=-1,feed:HTMLCanvasElement|undefined
+ let lastArea='',tick=-1,lastPower=-1,feed:HTMLCanvasElement|undefined
  return (show:boolean,t:number,power:number)=>{
    parent.visible=show
    for(const o of old)o.visible=!show
    if(!show)return
-   if(Math.floor(t*12)===tick&&lastPower===power&&feed===broadcast)return
+   if(Math.floor(t*12)===tick&&lastPower===power&&feed===broadcast&&lastArea===document.body.dataset.page)return
+   lastArea=document.body.dataset.page??''
    feed=broadcast
    lastPower=power
    tick=Math.floor(t*12)
    if(feed)art.canvas.getContext('2d')!.drawImage(feed,0,0)
    else art.render(t)
+   const area=document.body.dataset.page
+   const transmit=area==='test'
+   const train=area==='course'
+   screenLight.color.set(transmit?'#699aff':train?'#90ffcf':area==='games'?'#b575ff':'#fc764f')
+   screenLight.intensity=transmit?.85:train?.52:.32
+   warm.color.set(transmit?'#b3b2ff':train?'#ffd997':'#ffaa57')
    tv.material.map!.needsUpdate=true
    dial.fillStyle='#071b18';dial.fillRect(0,0,320,96)
    dial.fillStyle=green

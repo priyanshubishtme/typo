@@ -13,23 +13,28 @@ type Round={
 }
 export function graph(r:Result){
  const pace=r.pace||[]
- const peak=Math.max(10,...r.series,...pace)
- const width=600/Math.max(r.series.length,1)
+ const peak=Math.max(20,Math.ceil(Math.max(...r.series,...pace)/20)*20)
+ const n=Math.max(1,r.series.length)
+ const width=960/n
  const miss=new Map((r.mistakes||[]).map(([i,count])=>[i,count]))
- const path=pace.map((v,i)=>`${i?'L':'M'}${(i+.5)*width} ${75-v*69/peak}`).join('')
- return `<div class="legend"><span>Raw WPM · peak ${Math.max(0,...r.series)}</span>
- ${pace.length?'<span>Running WPM</span>':''}<span>◆ Error</span><time>${(r.ms/1000).toFixed(1)} s</time></div>
- <svg class="graph" viewBox="0 0 600 80" preserveAspectRatio="none" role="img" aria-label="Raw speed by second, running word speed and mistakes">
+ const path=(values:number[])=>values.map((v,i)=>`${i?'L':'M'}${(i+.5)*width} ${143-v*134/peak}`).join('')
+ const speed=path(pace)
+ return `<div class="speedPlot"><div class="plotKey"><span>━ WPM</span><span>┄ Raw WPM</span><span>× Error</span></div>
+ <div class="speedAxis">${[peak,peak/2,0].map(v=>`<span>${v}</span>`).join('')}</div>
+ <svg class="graph" viewBox="0 0 960 153" preserveAspectRatio="none" role="img" aria-label="Running WPM, per-second raw speed and error locations">
+ ${[9,42.5,76,109.5,143].map(y=>`<path d="M0 ${y}H960" stroke="#c6c7ed24"/>`).join('')}
+ <path d="${path(r.series)}" fill="none" stroke="#aaaed1" stroke-dasharray="5 5" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+ <path d="${speed}" fill="none" stroke="#ffd07b" stroke-width="3" vector-effect="non-scaling-stroke"/>
  ${r.series.map((v,i)=>`<g><title>${i+1}s · ${v} raw WPM · ${pace[i]??'—'} WPM · ${miss.get(i)||0} errors</title>
- <rect x="${width*i}" y="0" width="${width}" height="80" fill="transparent"/>
- <rect x="${width*(i+.06)}" y="${75-v*69/peak}" width="${width*.88}" height="${1+v*69/peak}" fill="#629c77"/>
- ${miss.has(i)?`<path transform="translate(${width*(i+.5)} 75)" d="M-3 0L0 -4L3 0L0 4Z" fill="#ff9a67"/>`:''}</g>`).join('')}
- <path d="${path}" pointer-events="none" fill="none" stroke="#fff4ca" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`
+ <rect x="${width*i}" y="0" width="${width}" height="153" fill="transparent"/>
+ ${pace.length&&n<=60?`<circle cx="${width*(i+.5)}" cy="${143-pace[i]*134/peak}" r="3" fill="#ffd07b"/>`:''}
+ ${miss.has(i)?`<path transform="translate(${width*(i+.5)} ${143-v*134/peak})" d="M-5 -5L5 5M5 -5L-5 5" stroke="#ff777e" stroke-width="3"/>`:''}</g>`).join('')}
+ </svg><div class="speedTicks">${Array.from({length:Math.min(6,n)+1},(_,i)=>`<span>${+(r.ms*i/Math.min(6,n)/1000).toFixed(1)}s</span>`).join('')}</div></div>`
 }
 export function summary(r:Result){
- return `<div class="numbers">${Object.entries({'WPM':r.wpm,'Raw WPM':r.raw,'Accuracy %':r.accuracy,
- 'Consistency %':r.consistency,'Correct':r.correct,'Incorrect':r.incorrect,'Errors':r.errors,'Seconds':r.ms/1000})
- .map(([label,n])=>`<div><b>${+n.toFixed(1)}</b>${label}</div>`).join('')}</div>${graph(r)}`
+ const item=(label:string,n:number,unit='')=>`<div>${label}<b>${+n.toFixed(1)}${unit}</b></div>`
+ return `<section class="breakdown"><div class="headlines">${item('WPM',r.wpm)}${item('Accuracy',r.accuracy,'%')}</div>${graph(r)}
+ <div class="numbers">${item('Raw WPM',r.raw)}${item('Consistency',r.consistency,'%')}${item('Correct',r.correct)}${item('Incorrect',r.incorrect)}${item('Errors',r.errors)}${item('Time',r.ms/1000,' s')}</div></section>`
 }
 export function play(o:Round){
  clear()
@@ -39,17 +44,49 @@ export function play(o:Round){
  const limit=(o.seconds||0)*1000
  main.innerHTML=`<section class="console"><div class="row">
  <small>${esc(o.name)}</small><button id="pause">Pause</button><button id="restart">Restart</button>
+ ${o.visual?'':'<button id="hideKeys" aria-pressed="false">Hide keyboard</button><button id="transcript" aria-pressed="false">Transcript</button><button id="details" aria-pressed="false">Stats</button>'}
  ${link(o.back||location.hash.slice(1),'Exit','exit')}</div>
  ${o.visual||''}
  <div class="crt"><div class="row"><span id="live"></span><span id="hint"></span></div>
  <div class="telemetry" id="metrics"></div><div id="line" aria-label="Typing prompt"></div><progress aria-label="Session progress" max="1" value="0"></progress>
+ <div id="typed" hidden></div>
  <div id="cue">${o.stage||'Type to begin'}</div></div>
  <div id="desk"></div></section>`
  $('.exit').onclick=()=>{if(!o.back)window.dispatchEvent(new Event('hashchange'))}
  const guide=keyboard($('#desk'))
  const line=$('#line'),hint=$('#hint'),live=$('#live'),bar=$<HTMLProgressElement>('progress')
+ const metrics=$('#metrics'),typed=$('#typed')
+ metrics.hidden=true
+ const controls=(selector:string,el:HTMLElement)=>{
+   const button=$(selector)
+   if(button)button.onclick=()=>{
+     el.hidden=!el.hidden
+     button.ariaPressed=String(!el.hidden)
+     draw()
+     tick()
+   }
+ }
+ if($('#hideKeys'))$('#hideKeys').onclick=()=>{
+   const hidden=$('.console').classList.toggle('focusText')
+   $('#hideKeys').ariaPressed=String(hidden)
+   $('#hideKeys').textContent=hidden?'Show keyboard':'Hide keyboard'
+   station?.setHandsVisible(!hidden&&data.hands)
+   measure()
+ }
+ controls('#transcript',typed)
+ controls('#details',metrics)
+ let follow=0
+ function scrollCaret(){
+   follow=0
+   const caret=line.querySelector('strong')
+   if(!caret)return
+   const h=parseFloat(getComputedStyle(line).lineHeight)
+   const row=Math.floor(caret.offsetTop/h)
+   line.scrollTop=Math.max(0,Math.round((row-1)*h))
+ }
+ cleanups.add(()=>cancelAnimationFrame(follow))
  let windowChars=20
- const measure=()=>{windowChars=Math.floor(line.clientWidth/parseFloat(getComputedStyle(line).fontSize)*.48)}
+ const measure=()=>{windowChars=Math.max(84,Math.floor(line.clientWidth/parseFloat(getComputedStyle(line).fontSize)*2));if(!o.visual&&!follow)follow=requestAnimationFrame(scrollCaret)}
  measure()
  window.addEventListener('resize',measure)
  cleanups.add(()=>window.removeEventListener('resize',measure))
@@ -62,10 +99,13 @@ export function play(o:Round){
    const ch=o.text[pos]||''
    // Move by complete chunks. Keep the typing line fixed between shifts.
    const stride=Math.max(1,windowChars)
-   const left=pos<stride*2?0:(Math.floor(pos/stride)-1)*stride
+   const chunk=pos<stride*2?0:(Math.floor(pos/stride)-1)*stride
+   const left=chunk?Math.max(chunk-16,o.text.lastIndexOf(' ',chunk)+1):0
    const prev=run.input.slice(left).split('').map((c,i)=>c===o.text[left+i]?esc(c):`<mark>${esc(o.text[left+i])}</mark>`).join('')
-   line.innerHTML=`<span>${prev}</span><strong>${esc(ch)}</strong>${esc(o.text.slice(pos+1,pos+160))}`
-   if(data.motion&&k&&k.length===1&&(!o.strict||ok)){
+   line.innerHTML=`<span>${prev}</span><strong>${esc(ch)}</strong>${esc(o.text.slice(pos+1,pos+(o.visual?160:660)))}`
+   if(!o.visual&&!follow)follow=requestAnimationFrame(scrollCaret)
+   if(!typed.hidden)typed.textContent=run.input.slice(-90)||'Your keystrokes will appear here'
+   if(!o.visual&&data.motion&&k&&k.length===1&&(!o.strict||ok)){
      const span=line.querySelector('span')!
      // Only animate the new glyph. The caret and its neighbours never reflow.
      if(span.lastChild?.nodeType===Node.TEXT_NODE){
@@ -107,7 +147,7 @@ export function play(o:Round){
    clear()
    fx(passed?'win':'retry')
    const {weak,pairs}=analyze(run.stats)
-   main.innerHTML=`<section class="panel"><small>${esc(o.name)} · BEST ${best.toFixed(1)} WPM</small>
+   main.innerHTML=`<section class="panel report"><small>${esc(o.name)} · BEST ${best.toFixed(1)} WPM</small>
    <h2>${passed?'Transmission sent':'Almost there'}</h2>
    <h3>${msg}</h3>${summary(r)}
    <p>Weak keys · ${esc(weak.slice(0,6).join(' · ').replaceAll(' ','␣')||'No misses')} &nbsp; Slow pairs · ${esc(pairs.slice(0,4).map(p=>p.key.replaceAll(' ','␣')+' '+p.time+'ms').join(' / ')||'—')}</p>
@@ -115,6 +155,10 @@ export function play(o:Round){
    <button class="btn" id="restart">Try again</button>${link('progress','Progress')}
    <button id="back">Return</button></div></section>`
    if(o.name.startsWith('Test')){
+     const review=document.createElement('details')
+     review.className='transmission'
+     review.innerHTML='<summary>Review typed text</summary><p>'+[...run.input].map((c,i)=>c===o.text[i]?esc(c):`<mark>${esc(c)} → ${esc(o.text[i])}</mark>`).join('')+'</p>'
+     $('.report').append(review)
      stationView('window')
      station?.transmit()
      $('h2').textContent='Transmission sent'
@@ -139,17 +183,18 @@ export function play(o:Round){
    if(ended||paused)return
    const ms=elapsed()
    if(o.stop?.(run,Math.min(ms,limit||ms)/1000)||limit&&ms>=limit)return finish()
-   const r=run.result(ms)
-   live.textContent=clock(limit?Math.ceil((limit-ms)/1000):Math.floor(ms/1000))+'  ·  '+(ms<1000?'—':Math.round(r.wpm))+' WPM  ·  '+r.accuracy.toFixed(1)+'%'
    if(o.visual){
      $('#gameTime').textContent=limit?clock(Math.ceil((limit-ms)/1000)):clock(Math.floor(ms/1000))
      o.animate?.(run,ms/1000)
      return
    }
+   const r=run.result(ms)
+   live.textContent=clock(limit?Math.ceil((limit-ms)/1000):Math.floor(ms/1000))+'  ·  '+(ms<1000?'—':Math.round(r.wpm))+' WPM  ·  '+r.accuracy.toFixed(1)+'%'
+   if(limit&&!o.strict)bar.value=ms/limit
+   if(metrics.hidden)return
    const misses=weakKeys(run.stats).slice(0,3).map(k=>k===' '?'Space':k).join(' ')
    $('#metrics').textContent=`Raw ${ms<1000?'—':Math.round(r.raw)} WPM   ·   Consistency ${Math.round(r.consistency)}%   ·   Characters ${r.correct}✓ ${r.incorrect}✗   ·   Errors ${r.errors}   ·   Weak keys ${misses||'—'}`
-   if(limit&&!o.strict)bar.value=ms/limit
-   o.animate?.(run,ms/1000)
+
  }
  function pause(){
    if(paused)offset+=performance.now()-since
@@ -169,6 +214,7 @@ export function play(o:Round){
    if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return
    if(e.repeat&&e.key!=='Backspace'){e.preventDefault();return}
    if(e.key==='Escape'){e.preventDefault();return pause()}
+   if(e.key===' '&&paused&&(e.target as HTMLElement)?.closest?.('button,a'))return
    if(paused||(e.key.length!==1&&e.key!=='Backspace'))return
    e.preventDefault()
    if(limit&&elapsed()>=limit){o.stop?.(run,limit/1000);return finish()}

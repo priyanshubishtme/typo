@@ -65,3 +65,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 08e - Record live Flight log checks for release d5023cf on preview 194833b
 - [x] 09a - Move targets into six playable arcade scenes and add timed rounds with recoverable mistakes
 - [x] 09b - Correct Threepipe frame units, smooth independent finger taps and widen the station view
+- [x] 09c - Add graded passages, multiline reading, optional live transcript and a pace chart

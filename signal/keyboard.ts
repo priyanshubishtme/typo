@@ -1,6 +1,6 @@
 import {shiftSideForChar} from '../legacy/src/engine/keyboard'
 import {station,stationView,guideKey,pageView} from './station'
-import {rows,base,finger,fingers} from './engine'
+import {rows,base,finger,fingers,shiftKey} from './engine'
 import {colors,data,cleanups} from './state'
 export function keyboard(el:HTMLElement){
   const keys=new Map<string,HTMLElement>()
@@ -10,7 +10,8 @@ export function keyboard(el:HTMLElement){
     for(const k of row===rows[3]?['ShiftLeft',...row,'ShiftRight']:row){
       const key=document.createElement('kbd')
       key.textContent=k.startsWith('Shift')?'Shift':k===' '?'Space':k.toUpperCase()
-      key.style.borderBottomColor=colors[finger(k)]
+      if(k.length===1&&k!==' '&&!/[a-z]/.test(k))key.dataset.shift=shiftKey(k)
+      key.style.borderBottomColor=colors[k==='ShiftLeft'?0:finger(k)]
       if(row===rows[0])key.className='dark'
       line.append(key)
       keys.set(k,key)

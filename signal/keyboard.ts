@@ -18,11 +18,23 @@ export function keyboard(el:HTMLElement){
   }
   stationView('operator')
   cleanups.add(()=>{guideKey(null);pageView()})
+  let previous='',prevShift:string|null=null
   return (key:string,ch:string,correct=true)=>{
     if(key)station?.onKey(key,correct)
-    guideKey(ch||null)
-    for(const [k,cap] of keys)cap.classList.toggle('lit',k===base(ch)||k===shiftSideForChar(ch))
-    if(!station?.viewer.enabled&&data.motion)keys.get(base(key))?.animate([{transform:'translateY(4px)',filter:'brightness(2)'},{}],160)
-    return ch?(shiftSideForChar(ch)?(shiftSideForChar(ch)==='ShiftLeft'?'L':'R')+' Shift + ':'')+fingers[finger(ch)]+' · '+(ch===' '?'Space':ch):''
+    const next=base(ch),shift=shiftSideForChar(ch)
+    if(previous!==next||prevShift!==shift){
+      guideKey(ch||null)
+      keys.get(previous)?.classList.remove('lit')
+      keys.get(next)?.classList.add('lit')
+      if(prevShift)keys.get(prevShift)?.classList.remove('lit')
+      if(shift)keys.get(shift)?.classList.add('lit')
+      previous=next
+      prevShift=shift
+    }
+    if(!station?.viewer.enabled&&data.motion&&key)keys.get(base(key))?.animate([
+      {transform:'translateY(4px)',background:correct?'#b4ff99':'#ff756c'},
+      {}
+    ],170)
+    return ch?(shift?(shift==='ShiftLeft'?'L':'R')+' Shift + ':'')+fingers[finger(ch)]+' · '+(ch===' '?'Space':ch):''
   }
 }

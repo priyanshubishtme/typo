@@ -21,3 +21,4 @@ Work in the independent Documents checkout. Never change main, the other model�
 07d - make desk objects clickable with camera-aware ray picking. Next — Verified five object routes after camera transitions. Next verify loss of WebGL and keyboard-only use.
 07e - give flat mode a speaking cast and a dedicated radio layout. Next — Edge with WebGL disabled passed story, transcript, saved line and reach checks. League and sustained input regressions running.
 07f - namespace profile saves by deployment and label active pages. Next — Ten unit tests, no-WebGL flow and pair drill retested. Publish only to nightshift within the preview branch and check storage isolation.
+07g - persist earned clues at victory and update only the active keycaps. Next — Regression reproduced the lost victory, then passed across retry, reload and replay. Retest release on the preview path.

@@ -75,6 +75,7 @@ function lesson(i:number){
    $('code').textContent=update('',k)
  }
  show()
+ if(!data.motion){hold=true;$('#watch').textContent='Play demo'}
  const timer=setInterval(show,data.placement.startsWith('Fluent')?520:data.placement.startsWith('Steady')?760:1100)
  cleanups.add(()=>clearInterval(timer))
  $('#guide').onclick=()=>play({name:name+' · Guided',text:Array(data.placement.startsWith('Accuracy')?3:2).fill(demo).join(' '),guide:true,strict:true,

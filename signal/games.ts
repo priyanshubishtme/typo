@@ -81,7 +81,7 @@ export function gamesPage(){
    cleanups.add(()=>clearInterval(timer))
  }
 }
-type Mission={title:string,text:string,reward:string,assisted:boolean,complete:()=>void}
+type Mission={title:string,text:string,reward:string,assisted:boolean,earn:()=>void,complete:()=>void}
 export function game(i:number,mission?:Mission,level?:number){
  const [title,,goal]=games[i]
  const lv=level??difficulty(i)
@@ -138,12 +138,13 @@ export function game(i:number,mission?:Mission,level?:number){
  stop:(r,t)=>extinguished(r,t)||(!mission&&i===4&&r.errors>=3),
  pass:r=>mission?r.accuracy>=(mission.assisted?85:90)&&r.correct===text.length:i===4?r.errors<=2:i===1?r.correct===text.length:i===2?energy>0&&r.ms>=seconds*1000&&r.accuracy>=90:r.accuracy>=(i===0?95:90),
  after:(r,ok)=>{
+   if(ok)mission?.earn()
    if(!mission){
      data.arcade[title]={best:Math.max(data.arcade[title]?.best||0,r.correct*10-r.errors*5),
        next:Math.max(1,Math.min(9,lv+(!ok?-1:r.accuracy>=95&&r.wpm>=15?1:0)))}
    }
    return ok?(mission?.reward||emergency[2]+' · '+Math.max(0,r.correct*10-r.errors*5)+' points'):
  mission?'Mira is still listening. Try a little slower.':i===2?'Keep adding fuel throughout the shift. Each correct key adds heat. Aim for 90% accuracy.':goal},
- button:mission?'Collect clue':lv===9?'Arcade':'Next level',
+ button:mission?'Continue story':lv===9?'Arcade':'Next level',
  next:mission?.complete||(()=>lv===9?gamesPage():game(i,undefined,lv+1))})
 }

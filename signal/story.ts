@@ -115,13 +115,11 @@ export function story(index=data.chapter){
    speak('Vela',question)
  }
  function transmit(){
-   game(chapter.game,{title:'Chapter '+(index+1)+' · '+chapter.name,text:chapter.text,reward:chapter.clue,assisted:restored,complete:()=>{
+   game(chapter.game,{title:'Chapter '+(index+1)+' · '+chapter.name,text:chapter.text,reward:chapter.clue,assisted:restored,complete:()=>story(index+1),earn:()=>{
      if(index===data.chapter){
        data.chapter++
        data.storyLine=0
-       save()
      }
-     story(index+1)
    }})
  }
  show()

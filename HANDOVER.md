@@ -125,3 +125,4 @@ Separate welcome and account routes and simplify the room menu. Next — Apply s
 Unify contrast focus and panel tokens with section accents. Next — Improve station depth
 Add interactive diner pendants counter seating and ambient light motes to the station. Next — Expand timed feedback and passages
 Add graded reading passages and separate repaired positions from first-pass errors. Next — Expand exercise paths and Titan tools
+Extend practice to 100 exercises and add saved case notebooks and cinema to Titan. Next — Check arcade proportions and feedback

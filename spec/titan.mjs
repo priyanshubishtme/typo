@@ -42,7 +42,7 @@ try{
  await p.goto(base+'#course/library')
  await p.waitForSelector('[data-topic]')
  await p.click('[data-topic="6"]')
- assert.equal(await p.locator('[data-block]').count(),42)
+ assert.equal(await p.locator('[data-block]').count(),100)
  await p.click('[data-block="38"]')
  await p.keyboard.type(await p.textContent('#line'))
  await p.click('#next')

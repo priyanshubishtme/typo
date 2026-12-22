@@ -39,3 +39,8 @@ body[data-page=titan] main:not(:has(.console,.report)){width:min(96%,1480px);pad
  .taskbar time{display:none}
  .appBody .btn{padding:9px 11px}
 }
+
+.workspace .launchpad{max-height:94%;overflow:auto}
+.workspace .osWindow:nth-last-of-type(-n+2){left:22%;top:10%}
+.workspace textarea{width:100%;display:block;color:var(--cream);background:var(--ink);padding:12px;margin-block:12px}
+@media(max-width:700px){.workspace .osWindow:nth-last-of-type(-n+2){left:2%;width:96%}}

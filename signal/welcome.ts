@@ -6,7 +6,7 @@ const icon=(shape:typeof Map)=>createElement(shape).outerHTML
 const steps=[
  ['Take the controls','Choose 3D at the station to explore the desk. Drag to turn, scroll to zoom and click the radio to tune it. Choose 2D for a quiet keyboard. Try your first keys next.','home'],
  ['Find your home keys','Feel the bumps on F and J. Rest an index finger on each. Type the glowing keys, using either thumb for Space.','course'],
- ['Learn one row at a time','Start with Placement in Course. Watch the hand demonstration, follow the highlighted keys, then score 95% in the challenge to advance. Use the 42 extra drills to repeat tricky reaches.','course'],
+ ['Learn one row at a time','Start with Placement in Course. Watch the hand demonstration, follow the highlighted keys, then score 95% in the challenge to advance. Use the 100 exercises to repeat tricky reaches.','course'],
  ['Measure your speed','Choose a time and text style. Your first character starts the clock. Backspace repairs the text. The original miss stays in keypress accuracy. Finish for a printable certificate.','test'],
  ['Rescue or investigate','Story opens the island. Follow Rescue to help Mira or Treasure to find the missing keeper. For Titan Hunt, open the station computer. Read Inbox, check Files or Radio, then type your answer in Terminal.','titan'],
  ['Play a round','Choose a game and duration. Type the lit target and Space between words. Yellow shows the next key and red marks a mistake. Escape pauses. Beat the goal before time runs out.','games'],

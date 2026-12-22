@@ -34,7 +34,7 @@ export function course(){
  ]
  const icon=(i:typeof Check)=>createElement(i).outerHTML
  main.innerHTML=`<div class="repairTitle"><div><small>${data.lesson} / 7 LESSONS COMPLETE</small><h2>Typing course</h2></div>
- <div class="actions"><a class="btn" href="#course/place" id="place">Placement test</a><a class="btn" id="browse" href="#course/library">42 exercises →</a></div></div>
+ <div class="actions"><a class="btn" href="#course/place" id="place">Placement test</a><a class="btn" id="browse" href="#course/library">100 exercises →</a></div></div>
  <div class="syllabus"><div class="sequence">${lessons.map(([name],i)=>`<button class="tile ${i===current?'focus':''}" data-l="${i}" ${i>data.lesson?'disabled':''}>
  <span class="unit" style="--lamp:${SYSTEMS[i].color}">${pad(i+1)}</span>
  <span class="unitTitle">${name}<small>${SYSTEMS[i].name}</small></span>
@@ -75,7 +75,7 @@ function lesson(i:number){
  const [name,demo,target,tip]=lessons[i]
  main.innerHTML=`<small>LESSON ${pad(i+1)} · ${SYSTEMS[i].name} · FOLLOW THE HIGHLIGHT</small><h2>${name}</h2><p>${tip}</p>
  <div class="row"><button class="btn hot" id="guide">Guided practice →</button><button id="watch" class="btn">Pause demo</button><label>Speed <select id="tempo" aria-label="Demo speed"><option value="950">Slow</option><option value="520">Normal</option><option value="270">Fast</option></select></label><code></code></div>
- <div class="demoCopy"><b></b><span>Watch the finger guide or press ${demo[0]} to start</span></div><div class="actions prep"><button id="allDrills">All 6 exercises →</button>${drills[i].map(([title],j)=>`<button data-practice="${j}">${title} ↗</button>`).join('')}</div><div id="desk"></div>`
+ <div class="demoCopy"><b></b><span>Watch the finger guide or press ${demo[0]} to start</span></div><div class="actions prep"><button id="allDrills">All ${i===6?16:14} exercises →</button>${drills[i].map(([title],j)=>`<button data-practice="${j}">${title} ↗</button>`).join('')}</div><div id="desk"></div>`
  $('#allDrills').onclick=()=>{
    const route='#course/library/'+(i+1)
    if(location.hash===route)window.dispatchEvent(new Event('hashchange'))

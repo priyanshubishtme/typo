@@ -1,5 +1,5 @@
 import {cases,totalCases} from './cases'
-import {createElement,Mail,FolderOpen,Radio,Terminal,Minus,X,Monitor} from 'lucide'
+import {createElement,Mail,FolderOpen,Radio,Terminal,Notebook,Film,Minus,X,Monitor} from 'lucide'
 import {main,$,data,save,clear,link,pad,cleanups} from './state'
 import {play} from './session'
 import {speak,fx,silence} from './sound'
@@ -12,8 +12,8 @@ const channels=[
  ['96.2','Norman','Stop the engine. [Knock]'],
  ['108.4','Norman','Mira, hold your course. [Knock] [Knock]']
 ]
-const apps=['Inbox','Files','Radio','Terminal']
-const icons=[Mail,FolderOpen,Radio,Terminal]
+const apps=['Inbox','Files','Radio','Terminal','Notes','Cinema']
+const icons=[Mail,FolderOpen,Radio,Terminal,Notebook,Film]
 const glyph=(icon:typeof Mail)=>createElement(icon).outerHTML
 function dusk(){
  const c=surface(600,330)
@@ -102,7 +102,20 @@ export function desktop(){
    })
    task.onclick=$('[data-app="'+i+'"]').onclick=()=>open(i)
  }
- const [inbox,files,radio,consoleApp]=windows.map(w=>w.querySelector<HTMLElement>('.appBody')!)
+ const [inbox,files,radio,consoleApp,notes,cinema]=windows.map(w=>w.querySelector<HTMLElement>('.appBody')!)
+ const caseId=Math.min(n,totalCases-1)
+ notes.innerHTML='<label>Case notes <select></select></label><textarea rows="7" maxlength="1600" placeholder="Record clues, frequencies or a theory…"></textarea><small>Saved with this profile</small>'
+ const picker=notes.querySelector('select')!, memo=notes.querySelector('textarea')!
+ cases.slice(0,caseId+1).forEach((c,i)=>picker.add(new Option(c.title,String(i))))
+ picker.selectedIndex=caseId
+ function readNote(){memo.value=data.caseNotes[picker.selectedIndex]||''}
+ picker.onchange=readNote
+ readNote()
+ memo.onchange=()=>{data.caseNotes[picker.selectedIndex]=memo.value;save()}
+ cinema.innerHTML='<small>Projection room · Big Buck Bunny</small><video controls playsinline preload="none" style="width:100%" src="./films/bunny.mp4"></video><a href="#music">Open the film library and credits →</a>'
+ const film=cinema.querySelector('video')!
+ new MutationObserver(()=>{if(windows[5].hidden)film.pause()}).observe(windows[5],{attributes:true,attributeFilter:['hidden']})
+ cleanups.add(()=>film.pause())
  radio.innerHTML=`<small>Receiver · MHz</small><div class="row">${channels.map(([hz])=>`<button class="btn">${hz}</button>`).join('')}</div>
  <p id="tuned" aria-live="polite">Choose a frequency to hear the signal.</p><button class="btn hot" id="radioReply">Open terminal →</button>
  <button class="btn" id="stopSignal">Stop voice</button>`

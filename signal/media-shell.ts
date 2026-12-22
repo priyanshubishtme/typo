@@ -23,7 +23,7 @@ export function shell(){
  <div class="airGrid"><div class="airDeck">
  <section class="receiver">
  <div class="faceplate">
- <div class="maker"><span>TYPO &nbsp; <b>HI-FI</b></span><button id="deckMode" type="button">3D player</button><button id="wideTV" type="button" hidden>Expand TV</button><span class="grate"></span><span id="onAir">STANDBY</span></div>
+ <div class="maker"><span>TYPO &nbsp; <b>HI-FI</b></span><button id="deckMode" type="button">3D player</button><button id="wideTV" type="button" hidden>Expand TV</button><button id="angle" hidden>Reset angle</button><span id="rigTip"></span><span id="onAir">STANDBY</span></div>
  <div class="airTV"><div id="stereo" hidden></div>${deck}<video id="movie" playsinline preload="metadata" controls hidden></video></div>
  <div class="display"><div class="trackID"><b id="airTitle"></b><span id="artist"></span></div>
  <button id="credit" hidden>Credits</button><span id="timing"></span></div>
@@ -33,7 +33,7 @@ export function shell(){
  <button id="repeatLine" title="Retry current line" aria-label="Retry current line">${icon(Repeat1)}</button>
  <button id="nextLine" title="Jump to next line" aria-label="Jump to next line">${icon(StepForward)}</button>
  <select id="speed" aria-label="Playback speed">${[.25,.5,.75,1,1.25,1.5].map(r=>`<option value="${r}" ${r===1?'selected':''}>${r}×</option>`).join('')}</select>
- <label class="volumeLabel">Vol <input type="range" aria-label="Media volume" min="0" max="100" value="80" id="mediaVolume"></label>
+ <label class="volumeLabel">Vol <input type="range" aria-label="Media volume" min="0" max="100" value="55" id="mediaVolume"></label>
  <label><input id="hold" type="checkbox" checked> Wait for me</label></div></div></section>
  <section class="lyricPanel">
  <div class="lyricHead"><span id="source"></span><div>

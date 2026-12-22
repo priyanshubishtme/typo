@@ -35,7 +35,7 @@ export function airplay(){
  const host=$('#stereo'),toggle=btn('deckMode'),volume=$<HTMLInputElement>('#mediaVolume')
  let rig:ReturnType<typeof import('./stereo').stereo>|undefined
  let three=data.graphics!=='2D',loadingDeck=false
- video.volume=.8
+ video.volume=.55
  volume.oninput=()=>{
    if(data.mute&&+volume.value)$('#mute').click()
    video.volume=+volume.value/100
@@ -60,8 +60,11 @@ export function airplay(){
    if(!wide)setCinema(false)
    $('#wideTV').hidden=!wide
    toggle.hidden=!!song.live
-   toggle.textContent=three?'2D player':'3D player'
-   toggle.title='Switch to the '+toggle.textContent
+   toggle.textContent=three?'Switch to 2D':'Switch to 3D'
+   $('#angle').hidden=!active
+   $('#rigTip').textContent=active?(wide?'Drag to turn the TV':'Drag the tape to seek · Drag the case to turn'):''
+   $('#angle').onclick=()=>rig?.reset()
+   toggle.title=toggle.textContent
    tape.hidden=!!song.video||active
    video.controls=false
    video.hidden=!song.video||active
@@ -225,7 +228,7 @@ export function airplay(){
        const cues:Cue[]=item.subtitles?captions(await response.text(),Infinity):(await response.json()).cues
        if(!cues.length)throw Error()
        if(id!==tuning||disposed)return
-       if(!item.lines){item.cues=cues;item.kind=item.video?'Synced captions':'Synced lyrics'}
+       if(!item.lines){item.cues=cues;item.kind=item.id==='dream'?'Synced excerpts · approximate':item.video?'Synced captions':'Synced lyrics'}
      }catch{if(id!==tuning||disposed)return;note('Lyrics unavailable. Drop a caption file to practise.')}
    }
    if(item.genre==='Instrumentals'&&!item.lines){item.lines=practice(item,duration()||300);item.kind='Beat drill'}
@@ -322,7 +325,7 @@ export function airplay(){
  }
  $('#credit').onclick=()=>{
    const original=!song.source&&(song.video||song.id==='demo')
-   $('#creditText').innerHTML=original?'<p>'+esc(song.title)+' · Original Typo production</p>':'<p>'+esc(song.title+' · '+song.artist)+'</p><a href="'+(song.source||'https://incompetech.com/music/royalty-free/index.html?isrc='+song.id)+'" target="_blank" rel="noopener">Recording source ↗</a><a href="'+(song.license||'https://creativecommons.org/licenses/by/4.0/')+'" target="_blank" rel="noopener">Creative Commons license ↗</a>'+(song.subtitles?'<p>© Blender Foundation · www.tearsofsteel.org. CC BY 3.0. Complete film transcoded for web playback, including end credits. English subtitles from Blender.</p>':song.source?'<p>Timing data from JamendoLyrics. The lyrics were grouped into short lines. Audio unchanged.</p>':'')
+   $('#creditText').innerHTML=original?'<p>'+esc(song.title)+' · Original Typo production</p>':'<p>'+esc(song.title+' · '+song.artist)+'</p><a href="'+(song.source||'https://incompetech.com/music/royalty-free/index.html?isrc='+song.id)+'" target="_blank" rel="noopener">Recording source ↗</a><a href="'+(song.license||'https://creativecommons.org/licenses/by/4.0/')+'" target="_blank" rel="noopener">Creative Commons license ↗</a>'+(song.subtitles?'<p>'+(song.id==='dream'?'© 2006 Blender Foundation / Netherlands Media Art Institute / www.elephantsdream.org · CC BY 2.5 · Selected dialogue timed by Typo using local speech recognition. Approximate cues.':'© Blender Foundation | '+(song.id==='sintel'?'www.sintel.org':'www.tearsofsteel.org')+' · CC BY 3.0 · English subtitles from Blender.')+' Full film transcoded for browser playback.</p>':song.source?'<p>Timing data from JamendoLyrics. The lyrics were grouped into short lines. Audio unchanged.</p>':'')
    modal('credits')
  }
  $('#editText').onclick=()=>{

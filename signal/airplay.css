@@ -171,7 +171,7 @@ body[data-page=music] main{width:min(1200px,94%);padding:clamp(12px,2.5vh,28px) 
 .airplay #nowLine{font-size:clamp(23px,2.5vw,38px);line-height:1.36;max-height:2.8em}
 .airplay .lyricPanel{background:linear-gradient(145deg,#322a3c,#201f2d)}
 .airplay #nowLine .caret{border-bottom:3px solid #ffc684}
-.airplay.physical .transport :is(#repeatLine,#restartTrack,#nextLine):not(:focus-visible){position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+
 .airplay.physical #stereo canvas{cursor:grab}
 .airplay.cinema video{height:min(67vh,62vw)}
 @media(min-width:1000px){
@@ -209,6 +209,31 @@ body[data-page=music]:has(.airplay:not(.watching)) main{padding-bottom:5px}
  .airplay:not(.watching) .airTV{background:radial-gradient(ellipse at 50% 110%,#7c4934,#171421 80%)}
 }
 body:has(.reelLog) header{display:flex!important}
+.airplay .maker #rigTip{font:12px var(--mono);margin-left:auto;color:#f7d3ab;letter-spacing:0;text-transform:none}
+.airplay .maker{gap:10px;flex-wrap:wrap}
+.airplay #stereo canvas:active{cursor:grabbing!important}
+.airplay .lyricPanel{padding:16px 22px}
+.airplay #typingStage #nowLine{font-size:clamp(25px,2.25vw,40px);line-height:1.42;max-height:4.35em}
+.airplay .airMetrics b{font-size:clamp(19px,1.8vw,30px);display:block}
+.airplay:not(.cinema) #tape{height:clamp(145px,21vh,220px)}
+@media(min-width:840px){
+ body .airplay:not(.cinema) .airGrid{grid-template-columns:minmax(0,1fr) clamp(303px,27vw,442px);grid-template-rows:auto;gap:16px}
+ body .airplay:not(.cinema) .airDeck{display:grid;gap:12px}
+ body .airplay:not(.cinema) .receiver{grid-row:auto}
+ body .airplay:not(.cinema) .lyricPanel{grid-row:auto;grid-column:auto;min-width:0}
+ body .airplay:not(.cinema) #library{grid-column:2;grid-row:1;align-self:stretch}
+ body .airplay.watching:not(.cinema) .airTV :is(#stereo,video){height:clamp(195px,min(32vw,calc(100svh - 556px)),502px)}
+ body .airplay:not(.cinema) #typingStage #nowLine{min-height:1.52em}
+ body .airplay:not(.cinema) .airMetrics{display:flex;flex-wrap:wrap;justify-content:space-between}
+ body .airplay:not(.cinema) .airMetrics span{font-size:13px}
+ body .airplay:not(.cinema) .airMetrics b{font-size:clamp(18px,1.5vw,27px)}
+}
+@media(max-width:1160px){.airplay .maker #rigTip{display:none}}
+.airplay.physical .maker #angle{padding:5px 9px;font-size:13px}
+.airplay .maker #rigTip{padding-right:8px}
+@media(min-width:840px) and (max-height:790px){body .airplay:not(.cinema) .lyricPanel{padding:8px 15px}body .airplay:not(.cinema) #pace{margin:6px 0}body .airplay .airHead{margin-bottom:6px}}
+
+
 
 
 

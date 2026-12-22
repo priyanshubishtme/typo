@@ -160,14 +160,28 @@ export function stereo(host:HTMLElement,video:HTMLVideoElement,action:(id:string
    dirty=true
  }
  let scrub:{x:number,time:number}|undefined,moved=false
+ let turning:{x:number,y:number,yaw:number,pitch:number}|undefined,tilt=0,manual=false
+ canvas.style.touchAction='none'
  canvas.onpointerdown=e=>{
    moved=false
    if(hit(e)===tapeHit&&Number.isFinite(video.duration)){
      scrub={x:e.clientX,time:video.currentTime};canvas.setPointerCapture(e.pointerId)
+   }else{
+     turning={x:e.clientX,y:e.clientY,yaw:rotation,pitch:tilt};canvas.setPointerCapture(e.pointerId)
    }
  }
- canvas.onpointerup=canvas.onpointercancel=()=>scrub=undefined
+ canvas.onpointerup=canvas.onpointercancel=()=>{scrub=undefined;turning=undefined}
  canvas.onpointermove=e=>{
+   if(turning){
+     const dx=e.clientX-turning.x,dy=e.clientY-turning.y
+     if(Math.hypot(dx,dy)>5||moved){
+       manual=moved=true
+       rotation=Math.max(-.68,Math.min(.68,turning.yaw+dx*.006))
+       tilt=Math.max(-.22,Math.min(.22,turning.pitch+dy*.004))
+       dirty=true
+     }
+     return
+   }
    if(scrub){
      const dx=e.clientX-scrub.x
      if(Math.abs(dx)>4||moved){
@@ -178,15 +192,16 @@ export function stereo(host:HTMLElement,video:HTMLVideoElement,action:(id:string
      }
      return
    }
-   highlight(hit(e));if(data.motion)rotation=cursor.x*(tv?.028:.14)}
- canvas.onpointerleave=()=>{rotation=0;highlight()}
+   highlight(hit(e));if(data.motion&&!manual)rotation=cursor.x*(tv?.028:.14)}
+ canvas.onpointerleave=()=>{if(!manual)rotation=0;highlight()}
  canvas.onclick=e=>{const button=hit(e);if(button&&!moved)action(button===tapeHit?'playMusic':button.name)}
  canvas.addEventListener('webglcontextlost',lost)
  host.append(canvas);observer.observe(host);resize()
  function draw(t:number){
    frame=requestAnimationFrame(draw)
    if(!enabled||document.hidden||t-last<(data.graphics==='Low'?50:30))return
-   if(Math.abs(rig.rotation.y-rotation)>.001){rig.rotation.y+=(rotation-rig.rotation.y)*.22;dirty=true}
+   if(Math.abs(rig.rotation.x-tilt)>.001){rig.rotation.x+=(tilt-rig.rotation.x)*(data.motion?.28:1);dirty=true}
+   if(Math.abs(rig.rotation.y-rotation)>.001){rig.rotation.y+=(rotation-rig.rotation.y)*(data.motion?.22:1);dirty=true}
    if(tv){
      lamp.material.emissive.set(video.paused?0:'#ff5f28')
      const ratio=video.videoWidth/video.videoHeight
@@ -208,9 +223,10 @@ export function stereo(host:HTMLElement,video:HTMLVideoElement,action:(id:string
  video.addEventListener('loadeddata',refresh)
  frame=requestAnimationFrame(draw)
  return {
+   reset(){rotation=tilt=0;manual=false;dirty=true},
    show(name:string,isVideo:boolean,show:boolean){
      tv=isVideo;enabled=show;dirty=true;title(name)
-     highlight();rotation=0;rig.rotation.y=0
+     highlight();rotation=tilt=0;manual=false;rig.rotation.set(0,0,0)
      deck.visible=!tv;monitor.visible=tv;sides.forEach(side=>side.visible=!tv)
      screen.visible=false
      host.hidden=!show

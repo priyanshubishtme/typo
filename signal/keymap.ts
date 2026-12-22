@@ -18,8 +18,8 @@ const scales=[
  ['98% +','95–<98%','90–<95%','Below 90%'],
  ['Most','High','Low','Least']
 ]
-const colors=['#ff9069','#edb196','#e9aabc','#ffce63','#fff3d8','#deb583','#e9aabc','#edb196','#ff9069']
-const heat=['#ffda7e','#f1b88c','#df9086','#fc7760']
+const colors=['#ed99ba','#97dfc7','#bb9df4','#ffd579','#e2dcff','#ff9d77','#bb9df4','#97dfc7','#ed99ba']
+const heat=['#73e9ce','#aadbf9','#ffc579','#ff8095']
 
 export function keymap(){
  const {weak,pairs,speed}=analyze(data.stats)
@@ -50,7 +50,7 @@ export function keymap(){
  <aside id="binding" aria-live="polite"></aside></div>
  <div class="logRow pairHeading"><h4 id="pairTitle"></h4>
  <div class="pairModes"><button>After</button><button>Before</button></div></div>
- <div class="pairGrid"></div><p class="logNote">Accuracy on the intended second key after a correct first key. A dash means no recorded attempts. Click a pair to practise.</p>
+ <p id="explainKeys" class="logNote"></p><div class="pairGrid"></div><p class="logNote">Accuracy on the intended second key after a correct first key. A dash means no recorded attempts. Click a pair to practise.</p>
  <section id="nextPairs"></section>
  <div class="logRow pairHeading"><h4>Slow pairs</h4>${weak.length?'<button class="btn" id="weak">Practise missed keys →</button>':''}</div>
  <section id="slowPairs"></section>
@@ -106,12 +106,18 @@ export function keymap(){
    const k=keys[selected]
    $('#pairTitle').textContent=(before?'Keys before ':'Keys after ')+label(k)
    const grid=$('.pairGrid')
+   const example=k==='r'?'t':'r'
+   $('#explainKeys').textContent=before?'Read left to right. '+label(example)+' → '+label(k)+' measures typing '+label(k)+' after '+label(example)+'.':'Read left to right. '+label(k)+' → '+label(example)+' measures typing '+label(example)+' after '+label(k)+'.'
    const labels=[...keys].map(other=>before?other+k:k+other)
+   labels.sort((a,b)=>{
+     const count=(pair:string)=>data.stats[pair[1]]?.attempts?.[pair[0]]?.[0]||0
+     return count(b)-count(a)
+   })
    grid.innerHTML=labels.map(pair=>{
      const [hits,misses]=data.stats[pair[1]]?.attempts?.[pair[0]]||[0,0]
      const score=hits?100*(hits-misses)/hits:null
      const tint=score===null?'#363141':heat[score>=98?0:score>=95?1:score>=90?2:3]
-     return '<button style="--tint:'+tint+'" class="'+(hits?'sampled':'')+'" title="'+(hits-misses)+' of '+hits+' correct">'+pairLabel(pair)+'<b>'+pct(score)+'</b></button>'
+     return '<button style="--tint:'+tint+'" class="'+(hits?'sampled':'')+'" title="'+(hits-misses)+' of '+hits+' correct · '+cap(pair[0])+' then '+cap(pair[1])+'">'+pairLabel(pair)+'<b>'+pct(score)+'</b></button>'
    }).join('')
    grid.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>play({name:'Pair drill · '+labels[i],guide:true,strict:true,text:Array(10).fill('f'+labels[i]+'j').join(' ')}))
    drawPairs('#nextPairs',pairs.filter(p=>p.key[before?1:0]===k))

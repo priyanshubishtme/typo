@@ -114,3 +114,4 @@ No known failing release checks remain. If development continues, use this check
 24a - Give Typo a rooftop explorer, 30 playable daily drills and a nine-step interactive guide. Next — Extend the island story and track terminal cases by completed command
 24b - Open Story on the island, expand seven chapters and require evidence for eight Titan cases. Next — Verify per-activity history and broaden the media player
 24c - Put captions under both players, enable manual 3D steering and add two licensed Blender films. Next — Verify the hosted media player after release
+24d - Chart activity history, explain key transitions and extend Flight log to daily and seven-year views. Next — Check the course, test and cabinet controls

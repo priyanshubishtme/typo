@@ -141,3 +141,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 24a - Give Typo a rooftop explorer, 30 playable daily drills and a nine-step interactive guide
 - [x] 24b - Open Story on the island, expand seven chapters and require evidence for eight Titan cases
 - [x] 24c - Put captions under both players, enable manual 3D steering and add two licensed Blender films
+- [x] 24d - Chart activity history, explain key transitions and extend Flight log to daily and seven-year views

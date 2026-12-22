@@ -1,9 +1,12 @@
-import {main,data,link,esc,clock} from './state'
+import {main,data,link,esc} from './state'
 import {recent} from './media-session'
 import {games} from './games'
 
-type Sample={date:number,wpm:number|null,accuracy:number|null,ms:number,name:string,passed?:boolean,score?:number}
-function timeline(title:string,route:string,list:Sample[],note:string,id:number,detail:boolean){
+import {duration} from './trends'
+import {totalCases,cases} from './cases'
+import './reports.css'
+type Sample={date:number,wpm:number|null,accuracy:number|null,ms:number,name:string,passed?:boolean,score?:number,errors?:number|null}
+function timeline(title:string,_route:string,list:Sample[],note:string,id:number,detail:boolean){
  const runs=list.slice().sort((a,b)=>a.date-b.date)
  const scored=runs.filter(r=>r.wpm!=null)
  const peak=Math.max(1,...scored.map(r=>r.wpm!))
@@ -13,13 +16,26 @@ function timeline(title:string,route:string,list:Sample[],note:string,id:number,
  if(!detail)return `<a class="summaryLink" href="#insights/${id}"><article><div class="logRow"><h3>${title}</h3>↗</div><p>${note}</p>
  <small>${runs.length} sessions</small>
  ${last?`<div class="runChart">${scored.slice(-24).map(r=>`<i style="height:${Math.max(3,100*r.wpm!/peak)}%"></i>`).join('')}</div><b>${first.wpm!.toFixed(1)} → ${last.wpm!.toFixed(1)} WPM</b>`:''}</article></a>`
- return `<article><div class="logRow"><h3>${title}</h3>${link(route,'Practise ↗','openMode')}</div>
- <p>${note}</p>
- ${runs.length?`<small>${runs.length} runs · ${clock(Math.round(runs.reduce((t,r)=>t+r.ms,0)/1000))} active ${runs.some(r=>r.passed!==undefined)?' · '+runs.filter(r=>r.passed).length+' passed':''}</small>
- <div class="runChart" aria-label="Speed by session, oldest first">${scored.slice(-24).map(r=>`<i style="height:${Math.max(3,100*r.wpm!/peak)}%"></i>`).join('')}</div>
- ${last?`<b>${first.wpm!.toFixed(1)} → ${last.wpm!.toFixed(1)} WPM</b> · ${last.accuracy?.toFixed(1)}% accuracy
- <p>${scored.length>1?(delta>0?'+':'')+delta.toFixed(1)+' WPM since first run':'Finish another run to compare'} ${best?' · '+best+' best points':''}</p>`:'Dictation only'}
- <h3>Session reports</h3>${runs.slice().reverse().map(r=>`<a class="sessionLink" href="#${id===5?'music/history':'results'}/${r.date}">${new Date(r.date).toLocaleDateString()} · ${esc(r.name)} · ${r.wpm?.toFixed(1)??'—'} WPM · ${r.accuracy?.toFixed(1)??'—'}% ↗</a>`).join('')}`:'<small>No completed sessions yet</small>'}</article>`
+ const active=runs.reduce((t,r)=>t+r.ms,0)
+ const passed=runs.filter(r=>r.passed).length
+ const stat=(v:string,name:string)=>'<div><small>'+name+'</small><b>'+v+'</b></div>'
+ const widgets=stat(String(runs.length),'Sessions')+stat(duration(active),'Time')+
+   stat(last?last.wpm!.toFixed(1):'—','Latest WPM')+stat(last?.accuracy!=null?last.accuracy.toFixed(1)+'%':'—','Accuracy')+
+   (id>=6?stat(String(best),'Best score'):id===5?stat(String(scored.length),'Scored'):stat(String(passed),'Passed'))
+ const chart=(label:string,key:'accuracy'|'wpm'|'ms'|'score',color:string)=>{
+   const points=runs.filter(r=>r[key]!=null).slice(-24)
+   const max=Math.max(key==='accuracy'?100:1,...points.map(r=>r[key]!))
+   const val=(s:Sample)=>key==='ms'?duration(s.ms):+s[key]!.toFixed(1)+(key==='accuracy'?'%':'')
+   return points.length?`<section><h4>${label}<b>${val(points.at(-1)!)}</b></h4>
+    <div class="runChart">${points.map(r=>`<a style="height:${Math.max(3,r[key]!*100/max)}%;background:${color}" href="#${id===5?'music/history':'results'}/${r.date}" title="${new Date(r.date).toLocaleString()} · ${val(r)}" aria-label="${label} · ${val(r)}"></a>`).join('')}</div>
+    <small>First ${val(points[0])} &nbsp; / &nbsp; Best ${val(points.reduce((a,b)=>a[key]!>=b[key]!?a:b))}</small></section>`:''
+ }
+ const ledger=id===3?'<h3>Case files</h3>'+cases.map((c,i)=>'<p>'+(data.caseDates[i]?'✓ '+new Date(data.caseDates[i]).toLocaleDateString():i===data.titan?'Open':'Locked')+' · '+esc(c.title)+'</p>').join(''):''
+ return `<article><h3>${title}</h3><p>${note}</p>
+ <div class="reportStats">${widgets}</div>
+ ${runs.length?`<div class="reportGraphs">${chart('Speed · WPM','wpm','#ffbb75')}${chart('Accuracy','accuracy','#71d9d4')}${chart('Active time','ms','#b79aff')}${id>=6?chart('Points','score','#ef94ad'):''}</div>
+ <p>${scored.length>1?(delta>0?'+':'')+delta.toFixed(1)+' WPM across '+scored.length+' scored runs. ':''}Choose a bar for its report.</p>
+ <h3>Session history</h3>${runs.slice().reverse().map(r=>`<a class="sessionLink" href="#${id===5?'music/history':'results'}/${r.date}"><span>${esc(r.name)} · ${new Date(r.date).toLocaleDateString()}</span><b>${duration(r.ms)} · ${r.wpm?.toFixed(1)??'—'} WPM · ${r.accuracy==null?'Dictation':r.accuracy.toFixed(1)+'%'} ↗</b></a>`).join('')}`:'<p>Finish a session here to start your timeline.</p>'}${ledger}</article>`
 }
 export function insights(){
  const filters=[/^Test ·/,/^Chapter /,/^Titan Hunt ·/,/^Treasure ·/,/ · Lv /]
@@ -32,13 +48,13 @@ export function insights(){
    const id=n++
    return !detail||id===index?timeline(t,r,s,note,id,detail):''
  }
- main.innerHTML=`<section class="flight"><div class="logRow"><h2>Insights</h2>${detail?link('insights','← All activities'):''}${link('progress','Keyboard stats ↗')}</div>
- <p>First to latest speed across your last 100 finished sessions and 30 media attempts. Bars show up to 24 scored runs per activity, oldest first. Compare similar durations and difficulties.</p>
+ main.innerHTML=`<section class="flight"><div class="logRow"><h2>Insights</h2>${detail?link('insights','← All activities'):''}</div>
+ <p>${detail?'Last 24 runs per chart, oldest first.':'Choose an activity to see your progress and session history.'}</p>
  <div class="${detail?'singleJourney':'journeys'}">
  ${card('Typing tests','test',test,new Set(test.map(r=>r.name)).size+' different tests')}
  ${card('Course & practice','course',course,data.lesson+' / 7 systems restored')}
  ${card('The Last Signal','story',story,data.chapter+' / 7 chapters')}
- ${card('Titan Hunt','titan',titan,data.titan+' / 4 cases')}
+ ${card('Titan Hunt','titan',titan,data.titan+' / '+totalCases+' cases')}
  ${card('Treasure hunt','map/hunt',treasure,data.treasure+' / 7 caches')}
  ${card('Media','music',recent(),'Songs, video and dictation')}
  ${games.map(([title,skill],i)=>card(title,'games/'+i,data.history.filter(h=>h.name.startsWith(title+' · Lv ')),skill+' · Next level '+(data.arcade[title]?.next||1))).join('')}

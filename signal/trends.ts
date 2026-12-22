@@ -6,9 +6,9 @@ const icon=(shape:typeof Clock3)=>createElement(shape).outerHTML
 const parts=['Passed attempts','Incomplete','Failed attempts','Learning time','Earlier sessions']
 const palette=['#fbc05c','#f8e6c3','#f07864','#c28d6b','#988678']
 const metrics=['Practice time','Speed','Accuracy','Coverage']
-const ink=['#a16a46','#ffbb43','#ffedcf','#f38072']
+const ink=['#896ecf','#ffbb63','#75dfeb','#e99ed9']
 const fields=['time','wpm','accuracy','coverage'] as const
-const ranges=[{n:7,months:false},{n:14,months:false},{n:12,months:true},{n:24,months:true}]
+const ranges=[{n:7,months:false},{n:14,months:false},{n:12,months:true},{n:24,months:true},{n:30,months:false},{n:7,months:true}]
 export function duration(ms:number,long=false){
  const seconds=Math.floor(ms/1000)
  const h=Math.floor(seconds/3600),m=Math.floor(seconds/60)%60,s=seconds%60
@@ -50,7 +50,7 @@ export function timeCharts(){
  <p class="logNote" id="scopeNote"></p></section>
  <section class="panel">
  <div class="logRow"><h3>${icon(ChartSpline)} Practice trends</h3>
- <select id="period" aria-label="Chart range"><option>7 days</option><option>14 days</option><option>12 months</option><option>24 months</option></select></div>
+ <select id="period" aria-label="Chart range"><option>7 days</option><option>14 days</option><option>12 months</option><option>24 months</option><option>30 days</option><option>7 years</option></select></div>
  <div class="logRow trendControls"><div class="dateControl">
  <button aria-label="Previous period" id="past">${icon(ChevronLeft)}</button>
  <span id="windowLabel"></span>
@@ -68,9 +68,13 @@ export function timeCharts(){
  period.selectedIndex=days.length&&days[0]<day(offset(now,-13))?3:1
  function render(){
    const {n,months}=ranges[period.selectedIndex]
-   const list=series(data.log,now,n,months,page)
+   const years=period.selectedIndex===5
+   const list=years?Array.from({length:n},(_,i)=>{
+     const y=now.getFullYear()+i+1-n*(page+1)
+     return {date:new Date(y,0,1),...totals(data.log,y+'-01-01',y+'-12-31')}
+   }):series(data.log,now,n,months,page)
    const visible=active()
-   const fmt=(d:Date,axis=false)=>d.toLocaleDateString('en-US',months?
+   const fmt=(d:Date,axis=false)=>years?String(d.getFullYear()):d.toLocaleDateString('en-US',months?
      {month:'short',year:axis?'2-digit':'numeric'}:{month:'short',day:'numeric',year:axis?undefined:'numeric'})
    const first=list[0].date,last=list[n-1].date
    $('#windowLabel').textContent=fmt(first,!months&&first.getFullYear()===last.getFullYear())+' – '+fmt(last)

@@ -1,0 +1,16 @@
+.reportGraphs,.reportStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:15px;margin:24px 0}
+.reportGraphs section,.reportStats>div{background:#262333;padding:18px;border-radius:14px}
+.reportStats{grid-template-columns:repeat(auto-fit,minmax(123px,1fr))}
+.reportStats b{display:block;font:24px var(--mono);margin-top:6px}
+.reportGraphs h4{display:flex;justify-content:space-between;margin:0}
+.reportGraphs .runChart{height:100px}
+.runChart a{display:block;flex:1;max-width:36px;border-radius:4px 4px 0 0}
+.runChart a:hover{filter:brightness(1.3)}
+.reportGraphs small,.reportStats small{font:13px var(--mono);letter-spacing:0}
+.singleJourney .sessionLink{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.singleJourney .sessionLink b{color:#ffc990}
+#explainKeys{margin:16px 0;color:#ffda9b}
+#keyboardLog .pairGrid button.sampled{border-bottom:4px solid var(--tint)}
+#keyboardLog .pairGrid button:not(.sampled){opacity:.74}
+#keyboardLog .pairGrid button:hover{opacity:1}
+

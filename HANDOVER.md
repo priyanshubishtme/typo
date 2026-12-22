@@ -50,3 +50,4 @@ No known failing release checks remain. If development continues, use this check
 10f - Record hosted graphics timing and desktop, map and arcade verification. Next — Preview a62d138 contains c9fcb09. Retain branch isolation and use VERIFY.md for future hardware comparisons.
 11a - Direct story close-ups and animate the cast with dialogue cues, articulated arms and facial expressions. Next — Check production framing, timing and frozen poses after the hand and cabin changes. TypeScript and 16 unit tests passed.
 11b - Anchor touch typing to the wrists and animate the cabin and key travel. Next — Continue on beta only. Check production speech, positions and input timing before publishing.
+11c - Specify the invitation beta and isolate its private workspace. Next — Use BETA.md for the study plan and release boundaries. The studio is a separate local Git repository.

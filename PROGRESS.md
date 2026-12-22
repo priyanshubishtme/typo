@@ -78,3 +78,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 10f - Record hosted graphics timing and desktop, map and arcade verification
 - [x] 11a - Direct story close-ups and animate the cast with dialogue cues, articulated arms and facial expressions
 - [x] 11b - Anchor touch typing to the wrists and animate the cabin and key travel
+- [x] 11c - Specify the invitation beta and isolate its private workspace

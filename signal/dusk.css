@@ -1,0 +1,15 @@
+/* Violet shadows and warm controls match the station at sunset. */
+body[data-page]{--ink:#15131d;--surface:#24212f;--cream:#fff7ef;--type:#dad4e4;--line:#ded6f635;--mint:#ffcb89;--orange:#ff997c;--gold:#ffcb89;background:#121119}
+body[data-page] header{background:#15131eee}
+body .tools>*,body .btn:not(.hot),body.immersive .btn:not(.hot){border-color:var(--line);background:#292632}
+body[data-page] .hero .title{text-shadow:0 5px #995969,0 8px #301b34}
+body[data-page]:not(.immersive):before,body[data-page=progress]:before,body[data-page=test]:not(.immersive):before{background:radial-gradient(ellipse at 55% 0,#32283f,transparent 72%),#13121b}
+body[data-page] :is(.setup,.paper,.report,.blocks button,.nextPractice,.welcome){background:linear-gradient(140deg,#302a3c,#211f2c);border-color:#e7d9ff39}
+body .nextPractice .btn{color:var(--mint)}
+body .console .crt,body.immersive .crt{background:linear-gradient(130deg,#1c1925fb,#15141ffb)}
+body .blocks button:hover{background:#453753}
+.flightGuide{padding:12px 0;margin-bottom:10px;border-block:1px solid var(--line);font:15px/1.6 'Space Grotesk',sans-serif}
+.flightGuide summary{color:var(--mint);cursor:pointer}
+.flightGuide video{width:100%;margin-top:12px;border-radius:9px}
+.flightGuide li{margin-bottom:8px}
+dialog.welcome{max-height:88svh;overflow:auto}

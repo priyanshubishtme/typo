@@ -1,0 +1,21 @@
+# Single trusted learner. Keep the app and its privileged terminal off the public Internet.
+services:
+  desktop:
+    image: lscr.io/linuxserver/webtop:debian-xfce
+    environment:
+      CUSTOM_USER: learner
+      PASSWORD: ${VEYRA_PASSWORD:?Set a unique password in your deployment environment}
+      TITLE: Veyra Linux lab
+      TZ: Etc/UTC
+    ports:
+      - "127.0.0.1:${VEYRA_PORT:-3243}:3001"
+    volumes:
+      - home:/config
+    mem_limit: ${VEYRA_RAM:-2g}
+    memswap_limit: ${VEYRA_RAM:-2g}
+    cpus: 2
+    shm_size: 512mb
+    restart: unless-stopped
+volumes:
+  home:
+

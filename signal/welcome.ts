@@ -21,11 +21,19 @@ export function welcome(){
    $('#tourHint').textContent=pos===target.length?'Connected! Your first message is through.':target[pos]===' '?'Use a thumb for Space.':target[pos]==='f'?'Left index finger':'Right index finger'
    if(pos===target.length)fx('win')
  }
+ dialog.addEventListener('toggle',()=>{if(!dialog.open)dialog.querySelector('video')?.pause()})
  function show(){
    const [title,body]=steps[step]
    dialog.innerHTML=`<div class="walkRow"><small>${icon([Radio,Keyboard,Map][step])} GUIDE · 0${step+1} / 03</small><button id="skip">Close ×</button></div>
    <h2>${title}</h2><p>${body}</p>
-   ${step===0?`<div class="introPaths"><span>${icon(BookOpen)} Solve clues in Story</span><span>${icon(GraduationCap)} Learn touch typing in Course</span><span>${icon(Keyboard)} Measure your pace in Typing test</span></div>`:step===1?
+   ${step===0?`<details class="flightGuide"><summary>Watch the walkthrough or read the steps</summary>
+   <video controls preload="none" playsinline src="./first-flight.webm" aria-label="First flight"></video>
+   <ol><li>Choose 2D for a quiet page or 3D for the station desk. Try the F and J exercise below.</li>
+   <li>In Course, try placement or begin with the home row. Follow the highlighted finger. Score 95% accuracy to advance.</li>
+   <li>In Typing test, choose a duration and text style. Your first character starts the clock. Backspace fixes text, but the original error counts.</li>
+   <li>In Arcade, follow the lit target. Use Escape to pause. In Story, listen to Mira and use clues on the island chart.</li>
+   <li>Open Flight log and choose Practise to work on a missed key or slow letter pair.</li></ol></details>
+   <div class="introPaths"><span>${icon(BookOpen)} Solve clues in Story</span><span>${icon(GraduationCap)} Learn touch typing in Course</span><span>${icon(Keyboard)} Measure your pace in Typing test</span></div>`:step===1?
     '<div id="tourKeys"></div><p id="tourHint" role="status"></p>':
     `<div class="startChoices">${link('story','Answer Mira →','btn hot')}${link('course','Start training') }${link('titan','Titan Hunt')}${link('map/hunt','Find treasure')}${link('games',icon(Gamepad2)+' Arcade')}</div>`}
    <div class="walkRow">${step?'<button id="prevTour">← Back</button>':'<button id="voiceTour">Read aloud</button>'}

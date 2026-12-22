@@ -2,6 +2,18 @@
 
 [Play Typo](https://priyanshubishtme.github.io/typo/nightshift/) · [Open Veyra](https://priyanshubishtme.github.io/typo/nightshift/studio/) · [Windows x64 installer](https://priyanshubishtme.github.io/typo/nightshift/VeyraSetup.exe) · [Tester guide](VEYRA.md)
 
+## Browser-first beta
+
+[Watch Typo](https://priyanshubishtme.github.io/typo/nightshift/first-flight.webm) · [Watch your first build](https://priyanshubishtme.github.io/typo/nightshift/studio/first-build.webm) · [Linux server configuration](server/README.md)
+
+Both captioned videos are recordings of the app. In Typo open the guide on Station. In Veyra open Help in the top bar. The videos load on demand and require a connection on first use.
+
+**Unlocks** depend on installed Academy builds. Focus unlocks after 3, Board after 10, Sketch after 20, Calculator after 30, Keys after 40 and Soundscape after 50. Already installed apps remain available. Offline preparation can cache encrypted files before their corresponding tools are usable. Creator can open every tool immediately.
+
+**Projects** after build 20 include the guest shell, the Academy Redis lab and a Linux connection under App Store. In Redis lab implement SET, GET, INCR and DEL in sequence. Each handler has three checks. Run SET stars 9, GET stars, INCR stars and DEL stars to inspect the replies and memory. Drag command chips or click them. Your handler code persists. The example store lasts only for the lab session. This teaches command behavior in JavaScript. It does not start a Redis service.
+
+**Server computing** needs a separate private Linux host. GitHub Pages supplies the browser client. The server supplies RAM and CPU. See [the Docker guide](server/README.md) for authentication, limits, connection, file transfers and shutdown. Veyra stores the last server address in tab session storage and removes it on Disconnect. Remote applications have their own data practices. The Linux session can outlive the connection.
+
 ## Where to start
 
 - For a typing session, open Typo, choose 2D or 3D and try the guide. Take the placement test, practise a row and aim for 95% before advancing. The story follows Kabir and Mira. Explore the island map, restore systems, try Titan Hunt or play Arcade. Use timed tests to compare practice over time.

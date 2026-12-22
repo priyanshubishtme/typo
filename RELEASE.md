@@ -89,7 +89,13 @@ Run the packaged `Veyra.exe --verify` on the owner machine for the gate, Creator
 
 Push public source to `beta`. Publish only `dist` contents under `nightshift/` in a separate checkout of `codex/typo-preview`. Preserve other previews. Exclude private source, keys, unencrypted invitations and local saves. Check the public URL and compare the downloaded installer hash with the local build. To roll back, restore just that directory from the last known good preview commit and publish a new commit. To update Windows, run the desired installer again. No changes to main are needed.
 
-## Verification record for this beta
+## Browser project extension
+
+The private source adds `studio/cacheLab.ts`, which runs four user-written command handlers with the existing isolated runtime. `studio/linux.ts` implements a browser connection via a sandboxed frame to an opt-in HTTPS endpoint. Server configuration is in [server](server/README.md). No public compute endpoint is provisioned. The browser contacts the selected server directly. Use a trusted endpoint. Veyra sends no invite or application session to it.
+
+`node studio/projects.mjs` verifies video playback, handler installation, drag and drop and a mocked remote frame. `node studio/walkthrough.mjs` regenerates the two recordings with Playwright and its FFmpeg helper against a packaged local preview. Videos are published from public and require a rebuild after recording. Redis drafts and installed handlers are stored with the edition profile and included in export. Previously installed learner tools survive upgrade.
+
+## Verification record for the Windows release before the browser project extension
 
 - 19 unit tests passed. Local production tests exercised courses, tests, arcade, story, fallback, responsive layouts, Flight Log, onboarding and desktop missions. The 72-key automated probe measured p95 key handler time of 0.3–0.5 ms on this machine across four graphics modes. Browser frame scheduling and end-to-end input latency are separate measurements.
 - The checks covered 270 serializable examples, 90 simulated installs, rejected invitations, code timeouts, offline tools, both editions, storage, backup restore, file operations and the return trip. The combined test also verified all nine quizzes, the six-command tutorial, wallpaper and dock persistence, and a personalized drill.

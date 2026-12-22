@@ -6,6 +6,8 @@
 
 You’re Kabir on the night desk aboard Kestrel 09. Mira’s capsule is drifting. Repair the station, follow memories from Earth and decide which signal will bring her home.
 
+[Typo video guide](https://priyanshubishtme.github.io/typo/nightshift/first-flight.webm) · [Veyra video guide](https://priyanshubishtme.github.io/typo/nightshift/studio/first-build.webm) · [Server-side Linux setup](server/README.md)
+
 ## Getting started
 
 Use a desktop browser with a physical US QWERTY keyboard. The home screen doubles as a menu. The CRT opens Titan Hunt, the keyboard opens transmissions, the receiver opens the music tuner in settings, the books open your flight log and the mug opens the arcade. The seven system lights open the station tour. All destinations also have keyboard-accessible links.

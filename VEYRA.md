@@ -39,6 +39,8 @@ In **My OS**, Terminal opens on day 1, Files on day 25, Processes on day 34, Pho
 
 Change your display name, system name, wallpaper and motion in Settings. Launch Daily for a short shell puzzle and a seven-day activity view. Solving a puzzle or installing code counts towards your streak. The 90-day assignments remain available if you miss a day. Daily also suggests practice from your saved checks, prioritizing missed exercises and bringing back passed work for later review. Alt + Left or Right tiles the active window. Alt + Up maximizes it.
 
+[Watch the captioned walkthrough](https://priyanshubishtme.github.io/typo/nightshift/studio/first-build.webm) or open Help. Learner app unlocks start after the third installed build. See the [milestones and server guide](SYSTEM.md) for all six tools, Redis lab and Linux.
+
 Open **App Store** for Focus, Board, Sketch, Calculator, Keys and Soundscape. Choose **Get** followed by **Open**. Creator tools are already unlocked and fetch on first use. Downloaded tools appear in Veyra’s dock. Prepare offline access before working without a connection. Sketch can export PNGs. Close Soundscape to stop audio.
 
 ## Shell project

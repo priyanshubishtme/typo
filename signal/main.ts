@@ -63,11 +63,11 @@ function home(landing=false){
  <section class="introText">
  ${landing?`<small>TYPO &nbsp; / &nbsp; TOUCH TYPING</small><h1>Learn to type.<br>Find your <em>rhythm.</em></h1>
  <p>Take the pilot’s seat. Practise with guided lessons, play arcade games and help a stranded astronaut get home.</p>
- <div class="actions">${link('home',icon(Play)+'Enter as guest','btn hot')}</div>
+ <div class="actions">${link('home',icon(Play)+(user?'Enter station':'Enter as guest'),'btn hot')}</div>
  <button id="learnMore">${icon(ArrowDown)} Explore Typo</button>`:`
  <small><i></i> ${data.chapter===7?'RESCUE COMPLETE':'STORY MODE'}</small>
  <h1>The Last<br><em>Signal</em></h1>
- <p>${data.chapter===7?'Mira is home. Replay the story or choose another mission.':'Type each transmission to guide Mira back to Earth.'}</p>
+ <p>${data.chapter===7?'Mira is home. Replay the story or choose another mission.':'Type the messages that guide Mira home.'}</p>
  <div class="actions">${link('story',icon(Play)+(data.chapter?'Continue story':'Start story'),'btn hot')}${link('missions',icon(Compass)+'Missions')}</div>`}
  </section>
  <div class="deskTools"><div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D</button><button id="roomMode">3D</button></div>

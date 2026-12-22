@@ -16,12 +16,13 @@ header .drawer>div{position:absolute;right:0;top:46px;width:220px;padding:10px;b
 body[data-page=home] main,body[data-page=welcome] main{display:block;width:100%;margin:0;padding:0;min-height:0}
 body.immersive:is([data-page=home],[data-page=welcome]):before{background:linear-gradient(90deg,#100e1bec 0%,#140e1cd6 23%,transparent 55%),linear-gradient(transparent 69%,#0e0b17d9)}
 .cockpit{display:flex;align-items:center;position:relative;min-height:calc(100svh - 66px);padding:34px 0 94px 6.8vw}
-.introText{width:min(37vw,590px);color:#fff3df}
+.introText{pointer-events:none;width:min(37vw,590px);color:#fff3df}
 .introText small,.discovery small,.missionList small{font:600 13px var(--mono);color:#ffc388;letter-spacing:.18em}
 .introText i{display:block;width:8px;height:8px;border-radius:50%;background:#ffae67;box-shadow:0 0 14px #f77139}
 .introText h1{margin:27px 0 20px;font:clamp(26px,min(4.18vw,7vh),84px)/1.28 var(--pixel);letter-spacing:-.075em;text-shadow:0 5px #754255}
 .introText em{color:#ffbd80;font-style:normal}
-.introText p{max-width:380px;font:600 clamp(17px,1.35vw,23px)/1.5 'Space Grotesk';color:#efe2e0;margin:0 0 30px}
+.introText :is(a,button){pointer-events:auto}
+.introText p{max-width:min(26vw,380px);font:600 clamp(17px,1.35vw,23px)/1.5 'Space Grotesk';color:#efe2e0;margin:0 0 30px}
 .introText .btn{padding:14px 20px}
 .introText .actions{gap:12px;flex-wrap:wrap}
 .deskTools{display:flex;align-items:center;position:absolute;bottom:4vh;left:6.8vw;gap:22px}
@@ -104,7 +105,8 @@ body .manifest .letters{margin-top:0;background:none;padding:0}
 .manifest .letters .actions{margin:0}
 body .manifest .board{margin-top:6px}
 @media(max-height:770px) and (min-width:801px){body[data-page=map] main:not(:has(.console)){padding-block:12px}body .manifest .board button{padding-block:5px}body .chartHeader{margin-bottom:10px}}
-body[data-page] .console:not(:has(.viewport)) .crt{padding-inline:3%}
+body[data-page] main .console:not(:has(.viewport)) .crt{padding-inline:3%}
+body[data-page] main .console:not(:has(.viewport)) #rating b:nth-child(2){margin-top:0}
 body[data-page] .console:not(:has(.viewport)) #rating{display:flex;position:static;transform:none;align-items:baseline;justify-content:center;flex-direction:row;border:none;gap:9px;font-size:14px;width:auto;height:26px}
 body[data-page] .console:not(:has(.viewport)) #rating b{font-size:16px;margin:0}
 body[data-page] .console:not(:has(.viewport)) .crt:has(#rating[hidden]) #cue{margin-top:31px}
@@ -127,6 +129,13 @@ body #desk kbd.lit{background:#ffda61;color:#231422;box-shadow:0 0 14px #ffcc529
 #dialPopup input{display:block;width:100%;accent-color:#ffcd86}
 #dialPopup output{float:right}
 #dialPopup small{letter-spacing:0;line-height:1.4;font-size:13px;color:#d2c8c2}
+.console[data-cabinet=on] .field:before,.inset:not(.flatScreen):before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:14px;box-shadow:inset 0 0 25px #09051b99,inset 0 2px 3px #ffeddb40}
+.inset,.field{position:relative}
+.console.tubes .field:after,.inset.tubes:after{z-index:1;background:repeating-linear-gradient(transparent 0 3px,#08061452 3px 4px)}
+@media(min-width:920px) and (min-height:720px){body.immersive .console[data-cabinet]{width:min(79vw,134vh)}}
+@media(max-width:800px){.introText p{max-width:360px}}
+
+
 
 
 

@@ -162,7 +162,7 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
      hitAt=t
    }
    const fraction=mission?r.input.length/text.length:i===2?t/seconds:
-     i===4?Math.min(1,r.input.length/quota)*(.22+.78*t/seconds):Math.min(1,r.input.length/quota)
+     Math.min(1,r.input.length/quota)
    const step=i===5?r.input.length:boundaries[r.input.length]
    if(step>lastStep){clearedAt=t;cue(i)}
    lastStep=step

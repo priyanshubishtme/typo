@@ -9,8 +9,8 @@ export function cabinet(){
    consoleView.dataset.cabinet=data.arcadeFrame?'on':'off'
    consoleView.classList.toggle('tubes',data.arcadeFrame&&data.scanlines)
    frame.setAttribute('aria-pressed',String(data.arcadeFrame))
-   frame.textContent=data.arcadeFrame?'CRT':'Flat'
-   frame.title='Switch between tube and flat display'
+   frame.textContent=data.arcadeFrame?'Retro glass':'Clear glass'
+   frame.title='Toggle the rounded tube frame and edge shading'
    screen.setAttribute('aria-pressed',String(!!document.fullscreenElement))
    screen.textContent=document.fullscreenElement?'Window':'Full screen'
  }

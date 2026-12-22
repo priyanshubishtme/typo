@@ -243,11 +243,12 @@ export class Hands3D {
       if (state.flash > 0) state.flash = Math.max(0, state.flash - dt * 4.5)
 
       const tapPulse = Math.sin(Math.min(1, state.tap) * Math.PI)
-      const reach = state.lift * 0.75 + tapPulse * 0.7
+      const reach = Math.min(1, state.lift * 0.85 + tapPulse * 0.58)
+      const follow = 1 - Math.exp(-dt * 28)
       state.group.position.set(
-        state.homeX + state.reachX * reach,
+        state.group.position.x + (state.homeX + state.reachX * reach - state.group.position.x) * follow,
         state.baseY + state.lift * 0.026 - tapPulse * 0.04,
-        state.baseZ + state.reachZ * reach,
+        state.group.position.z + (state.baseZ + state.reachZ * reach - state.group.position.z) * follow,
       )
 
       let glow = this.guideOn ? 0.28 : 0.06

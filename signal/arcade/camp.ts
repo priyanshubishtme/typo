@@ -45,8 +45,27 @@ const forest=tileBackground(({r,sky,circle,c})=>{
  r(126,81,50,1,'#ffcb72')
  for(let i=0;i<14;i++)r(277+i*4,81+Math.sin(.9*i)*2,5,3,i%2?'#73454b':'#433848')
 })
-export const camp:PixelStage=({r,c,label,sparks},f)=>{
+export const camp:PixelStage=({r,c,label,sparks,sprite},f)=>{
  c.drawImage(forest,0,0)
+ const bob=Math.round(Math.sin(f.t*3))
+ sprite(216,58+bob,[
+    '    www    ',
+    '   rrrrr   ',
+    '  rrrrrrr  ',
+    '  oooooooo ',
+    '  bbpppbp  ',
+    '  bbpppppp ',
+    '  bbppppp  ',
+    '   rrrrr   ',
+    '  gggrrgg  ',
+    '  ggggggp  ',
+    '  ggggg    '
+ ],{r:'#e14a39',w:'#ffebcd',b:'#29223c',p:'#ffc987',g:'#407397',o:'#ff9547'},2)
+ r(220,79,16,4,'#30273c')
+ r(232,81,5,5,'#30273c')
+ r(231,85,9,2,'#724248')
+ for(let i=0;i<16;i++)r(233+i,76-i*.48+bob,2,1,'#dfbb88')
+ r(248,66+bob,5,5,'#ffe2c8')
  const x=260,y=84,heat=f.energy
  for(let i=0;i<4;i++){
    const radius=(16+i*15)*(.5+heat*.5)+Math.sin(f.t*5)*2

@@ -80,6 +80,10 @@ export const express:PixelStage=(p,f)=>{
    label('YOU',x+21,83,'#bcffd8',9)
    r(12,6,98,16,'#100f24df')
    if(f.clock>0)label(Math.ceil(20*(1-f.clock))+'s',445,17,'#fff6e9',11)
+   if(f.progress>=1){
+     r(370,44,99,16,'#173a3c')
+     label('LEG CLEAR',420,56,'#bcffd8',11)
+   }
    label(f.progress>=f.clock?'ON SCHEDULE':'CATCH UP',60,17,'#ffe5aa',10)
  }
 }

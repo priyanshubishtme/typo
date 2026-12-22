@@ -11,7 +11,7 @@ it('uses repeated clean pairs and ignores one-off stalls',()=>{
  const run=new Run('abababz')
  ;[...'abababz'].forEach((key,i)=>run.key(key,i===6?2100:i*200))
  expect(plan(run.stats).name).toBe('Pair · ab')
- expect(plan({}).name).toBe('Rhythm')
+ expect(plan({}).name).toBe('Even spacing')
 })
 it('practises space without leading or repeated blanks',()=>{
  const run=new Run(' ')

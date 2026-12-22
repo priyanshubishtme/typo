@@ -17,7 +17,7 @@ try{
  p.setDefaultTimeout(8500)
 
  await p.goto(base+'#course/7')
- assert.equal(await p.locator('[data-drill]:enabled').count(),0)
+ assert.equal(await p.locator('[data-l]:disabled').count(),6)
  await click('#continue')
  await click('#watch')
  await snap('demo-held')
@@ -32,7 +32,8 @@ try{
  await click('#back')
  for(let i=1;i<=7;i++){
    await p.goto(base+'#course/'+i)
-   await click('[data-drill]')
+   await click('#continue')
+   await click('[data-practice]')
    for(let j=0;j<3;j++){
      await enter()
      await click('#next')

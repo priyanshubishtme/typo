@@ -68,6 +68,10 @@ export const lock:PixelStage=({r,c,label,sprite,sparks},f)=>{
    r(8,5,93,15,'#151328')
    label('HULL',29,16,'#dbdae8',10)
    for(let j=0;j<3;j++)r(50+15*j,9,11,7,j<3-f.misses?'#9aecb6':'#ef4663')
-   label('GATE '+Math.min(4,1+Math.floor(progress*4))+' / 4',362,16,'#fff4be',10)
+   const gates=[150,265,380].filter(g=>x+27>=g).length
+   label(progress>=1?'DOCKED':'GATES '+gates+'/3',362,16,'#fff4be',10)
+   r(15,99,450,3,'#31233e')
+   r(15,99,450*progress,3,'#ffbe72')
+   label(Math.round(progress*100)+'%',240,95,'#fff8df',10)
  }
 }

@@ -15,8 +15,25 @@ const sky=tileBackground(({sky,circle,r})=>{
    r(x+2,y+2,2,4,'#ffdc99')
  }
 })
-export const balloons:PixelStage=({c,r,circle,label,sparks},f)=>{
+export const balloons:PixelStage=({c,r,circle,label,sparks,sprite},f)=>{
  c.drawImage(sky,0,0)
+ // Mail plane banks into the next lane with each delivered symbol.
+ const lane=f.at%7
+ const x=35+68*lane-(f.at>0?68*(1-Math.min(1,f.burst*2))**3:0)
+ const y=97+2*Math.sin(f.t*6)
+ for(let j=0;j<8;j++)r(x-20-j*6-f.t*30%6,y+Math.sin(j+f.t*6),4,1,'#ffffff77')
+ sprite(x-17,y-8,[
+   'r      ww        ',
+   'rr    wbbb       ',
+   'rrwwwrrrrrrrr    ',
+   'wrrrrrrrrrrrrww  ',
+   ' wwwwwwwwwwww    ',
+   '     rrrr        ',
+   '    rr           '
+ ],{r:'#ff694b',w:'#fff6ce',b:'#29355c'},2)
+ const span=3+Math.abs(Math.sin(f.t*20))*5
+ r(x+14,y-span,2,span*2,'#fffaaa')
+ if(!f.showcase)label('MAIL '+f.at,x>375?48:430,102,'#ffeb99',10)
  const start=f.at-f.at%7
  for(let i=0;i<7;i++){
    const x=35+68*i,active=i+start===f.at

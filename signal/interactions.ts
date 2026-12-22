@@ -24,7 +24,7 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
    cursor.set(2*e.clientX/innerWidth-1,1-2*e.clientY/innerHeight)
    ray.setFromCamera(cursor,scene.viewer.scene.mainCamera)
    if(document.querySelector('.console')){
-     const hit=ray.intersectObjects(props.map(p=>p.body),true).find(h=>h.object.visible)
+     const hit=ray.intersectObjects(props.filter(p=>p.body.parent?.visible).map(p=>p.body),true).find(h=>h.object.visible)
      if(!hit)return
      let obj=hit.object
      while(obj.parent&&!props.some(p=>p.body===obj)&&!obj.name.startsWith('key-')&&!['Volume up','Volume down','Tune station','Speaker','Pause or resume'].includes(obj.name))obj=obj.parent

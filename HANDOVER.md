@@ -123,3 +123,4 @@ No known failing release checks remain. If development continues, use this check
 25c - Remember selected imports and edited captions in IndexedDB and verify deletion. Next — Check the isolated hosted release, then retain removal and import tests for future builds
 Separate welcome and account routes and simplify the room menu. Next — Apply shared theme
 Unify contrast focus and panel tokens with section accents. Next — Improve station depth
+Add interactive diner pendants counter seating and ambient light motes to the station. Next — Expand timed feedback and passages

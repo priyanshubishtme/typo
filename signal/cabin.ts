@@ -234,7 +234,29 @@ export function cabin(scene:StationScene){
  const screenLight=new PointLight('#fc764f',.32,1.6,1.4)
  screenLight.position.set(0,1.23,.31);parent.add(screenLight)
  scene.viewer.scene.addObject(parent)
+ // The diner occupies the far side of the window. Each pendant is a destination.
+ const diner=group(parent,0,0,-2.22)
+ box(diner,0,.69,0,8,.1,.85,'#893745',.04)
+ box(diner,0,.75,.36,8,.014,.04,'#ff9c76',0,true)
+ for(let i=-4;i<=4;i++){
+   cylinder(diner,i*.74,.3,.55,.035,.59,'#888892')
+   cylinder(diner,i*.74,.56,.55,.21,.105,'#c24951')
+ }
+ const signs=['COURSE','MEDIA','STORY'].map((label,i)=>{
+   const booth=group(diner,1.4*i-1,2.12,0)
+   cylinder(booth,0,.52,0,.009,.92,dark)
+   solid(booth,new CylinderGeometry(.05,.21,.18,20),0,.12,0,'#b94b32')
+   cylinder(booth,0,.03,0,.19,.02,'#ffcc85').material.emissive.set('#ffbb67')
+   decal(booth,0,0,.04,.77,.66,halo.canvas)
+   box(booth,0,-.16,.1,.75,.21,.05,dark,.03)
+   type(booth,0,-.16,.14,.65,.135,label,['#7fffe5','#ffbb77','#ffa6bc'][i])
+   return {page:['course','music','map'][i],label:'Open '+label.toLowerCase(),body:booth}
+ })
+ const motes=group(diner,0,0,.22)
+ const mote=new SphereGeometry(.005,4,3)
+ for(let i=0;i<32;i++)solid(motes,mote,Math.sin(i*61)*2,1.45+.7*Math.cos(i*34),Math.sin(i)*.21,'#ffdfa1',true)
  instrumentDesk(scene,[
+   ...signs,
    {page:'titan',label:'Titan Hunt',body:crt},
    {page:'settings',label:'Radio tuner',body:radio},
    {page:'test',label:'Typing test',body:scene.keyboard.group},
@@ -276,6 +298,9 @@ export function cabin(scene:StationScene){
    for(const o of old)o.visible=!show
    if(!show)return
    const deskView=scene.getView()==='operator'
+   diner.visible=!deskView
+   motes.visible=data.motion&&scene.getGraphics()!=='low'
+   if(motes.visible)motes.position.set(Math.sin(t*.32)*.15,Math.cos(t*.6)*.09,.22)
    attachScreen(deskView)
    surveyor.visible=!deskView
    if(!deskView){

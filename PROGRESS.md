@@ -150,3 +150,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 25c - Remember selected imports and edited captions in IndexedDB and verify deletion
 - [x] Separate welcome and account routes and simplify the room menu
 - [x] Unify contrast focus and panel tokens with section accents
+- [x] Add interactive diner pendants counter seating and ambient light motes to the station

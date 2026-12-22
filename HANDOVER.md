@@ -120,3 +120,4 @@ No known failing release checks remain. If development continues, use this check
 24g - Separate daily drills from courses in reports and support keyboard navigation across the rooftop. Next — Publish the verified build and check the rooftop guide, both players and case persistence on the hosted path
 25a - Animate the night line and add a playable scoring demo with weekly activity. Next — Expand licensed media and test the local database
 25b - Add five Hindi and English recordings plus two locally played films with attributed timing drills. Next — Connect optional IndexedDB storage for private imports
+25c - Remember selected imports and edited captions in IndexedDB and verify deletion. Next — Check the isolated hosted release, then retain removal and import tests for future builds

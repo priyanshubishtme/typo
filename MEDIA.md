@@ -4,8 +4,8 @@
 
 ## Browse the built-in library
 
-- Songs includes vocal tracks with synchronized text and instrumental practice drills. Videos includes three Blender films. The text lane sits under the picture in both modes. These files play through the Typo player. Use Credits for individual source information.
-- My files accepts drag and drop or the upload button. You can select a song or video and matching caption file together. Local tracks are available during this visit. Keep your own copy of the files.
+- Songs includes vocal tracks with synchronized text and instrumental practice drills. Videos includes four Blender films and a U.S. Navy Band performance. The text lane sits under the picture in both modes. These files play through the Typo player. Use Credits for individual source information.
+- My files accepts drag and drop or the upload button. You can select a song or video and matching caption file together. Choose Keep on an imported track to persist its media and captions in IndexedDB. The copy is unencrypted on this device and scoped to the current guest or profile. Anyone with browser storage access can read it. Remove deletes the stored copy. Unsaved imports last only until you leave the player. Clearing site data can delete saved copies. Keep your originals.
 - In 3D, drag the case or TV to turn it. Reset angle returns the front view. Drag across the tape to seek. Click the tape controls or the TV screen to start and pause. The two speaker boxes lower and raise song volume. The TV has its own volume controls. Expand TV hides the library and moves the prompt under the picture. Choose Show library to return.
 - Use the 2D player button for native video controls. Live TV uses native video because some remote providers allow playback but block texture access. Use a trusted direct HTTPS media link. Watch pages are unsupported.
 - Hear line pauses playback and uses a browser speech voice for the current prompt. Enable sound and narrator volume. This feature depends on the system speech service.
@@ -39,3 +39,12 @@ The browser worker uses [Transformers.js](https://github.com/huggingface/transfo
 - [Elephants Dream](https://orange.blender.org/download/) © 2006 Blender Foundation / Netherlands Media Art Institute / www.elephantsdream.org, [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). The browser copy is transcoded. Its practice track contains selected, approximately timed dialogue, with gaps between excerpts. It is unsuitable as a full accessibility transcript.
 
 Choose Videos, pick a film and press Play. The text area follows the media clock. Enable Wait for me to keep an unfinished line in view. Use Lyrics & sync to adjust timing or supply your own captions. See the in-player Credits link for the selected recording.
+
+## Night Line additions
+
+The player now has 21 audio choices and five videos. Filter Songs by Hindi or English. New tracks use original timed typing exercises, including Roman Hindi. These are separate from the recordings’ lyrics. Use Lyrics & sync to provide your own timed text. Files are transcoded to MP3 or H.264/AAC for local playback.
+
+- [Binbataye](https://commons.wikimedia.org/wiki/File:Binbataye_Hindi_pop.oga) by Gadadharadas, recording and transcode [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- [Honge Kaamyab](https://commons.wikimedia.org/wiki/File:Honge_Kaamyab_Hindi_-_Aao_Milkar_Gaayein.opus) by NCERT Official, Aao Milkar Gaayein. The Commons listing indicates [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) and marks the external source review as pending.
+- [Big Buck Bunny](https://peach.blender.org/about/), © 2008 Blender Foundation / www.bigbuckbunny.org, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- [Auld Lang Syne recording](https://commons.wikimedia.org/wiki/File:Auld_Lang_Syne_-_U.S._Navy_Band.ogg) and [video](https://commons.wikimedia.org/wiki/File:United_States_Navy_Band_-_Auld_Lang_Syne.webm), U.S. Navy Band. [Amazing Grace](https://commons.wikimedia.org/wiki/File:Amazing_Grace_-_Sacred_Harp_Singing_Society.ogg), Sacred Harp Singing Society and Alan and John Lomax. [Take Me Out to the Ball Game](https://commons.wikimedia.org/wiki/File:MeekerBallGame.ogg), Edward Meeker, Jack Norworth and Albert Von Tilzer. See the public domain notices and jurisdiction notes on each source page.

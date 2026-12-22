@@ -347,7 +347,7 @@ export function airplay(){
    if(!song.cues||lrc(song.cues)!==text){
      song.cues=undefined;song.lines=text;song.kind=timed?kind:'Estimated timing'
    }
-   song.offset=offset;reset();lib.render();jump(0)
+   song.offset=offset;reset();lib.render();lib.update(song);jump(0)
    dialog('editor').close();note('Ready. Press Play to start with the first line.')
  }
  $('#apply').onclick=()=>apply(field.value,Number($<HTMLInputElement>('#offset').value))

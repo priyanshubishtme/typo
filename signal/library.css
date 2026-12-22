@@ -23,3 +23,5 @@
 .libStar[aria-pressed=true] svg{fill:currentColor}
 .libTip,.picks p{font-size:13px;color:#c6bfd4;line-height:1.45}
 @media(max-width:839px){#library{height:535px;scroll-margin-top:75px;padding:12px}.receiver{scroll-margin-top:75px}}
+#library button.keepFile{padding:7px 8px;font-size:13px;border:1px solid #725e58;color:#ffcd90;border-radius:7px}
+#library .libTip p{font-size:13px;margin:5px 0;line-height:1.35}

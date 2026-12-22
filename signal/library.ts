@@ -1,3 +1,4 @@
+import {localRecords} from './local-records'
 import {archive} from './night-records'
 import {storage} from './vault'
 import {esc,$} from './state'
@@ -18,6 +19,26 @@ export function library(sample:Track,select:(t:Track)=>void){
  ]
  videos.push(...archive.filter(t=>t.video))
  const files:Track[]=[]
+ const saved=new Set<string>(),pending=new Set<string>()
+ let warning=''
+ const tipBox=$('#libTip')
+ async function storeTrack(t:Track,remove=false){
+   if(!t.file||pending.has(t.id))return
+   pending.add(t.id);warning=''
+   render()
+   try{
+     await localRecords(remove?'delete':'put',t)
+     if(remove){
+       saved.delete(t.id)
+       files.splice(files.indexOf(t),1)
+       if(current===t){current=music[0];select(current)}
+     }else{
+       saved.add(t.id)
+       t.artist='On device'
+     }
+   }catch{warning='Could not update this device. Check available storage and browser permissions.'}
+   finally{pending.delete(t.id);if(tipBox.isConnected)render()}
+ }
  const key='typo.library.stars.'+location.pathname
  let stars:string[]=[]
  try{const ids=JSON.parse(storage.getItem(key)||'[]');if(Array.isArray(ids))stars=ids}catch{}
@@ -34,10 +55,16 @@ export function library(sample:Track,select:(t:Track)=>void){
    rows.innerHTML=picks.map(t=>`<div class="pickRow"><button class="libPick" aria-pressed="${t===current}">
     <span class="miniDisc" style="--hue:${t.id.charCodeAt(2)*41}">${t.video?glyph.video:glyph.disc}</span>
     <span>${esc(t.title)}${t.id==='1556580'?' · E':''}<em>${esc(t.artist)} · ${t.kind|| (t.source?'Synced':t.genre)}</em></span></button>
-    ${files.includes(t)?'':'<button class="libStar" aria-label="Favorite '+esc(t.title).replaceAll('"','&quot;')+'" aria-pressed="'+stars.includes(t.id)+'">'+glyph.star+'</button>'}</div>`).join('')||
+    ${files.includes(t)?t.file?'<button class="keepFile" '+(pending.has(t.id)?'disabled':'')+'>'+(pending.has(t.id)?'Saving…':saved.has(t.id)?'Remove':'Keep')+'</button>':'':'<button class="libStar" aria-label="Favorite '+esc(t.title).replaceAll('"','&quot;')+'" aria-pressed="'+stars.includes(t.id)+'">'+glyph.star+'</button>'}</div>`).join('')||
    '<p>'+(shelf===2?'Drop audio or video here. Add matching captions at the same time.':shelf===3?'Star a track to keep it here.':'No matches.')+'</p>'
    rows.querySelectorAll<HTMLElement>('.pickRow').forEach((row,i)=>{
      row.querySelector<HTMLButtonElement>('.libPick')!.onclick=()=>{current=picks[i];render();select(current);if(innerWidth<840)$('.receiver').scrollIntoView()}
+     const keep=row.querySelector<HTMLButtonElement>('.keepFile')
+     if(keep)keep.onclick=()=>{
+       const t=picks[i],remove=saved.has(t.id)
+       if(remove&&!confirm('Remove this saved copy and its captions from this browser?'))return
+       void storeTrack(t,remove)
+     }
      const star=row.querySelector<HTMLButtonElement>('.libStar')
      if(star)star.onclick=()=>{
        const id=picks[i].id
@@ -47,8 +74,8 @@ export function library(sample:Track,select:(t:Track)=>void){
        rows.querySelectorAll<HTMLButtonElement>('.libStar')[i]?.focus({preventScroll:true})
      }
    })
-   const tip=['Synced = lyrics · Timed drill = practice phrases · E = explicit.','Timed drills use original practice text. Elephants Dream has dialogue excerpts.','Files stay in this tab. Export captions before leaving.','Favorites are saved in this browser.'][shelf]
-   $('.libTip').innerHTML=shelf===2?'<p>'+tip+'</p><label class="addLocal" for="tracks">'+glyph.upload+' Upload audio or video</label>':tip
+   const tip=['Synced = lyrics · Timed drill = practice phrases · E = explicit.','Timed drills use original practice text. Elephants Dream has dialogue excerpts.','Keep saves an unencrypted copy and captions in this browser. Unsaved files disappear when you leave.','Favorites are saved in this browser.'][shelf]
+   tipBox.innerHTML=shelf===2?'<p>'+esc(warning||tip)+'</p><label class="addLocal" for="tracks">'+glyph.upload+' Upload audio or video</label>':tip
  }
  function change(i:number){
    shelf=i;search.value='';rows.scrollTop=0
@@ -60,5 +87,10 @@ export function library(sample:Track,select:(t:Track)=>void){
  tabs.forEach((b,i)=>b.onclick=()=>change(i))
  search.oninput=filter.onchange=()=>{rows.scrollTop=0;render()}
  change(0)
- return {initial:current,render,add(items:Track[]){files.unshift(...items);current=items[0];change(2);select(current)}}
+ void localRecords('read').then(list=>{
+   if(!tipBox.isConnected)return
+   for(const t of list){if(!saved.has(t.id)){files.push(t);saved.add(t.id)}}
+   if(shelf===2)render()
+ }).catch(()=>{warning='Device storage unavailable. Files will stay in this tab only.';if(tipBox.isConnected&&shelf===2)render()})
+ return {initial:current,render,update(t:Track){if(saved.has(t.id))void storeTrack(t)},add(items:Track[]){files.unshift(...items);current=items[0];change(2);select(current)}}
 }

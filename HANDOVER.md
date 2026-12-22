@@ -133,3 +133,4 @@ Offer guest progress transfer and document the beta storage and media workflow. 
 Open a walkable Night Owl diner and three playable After Hours mysteries. Next — Integrate server accounts and licensed timed vocals
 Serve optional encrypted cloud profiles with server-owned sessions and revision checks. Next — Import timed recordings with per-track attribution
 Model diner fixtures seating and a jukebox beside the walkable aisle. Next — Package verified vocal tracks separately
+Add 28 attributed sung vocal lessons with 479 aligned phrases for noncommercial use. Next — Add separately licensed karaoke tracks and enable the optional songbook

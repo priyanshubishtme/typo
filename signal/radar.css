@@ -1,0 +1,20 @@
+#radar{display:grid;gap:6vw;align-items:center;grid-template-columns:1.3fr 1fr}
+#radar aside{background:linear-gradient(145deg,#30293e,#201e2f);border:1px solid #51425c;border-radius:18px;padding:clamp(18px,2.5vw,40px)}
+#radar h3{font:600 clamp(20px,2vw,28px) 'Space Grotesk';margin:10px 0}
+#radar aside p,#radar .demoHelp{font-size:15px}
+#radar a,.demoLive button{color:#ffc785}
+.tinyBars,.demoLive{display:flex;align-items:end;justify-content:space-between;gap:9px;font:14px var(--mono)}
+.tinyBars{height:133px;margin:16px auto;background:repeating-linear-gradient(0deg,transparent 0 31px,#ffffff10 31px 32px)}
+.tinyBars div{flex:1;text-align:center;color:#cbc0d8}
+.tinyBars i{display:block;margin:6px auto;width:75%;max-width:38px;border-radius:5px 5px 1px 1px;background:#b4a2ed}
+.tinyBars div:last-child i{background:#ffbd70}
+.testDrive{display:block;position:relative;border:1px solid #625775;background:#100f19;border-radius:12px;margin:26px 0 16px;padding:18px}
+.testDrive:focus-within{outline:2px solid #ffc77e}
+.testDrive input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:text}
+.miniLine{font:500 clamp(19px,1.95vw,30px)/1.7 var(--mono);color:#cfc6dc;white-space:pre-wrap}
+.miniLine .hit{color:#7ce3c8}.miniLine .miss{background:#ae344e;color:#fff}
+.miniLine .aim{background:#ffcb7b;color:#181321}
+.demoLive{align-items:center;font-size:clamp(13px,1.24vw,18px)}
+.demoLive button{margin-left:auto}
+@media(max-width:840px){#radar{grid-template-columns:1fr}}
+

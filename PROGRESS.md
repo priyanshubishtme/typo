@@ -145,3 +145,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 24e - Teach finger transitions, preview practice passages and print branded certificates with both accuracies
 - [x] 24f - Add 3D display zoom, draggable desk props and full-length races with moving checkpoints
 - [x] 24g - Separate daily drills from courses in reports and support keyboard navigation across the rooftop
+- [x] 25a - Animate the night line and add a playable scoring demo with weekly activity

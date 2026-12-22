@@ -1,3 +1,4 @@
+import {radar} from './radar'
 import {createElement,AudioLines,Gamepad2,ChartSpline,Terminal,GraduationCap,Keyboard,MonitorDot,ChevronRight} from 'lucide'
 import {data,$,main,link,pad} from './state'
 import {play} from './session'
@@ -58,9 +59,10 @@ export function routine(){
 }
 export function arrival(){
  main.insertAdjacentHTML('beforeend',`<div class="cityGuide">
- <section id="explore"><small>EXPLORE TYPO</small><h2>Pick a screen. Follow Dot.</h2><p>Click a TV or use the arrow keys to move Dot. Press Enter to open the selected mode.</p>
+ <section id="explore"><small>EXPLORE TYPO</small><h2>Catch the night train.</h2><p>Choose a stop to move Dot. Use the arrow keys to explore and Enter to jump in.</p>
  <div class="roofGame"><div class="tubeRow">${districts.map(([name,,,,shape])=>`<button>${icon(shape)}${name}</button>`).join('')}</div></div>
  <div class="featureCopy" aria-live="polite"></div></section>
+ <section id="radar"></section>
  <section id="routine"></section>
  <section class="crew"><div><small>STORY MODE &nbsp; / &nbsp; THE LAST SIGNAL</small>
  <h2>One ship. Two voices.</h2><p>Kabir hears his sister Mira calling from orbit. A second signal repeats her words. Which one is real?</p>
@@ -73,6 +75,7 @@ export function arrival(){
    const [name,path,title,desc]=districts[n]
    $('.featureCopy').innerHTML=`<div><h3>${title}</h3><p>${desc}</p></div>${link(path,'Open '+name+' →','btn hot')}`
  })
+ radar($('#radar'))
  routine()
  document.querySelectorAll<HTMLButtonElement>('[data-jump]').forEach(b=>b.onclick=()=>{
    if(b.dataset.jump==='guide')return $('#firstTour').click()

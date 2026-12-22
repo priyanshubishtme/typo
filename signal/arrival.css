@@ -11,10 +11,12 @@ body[data-page=welcome] .introText h1{letter-spacing:-.054em;font-size:clamp(43p
 .cityGuide p{font-size:clamp(16px,1.26vw,21px);max-width:64ch;margin:10px 0;color:#cdc9db;line-height:1.6}
 .roofGame{position:relative;border:1px solid #514158;border-radius:20px;overflow:hidden;background:#191726}
 .roofGame canvas{width:100%;display:block;image-rendering:pixelated}
-.tubeRow{display:grid;grid-template-columns:repeat(6,1fr);position:absolute;inset:29% 0 auto}
-.tubeRow button{width:82%;justify-self:center;aspect-ratio:1.4;flex-direction:column;gap:8px;border-radius:10%;color:#b6e9ff;background:radial-gradient(#24415b,#102137);font:600 clamp(11px,1.35vw,22px) var(--mono);box-shadow:0 -3px #71627e,0 5px #100d1f,0 18px 30px #100e24aa,inset 0 0 0 3px #171126;border:5px solid #383249}
-.tubeRow button[aria-pressed=true],.tubeRow button:hover{background:radial-gradient(#fffed9,#ffb665);box-shadow:0 0 28px #ff9f4766;color:#2f1e33;border-color:#825050}
-.tubeRow svg{width:27%;height:auto}
+.tubeRow{display:grid;grid-template-columns:repeat(6,1fr);position:absolute;inset:82% 0 3%}
+.tubeRow button{width:89%;display:flex;align-items:center;justify-content:center;justify-self:center;gap:7px;border-radius:4px;color:#99e0db;background:repeating-linear-gradient(#132733,#132733 2px,#121e2c 3px);font:600 clamp(12px,1.26vw,19px) var(--mono);box-shadow:0 3px #0b101b,inset 0 0 0 2px #0b121e;border:1px solid #47767a;padding:3px}
+.tubeRow button[aria-pressed=true],.tubeRow button:hover{background:#ffd399;box-shadow:0 0 20px #ffae6c80,inset 0 0 0 2px #663d3a;color:#221626;border-color:#ffbd74}
+.tubeRow svg{width:18%;height:auto}
+@media(max-width:960px){.tubeRow svg{display:none}}
+@media(max-width:760px){.roofGame canvas{margin-bottom:-7%}.tubeRow{background:#161929;position:relative!important;inset:auto}.tubeRow button{height:44px}}
 .cityGuide .featureCopy,.cityGuide footer,.crew,.lineup{display:flex;justify-content:space-between;gap:26px;align-items:center}
 .featureCopy{margin-top:22px;min-height:150px}
 .cityGuide .btn{white-space:nowrap}

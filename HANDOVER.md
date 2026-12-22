@@ -63,3 +63,4 @@ No known failing release checks remain. If development continues, use this check
 15a - Boot an isolated Alpine VM with a browser terminal and Python HTTP lab. Next — Connect Render to deploy the single-learner Docker blueprint and verify it remotely
 15d - Run a real gRPC client with a loopback Greeter and three transport checks. Next — Verify Docker deployment when Render connects
 15e - Run a RESP socket lab and pipeline interpreter inside Alpine. Next — Retest the live image on Render
+16a - Control desktop downloads with per-seat server checks and a UTC calendar. Next — Connect managed desktop client and exercise live permissions

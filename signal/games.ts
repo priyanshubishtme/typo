@@ -53,7 +53,7 @@ export function gamesPage(){
  <div class="row gameOptions"><button class="btn hot" id="launch">${createElement(Play).outerHTML} Play</button>
  <label>Round <select id="length"><option value="120">2 min</option><option value="180">3 min</option><option value="300">5 min</option></select></label>
  <label>Level <select id="level">${Array.from({length:9},(_,i)=>`<option value="${i+1}">${pad(i+1)}</option>`).join('')}</select></label></div>
- <div class="screenOptions"><label><input type="checkbox" id="bezel" ${data.arcadeFrame?'checked':''}> Retro frame</label>
+ <div class="screenOptions"><a href="#music">♫ Songs &amp; live TV ↗</a><label><input type="checkbox" id="bezel" ${data.arcadeFrame?'checked':''}> Retro frame</label>
  <label><input type="checkbox" id="scan" ${data.scanlines?'checked':''}> Scanlines</label></div>
  <p class="arcadeTip">Select a game above to set your round, or press a cartridge for quick play.</p>
  </div></section>`

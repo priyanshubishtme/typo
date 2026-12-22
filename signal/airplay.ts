@@ -11,6 +11,8 @@ export function airplay(){
  let index=0,url='',work:AbortController|undefined
  let cues:Cue[]=[],active=-2,frame=0,correct=0,total=0,done=false
  let answers:string[]=[]
+ let hls:import('hls.js').default|undefined
+ let tuning=0
  main.innerHTML=`<section class="airplay">
  <div class="airHead"><div><small>KESTREL FM &nbsp; / &nbsp; 09</small><h2>Type to the beat</h2></div>${link('test','Typing test ↗')}</div>
  <div class="airGrid"><div class="airDeck">
@@ -29,7 +31,7 @@ export function airplay(){
  <label class="airPick">＋ Add songs or videos<input type="file" multiple id="tracks" accept="audio/*,video/*"></label>
  <div id="tracklist"></div>
  <details><summary>Live TV · direct stream</summary>
- <p>Use a trusted HTTPS media URL your browser can play. The provider receives your connection. No website links or protected streams.</p>
+ <p>Use a trusted direct HTTPS video or HLS (.m3u8) URL. The provider receives your connection. HLS needs cross-origin access. No website links or protected streams.</p>
  <input id="stream" type="url" placeholder="https://…" aria-label="Direct media URL"><button id="tune">Tune in →</button></details>
  <small>02 &nbsp; LYRICS &amp; CAPTIONS</small>
  <div class="airTransport"><label class="airPick">Import text<input type="file" id="lyrics" accept=".lrc,.srt,.vtt,.txt"></label><button id="listen">Transcribe</button></div>
@@ -96,15 +98,36 @@ export function airplay(){
    work?.abort();work=undefined
    button('listen').textContent='Transcribe'
  }
+ async function connect(src:string,id:number){
+   try{
+     const {default:Hls}=await import('hls.js')
+     if(id!==tuning)return
+     if(!Hls.isSupported())throw Error()
+     const stream=hls=new Hls({capLevelToPlayerSize:true,maxBufferLength:20,backBufferLength:10})
+     stream.on(Hls.Events.ERROR,(_,event)=>{
+       if(!event.fatal||id!==tuning)return
+       stream.destroy();hls=undefined
+       note('Cannot open HLS. Check the playlist, codec and cross-origin permissions.')
+     })
+     stream.on(Hls.Events.MANIFEST_PARSED,()=>{if(id===tuning)void play()})
+     stream.loadSource(src)
+     stream.attachMedia(video)
+   }catch{if(id===tuning)note('HLS unavailable in this browser. Try a direct video file.')}
+ }
  function open(i:number){
    stopWork()
+   ++tuning;hls?.destroy();hls=undefined
    video.pause()
    if(url)URL.revokeObjectURL(url)
    index=i
    const song=track()
    field.value=song.lines
    url=song.file?URL.createObjectURL(song.file):''
-   video.src=url||song.url!
+   const stream=song.url&&/\.m3u8$/i.test(new URL(song.url).pathname)&&!video.canPlayType('application/vnd.apple.mpegurl')
+   if(stream){
+     video.removeAttribute('src');video.load()
+     void connect(song.url!,tuning)
+   }else video.src=url||song.url!
    rate()
    $('#turntable').hidden=!song.file?.type.startsWith('audio/')
    $('#tracklist').innerHTML=list.map((s,k)=>`<button aria-pressed="${k===i}"><span>${String(k+1).padStart(2,'0')}</span>${esc(s.name)}</button>`).join('')
@@ -112,6 +135,7 @@ export function airplay(){
    note(song.lines?'Press Play, then type the line. Escape pauses.':'Add lyrics or a caption file. Transcribe runs locally for short English clips.')
    button('listen').disabled=!song.file
    parse()
+   return stream
  }
  async function play(){
    if(dirty)parse()
@@ -185,7 +209,8 @@ export function airplay(){
    try{
      const u=new URL($<HTMLInputElement>('#stream').value)
      if(u.protocol!=='https:'||u.username||u.password)throw Error()
-     list.push({name:u.hostname,url:u.href,lines:''});open(list.length-1);void play()
+     list.push({name:u.hostname,url:u.href,lines:''})
+     if(!open(list.length-1))void play()
    }catch{note('Enter a direct HTTPS media address without credentials.')}
  }
  $<HTMLInputElement>('#lyrics').onchange=async e=>{
@@ -225,6 +250,7 @@ export function airplay(){
  }
  cleanups.add(()=>{
    header.removeEventListener('click',syncMute)
+   ++tuning;hls?.destroy()
    stopWork();document.removeEventListener('keydown',key)
    video.onerror=video.onplay=video.onpause=video.onended=video.onseeked=video.onloadedmetadata=null
    video.pause();video.removeAttribute('src');video.load()

@@ -41,3 +41,20 @@ Station → guided course or story → emergency arcade → transmission test �
 - [x] 07g - persist earned clues at victory and update only the active keycaps
 - [x] 07h - document the controls and add an isolated frame probe
 - [x] 07i - preserve hosted playthrough screenshots and arcade evidence
+
+## Release review · 22 December 2026
+
+[Play Night Shift](https://priyanshubishtme.github.io/typo/nightshift/) · [Screenshots and measured results](docs/nightshift/README.md) · [Repeat the checks](VERIFY.md)
+
+- [x] Source and deploy branches isolated. Application code at f962011. Hosted static files in codex/typo-preview at 66310fa, under nightshift/ only. Original preview directory preserved. The hosted-profile test found no changes to the simulated older profile.
+- [x] TypeScript, Vite and ten Vitest tests passed, including 60 WPM, 66 raw WPM and 85.7% corrected accuracy.
+- [x] Headless Edge exercised all seven lessons, 21 warm-ups, 63 stars, retries, reloads and the seven 3D repair views. Opposite Shift, Space and 5 were checked explicitly.
+- [x] Tested the 15, 60, 180 and 300 second deadlines against a real clock on the hosted application. Separate 2D endurance checks covered 24 five-minute sessions over successive builds. The interrupted round was rerun. All 24 completed records were independently checked for accepted keys, incorrect attempts, accuracy and raw WPM.
+- [x] Passed five arcade games at nine levels each in a fresh browser profile. Regression cases include a missed-coordinate failure, race timeout, fuel loss, pause, adaptive difficulty and reload.
+- [x] Verified all seven chapters, six clue decisions, wrong answers, retries, replay, immediate saves, ending, chart and Earth mail. Voice start and end callbacks fired with installed Edge voices. Mixer gains and key sounds were tested independently.
+- [x] Verified WebGL-disabled fallback, reduced motion, desktop HUD dimensions, narrow pages, keyboard navigation of the cabinet, click targets and saved options. No page exceptions or console errors in the completed hosted checks.
+- [x] Compared frames with and without the depth and normals pass. The smaller time saving in the alternative build came with washed-out lighting. Retained original lighting. See [web.dev input guidance](https://web.dev/articles/optimize-inp) and [WCAG motion guidance](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html).
+
+### Boundaries of verification
+
+The measured browser was Edge on Windows. Other browser engines, subjective narration quality and sustained rates on the player's GPU remain unverified. The first load of the 3D library is about 528 kB gzipped. Vite reports the large chunk and direct eval warnings inside Threepipe's decoder bundle. Finger timing assumes US QWERTY, custom passages use printable ASCII with normalized spaces, and speech depends on local browser support.

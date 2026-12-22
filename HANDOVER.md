@@ -24,3 +24,9 @@ Work in the independent Documents checkout. Never change main, the other model�
 07g - persist earned clues at victory and update only the active keycaps. Next — Regression reproduced the lost victory, then passed across retry, reload and replay. Retest release on the preview path.
 07h - document the controls and add an isolated frame probe. Next — All hosted regression scripts passed. Complete the second full 3D playthrough and remaining real-clock sessions before recording release counts.
 07i - preserve hosted playthrough screenshots and arcade evidence. Next — The 45-level run and four 3D test durations passed. Confirm remaining five-minute coverage and record any issues.
+
+## Current release
+
+The public preview is https://priyanshubishtme.github.io/typo/nightshift/ . Application code at f962011 matches the deployed build. Later commits add only tests, evidence and documentation. The preview branch is codex/typo-preview at 66310fa. Leave its existing root and other branches intact. Build and serve commands, isolated save behavior and verification steps are in README.md and VERIFY.md. Evidence is in docs/nightshift/.
+
+No known failing release checks remain. If development continues, use this checkout on codex/nightshift. For additional coverage test real hardware on a slower GPU and check Firefox and Safari voice selection. Read PROGRESS.md for the limits of the measurements. The timed checks were split across a session interruption.

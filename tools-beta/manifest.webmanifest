@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Veyra Desktop",
+  "short_name": "Veyra",
+  "description": "Build a personal operating system in 90 JavaScript sessions.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f2ff",
+  "theme_color": "#332b54",
+  "icons": [
+    {"src":"./veyra-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"./veyra-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}

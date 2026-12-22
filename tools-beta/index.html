@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Veyra · Private beta</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#332b54">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236448ea'/%3E%3Cpath d='M6 7L15 25L26 7M15 7L19 14' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <style id="entry">
 *{box-sizing:border-box}
@@ -34,6 +36,7 @@ a{color:#5446ab;text-decoration:none}
 <a href="../#home">← Back to Typo</a>
 </main>
 <script type="module">
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})
 const slot='veyra.invite'
 const secret=location.hash.slice(1)
 if(secret)history.replaceState(null,'',location.pathname)
@@ -51,11 +54,14 @@ async function enter(token){
    message='Check your connection and open this link in an up-to-date browser.'
    const bytes=Uint8Array.from(atob(raw.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0))
    const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt'])
-   const response=await fetch('./seat-'+seat+'.bin',{cache:'no-store'})
-   if(!response.ok)throw Error()
+   const file='./seat-'+seat+'.bin'
+   const stored=await caches.open('veyra.encrypted').catch(()=>null)
+   const response=navigator.onLine?await fetch(file,{cache:'no-store'}).catch(()=>stored?.match(file)):await stored?.match(file)
+   if(!response?.ok)throw Error()
    const data=new Uint8Array(await response.arrayBuffer())
    message=retry
    const js=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12))
+   if(stored)await stored.put(file,new Response(data)).catch(()=>{})
    message='Could not start Veyra. Allow browser storage and refresh.'
    sessionStorage.setItem(slot,token)
    const url=URL.createObjectURL(new Blob([js],{type:'text/javascript'}))

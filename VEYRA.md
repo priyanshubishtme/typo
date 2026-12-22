@@ -2,6 +2,14 @@
 
 Open your complete private link in a current desktop browser. The Veyra OS button at the bottom of [Typo](https://priyanshubishtme.github.io/typo/nightshift/) opens the [invitation screen](https://priyanshubishtme.github.io/typo/nightshift/studio/). Paste the link there if it did not open automatically. Treat it like a password. Use your own browser profile.
 
+## Standalone mode
+
+Use the private link directly. You can install Veyra from the app or install option in a supporting browser. Open **Settings → Prepare offline access** while connected. Wait for the confirmation before disconnecting. Reopening a new session requires the invitation. Keep a local copy. External study sites still need a connection. Removing site data removes offline content and local saves.
+
+Use the button beside the system name or **Alt + backtick** to switch desktops. Your own system opens across the viewport with a shared dock. The top bar has a full-screen control. Open multiple system tools, switch from the dock, minimize, or close them. Drag a system window by the title bar once you install the window management feature on day 41.
+
+Select the clock on a large screen to keep short notes for each day. Press **Ctrl + K** to find local files and apps. **Settings → Personalization** lets you compare six palettes, solid or translucent panels and five typefaces. Type your own sample and adjust the interface size. **Reset style** restores the default typography and palette.
+
 ## Choose your workspace
 
 The **Creator** invitation opens Orbit with all 90 functions installed. Choose **Academy → My system** to inspect any installed command or **90-day plan** to review an assignment. Select Terminal inside Orbit and try `echo star light | upper`. Type `workshop` to edit the loop that runs your filters. **My build** uses your saved edits. **Preview day 90** always uses the original functions.
@@ -27,9 +35,9 @@ In **My OS**, Terminal opens on day 1, Files on day 25, Processes on day 34, Pho
 
 ## Make it yours
 
-Change your display name, system name, wallpaper and motion in Settings. Launch Daily for a short shell puzzle and a seven-day activity view. Solving a puzzle or installing code counts towards your streak. The 90-day assignments remain available if you miss a day. Alt + Left or Right tiles the active window. Alt + Up maximizes it.
+Change your display name, system name, wallpaper and motion in Settings. Launch Daily for a short shell puzzle and a seven-day activity view. Solving a puzzle or installing code counts towards your streak. The 90-day assignments remain available if you miss a day. Daily also suggests practice from your saved checks, prioritizing missed exercises and bringing back passed work for later review. Alt + Left or Right tiles the active window. Alt + Up maximizes it.
 
-Open **App Store** for Focus, Board, Sketch, Calculator, Keys and Soundscape. Choose **Get** followed by **Open**. Creator tools are already unlocked and fetch on first use. Downloaded tools appear in Veyra’s dock. The host needs a connection for startup and uncached tools. Sketch can export PNGs. Close Soundscape to stop audio.
+Open **App Store** for Focus, Board, Sketch, Calculator, Keys and Soundscape. Choose **Get** followed by **Open**. Creator tools are already unlocked and fetch on first use. Downloaded tools appear in Veyra’s dock. Prepare offline access before working without a connection. Sketch can export PNGs. Close Soundscape to stop audio.
 
 ## Shell project
 

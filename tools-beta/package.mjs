@@ -1,5 +1,6 @@
 // Run from the beta checkout, after the standalone Typo production build.
 import {build} from 'vite'
+import {icons} from './icons.mjs'
 import {randomBytes,createCipheriv} from 'node:crypto'
 import {readFileSync,writeFileSync,mkdirSync,existsSync,copyFileSync} from 'node:fs'
 import {resolve,join,relative,isAbsolute} from 'node:path'
@@ -35,7 +36,8 @@ const keys=JSON.parse(readFileSync(path,'utf8'))
 if(keys.length!==6||new Set(keys).size!==6||!keys.every(k=>/^[A-Za-z0-9_-]{43}$/.test(k)))throw Error('Invalid key file')
 const endpoint='https://priyanshubishtme.github.io/typo/nightshift/studio/'
 mkdirSync(output,{recursive:true})
-copyFileSync('tools-beta/index.html',output+'/index.html')
+for(const file of ['index.html','sw.js','manifest.webmanifest'])copyFileSync('tools-beta/'+file,output+'/'+file)
+icons(output)
 const page=readFileSync('dist/index.html','utf8')
 if(!page.includes('name="luma"'))writeFileSync('dist/index.html',page.replace('</head>','<meta name="luma" content="beta"></head>'))
 const packs=['Focus','Board','Sketch','Calculator','Keys','Soundscape']

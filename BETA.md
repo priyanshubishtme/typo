@@ -46,3 +46,10 @@ The [CodeCrafters shell project](https://app.codecrafters.io/courses/shell/overv
 
 Creator workspaces keep edits between releases. Choose a fresh browser profile to inspect a clean build. The static beta includes an App Store for six first-party tools. Arbitrary third-party packages cannot be installed. The public source branch only has the gate, packaging and game code. The separate private source repository and bundle are required to rebuild Veyra.
 
+
+## Standalone desktop
+
+The [web app manifest](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable) and generated V icons target standalone launchers. The [service worker](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers) only controls the studio subdirectory. Navigation uses the network first, with the invitation screen cached for offline access. The gate caches an encrypted package after successful decryption. Offline preparation checks that this package is available and caches the six encrypted add-ons. Keep the private invitation to unlock a fresh session. Browser caches can be evicted.
+
+The guest desktop has no parent window frame. The desktop switcher changes layers and preserves windows. The host palette and typeface preferences are applied to both layers. File search, calendar notes, activity and check-based suggestions run locally. No external AI service is involved.
+

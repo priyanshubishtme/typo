@@ -98,3 +98,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 17b - Separate short samples from ranked typing records
 - [x] 17c - Add a missing page route with clear return links
 - [x] 17d - Make the arcade screen switchable and remember the round length
+- [x] 17e - Document the managed desktop and add local restart shortcuts

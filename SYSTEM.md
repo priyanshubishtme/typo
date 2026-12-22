@@ -2,6 +2,22 @@
 
 [Play Typo](https://priyanshubishtme.github.io/typo/nightshift/) · [Open Veyra](https://priyanshubishtme.github.io/typo/nightshift/studio/) · [Windows x64 installer](https://priyanshubishtme.github.io/typo/nightshift/VeyraSetup.exe) · [Tester guide](VEYRA.md)
 
+## Pick the right version
+
+| Goal | How to start on the owner PC | What controls access |
+|---|---|---|
+| Try the latest website | Open Typo above. Choose Veyra or go directly to [Courses](https://priyanshubishtme.github.io/typo/nightshift/studio/#app/courses). Paste a tester link from `%LOCALAPPDATA%\Typo-Veyra\Invitations.html`. | The static preview uses encrypted packages and local progression. Only send a tester their own link. |
+| Manage a learner’s app downloads | Open `Veyra Server.html` in the same private folder for Creator. For a learner visit [the local desktop](http://127.0.0.1:4391/) and paste their invitation. If offline, start `Start-Veyra.cmd` in the beta checkout first. | The [managed desktop](server/desktop/README.md) checks the seat, exercise outputs, sequence and UTC date before serving protected apps. |
+| Run Linux commands | Open `Linux Lab.html` in the private folder. If offline run `Start-Linux.cmd` in the checkout, then reopen the file for the new secret. | A [separate VM](server/lab/README.md) allows one trusted browser connection. Files disappear on disconnect. |
+
+These launchers assume the prepared owner machine. Keep each server console open and press Ctrl+C there to stop it. Never share the private folder. Saves are separate across website addresses, browser profiles and the Windows app. Use Creator for inspection and a different tester seat for a paced trial.
+
+### First session
+
+1. Open Academy to start your 90-day build. Use [Courses](COURSES.md) for guided side projects. Each project has its own schedule.
+2. Open Devices and play a test sound. Allow camera or microphone access only when prompted by the feature you choose. Look for the live level meter, capture a picture, then stop the devices. Open Photos to view the local copy. Use localhost or HTTPS and check browser permissions if a device is unavailable.
+3. Use the window switcher to return to your project. In Typo, use Typing test for programming practice. In Arcade choose the round length, frame and scanlines before starting. Use the screen control to enter or leave full screen. Unknown Typo routes offer a way back to the station or arcade.
+
 ## Browser-first beta
 
 [Watch Typo](https://priyanshubishtme.github.io/typo/nightshift/first-flight.webm) · [Watch your first build](https://priyanshubishtme.github.io/typo/nightshift/studio/first-build.webm) · [Linux server configuration](server/README.md)

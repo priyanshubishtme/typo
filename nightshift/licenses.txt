@@ -532,3 +532,6 @@ Threepipe 0.8.0-r177.1 and @threepipe/webgi-plugins 0.9.0-r177.1 — Apache 2.0
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+HLS playback via hls.js 1.7.5. Copyright (c) 2017 Dailymotion. Apache License 2.0 (above). https://github.com/video-dev/hls.js
+Optional transcription loads Transformers.js 3.8.1 (https://github.com/huggingface/transformers.js) and Xenova/whisper-tiny.en (https://huggingface.co/Xenova/whisper-tiny.en) under Apache 2.0 on demand.

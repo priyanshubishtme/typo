@@ -72,3 +72,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 09g - Record verified Night Shift release a9e44af and hosted timing across four graphics modes
 - [x] 10a - Define the Titan Hunt product plan and reference layouts
 - [x] 10b - Build a copper test desk with nine modes, quick tests, live rating and keyboard controls
+- [x] 10c - Expose all 42 drills and give arcade cartridges playable previews

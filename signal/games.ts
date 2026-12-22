@@ -43,16 +43,17 @@ export function gamesPage(){
  main.innerHTML=`<small>KESTREL 09 / EMERGENCY SIMULATOR</small><h2>Typo Arcade</h2>
  <section class="machine">
  <div class="slots">${games.map(([title,skill],i)=>`<button class="cartridge" data-game="${i}" style="--rail:${colors[i]}">
- ${createElement(icons[i]).outerHTML}<span>${title}<small>${skill}</small></span>
+ <canvas class="cover" aria-hidden="true"></canvas>${createElement(icons[i]).outerHTML}<span>${title}<small>${skill}</small></span>
  <code>LV ${pad(difficulty(i))}</code></button>`).join('')}</div>
  <div class="cabinet">
  <div class="row selection"><small class="screenTitle"></small>
  <select id="gameSelect" aria-label="Choose game">${games.map(([title],j)=>`<option value="${j}">${title}</option>`).join('')}</select></div>
  <div class="inset"><canvas></canvas></div>
  <div class="row"><h3></h3><code id="record"></code></div><p id="rules"></p>
- <div class="row"><button class="btn hot" id="launch">${createElement(Play).outerHTML} Play</button>
+ <div class="row gameOptions"><button class="btn hot" id="launch">${createElement(Play).outerHTML} Play</button>
  <label>Round <select id="length"><option value="120">2 min</option><option value="180">3 min</option><option value="300">5 min</option></select></label>
  <label>Level <select id="level">${Array.from({length:9},(_,i)=>`<option value="${i+1}">${pad(i+1)}</option>`).join('')}</select></label></div>
+ <p class="arcadeTip">Select a game above to set your round, or press a cartridge for quick play.</p>
  </div></section>`
  const p=painter($<HTMLCanvasElement>('.inset canvas'))
  const level=$<HTMLSelectElement>('#level')
@@ -77,6 +78,7 @@ export function gamesPage(){
    render()
  }
  controls.forEach((b,i)=>{
+   stages[i](painter(b.querySelector('canvas')!),{energy:.8,text:samples[i],at:0,misses:0,progress:.5,clock:.5,time:0,t:0,hurt:1,burst:1,showcase:true,level:difficulty(i)})
    b.onfocus=()=>{if(i!==selected)select(i)}
    b.onpointermove=e=>{
      if(e.pointerType==='mouse'&&i!==selected&&(e.movementX||e.movementY))select(i)

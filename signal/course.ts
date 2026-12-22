@@ -1,4 +1,4 @@
-import {workshop} from './practice'
+import {workshop,library} from './practice'
 import {record} from './analytics'
 import {drills,reviewText} from './drills'
 import {createElement,LockKeyhole,Check,Play,Activity} from 'lucide'
@@ -25,7 +25,7 @@ export function course(){
  const stars=Object.values(data.medals).reduce((sum,s)=>sum+s,0)
  const icon=(i:typeof Check)=>createElement(i).outerHTML
  main.innerHTML=`<div class="repairTitle"><div><small>TRAINING · ${data.lesson}/7 SYSTEMS ONLINE · 42 EXERCISES</small><h2>Restore the station</h2></div>
- <span class="medal">★ ${stars} / 63</span></div>
+ <button class="btn hot" id="browse">All 42 exercises ↓</button><span class="medal">★ ${stars} / 63</span></div>
  <div class="syllabus"><div class="sequence">${lessons.map(([name],i)=>`<button class="tile ${i===current?'focus':''}" data-l="${i}" ${i>data.lesson?'disabled':''}>
  <span class="unit" style="--lamp:${SYSTEMS[i].color}">${pad(i+1)}</span>
  <span class="unitTitle">${name}<small>${SYSTEMS[i].name}</small></span>
@@ -40,6 +40,7 @@ export function course(){
  <section class="panel placement"><h3>Placement test</h3><p>${esc(data.placement)||'Check your pace. Reach 95% accuracy in each lesson challenge to unlock the next system.'}</p>
  <div class="actions"><button class="btn" id="place">${data.placement?'Retake':'Find my level'}</button>
  ${weak.length?`<button class="btn" id="review">Review ${esc(weak.join(' '))}</button>`:''}</div></section></aside></div>`
+ library(lessons,drill)
  const unlocked=Math.min(current,data.lesson)
  workshop(unlocked,lessons[unlocked][0],j=>drill(unlocked,j))
  $('#continue').onclick=()=>lesson(Math.min(data.lesson,current))
@@ -61,7 +62,7 @@ function drill(i:number,j:number){
    const earned=r.accuracy>=100?3:r.accuracy>=95?2:1
    data.medals[key]=Math.max(earned,data.medals[key]||0)
    return '★'.repeat(earned)+(earned===3?'  Perfect technique!':'  Try a slower rhythm for three stars.')
- },button:j===2?'Start lesson':'Next drill',next:()=>j===2?lesson(i):drill(i,j+1)})
+ },button:j<2?'Next drill':i<=data.lesson?'Start lesson':'Back to training',next:()=>j<2?drill(i,j+1):i<=data.lesson?lesson(i):course()})
 }
 function lesson(i:number){
  clear()

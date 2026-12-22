@@ -34,12 +34,29 @@ const practice=[
  ]
 ]
 
-export function workshop(i:number,lesson:string,open:(j:number)=>void){
- const tab=$<HTMLButtonElement>('#workshop')
- const tray=$('.workbench')
- const entries=[...drills[i].map(([name,,text])=>[name,text]),...practice[i]]
+const entriesFor=(i:number)=>[...drills[i].map(([name,,text])=>[name,text]),...practice[i]]
+export function library(lessons:string[][],open:(i:number,j:number)=>void){
+ const section=document.createElement('section')
+ section.className='library'
+ section.innerHTML=`<h3 tabindex="-1">Free practice · 42 exercises</h3>
+ <p>Choose any block. Pass guided lesson challenges above to restore station systems.</p>
+ ${lessons.map(([lesson],i)=>`<h4>${lesson}</h4><div class="blocks">${entriesFor(i).map(([title,text],j)=>{
+   const result=data.extra[i+'-'+j]
+   const stars=j<3?data.medals[i+'-'+j]||0:result?result===100?3:result>=95?2:1:0
+   return `<button data-block="${i*6+j}" title="${text.length} keystrokes"><small>${pad(i*6+j+1)}</small><span>${title}</span>
+   <span class="stars">${'★'.repeat(stars)}<i>${'☆'.repeat(3-stars)}</i></span></button>`
+ }).join('')}</div>`).join('')}`
+ main.append(section)
+ section.querySelectorAll('button').forEach((button,n)=>button.onclick=()=>{
+   const i=Math.floor(n/6),j=n%6
+   if(j<3)open(i,j)
+   else startPractice(i,j,lessons[i][0])
+ })
+ $('#browse').onclick=()=>{section.scrollIntoView();section.querySelector('h3')!.focus({preventScroll:true})}
+}
+function startPractice(i:number,j:number,lesson:string){
+ const entries=entriesFor(i)
  function start(j:number){
-   if(j<3)return open(j)
    const [title,text]=entries[j]
    const code=i+'-'+j
    play({name:lesson+' · '+title,text,guide:true,strict:true,
@@ -50,6 +67,14 @@ export function workshop(i:number,lesson:string,open:(j:number)=>void){
        return ok?'Exercise passed. Return to the same row for a faster run.':'Repeat this pattern slowly before adding speed.'
      },button:j===5?'Back to training':'Next exercise',next:()=>j===5?window.dispatchEvent(new Event('hashchange')):start(j+1)})
  }
+ start(j)
+}
+
+export function workshop(i:number,lesson:string,open:(j:number)=>void){
+ const tab=$<HTMLButtonElement>('#workshop')
+ const tray=$('.workbench')
+ const entries=entriesFor(i)
+ const start=(j:number)=>j<3?open(j):startPractice(i,j,lesson)
  tray.innerHTML=entries.map(([name,text],j)=>{
    const id=i+'-'+j
    const result=j<3?data.medals[id]?'★'.repeat(data.medals[id]):'':data.extra[id]?data.extra[id].toFixed(1)+'%':''

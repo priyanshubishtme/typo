@@ -1,7 +1,8 @@
+import {validEntry,cleanStats} from './records'
 import {user,persist} from './vault'
 import {migrate,type Log} from './analytics'
 import type {Stats,Result} from './engine'
-export type Entry=Result & {name:string,date:number,score:number,passed?:boolean}
+export type Entry=Result & {name:string,date:number,score:number,hits?:number,passed?:boolean}
 const defaults={
   liveRating:false,largeText:false,arcadeFrame:true,scanlines:false,roundLength:120,radio:0,titan:0,log:{} as Log,treasure:0,intro:0,extra:{} as Record<string,number>,
   storyLine:0,mail:[] as number[],arcade:{} as Record<string,{best:number,next:number}>,medals:{} as Record<string,number>,chapter:0,lesson:0,placement:'',stats:{} as Stats,history:[] as Entry[],best:{} as Record<string,number>,
@@ -22,7 +23,15 @@ try{
  }
  if(![0,1,2].includes(data.radio))data.radio=0
  if(!Number.isInteger(data.titan)||data.titan>4||data.titan<0)data.titan=0
+ data.history=data.history.filter(validEntry).slice(0,100)
+ data.stats=cleanStats(data.stats)
+ data.mail=data.mail.filter(i=>Number.isInteger(i)&&i>=0&&i<7)
+ for(const key of ['medals','extra','best'] as const){
+   data[key]=Object.fromEntries(Object.entries(data[key]).filter(([,n])=>Number.isFinite(n)&&n>=0&&(key!=='medals'||n<=3&&Number.isInteger(n))))
+ }
+ data.arcade=Object.fromEntries(Object.entries(data.arcade).filter(([,a])=>a&&Number.isFinite(a.best)&&Number.isInteger(a.next)&&a.next>=1&&a.next<=9))
  if(!prior.log)data.log=migrate(data.history)
+ else data.log=Object.fromEntries(Object.entries(data.log).filter(([date,d])=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&d&&typeof d.keys==='string'&&[d.passed,d.incomplete,d.failed,d.learning,d.earlier,d.weighted,d.hits,d.errors,d.runs].every(Number.isFinite)))
  if(data.graphics==='Low')data.graphics='Medium'
  if(!['High','Medium','2D'].includes(data.graphics))data.graphics=defaults.graphics
  for(const k of ['lesson','chapter','storyLine','treasure'] as const)if(!Number.isInteger(data[k])||data[k]<0||data[k]>7)data[k]=0
@@ -35,7 +44,7 @@ export function save(){
   catch{permanent=false;document.querySelector('header')!.title='Storage unavailable. This session is temporary.'}
 }
 export const $=<T extends HTMLElement=HTMLElement>(q:string)=>document.querySelector<T>(q)!
-export const esc=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+export const esc=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
 export const main=$('main')
 export const colors=['#83d7ff','#9ae1ac','#cd9df5','#ffdf8f','#deccef','#ffac80','#cd9df5','#9ae1ac','#83d7ff']
 export const pad=(n:number)=>String(n).padStart(2,'0')

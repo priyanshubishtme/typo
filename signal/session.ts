@@ -89,7 +89,7 @@ export function resultPage(date:number){
  if(!result)return false
  main.innerHTML=`<section class="panel report"><small>${esc(result.name)}</small><h2>Session report</h2><h3>${new Date(date).toLocaleString()}</h3>${summary(result)}
  <div class="actions">${link('insights','Insights')}${link('test','New test')}</div></section>`
- if(result.name.startsWith('Test'))certificate(result,result.name,date,result.ms<1000||result.correct+result.incorrect<5)
+ if(result.name.startsWith('Test'))certificate(result,result.name,date,result.ms<1000||(result.hits??result.correct+result.incorrect)<5)
  return true
 }
 export function play(o:Round){
@@ -214,7 +214,7 @@ export function play(o:Round){
    combine(data.stats,run.stats)
    const date=Date.now()
    record(data.log,new Date(date),passed?'passed':'failed',ms,r,run.stats)
-   data.history.unshift({...r,name:o.name,date,score,passed})
+   data.history.unshift({...r,name:o.name,date,score,passed,hits:run.hits})
    data.history.length=Math.min(100,data.history.length)
    const short=o.name.startsWith('Test')&&(ms<1000||run.hits<5)
    const previous=data.best[o.name]||0

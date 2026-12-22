@@ -43,7 +43,7 @@ export function course(){
  <section class="panel warm"><small>${icon(Activity)} ${SYSTEMS[current].name.toUpperCase()} · ${current>data.lesson?'LOCKED':'WARM-UP'}</small>
  <h3>${lessons[current][0]}</h3>
  <p>${current>data.lesson?'Pass '+lessons[current-1][0]+' with 95% accuracy to unlock these exercises.':lessons[current][3]}</p>
- <p>${technique[current]}</p>
+ <p>${technique[current]} <a href="#systems/${current+1}">View system ↗</a></p>
  <div class="lessonSteps"><b>1 &nbsp; Watch the keys</b><b>2 &nbsp; Type with guidance</b><b>3 &nbsp; Pass at 95% accuracy</b></div>
  <button class="btn hot" id="continue">${current>data.lesson?'Go to '+lessons[data.lesson][0]:current<data.lesson?'Repeat lesson':'Start lesson'} →</button></section>
  <div class="placementNote">${esc(data.placement)||'New here? The placement test recommends a starting pace.'}</div>
@@ -68,7 +68,7 @@ function drill(i:number,j:number){
    const earned=r.accuracy>=100?3:r.accuracy>=95?2:1
    data.medals[key]=Math.max(earned,data.medals[key]||0)
    return '★'.repeat(earned)+(earned===3?'  Perfect technique!':'  Try a slower rhythm for three stars.')
- },button:j<2?'Next drill':i<=data.lesson?'Start lesson':'Back to training',next:()=>j<2?drill(i,j+1):i<=data.lesson?lesson(i):course()})
+ },button:j<2?'Next drill':i<=data.lesson?'Start lesson':'Back to training',next:()=>j<2?drill(i,j+1):i<=data.lesson?lesson(i):window.dispatchEvent(new Event('hashchange'))})
 }
 function lesson(i:number){
  clear()
@@ -77,7 +77,8 @@ function lesson(i:number){
  <div class="row"><button class="btn hot" id="guide">Guided practice →</button><button id="watch" class="btn">Hold demo</button><label>Speed <select id="tempo" aria-label="Demo speed"><option value="950">Slow</option><option value="520">Normal</option><option value="270">Fast</option></select></label><code></code></div>
  <div class="demoCopy">${demo} <span>Type ${demo[0]} to start</span></div><div class="actions prep"><button id="allDrills">All 6 exercises →</button>${drills[i].map(([title],j)=>`<button data-practice="${j}">${title} ↗</button>`).join('')}</div><div id="desk"></div>`
  $('#allDrills').onclick=()=>{
-   location.hash='course/library'
+   if(location.hash==='#course/library')window.dispatchEvent(new Event('hashchange'))
+   else location.hash='course/library'
  }
  speak('Vela',tip)
  const update=keyboard($('#desk'))

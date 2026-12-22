@@ -1,3 +1,4 @@
+import {validMedia} from './records'
 import {storage} from './vault'
 import {type Cue,lineScore,stamp} from './captions'
 
@@ -80,7 +81,7 @@ export function historyKey(){return 'typo.media.1.'+location.pathname}
 export function recent():MediaSummary[]{
  try{
    const list=JSON.parse(storage.getItem(historyKey())||'[]')
-   return Array.isArray(list)?list.filter(x=>x&&typeof x.name==='string'&&typeof x.date==='number'):[]
+   return Array.isArray(list)?list.filter(validMedia).slice(0,30):[]
  }catch{return []}
 }
 export function saveRound(s:MediaSession,name:string,run:string){

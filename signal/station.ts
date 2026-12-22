@@ -79,6 +79,11 @@ export function stationView(next:StationView){
 function loadRoom(){
    if(pending||station)return
    pending=true
+   const loading=document.createElement('span')
+   loading.className='roomLoading'
+   loading.role='status'
+   loading.textContent='Loading 3D room…'
+   const wait=setTimeout(()=>document.body.append(loading),450)
    Promise.all([import('../legacy/src/three/station'),import('./cast'),import('./cabin'),import('./hardware')]).then(async([{StationScene},{cast},{cabin},{hardware}])=>{
      if(!stage.getContext('webgl2',{antialias:true}))throw Error('WebGL2 unavailable')
      if(data.graphics==='2D'){pending=false;return}
@@ -104,7 +109,7 @@ function loadRoom(){
      unavailable=true
      console.warn('Using flat instruments',e)
      stationView(view)
-   })
+   }).finally(()=>{clearTimeout(wait);loading.remove()})
 }
 export function guideKey(ch:string|null){
  expected=ch

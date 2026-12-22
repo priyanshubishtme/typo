@@ -47,7 +47,7 @@ function header(page:string){
  <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`}
  <details class="drawer"><summary title="Menu" aria-label="Menu">${icon(Menu)}</summary>
  <div>${nav.map(([id,name,i])=>link(id,icon(i)+name,'shortcut')).join('')}
- ${link('missions',icon(Compass)+'Missions','shortcut')}${link('account',icon(User)+(user?.name||'Account'),'shortcut')}
+ ${link('missions',icon(Compass)+'Missions','shortcut')}${link('systems','Station tour','shortcut')}${link('account',icon(User)+(user?.name||'Account'),'shortcut')}
  ${link('welcome','About Typo','shortcut')}${link('credits','Credits','shortcut')}
  ${document.querySelector('meta[name=luma]')?'<a class="shortcut" href="./studio/">Veyra OS ↗</a>':''}</div></details>`
  if(!$('#mute'))return
@@ -107,7 +107,7 @@ function gallery(){
  <h2>${s.name}</h2><small style="color:${powered?s.color:'#ffb87d'}">● ${powered?'ONLINE':'OFFLINE'}</small>
  <p>${s.blurb} ${powered?s.onlineLine:'Complete lesson '+(i+1)+' at 95% accuracy to bring this system online.'}</p>
  <div class="actions">${link('course/'+(i+1),powered?'Review lesson':'Go to course','btn hot') }${link('home','Back to desk')}</div>
- <div class="row switches">${SYSTEMS.map((sys,j)=>link('systems/'+(j+1),sys.short,j===i?'selected':'')).join('')}</div>
+ <div class="row switches">${SYSTEMS.map((sys,j)=>link('systems/'+(j+1),sys.name,j===i?'selected':'')).join('')}</div>
  </section>`
 }
 function route(){
@@ -131,7 +131,7 @@ function route(){
  pageView()
  header(name==='map'?'story':name==='titan'?'home':name==='systems'?'home':name)
  document.querySelector('nav .active')?.setAttribute('aria-current','page')
- if(name==='results'&&resultPage(Number(path.split('/')[1])))return
+ if(name==='results'&&resultPage(Number(path.split('/')[1]))){document.title='Typo • Session report';return}
  if(name==='account')return account()
  if(name==='welcome')return home(true)
  if(name==='missions')return missions()

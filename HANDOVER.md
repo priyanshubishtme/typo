@@ -109,3 +109,4 @@ No known failing release checks remain. If development continues, use this check
 23f - Support tape scrubbing, expandable playback and separate media reports. Next — Refine stage feedback, radio controls and responsive presentation
 23g - Wire station wheel tuning, music level and physical receiver controls. Next — Check animated arcade and validate production reports
 23h - Animate the mail plane and camper, align orbital gates and smooth hand travel. Next — Verify the receiver from home and all course levels
+23i - Validate stored records and verify profile isolation and saved certificates. Next — Publish isolated preview after asset check

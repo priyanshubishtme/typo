@@ -134,6 +134,9 @@ body #desk kbd.lit{background:#ffda61;color:#231422;box-shadow:0 0 14px #ffcc529
 .console.tubes .field:after,.inset.tubes:after{z-index:1;background:repeating-linear-gradient(transparent 0 3px,#08061452 3px 4px)}
 @media(min-width:920px) and (min-height:720px){body.immersive .console[data-cabinet]{width:min(79vw,134vh)}}
 @media(max-width:800px){.introText p{max-width:360px}}
+.inspection .switches{flex-wrap:wrap}
+.roomLoading{position:fixed;right:24px;bottom:24px;padding:10px 16px;background:#211d29ed;color:#ffdba6;border:1px solid #584653;border-radius:9px;font:14px var(--mono);z-index:15;pointer-events:none}
+
 
 
 

@@ -15,7 +15,7 @@ try{
  const errors=[]
  p.on('pageerror',e=>{errors.push(e.message);log({error:e.message})})
  p.on('console',m=>{if(m.type()==='error'){errors.push(m.text());log({error:m.text()})}})
- await p.addInitScript(()=>localStorage['typo.radio.1']??=JSON.stringify({mute:true,graphics:'High'}))
+ await p.addInitScript(()=>localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]??=JSON.stringify({mute:true,graphics:'High'}))
  await p.goto(base+'#home')
  const click=s=>p.locator(s).first().click()
  const wait=s=>p.waitForSelector(s)
@@ -62,7 +62,7 @@ try{
    await click('#next')
  }
  await shot('ending')
- const state=()=>p.evaluate(()=>JSON.parse(localStorage['typo.radio.1']))
+ const state=()=>p.evaluate(()=>JSON.parse(localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]))
  assert.equal((await state()).chapter,7)
  assert.equal((await state()).lesson,7)
  for(const [i,sec] of [15,60,180,300].entries()){

@@ -37,3 +37,4 @@ Station → guided course or story → emergency arcade → transmission test �
 - [x] 07c - fit the arcade HUD above the number row on laptop screens
 - [x] 07d - make desk objects clickable with camera-aware ray picking
 - [x] 07e - give flat mode a speaking cast and a dedicated radio layout
+- [x] 07f - namespace profile saves by deployment and label active pages

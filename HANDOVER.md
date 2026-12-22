@@ -20,3 +20,4 @@ Work in the independent Documents checkout. Never change main, the other model�
 07c - fit the arcade HUD above the number row on laptop screens. Next — Edge verified six viewport sizes including 1280x720 and a clean guided demo. Finish interaction and accessibility review.
 07d - make desk objects clickable with camera-aware ray picking. Next — Verified five object routes after camera transitions. Next verify loss of WebGL and keyboard-only use.
 07e - give flat mode a speaking cast and a dedicated radio layout. Next — Edge with WebGL disabled passed story, transcript, saved line and reach checks. League and sustained input regressions running.
+07f - namespace profile saves by deployment and label active pages. Next — Ten unit tests, no-WebGL flow and pair drill retested. Publish only to nightshift within the preview branch and check storage isolation.

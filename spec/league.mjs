@@ -13,7 +13,7 @@ try{
  const errors=[]
  p.on('pageerror',e=>{errors.push(e.message);log({error:e.message})})
  p.on('console',m=>{if(m.type()==='error'){errors.push(m.text());log({error:m.text()})}})
- await p.addInitScript(()=>localStorage['typo.radio.1']??=JSON.stringify({graphics:'2D',motion:true,mute:true}))
+ await p.addInitScript(()=>localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]??=JSON.stringify({graphics:'2D',motion:true,mute:true}))
  await p.goto(base+'#games')
  for(const game of [0,1,4,3,2]){
    await p.locator('.cartridge').nth(game).click()
@@ -43,7 +43,7 @@ try{
        return {total,misses}
      },{interval,game,target})
      await p.waitForSelector('#back')
-     const score=await p.evaluate(()=>JSON.parse(localStorage['typo.radio.1']).history[0])
+     const score=await p.evaluate(()=>JSON.parse(localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]).history[0])
      const passed=await p.locator('#next').count()===1
      log({game,level,passed,elapsed:Date.now()-began,...input,correct:score.correct,errors:score.errors,ms:score.ms,score:score.score})
      if(level===9||!passed)await p.screenshot({path:'.tmp/finish-'+game+'.png'})
@@ -56,7 +56,7 @@ try{
  }
  await p.waitForSelector('.cartridge')
  await p.reload()
- const d=await p.evaluate(()=>JSON.parse(localStorage['typo.radio.1']))
+ const d=await p.evaluate(()=>JSON.parse(localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]))
  assert.equal(d.history.length,45)
  assert.equal(Object.keys(d.arcade).length,5)
  assert.deepEqual(errors,[])

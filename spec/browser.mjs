@@ -34,7 +34,7 @@ try{
  await p.reload()
  await check('PASSED')
  console.log('Course OK')
- await p.evaluate(()=>{const d=JSON.parse(localStorage['typo.radio.1']);d.graphics='2D';d.motion=false;localStorage['typo.radio.1']=JSON.stringify(d)})
+ await p.evaluate(()=>{const d=JSON.parse(localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]);d.graphics='2D';d.motion=false;localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]=JSON.stringify(d)})
  await p.reload()
  await go('test')
  for(const b of await p.locator('.mode,.duration').all())await b.click()

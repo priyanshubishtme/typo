@@ -9,12 +9,12 @@ function log(item){appendFileSync('.tmp/endurance.jsonl',JSON.stringify({at:new 
 page.on('pageerror',e=>log({error:e.message}))
 page.on('console',m=>{if(m.type()==='error')log({error:m.text()})})
 await page.addInitScript(()=>{
-  const slot='typo.radio.1'
+  const slot='typo.radio.1'+new URL('.',location.href).pathname.slice(1)
   const prev=JSON.parse(localStorage.getItem(slot)||'{}')
   localStorage.setItem(slot,JSON.stringify({...prev,mute:true,graphics:'2D',motion:false}))
 })
 try{
- for(let cycle=0;cycle<24;cycle++){
+ for(let cycle=Number(process.env.START_CYCLE||0);cycle<24;cycle++){
    const interval=[220,170,120,95][cycle%4]
    try{
      await page.goto('http://127.0.0.1:4297/?round='+cycle+'#test')
@@ -41,7 +41,7 @@ try{
          await new Promise(resolve=>setTimeout(resolve,interval))
        }
        costs.sort((a,b)=>a-b)
-       const entry=JSON.parse(localStorage.getItem('typo.radio.1')).history[0]
+       const entry=JSON.parse(localStorage.getItem('typo.radio.1'+new URL('.',location.href).pathname.slice(1))).history[0]
        return {total,p95:costs[Math.floor(.95*costs.length)],ms:entry.ms,correct:entry.correct,errors:entry.errors,accuracy:entry.accuracy,wpm:entry.wpm,raw:entry.raw}
      },interval)
      log({cycle,...res})

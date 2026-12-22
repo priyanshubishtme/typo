@@ -15,7 +15,7 @@ import './style.css'
 import './night.css'
 import {silence,mix} from './sound'
 import {createElement,Settings,Volume2,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,MonitorDot,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
-import {$,main,data,clear,link,save,pad} from './state'
+import {$,main,data,clear,link,save,pad,permanent} from './state'
 const icon=(i:typeof Settings)=>createElement(i).outerHTML
 const nav=[
  ['home','Station',House],['story','Story',BookOpen],['course','Course',GraduationCap],
@@ -39,7 +39,7 @@ function home(){
  <div class="repairs">${link('course',`SYSTEMS ONLINE · ${data.lesson}/7 ↗`,'tag')}
  <div>${SYSTEMS.map((s,i)=>`<a href="#systems/${i+1}" aria-label="${s.name}" title="${s.name}" style="--system:${i<data.lesson?s.color:'#676b5a'}">${s.short}</a>`).join('')}</div></div>
  </section>
- <footer><span><i></i> Local save</span><a href="#map">ISLAND CHART · ${pad(data.chapter)}/07 &nbsp; ↗</a>
+ <footer><span><i></i> ${permanent?'Local save':'Session only'}</span><a href="#map">ISLAND CHART · ${pad(data.chapter)}/07 &nbsp; ↗</a>
  <a href="#credits">Credits</a></footer>`
  const art=vista()
  art.canvas.className='fallbackVista'
@@ -71,9 +71,11 @@ function route(){
  const [page='home']=location.hash.slice(1).split('/')
  const name=page||'home'
  document.body.dataset.page=name
+ document.title='Typo • '+({home:'The Last Signal',course:'Course',test:'Typing test',story:'Story',progress:'Flight log',games:'Arcade',map:'Island map',systems:'Station tour',settings:'Settings',credits:'Credits'}[name]||'The Last Signal')
  document.body.classList.toggle('still',!data.motion)
  pageView()
- header(name==='map'?'story':name)
+ header(name==='map'?'story':name==='systems'?'home':name)
+ document.querySelector('nav .active')?.setAttribute('aria-current','page')
  if(name==='systems')return gallery()
  if(name==='course')return course()
  if(name==='test')return tests()

@@ -5,11 +5,25 @@ const defaults={
   graphics:'High',motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,
   hands:true,mute:false,volume:[28,38,12,75]
 }
+// GitHub Pages previews share an origin. Never read or write the other build's profile.
+const slot='typo.radio.1'+new URL('.',location.href).pathname.slice(1)
 export const data={...defaults}
-try{Object.assign(data,JSON.parse(localStorage.getItem('typo.radio.1')||'{}'))}catch{}
+export let permanent=true
+try{
+ const prior=JSON.parse(localStorage.getItem(slot)||'{}')
+ for(const key of Object.keys(defaults) as (keyof typeof defaults)[]){
+   if(prior[key]!==null&&typeof prior[key]===typeof defaults[key]&&Array.isArray(prior[key])===Array.isArray(defaults[key])){
+     Object.assign(data,{[key]:prior[key]})
+   }
+ }
+ if(!['High','Medium','Low','2D'].includes(data.graphics))data.graphics=defaults.graphics
+ for(const k of ['lesson','chapter','storyLine'] as const)if(!Number.isInteger(data[k])||data[k]<0||data[k]>7)data[k]=0
+ data.volume=defaults.volume.map((s,i)=>Number.isFinite(data.volume[i])?Math.max(0,Math.min(data.volume[i],100)):s)
+ localStorage.setItem(slot,JSON.stringify(data))
+}catch{permanent=false}
 export function save(){
-  try{localStorage.setItem('typo.radio.1',JSON.stringify(data))}
-  catch{document.querySelector('header')!.title='Storage unavailable. This session is temporary.'}
+  try{localStorage.setItem(slot,JSON.stringify(data));permanent=true}
+  catch{permanent=false;document.querySelector('header')!.title='Storage unavailable. This session is temporary.'}
 }
 export const $=<T extends HTMLElement=HTMLElement>(q:string)=>document.querySelector<T>(q)!
 export const esc=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')

@@ -11,9 +11,9 @@ try{
  const base=process.env.TYPO_URL||'http://127.0.0.1:5297/'
  const click=selector=>p.locator(selector).first().click()
  const enter=async()=>p.keyboard.type(await p.locator('#line').textContent())
- const save=()=>p.evaluate(()=>JSON.parse(localStorage['typo.radio.1']))
+ const save=()=>p.evaluate(()=>JSON.parse(localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]))
  const snap=name=>p.screenshot({path:'.tmp/'+name+'.png'})
- await p.addInitScript(()=>{localStorage['typo.radio.1']??=JSON.stringify({lesson:7,graphics:'Medium',mute:true,motion:false})})
+ await p.addInitScript(()=>{localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]??=JSON.stringify({lesson:7,graphics:'Medium',mute:true,motion:false})})
  p.setDefaultTimeout(45000)
 
  await p.goto(base+'#home')

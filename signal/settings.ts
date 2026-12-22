@@ -1,5 +1,5 @@
 import {adjust} from './station'
-import {$,main,data,save,link} from './state'
+import {$,main,data,save,link,permanent} from './state'
 import {speak,silence,mix,keySound,fx} from './sound'
 export function settings(){
  main.innerHTML=`<small>STATION CONTROL</small><h2>Settings</h2>
@@ -13,7 +13,7 @@ export function settings(){
  ${['Key clicks','Game effects','Music','Narrator'].map((s,i)=>`<label>${s} <input type="range" value="${data.volume[i]}" min="0" max="100"><output>${data.volume[i]||'Off'}</output></label>`).join('')}
  <p>Drag to zero to turn a channel off. Voice availability depends on your browser.</p>
  <button class="btn" id="preview">Preview voice</button><small id="voiceState" role="status"></small></div></div>
- <small>Saved automatically in this browser</small>`
+ <small>${permanent?'Saved automatically in this browser':'Storage unavailable. Progress lasts for this session.'}</small>`
  const select=$<HTMLSelectElement>('select')
  select.onchange=()=>{data.graphics=select.value;adjust();save()}
  $('#motion').onchange=()=>{data.motion=!$<HTMLInputElement>('#motion').checked;document.body.classList.toggle('still',!data.motion);adjust();save()}

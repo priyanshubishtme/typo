@@ -1,13 +1,17 @@
 import type {Stats,Result} from './engine'
 export type Entry=Result & {name:string,date:number,score:number}
 const defaults={
-  chapter:0,lesson:0,placement:'',stats:{} as Stats,history:[] as Entry[],best:{} as Record<string,number>,
+  chapter:0,lesson:0,courses:[] as number[],courseStart:0,placement:'',stats:{} as Stats,history:[] as Entry[],best:{} as Record<string,number>,
   test:{mode:'Words',level:'Easy',seconds:60},
   graphics:'High',motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,
   hands:true,mute:false,volume:[28,38,12,75]
 }
 export const data={...defaults}
 try{Object.assign(data,JSON.parse(localStorage.getItem('typo.radio.1')||'{}'))}catch{}
+// Older saves stored course progress only as a count of repaired units.
+if(!Array.isArray(data.courses))data.courses=[]
+if(!data.courses.length&&data.lesson>0){const n=data.lesson*6;for(let i=0;i<n;i++)data.courses.push(i)}
+if(typeof data.courseStart!=='number')data.courseStart=0
 export function save(){
   try{localStorage.setItem('typo.radio.1',JSON.stringify(data))}
   catch{document.querySelector('header')!.title='Storage unavailable. This session is temporary.'}

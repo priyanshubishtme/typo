@@ -35,7 +35,12 @@ export function play(o:Round){
  <div class="telemetry" id="metrics"></div><div id="line" aria-label="Typing prompt"></div><progress aria-label="Session progress" max="1" value="0"></progress>
  <div id="cue">${o.stage||'Type to begin'}</div></div>
  <div id="desk"></div></section>`
- $('.exit').onclick=()=>{if(!o.back)window.dispatchEvent(new Event('hashchange'))}
+ $('.exit').onclick=e=>{
+   e.preventDefault()
+   const h='#'+(o.back||location.hash.slice(1))
+   if(location.hash===h)window.dispatchEvent(new Event('hashchange'))
+   else location.hash=h
+ }
  const guide=keyboard($('#desk'),o.blind)
  const line=$('#line'),hint=$('#hint'),live=$('#live'),bar=$<HTMLProgressElement>('progress')
  line.dataset.target=o.text

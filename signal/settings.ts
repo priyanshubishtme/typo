@@ -51,6 +51,8 @@ export function settings(){
      const parsed=JSON.parse(await (file.files![0]?.text()??''))
      if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw Error('not a save')
      Object.assign(data,parsed)
+     if(!Array.isArray(data.courses))data.courses=[]
+     if(typeof data.courseStart!=='number')data.courseStart=0
      save()
      $('#datamemo').textContent='Save imported. Reloading…'
      setTimeout(()=>location.reload(),400)
@@ -60,7 +62,7 @@ export function settings(){
  }
  $('#reset').onclick=()=>{
    if(!confirm('Reset lessons, story, tests and games? Picture and audio settings stay.'))return
-   Object.assign(data,{lesson:0,chapter:0,placement:'',stats:{},history:[],best:{},test:{mode:'Words',level:'Easy',seconds:60}})
+   Object.assign(data,{lesson:0,courses:[],courseStart:0,chapter:0,placement:'',stats:{},history:[],best:{},test:{mode:'Words',level:'Easy',seconds:60}})
    save()
    $('#datamemo').textContent='Progress cleared.'
    adjust()

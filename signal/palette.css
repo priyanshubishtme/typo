@@ -25,3 +25,9 @@ body.still,.still *{--ease:0s}
 #line span{color:var(--teal)}
 #line mark{background:#641b35;color:#fff1f3;border-bottom:3px solid var(--error)}
 #line .fixedKey{color:var(--repair);text-decoration:underline dotted;text-underline-offset:4px}
+
+body .viewport .field{aspect-ratio:480/108}
+body .console .viewport .field #playfield{aspect-ratio:480/108;object-fit:contain;height:auto}
+#combo{display:inline-block;color:var(--teal);font:inherit;font-size:.88em}
+#combo[hidden]{display:none}
+@media(max-width:750px){#combo{display:none}}

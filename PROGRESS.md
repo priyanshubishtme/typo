@@ -153,3 +153,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] Add interactive diner pendants counter seating and ambient light motes to the station
 - [x] Add graded reading passages and separate repaired positions from first-pass errors
 - [x] Extend practice to 100 exercises and add saved case notebooks and cinema to Titan
+- [x] Preserve arcade proportions and reward clean key streaks across six games

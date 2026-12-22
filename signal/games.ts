@@ -154,7 +154,18 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
  let paintBoard:ReturnType<typeof painter>|undefined
  let hitAt=-1,clearedAt=-1,lastStep=0
  const emergency=alarms[i]
+ let streakStart=0,lastMilestone=0
  const animate=(r:Run,t:number)=>{
+   if(!r.hits||r.errors>damage){streakStart=r.input.length;lastMilestone=0}
+   const chain=Math.max(0,r.input.length-streakStart)
+   const milestone=Math.floor(chain/10)
+   const badge=$('#combo')
+   badge.hidden=chain<5
+   if(!badge.hidden)badge.textContent=chain+' clean'
+   if(milestone>lastMilestone&&data.motion){
+     badge.animate([{transform:'scale(1.18)',color:'#fff'},{transform:'scale(1)'}],{duration:320})
+   }
+   lastMilestone=milestone
    if(!r.hits){damage=lastStep=0;hitAt=clearedAt=-1}
    if(r.errors>damage){
      station?.damage(.2)
@@ -193,7 +204,7 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
  const target=mission?mission.objective:goal
  play({name:mission?.title||title+' · Lv '+pad(lv)+' · '+seconds/60+' min',text,strict:true,seconds,guide:true,
  visual:`<div class="viewport game${i} ${mission?'storyTask':''}" style="--accent:${colors[i]}">
- <div class="instruments"><span id="score"></span><span id="goal"></span><time id="gameTime"></time></div>
+ <div class="instruments"><span><span id="score"></span> <b id="combo" hidden></b></span><span id="goal"></span><time id="gameTime"></time></div>
  <div class="field"><canvas id="playfield" width="480" height="108"></canvas><div id="target"></div>
  <div class="freeze">Paused</div></div>
  <div class="directive"><span id="instruction">${target}</span><span id="keyCue"></span></div></div>`,

@@ -35,7 +35,7 @@ function header(page:string){
  <nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,page===id?'active':'')).join('')}</nav>
  <div class="tools"><button aria-label="Toggle sound" aria-pressed="${data.mute}" title="Toggle sound" id="mute">${icon(data.mute?VolumeX:Volume2)}</button>
  <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`
- $('#mute').onclick=()=>{data.mute=!data.mute;silence();mix();save();header(page)}
+ $('#mute').onclick=()=>{data.mute=!data.mute;silence();mix();save();header(page);if($('#music'))$('#music').textContent=data.mute?'Unmute & play music':!data.volume[2]?'Play music':'Stop music'}
 }
 function home(){
  main.innerHTML=`<section class="hero">
@@ -46,7 +46,7 @@ function home(){
  <div class="actions">${link('story',icon(Play)+(data.chapter?'Continue story':'Start story'),'btn hot')}
  ${link('course',icon(GraduationCap)+(data.lesson?'Resume course':'Learn to type'))}</div>
  <div class="quickStart"><button id="firstTour">${icon(Keyboard)} ${data.intro?'How to play':'New here? Try the guide'}</button>
- ${link('titan',icon(MonitorDot)+'Titan Hunt ↗','huntLink')}</div>
+ ${link('titan',icon(MonitorDot)+'Titan Hunt ↗','huntLink')} ${link('settings',icon(Radio)+'Radio','radioLink')}</div>
  <div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D · Focus</button><button id="roomMode">3D · Station</button></div>
  <div class="repairs">${link('course',`SYSTEMS ONLINE · ${data.lesson}/7 ↗`,'tag')}
  <div>${SYSTEMS.map((s,i)=>`<a href="#systems/${i+1}" aria-label="${s.name}" title="${s.name}" style="--system:${i<data.lesson?s.color:'#676b5a'}">${s.short}</a>`).join('')}</div></div>

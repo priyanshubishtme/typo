@@ -19,7 +19,7 @@ try{
  await p.goto(base+'#home')
  await p.waitForSelector('.immersive')
  await p.waitForTimeout(1700)
- for(const [x,y,name,route] of [[930,345,'Titan Hunt','titan'],[846,556,'Typing test','test'],[534,487,'Audio mixer','settings'],[1155,541,'Arcade break','games'],[1077,483,'Flight log','progress']]){
+ for(const [x,y,name,route] of [[930,345,'Titan Hunt','titan'],[846,556,'Typing test','test'],[534,487,'Radio tuner','settings'],[1155,541,'Arcade break','games'],[1077,483,'Flight log','progress']]){
    await p.mouse.move(x,y)
    await p.waitForTimeout(400)
    const tip=await p.textContent('.hotspot')

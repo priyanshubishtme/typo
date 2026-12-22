@@ -18,12 +18,12 @@ export function story(index=data.chapter){
  if(index>=7){
    main.innerHTML=`<section class="reunion"><div class="island"></div><div>
    <small>07 / 07 · SIGNAL RESTORED</small><h2>Welcome home</h2>
-   <p>The capsule lands beside the lighthouse. At the Night Owl, the cook puts a saucer on the counter. Dot is already there.</p>
-   <p>Two knocks on the window. You make her wait three seconds, then tap twice.</p>
-   <h3>Mira</h3><p>“You kept the light on.”</p>
-   <div class="actions">${link('map','Replay a chapter','btn hot')}${link('course','Station repairs')}</div></div></section>`
+   <p>Mira lands beside the lighthouse. Norman is waiting at the diner with a coil of cable and a letter taking responsibility for the accident.</p>
+   <p>${data.titan===4?'Your Titan recording proves what happened. Mira signs the report as a witness.':'The flight recorder is still sealed. Open Titan Hunt to recover the evidence.'}</p>
+   <h3>Mira</h3><p>“Coffee first. Then we rebuild it together.”</p>
+   <div class="actions">${link('map','Replay a chapter','btn hot')}${link('titan','Titan Hunt')}</div></div></section>`
    memory($('.island'),7)
-   speak('Mira','You kept the light on.')
+   speak('Mira','Coffee first. Then we rebuild it together.')
    return
  }
  const chapter=chapters[index]
@@ -75,6 +75,7 @@ export function story(index=data.chapter){
    display(who)
    $('#who').textContent=who
    const words=$('#words')
+   $('#stopVoice').onclick=()=>{silence();clearInterval(timer);words.textContent=text}
    words.setAttribute('aria-label',text)
    words.textContent=''
    clearInterval(timer)
@@ -85,7 +86,6 @@ export function story(index=data.chapter){
    },21)
    else words.textContent=text
    speak(who,text)
-   $('#stopVoice').onclick=silence
    $('#repeat').onclick=()=>speak(who,text)
    $('#advance').textContent=line+1<chapter.lines.length?'Next →':chapter.puzzle?'Solve clue →':'Transmit →'
    $('#advance').onclick=()=>{

@@ -21,7 +21,7 @@ export function portrait(host:HTMLElement){
        r(x-w,y+i,2*w+1,1,color)
      }
    }
-   const pilot=speaker==='Mira',cook=speaker==='Cook',robot=speaker==='Vela'
+   const engineer=speaker==='Norman',pilot=speaker==='Mira',cook=speaker==='Cook',robot=speaker==='Vela'
    const color=pilot?'#298e7a':cook?'#a45540':robot?'#624689':'#aa663c'
    r(0,0,48,48,'#111823')
    for(let i=0;i<48;i+=3)r(0,i,48,1,color)
@@ -58,7 +58,7 @@ export function portrait(host:HTMLElement){
    for(const x of [16,27]){
      r(x,21,5,1,hair)
      r(x+2,24,2,blink?1:4,hair)
-     if(!pilot&&!cook){
+     if(!pilot&&!cook&&!engineer){
        r(x-2,22,10,1,hair);r(x-2,29,10,1,hair)
        r(x-2,22,1,8,hair);r(x+7,22,1,8,hair)
        r(23,24,3,1,hair)
@@ -66,6 +66,12 @@ export function portrait(host:HTMLElement){
    }
    r(23,27,2,2,bronze)
    r(21,32,6,speaking?Math.round(2+Math.cos(t*14)):1,hair)
+   if(engineer){
+     r(10,10,28,6,'#793d27');r(8,14,32,3,'#f69b4e')
+     r(9,19,4,10,hair);r(35,19,4,10,hair)
+     r(31,29,7,2,hair);r(29,29,3,3,light)
+     r(17,30,11,2,'#5c3329')
+   }
    if(cook){
      r(17,30,14,2,hair)
      r(12,8,23,9,light)

@@ -1,5 +1,7 @@
 import {Group,Mesh,BoxGeometry,CylinderGeometry,SphereGeometry,TorusGeometry,MeshStandardMaterial,MeshBasicMaterial,
  CanvasTexture,PlaneGeometry,SRGBColorSpace,NearestFilter,PointLight,ExtrudeGeometry,Shape,Color} from 'threepipe'
+import {earth} from './earth'
+import {data} from './state'
 import {instrumentDesk} from './interactions'
 import {broadcast} from './memories'
 import {grain,vista,nebula,surface} from './landscape'
@@ -62,6 +64,7 @@ export function cabin(scene:StationScene){
  const sky=decal(parent,0,2,-5,14,7,nebula())
  sky.material.transparent=false
  sky.material.depthWrite=true
+ const orbit=earth(parent)
  // Brass window rails with rubber seals, rivets and side mullions.
  for(const x of [-3,-1.6,1.23,2.66]){
    box(parent,x,1.6,-1.71,.14,4,.3,dark)
@@ -153,7 +156,7 @@ export function cabin(scene:StationScene){
  scene.viewer.scene.addObject(parent)
  instrumentDesk(scene,[
    {page:'titan',label:'Titan Hunt',body:crt},
-   {page:'settings',label:'Audio mixer',body:radio},
+   {page:'settings',label:'Radio tuner',body:radio},
    {page:'test',label:'Typing test',body:scene.keyboard.group},
    {page:'games',label:'Arcade break',body:mug},
    {page:'progress',label:'Flight log',body:books}
@@ -163,27 +166,36 @@ export function cabin(scene:StationScene){
    parent.visible=show
    for(const o of old)o.visible=!show
    if(!show)return
+   orbit(t)
    if(Math.floor(t*12)===tick&&lastPower===power&&feed===broadcast&&lastArea===document.body.dataset.page)return
    lastArea=document.body.dataset.page??''
    feed=broadcast
    lastPower=power
    tick=Math.floor(t*12)
    if(feed)art.canvas.getContext('2d')!.drawImage(feed,0,0)
-   else art.render(t)
+   else{
+     art.render(t)
+     const screen=art.canvas.getContext('2d')!
+     screen.fillStyle='#21161cdb'
+     screen.fillRect(62,168,196,26)
+     screen.font='bold 13px monospace'
+     screen.fillStyle='#ffda96'
+     screen.fillText('> TITAN HUNT  /  '+data.titan+' OF 4',79,186)
+   }
    const area=document.body.dataset.page
    const transmit=area==='test'
    const train=area==='course'
-   screenLight.color.set(transmit?'#699aff':train?'#90ffcf':area==='games'?'#b575ff':'#fc764f')
+   screenLight.color.set(transmit?'#ffc081':train?'#ffde99':area==='games'?'#b575ff':'#fc764f')
    screenLight.intensity=transmit?.85:train?.52:.32
-   warm.color.set(transmit?'#b3b2ff':train?'#ffd997':'#ffaa57')
+   warm.color.set(transmit?'#ffe5c2':train?'#ffd997':'#ffaa57')
    tv.material.map!.needsUpdate=true
    dial.fillStyle='#071b18';dial.fillRect(0,0,320,96)
-   dial.fillStyle=green
+   dial.fillStyle='#ffbe6d'
    for(let j=0;j<60;j++){
-     const h=8+Math.abs(Math.sin(t*3+j*4)*Math.cos(j*.14)*52)
+     const h=data.mute||!data.volume[2]?2:8+Math.abs(Math.sin(t*3+j*4)*Math.cos(j*.14)*52)
      dial.fillRect(10+j*5,45-h/2,3,h)
    }
-   dial.font='14px monospace';dial.fillText('RX 09                 108.4 MHz',10,89)
+   dial.font='14px monospace';dial.fillText((data.mute||!data.volume[2]?'OFF':'ON')+'                   '+['108.4','96.2','88.5'][data.radio]+' MHz',10,89)
    scope.material.map!.needsUpdate=true
    lights.forEach((led,i)=>led.material.emissive.copy(new Color(i<power?green:'#441108')))
  }

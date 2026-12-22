@@ -110,21 +110,28 @@ const music=[
 ]
 setInterval(()=>{
  if(document.hidden||!ctx||!data.volume[2]||data.mute)return
- const chord=music[Math.floor(beat/12)%music.length]
+ const chord=music[(Math.floor(beat/12)+data.radio)%music.length].map(f=>f*[1,.75,1.125][data.radio])
  const step=beat%12
  if(!step){
    note(chord[0],4.6,2)
    note(chord[1],4.4,2,.12)
    note(chord[3],3.6,2,.24)
  }
- const j=[2,-1,4,5,-1,3,4,-1,2,3,-1,-1][step]
+ const j=[[2,-1,4,5,-1,3,4,-1,2,3,-1,-1],[1,2,-1,4,-1,1,3,-1,5,4,3,-1],[3,-1,-1,1,-1,3,2,-1,-1,4,-1,-1]][data.radio][step]
  if(j>=0)note(chord[j]*2,1.55,2)
- if(document.body.dataset.page==='games'){
+ if(document.body.dataset.page==='games'||data.radio===1){
    if(step%3===0)note(102,.22,2,0,'sine',44)
    if(step%2)texture(2,6300,.12,.1)
  }
  beat++
 },365)
+export function tune(){
+ wake()
+ mix()
+ beat=0
+ fx('radio')
+ note([440,330,495][data.radio],1.4,2,.16)
+}
 export function silence(){
  speech++
  actor('',false)
@@ -147,9 +154,9 @@ export function speak(name:string,text:string){
    if(id!==speech||data.mute)return
    const u=synth=new SpeechSynthesisUtterance(text)
    const voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en')&&v.localService)
-   const style:Record<string,[number,number,number]>={Kabir:[0,.94,.98],Mira:[1,1.06,.95],Cook:[0,.8,.91],Vela:[2,1.15,1.02]}
+   const style:Record<string,[number,number,number]>={Norman:[0,.79,.95],Kabir:[0,.94,.98],Mira:[1,1.06,.95],Cook:[0,.8,.91],Vela:[2,1.15,1.02]}
    const [which,pitch,rate]=style[name]??style.Vela
-   const preferred:Record<string,RegExp>={Mira:/Zira|Samantha|Hazel/i,Kabir:/David|Daniel/i,Cook:/Mark|Alex/i,Vela:/Aria|Victoria|Zira/i}
+   const preferred:Record<string,RegExp>={Norman:/Mark|George/i,Mira:/Zira|Samantha|Hazel/i,Kabir:/David|Daniel/i,Cook:/Mark|Alex/i,Vela:/Aria|Victoria|Zira/i}
    u.voice=voices.find(v=>preferred[name]?.test(v.name))??voices[which%Math.max(1,voices.length)]??null
    u.lang=u.voice?.lang||'en-US'
    u.pitch=pitch

@@ -32,7 +32,7 @@ function deck(pool:string[],count:number){
  }
  return output.join(' ')
 }
-const modes=['Words','Sentences','Paragraphs','Code','Tricky spelling','Story','Professional','Blind typing','Custom']
+const modes=['Words','Sentences','Paragraphs','Code','Tricky spelling','Story','Professional','Blind typing','Custom','Benchmark (2 min)']
 const times=[15,30,60,120,180,300,600]
 const extras=[
  'accommodate rhythm necessary definitely conscience privilege separate pronunciation embarrass queue parallel occasion maintenance mischievous calendar exaggerate tomorrow receipt recommend vacuum beginning experience'.split(' '),
@@ -68,30 +68,35 @@ export function tests(){
  timer.selectedIndex=2
  function update(deal=true){
    const mode=type.selectedIndex,seconds=times[timer.selectedIndex]
-   const custom=mode===8, mixable=!custom&&mode!==3
+   const custom=mode===8, benchmark=mode===9, mixable=!custom&&!benchmark&&mode!==3
+   const standard=[1,2,5,6].includes(mode)
+   timer.disabled=benchmark
    const graded=mode<4||mode===7
    area.hidden=!custom
    $('#difficulty').hidden=!graded
    $('#mix').hidden=!mixable
-   $('#shuffle').hidden=custom
+   $('#shuffle').hidden=custom||benchmark
    const [punctuation,numbers,capitals]=flags.map(f=>f.checked)
    if(deal){
-     const prose=passages(level)
+     const prose=passages(level,numbers)
      const pool=[level===1?words:vocabulary(level),level===1?sentences:prose.flatMap(s=>s.split(/(?<=[.!?]) /)),prose,snippets[level],...extras,vocabulary(level)][mode]
-     text=custom?area.value.replace(/\s+/g,' ').trim():deck(pool,mode===0||mode===4||mode===7?3500:400)
+     text=benchmark?Array(32).fill(passages(1).join(' ')).join(' '):custom?area.value.replace(/\s+/g,' ').trim():deck(pool,mode===0||mode===4||mode===7?3500:400)
      if(mixable){
+       if(standard&&numbers&&!/\d/.test(text)){
+         let sentence=0
+         text=text.replace(/[.!?](?= |$)/g,c=>sentence++%4?c:c+' Log entry '+Math.floor(100+Math.random()*900)+'.')
+       }
        if(!punctuation)text=text.replace(/[^a-zA-Z0-9 ]/g,'')
-       if(!numbers)text=text.replace(/\d+/g,'')
        if(!capitals)text=text.toLowerCase()
-       text=text.trim().split(/\s+/).map((word,i)=>{
+       if(!standard)text=text.trim().split(/\s+/).map((word,i)=>{
          if(numbers&&i%8===4)word+=' '+Math.floor(Math.random()*1000)
-         if(punctuation&&i%5===2&&!/[.,!?]$/.test(word))word+=',.!?'[i%4]
+         if(punctuation&&i%5===2)word+=',.!?'[i%4]
          if(capitals&&i%6===0)word=word[0].toUpperCase()+word.slice(1)
          return word
        }).join(' ')
      }
    }
-   const tags=mixable?flags.map((f,i)=>f.checked?['P','N','C'][i]:'').join(''):''
+   const tags=!mixable||punctuation===standard&&capitals===standard&&!numbers?'':flags.map((f,i)=>f.checked?['Punctuation','Numbers','Capitals'][i]:'').filter(Boolean).join(' + ')||'Plain'
    name=`Test · ${modes[mode]} · ${seconds}s${level===1||!graded?'':' · '+(level?'Hard':'Easy')}${tags?' · '+tags:''}`
    $('#sample').textContent=custom?(/[^ -~]/.test(text)?'Please replace non-US keyboard characters.':text.length+' characters · Whitespace is combined. Stops at the end of the text or the time limit.'):text.slice(0,100)+'…'
    $('#best').textContent='BEST · '+(data.best[name]?.toFixed(1)??'—')+' WPM'
@@ -100,6 +105,7 @@ export function tests(){
  }
  main.querySelectorAll<HTMLButtonElement>('.difficulty').forEach((b,i)=>b.onclick=()=>{level=i;update()})
  type.onchange=()=>{
+   if(type.selectedIndex===9)timer.selectedIndex=3
    const prose=[1,2,5,6].includes(type.selectedIndex)
    flags[0].checked=flags[2].checked=prose
    flags[1].checked=false
@@ -111,6 +117,11 @@ export function tests(){
  area.oninput=()=>update()
  $('#begin').onclick=()=>play({name,text,seconds:times[timer.selectedIndex],guide:type.selectedIndex!==7,blind:type.selectedIndex===7,stage:type.selectedIndex===7?'Blind typing · Review mistakes at the end':'Backspace to correct · Esc to pause'})
  main.querySelectorAll<HTMLButtonElement>('[data-time]').forEach(b=>b.onclick=()=>{
+   if(timer.disabled){
+     type.selectedIndex=2
+     flags.forEach((f,i)=>f.checked=i!==1)
+     update()
+   }
    timer.selectedIndex=times.indexOf(Number(b.dataset.time))
    update(false)
    if($<HTMLButtonElement>('#begin').disabled)area.focus()

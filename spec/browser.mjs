@@ -76,7 +76,7 @@ try{
  }
  console.log('Arcade OK')
  await go('story')
- const messages=['flash a flag','two taps then wait','take the last bus east','Two cups, one road.','06:00, 200 km.','link #2 @ 100%','Follow the light to the coast road. I am here.']
+ const messages=['cancel shutdown on flight T-41','tap twice and hold for three','dispatch bus 09 to the east relay','Two coffees. Switch the beacon on.','06:00, 200 km. Open gate #2.','link #2 @ 100%, isolate Titan','East coast, channel two. Follow the light. I am here.']
  for(const [i,msg] of messages.entries()){
    for(let j=0;j<[4,3,3,3,3,3,2][i];j++)await click('#advance')
    if(i>0){

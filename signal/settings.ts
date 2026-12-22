@@ -1,10 +1,10 @@
 import {adjust} from './station'
 import {$,main,data,save,link,permanent} from './state'
-import {speak,silence,mix,keySound,fx} from './sound'
+import {tune,speak,silence,mix,keySound,fx} from './sound'
 export function settings(){
  main.innerHTML=`<small>STATION CONTROL</small><h2>Settings</h2>
  <div class="grid"><div class="panel"><h3>Picture</h3>
- <label>Graphics <select>${['High','Medium','Low','2D'].map(g=>`<option ${g===data.graphics?'selected':''}>${g}</option>`).join('')}</select></label>
+ <label>Graphics <select id="graphics">${['High','Medium','Low','2D'].map(g=>`<option ${g===data.graphics?'selected':''}>${g}</option>`).join('')}</select></label>
  <label>Reduce motion <input type="checkbox" id="motion" ${data.motion?'':'checked'}></label>
  <label>3D hand guides <input type="checkbox" id="hands" ${data.hands?'checked':''}></label>
  <p>2D uses a flat keyboard and animated pixel scenes. Reduce motion stops camera drift and prints dialogue instantly.</p>
@@ -12,7 +12,9 @@ export function settings(){
  <div class="panel"><h3>Audio mixer</h3><p>Use the speaker in the header to mute everything.</p>
  ${['Key clicks','Game effects','Music','Narrator'].map((s,i)=>`<label>${s} <input type="range" value="${data.volume[i]}" min="0" max="100"><output>${data.volume[i]||'Off'}</output></label>`).join('')}
  <p>Drag to zero to turn a channel off. Voice availability depends on your browser.</p>
- <button class="btn" id="preview">Preview voice</button><small id="voiceState" role="status"></small></div></div>
+ <div class="row"><button class="btn" id="preview">Preview voice</button><button class="btn" id="stop">Stop</button></div>
+ <section class="receiverBox"><h3>Radio tuner</h3><label>Station <select id="dial"><option>108.4 · Night shift</option><option>96.2 · Late bus</option><option>88.5 · First light</option></select></label>
+ <button class="btn hot" id="music"></button></section><small id="voiceState" role="status"></small></div></div>
  <small>${permanent?'Saved automatically in this browser':'Storage unavailable. Progress lasts for this session.'}</small>`
  const select=$<HTMLSelectElement>('select')
  select.onchange=()=>{data.graphics=select.value;adjust();save()}
@@ -22,11 +24,31 @@ export function settings(){
    b.oninput=()=>{
      data.volume[i]=+b.value
      b.nextElementSibling!.textContent=+b.value?b.value:'Off'
-     mix();if(i===3)silence()
+     mix();music();if(i===3)silence()
      save()
    }
    b.onchange=()=>{if(i===0)keySound(true);if(i===1)fx('win')}
  })
+ const dial=$<HTMLSelectElement>('#dial')
+ dial.selectedIndex=data.radio
+ const music=()=>$('#music').textContent=data.mute?'Unmute & play music':!data.volume[2]?'Play music':'Stop music'
+ const change=()=>{
+   if(data.mute)$('#mute').click()
+   const slider=main.querySelectorAll<HTMLInputElement>('input[type=range]')[2]
+   slider.value=String(data.volume[2]||30)
+   slider.dispatchEvent(new Event('input'))
+   tune()
+   music()
+ }
+ dial.onchange=()=>{data.radio=dial.selectedIndex;save();if(!data.mute)change()}
+ music()
+ $('#stop').onclick=silence
+ $('#music').onclick=()=>{
+   if(data.mute||!data.volume[2])return change()
+   const slider=main.querySelectorAll<HTMLInputElement>('input[type=range]')[2]
+   slider.value='0'
+   slider.dispatchEvent(new Event('input'))
+ }
  $('#preview').onclick=()=>speak('Mira','Kabir, I can hear you. The signal is clear.')
 }
 export function credits(){

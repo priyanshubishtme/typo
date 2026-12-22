@@ -4,71 +4,71 @@ type Chapter={
 }
 export const chapters:Chapter[]=[
  {
-   objective:'Answer the distress call. Clear static so Mira can hear you.',
-   name:'After hours',place:'Records office',game:0,text:'flash a flag',clue:'Caller · Mira',
+   objective:'Cancel the automatic shutdown. Type the override into Mira’s flight recorder.',
+   name:'Grounded',place:'Records office',game:0,text:'cancel shutdown on flight T-41',clue:'Caller · Mira',
    lines:[
-     'Kabir|I used to be the last one out of the office. First week running the night desk in orbit, and I still have to turn off the lights.',
-     'Vela|You didn’t turn them off, Kabir. Seven station systems just failed. There’s a call on the maintenance line.',
-     'Mira|Kabir? My capsule lost its engines. You have to answer before I pass behind the moon.',
-     'Kabir|Mira? Vela, that’s my sister. Give me the old keyboard. It runs on batteries.'
+     'Mira|Kabir, I just heard Norman order my engines off. I’m still climbing. Why would he do that?',
+     'Vela|The order has a valid signature. If we don’t interrupt it, the next packet locks the controls.',
+     'Kabir|I used to file every launch at this desk. T-41 is my sister’s ship. Patch me through.',
+     'Norman|I didn’t send that order. Check the Titan computer if you don’t believe me. First, get her out of automatic.'
    ]
  },
  {
-   objective:'Prove you are the real Kabir with a secret knock.',
-   name:'Two knocks',place:'Radio desk',game:3,text:'two taps then wait',clue:'Pattern · Two taps',
+   objective:'Authenticate the live pilot before the duplicate signal takes control.',
+   name:'Two knocks',place:'Radio desk',game:3,text:'tap twice and hold for three',clue:'Pattern · Two taps',
    lines:[
-     'Kabir|Dot, get off the receiver. Wait. Listen to that. Two knocks against the glass.',
-     'Mira|Just like our bedrooms. Two knocks meant you were still awake. I’ve got two copies of your station on my display.',
-     'Vela|One is an echo. We can separate them with a route only the two of you know. Start with the last night you spent on Earth.'
+     'Kabir|Two copies of Mira on the scope. Dot keeps batting at the one on the left. I need better evidence than that.',
+     'Mira|Remember our bedrooms? When I couldn’t sleep, I’d knock twice on the wall.',
+     'Norman|The simulator copies words. It can’t predict a reply. Ask her for your old signal.'
    ],
    puzzle:['Which pattern will Mira recognise?',['One long tone','Two short taps','Three taps'],1,'Think of the wall between your bedrooms.']
  },
  {
-   objective:'Trace the last bus to recover the escape route.',
-   name:'Last bus',place:'Stop 09',game:1,text:'take the last bus east',clue:'Route · East',
+   objective:'Choose a ground relay outside the simulator network.',
+   name:'Last bus',place:'Stop 09',game:1,text:'dispatch bus 09 to the east relay',clue:'Route · East',
    lines:[
-     'Mira|You were soaked through. You held your briefcase over that stray cat like an umbrella.',
-     'Kabir|You said we could keep him if the last bus came. Then you waved the driver down.',
-     'Mira|He took us past the end of the line to the Night Owl. What did the sign at the stop say?'
+     'Norman|The launch network is tied to my training rig. The old bus radios still run on their own line.',
+     'Mira|Take the route we rode the night we found Dot. You held a briefcase over him all the way to the stop.',
+     'Kabir|Nine east. You paid for three tickets. The driver said cats ride free, but you insisted.'
    ],
-   puzzle:['Recover the route from the bus stop.',['09 East','04 North','90 West'],0,'The sign reads 09 E.']
+   puzzle:['Which relay is on the old bus line?',['09 East','04 North','90 West'],0,'The sign reads 09 E.']
  },
  {
-   objective:'Decode the cook’s drawing to find a landing beacon.',
-   name:'One more cup',place:'Night Owl diner',game:0,text:'Two cups, one road.',clue:'Beacon · Lighthouse',
+   objective:'Turn the diner’s emergency radio into a landing beacon.',
+   name:'Night Owl',place:'Night Owl diner',game:0,text:'Two coffees. Switch the beacon on.',clue:'Beacon · Lighthouse',
    lines:[
-     'Cook|Two coffees. A saucer of milk. And a very important message from the tall one in the flight suit.',
-     'Kabir|You’re on the emergency channel too? Is she calling everyone on the island?',
-     'Cook|She left a drawing under your cup that night. Red stripes, big lamp. Said you’d forget the way home without it.'
+     'Cook|Night Owl diner. If this is another practice evacuation, Norman owes me a new window.',
+     'Kabir|It’s real. Mira needs a light she can see from orbit. Can you reach the coast guard?',
+     'Cook|They’re here for breakfast. I’ll send them to the striped tower with the big lamp.'
    ],
-   puzzle:['Which landmark did Mira draw?',['The inland tower','The diner sign','The lighthouse'],2,'Look for stripes and a beam over the sea.']
+   puzzle:['Where should the crew go?',['The inland tower','The diner sign','The lighthouse'],2,'Look for stripes and a beam over the sea.']
  },
  {
-   objective:'Calculate sunrise and send the docking coordinates.',
-   name:'First light',place:'Island relay',game:4,text:'06:00, 200 km.',clue:'Time · 06:00',
+   objective:'Correct the simulator clock to open a landing window.',
+   name:'First light',place:'Island relay',game:4,text:'06:00, 200 km. Open gate #2.',clue:'Time · 06:00',
    lines:[
-     'Vela|The lighthouse sees the capsule once a day, at dawn. I can send a rescue command from there if you give me a time.',
-     'Mira|The clock on your old office wall was twelve hours fast. You kept promising to fix it.',
-     'Kabir|It read eighteen hundred when we watched the sun come up. I never did fix it.'
+     'Norman|I left the training line connected after the drill. It replayed my shutdown command on your ship.',
+     'Mira|Tell me how to get down first. You can explain the rest to me in person.',
+     'Kabir|The lighthouse sees you at dawn. Titan says 18:00, but its clock is twelve hours ahead.'
    ],
    puzzle:['Set the lighthouse clock to dawn.',['18:00','00:00','06:00'],2,'Subtract twelve hours from 18:00.']
  },
  {
-   objective:'Separate Mira’s reply from the instant echo.',
-   name:'The echo',place:'Far orbit',game:3,text:'link #2 @ 100%',clue:'Carrier · Channel 2',
+   objective:'Trace the delay and cut Titan out of the radio loop.',
+   name:'The echo',place:'Far orbit',game:3,text:'link #2 @ 100%, isolate Titan',clue:'Carrier · Channel 2',
    lines:[
-     'Mira|I’m almost out of sunlight. I can see two signals. Same shape, same voice. How do I tell which one to follow?',
-     'Kabir|I’m going to knock on the desk. Don’t answer right away. Make me wait like you used to.',
-     'Vela|Channel one repeats us instantly. Channel two waited three seconds. Now I hear the two taps.'
+     'Mira|I can see the coast. Both signals are telling me to land, but one points straight into the sea.',
+     'Kabir|I’m knocking twice. Wait three seconds before you answer.',
+     'Vela|Channel one repeated instantly. Channel two waited three seconds. Two taps came back.'
    ],
    puzzle:['Pick the live channel.',['Channel 1','Channel 2'],1,'The echo repeats immediately. Mira waited.']
  },
  {
-   objective:'Combine the clues and guide the capsule home.',
-   name:'Leave a light on',place:'East coast',game:2,text:'Follow the light to the coast road. I am here.',clue:'Rescue · Home',
+   objective:'Combine the clues and guide Mira down to the lighthouse.',
+   name:'Final approach',place:'East coast',game:2,text:'East coast, channel two. Follow the light. I am here.',clue:'Rescue · Home',
    lines:[
-     'Vela|The capsule is over the island. One command left. Where should I point the rescue beam?',
-     'Kabir|Dot, you can sit on the radio in a minute. First we bring her home.'
+     'Norman|Backup relay standing by. I won’t touch the controls unless you ask.',
+     'Mira|Stay on the line, Norman. Kabir, give me a course. I’ve got fuel for one pass.'
    ],
    puzzle:['Which rescue route fits the clues?',['West hill · 06:00 · CH 2','East coast · 06:00 · CH 2','East coast · 00:00 · CH 1'],1,'The bus ran east. Use the sunrise and the channel that waited.']
  }

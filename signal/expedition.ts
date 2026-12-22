@@ -8,7 +8,7 @@ import type {islandModel} from './archipelago'
 
 const locations=['Records office','Radio tower','Bus stop','Night Owl diner','Camp','North antenna','Lighthouse']
 const hunt=[
- [2,'Find the yellow ride that took us home in the rain.','last bus at nine','A paper ticket','The back reads “two coffees”.'],
+ [2,'Trace Mira’s ticket. Look for the shelter marked 09 by the road.','last bus at nine','A paper ticket','The back reads “two coffees”.'],
  [3,'Follow the ticket to the place that still serves breakfast at midnight.','Two cups, one saucer.','A diner receipt','Someone pencilled a tent beside the total.'],
  [4,'Where would you sleep under canvas, far from the road?','tent 4 by the lake','A tiny compass','It points to the mast nearest the office.'],
  [1,'Find the radio mast on the office side of the island.','relay on channel 7','A brass key','It fits the lock on the second floor.'],

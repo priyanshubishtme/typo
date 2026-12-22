@@ -4,7 +4,7 @@ import {speak,keySound,fx,silence} from './sound'
 
 const icon=(shape:typeof Map)=>createElement(shape).outerHTML
 const steps=[
- ['Take the night shift','You’re Kabir, the radio operator. Your sister Mira is adrift. Type to answer her calls, restore the station and uncover the route home.'],
+ ['Take the night shift','You’re Kabir, the radio operator. Your sister Mira is stranded. Answer her calls in Story or open Titan Hunt on the desk computer. Read the evidence, enter your answer in Terminal and type the recovery command.'],
  ['Find your home keys','Feel the bumps on F and J. Rest an index finger on each. Type the glowing keys on your keyboard.'],
  ['Choose your first mission','In the arcade, type the highlighted target and press Space between words. Escape pauses a round. Your Flight log records your progress on this device.']
 ]
@@ -27,7 +27,7 @@ export function welcome(){
    <h2>${title}</h2><p>${body}</p>
    ${step===0?`<div class="introPaths"><span>${icon(BookOpen)} Solve clues in Story</span><span>${icon(GraduationCap)} Learn touch typing in Course</span><span>${icon(Keyboard)} Measure your pace in Typing test</span></div>`:step===1?
     '<div id="tourKeys"></div><p id="tourHint" role="status"></p>':
-    `<div class="startChoices">${link('story','Answer Mira →','btn hot')}${link('course','Start training') }${link('map/hunt','Find treasure')}${link('games',icon(Gamepad2)+' Arcade')}</div>`}
+    `<div class="startChoices">${link('story','Answer Mira →','btn hot')}${link('course','Start training') }${link('titan','Titan Hunt')}${link('map/hunt','Find treasure')}${link('games',icon(Gamepad2)+' Arcade')}</div>`}
    <div class="walkRow">${step?'<button id="prevTour">← Back</button>':'<button id="voiceTour">Read aloud</button>'}
    <button id="nextTour" class="btn hot">${step===0?'Try the keys':step===1?'Continue':'Finish'} ${icon(ArrowRight)}</button></div>`
    if(step===1)progress()

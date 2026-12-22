@@ -25,7 +25,14 @@ const extraWords=[
  'quiet story engine corner rhythm escape lantern empty sudden carry signal before minute bright garden return silver shadow window station forest',
  'accommodate occurrence manoeuvre silhouette atmospheric extraordinary parallel circumference hypotheses fluorescent observatory trajectory transmission'
 ]
-export function passages(level:number){return journals[level]}
+const literary=[
+ 'At dawn, an unmarked transmitter interrupted our weather forecast. "Keep the west channel clear," said a voice I recognised. The warning lasted several seconds, just long enough to change the course of our expedition.',
+ 'Our navigator called the manoeuvre a "controlled disagreement with gravity." We reduced thrust, rolled through ninety degrees, and watched the horizon rearrange itself in the narrow rectangle of the observation window.',
+ 'The archive lists hundreds of departures from the east pier. Only one entry lacks a destination: a midnight crossing in September. In the margin, someone has pencilled a question. What if the lighthouse was moving?',
+ 'Calibration took longer than expected. First, the receiver registered a persistent hum. Then, despite three independent checks, our instruments placed the source approximately two kilometres beneath the ocean floor.',
+ 'My appointment was for noon on platform B. The station clock, a remarkably inaccurate contraption, displayed two contradictory times. Neither accounted for the additional minute we had spent in orbit.'
+]
+export function passages(level:number,numbers=true){return level===2&&!numbers?literary:journals[level]}
 export function vocabulary(level:number){return extraWords[level].split(' ')}
 export const snippets=[
  ['let time = 0;', 'if (ready) start();', 'const cat = "Dot";', 'return a + b;', 'speed += 1;'],

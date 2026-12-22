@@ -74,3 +74,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 10b - Build a copper test desk with nine modes, quick tests, live rating and keyboard controls
 - [x] 10c - Expose all 42 drills and give arcade cartridges playable previews
 - [x] 10d - Add Titan Hunt with movable apps, four evidence puzzles and scored command missions
+- [x] 10e - Connect Norman and Mira across seven missions, animate Earth and add a working radio and benchmark

@@ -68,7 +68,7 @@ function digit(hand:Group,name:FingerId,home:string,x:number,y:number,z:number,w
      aim.z-=forward*(focus?1:.29)
      if(down)aim.y-=.022*Math.sin(Math.PI*pressed/.095)
      // Critically damped spring, keeping velocity across target changes.
-     const omega=down?68:36
+     const omega=down?55:30
      const decay=Math.exp(-omega*dt)
      for(const axis of ['x','y','z'] as const){
        const dist=tip[axis]-aim[axis]
@@ -101,7 +101,8 @@ function digit(hand:Group,name:FingerId,home:string,x:number,y:number,z:number,w
        nail.material.emissive.set(correct?'#37ffac':'#ff3c38')
        nail.material.emissiveIntensity=force
      }
-     nail.rotation.y=Math.atan2(start.x-tip.x,start.z-tip.z)*.45
+     const turn=Math.atan2(start.x-tip.x,Math.max(.01,start.z-tip.z))*.45
+     nail.rotation.y+=(turn-nail.rotation.y)*(1-Math.exp(-dt*23))
    },
    tap:(ok:boolean,x:number,z:number)=>{
      hit.set(thumb?rest.x:x,.062,z+.018)
@@ -187,9 +188,12 @@ export class Hands3D{
      const aim=pressed?pressed.hit:goal
      const reach=digit?Math.min(.044,(aim.z-digit.rest.z)*.5):0
      const dx=digit&&digit.name!=='th'?(aim.x-digit.rest.x)*.54:0
-     const ease=1-Math.exp(-dt*16)
+     const ease=1-Math.exp(-dt*13)
      h.body.position.x+=(dx-h.body.position.x)*ease
      h.body.position.z+=(reach-h.body.position.z)*ease
+     // Lift the wrist for the number row, then roll back into the resting pose.
+     h.body.position.y+=(-Math.min(0,reach)*.21-h.body.position.y)*ease
+     h.body.rotation.x+=(-reach*.48-h.body.rotation.x)*ease
      h.body.rotation.z+=(-dx*.45-h.body.rotation.z)*ease
      for(const d of h.digits)d.reach(d===next?(active==='th'?d.rest:goal):null,dt,h.body.position.x,h.body.position.z,this.guide)
    }

@@ -3,7 +3,7 @@ import {reviewText} from './drills'
 import {analyze,base,rows,fingers,finger,shiftKey} from './engine'
 import {keys,keyProfile,ranked} from './analytics'
 import {play} from './session'
-import {$,main,esc,data,colors,cleanups} from './state'
+import {$,main,esc,data,cleanups} from './state'
 
 const label=(k:string)=>k===' '?'Space':k.toUpperCase()
 const cap=(k:string)=>esc(label(k))
@@ -18,7 +18,8 @@ const scales=[
  ['98% +','95–<98%','90–<95%','Below 90%'],
  ['Most','High','Low','Least']
 ]
-const heat=['#acf390','#76d2cd','#eecd84','#fa9781']
+const colors=['#ff9069','#edb196','#e9aabc','#ffce63','#fff3d8','#deb583','#e9aabc','#edb196','#ff9069']
+const heat=['#ffda7e','#f1b88c','#df9086','#fc7760']
 
 export function keymap(){
  const {weak,pairs,speed}=analyze(data.stats)
@@ -77,14 +78,14 @@ export function keymap(){
    buttons.forEach((b,i)=>{
      const p=profile[i]
      const color=tint(i)
-     b.style.setProperty('--key',color||'#49594e')
+     b.style.setProperty('--key',color||'#78665a')
      b.classList.toggle('known',!!color)
      b.dataset.value=[fingerName(p.key),p.count>=3?String(Math.round(p.time!)):'',p.hits?Math.round(p.accuracy!)+'%':'',String(p.hits)][mode]
      b.title=[label(p.key),fingerName(p.key),ms(p.time),pct(p.accuracy),p.hits+' attempts'].join(' · ')
      b.ariaLabel=b.title
    })
    $('#keyScale').innerHTML=scales[mode].map((v,i)=>`<span style="--key:${mode?heat[i]:colors[i]}">${esc(v)}</span>`).join('')+
-      (mode?`<span style="--key:#49594e">${mode===1?'Fewer than 3 samples':'Untried'}</span>`:'')
+      (mode?`<span style="--key:#78665a">${mode===1?'Fewer than 3 samples':'Untried'}</span>`:'')
    if(mode===1)$('#keyScale').insertAdjacentHTML('beforeend','<b>ms</b>')
  }
  function drawPairs(q:string,list:typeof pairs){

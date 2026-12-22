@@ -1,16 +1,17 @@
 # Typo • The Last Signal
 
-[Treasure hunt](https://priyanshubishtme.github.io/typo/nightshift/#map/hunt) · [Play Night Shift](https://priyanshubishtme.github.io/typo/nightshift/) · [Training](https://priyanshubishtme.github.io/typo/nightshift/#course) · [Arcade](https://priyanshubishtme.github.io/typo/nightshift/#games)
+[Titan Hunt](https://priyanshubishtme.github.io/typo/nightshift/#titan) · [Treasure hunt](https://priyanshubishtme.github.io/typo/nightshift/#map/hunt) · [Play Night Shift](https://priyanshubishtme.github.io/typo/nightshift/) · [Training](https://priyanshubishtme.github.io/typo/nightshift/#course) · [Arcade](https://priyanshubishtme.github.io/typo/nightshift/#games)
 
 You’re Kabir on the night desk aboard Kestrel 09. Mira’s capsule is drifting. Repair the station, follow memories from Earth and decide which signal will bring her home.
 
 ## Getting started
 
-Use a desktop browser with a physical US QWERTY keyboard. The home screen doubles as a menu. The CRT opens the story, the keyboard opens transmissions, the receiver opens settings, the books open your flight log and the mug opens the arcade. The seven system lights open the station tour. All destinations also have keyboard-accessible links.
+Use a desktop browser with a physical US QWERTY keyboard. The home screen doubles as a menu. The CRT opens Titan Hunt, the keyboard opens transmissions, the receiver opens the music tuner in settings, the books open your flight log and the mug opens the arcade. The seven system lights open the station tour. All destinations also have keyboard-accessible links.
 
 - **How to play** introduces the rescue, finger placement and the first transmission in three steps. Select 2D Focus or 3D Station at the desk.
-- **Course** offers placement, 42 exercises, adjustable demos and seven graded challenges. A 95% challenge restores a system. That repair lowers the corresponding story transmission threshold from 90% to 85%. The course threshold stays at 95%.
-- **Typing test** starts on the first character. Pick a difficulty for built-in texts. Toggle the transcript and detailed stats during practice. In 2D you can hide the keyboard. Choose words, sentences, paragraphs, code or custom text. Custom passages use printable ASCII and combine whitespace. A transmission with ten correct characters unlocks a letter on the island chart.
+- **Titan Hunt** turns the monitor into a workstation. Use Inbox, Files and Radio to investigate Norman’s shutdown order. Submit your answer in Terminal, then type the recovery command at 95% accuracy. The four cases save separately and change the ending text. Drag the title bars, minimise to the taskbar or reopen an app from its icon.
+- **Course** offers placement, 42 free practice blocks, adjustable demos and seven graded challenges. A 95% challenge restores a system. That repair lowers the corresponding story transmission threshold from 90% to 85%. The course threshold stays at 95%.
+- **Typing test** starts on the first character. Choose from seven timers and ten text presets including a fixed two-minute benchmark, tricky spelling and blind practice. Toggle punctuation, numbers and capitals in generated drills. Use the chart button to inspect detailed stats. In 2D you can hide the keyboard. Custom passages use printable ASCII and combine whitespace. A transmission with ten correct characters unlocks a letter on the island chart.
 - **Arcade** offers six games with nine levels each. Choose two, three or five minutes. Meet the correct key count and accuracy targets. Night express also needs half the sprints, Camp relay needs a live fire at the finish and Orbit lock needs a remaining shield. Choose a game with Up or Down and launch it with Enter. Each game suggests a level based on your last result.
 - **Story** saves the current line and successful transmissions. Reopen a chapter from the island chart. Replay voice or open the transcript to check a clue.
 - **Treasure hunt** has seven clues. Rotate or drag the 3D model, or switch to the 2D chart. Pick a location and type its inscription at 90% accuracy to earn the next clue. The collection is separate from the rescue route.

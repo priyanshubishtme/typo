@@ -26,10 +26,10 @@ function joint(parent:Group,x:number,y:number,z=0){
  return g
 }
 function actor(parent:Group,name:string,x:number){
- const mira=name==='Mira',cook=name==='Cook'
+ const engineer=name==='Norman',mira=name==='Mira',cook=name==='Cook'
  const dark=mira?'#291b26':ink
  const skin=cook?'#bf6943':mira?'#bf704c':'#cc8053'
- const coat=mira?'#e5eaf4':cook?'#cd4939':'#f4dcbf'
+ const coat=engineer?'#b85932':mira?'#e5eaf4':cook?'#cd4939':'#f4dcbf'
  const root=joint(parent,x,0)
  const torso=joint(root,0,.57)
  const head=joint(torso,0,.91,.01)
@@ -63,6 +63,13 @@ function actor(parent:Group,name:string,x:number){
    lock.rotation.z=(j-2)*.25
  }
  if(mira){
+   for(const side of [-1,1]){
+     ball(head,dark,side*.328,-.018,.267,.054,.181,.055)
+     ball(head,cream,side*.42,.29,.251,.033,.041,.032,true)
+     ball(head,'#834535',side*.2,-.097,.354,.014,.012,.014)
+   }
+   ball(head,navy,.284,-.214,.313,.145,.02,.02).rotation.z=.39
+   ball(head,orange,.165,-.263,.326,.043,.036,.042,true)
    // Open-faced pressure helmet, segmented comms units, backpack and harness.
    ball(head,cream,0,.02,-.164,.601,.621,.49)
    part(head,new TorusGeometry(.517,.077,10,40),navy,0,.027,.12)
@@ -75,6 +82,15 @@ function actor(parent:Group,name:string,x:number){
    box(torso,navy,0,.43,-.309,.82,.72,.34)
    box(torso,navy,0,.28,.331,.43,.26,.095)
    for(let j=0;j<3;j++)box(torso,[orange,'#37ffb4',cream][j],(j-1)*.112,.31,.385,.063,.062,.018,true)
+ }else if(engineer){
+   part(head,new CylinderGeometry(.461,.476,.203,26),orange,0,.352,0)
+   ball(head,orange,0,.25,.246,.503,.041,.319)
+   for(const s of [-1,1]){
+     ball(head,ink,s*.428,0,.026,.093,.166,.129)
+     ball(head,ink,s*.077,-.12,.39,.089,.03,.033).rotation.z=-s*.22
+   }
+   ball(head,navy,.31,-.18,.305,.154,.022,.022).rotation.z=.44
+   box(torso,cream,0,.43,.306,.52,.058,.03)
  }else if(cook){
    for(const s of [-1,1])ball(head,ink,s*.072,-.124,.388,.104,.04,.03).rotation.z=-s*.29
    part(head,new CylinderGeometry(.43,.408,.26,24),cream,0,.416,0)
@@ -109,7 +125,7 @@ export function cast(station:StationScene){
  group.position.set(.008,.685,.365)
  group.scale.setScalar(.347)
  station.viewer.scene.addObject(group)
- const actors=[actor(group,'Kabir',-2.26),actor(group,'Mira',2.26),actor(group,'Cook',2.26)]
+ const actors=[actor(group,'Kabir',-2.26),actor(group,'Mira',2.26),actor(group,'Cook',2.26),actor(group,'Norman',-2.26)]
  const cat=joint(group,-1.5,.015,-.01)
  ball(cat,ink,0,.2,0,.26,.18,.16)
  ball(cat,ink,.126,.399,0,.175,.158,.164)
@@ -135,12 +151,12 @@ export function cast(station:StationScene){
    if(!group.visible)return
    const t=data.motion?performance.now()/1000:1
    for(const a of actors){
-     a.root.visible=a.name==='Kabir'||(chapter===3?a.name==='Cook':a.name==='Mira')
+     a.root.visible=a.name===(speaker==='Norman'?'Norman':'Kabir')||(chapter===3?a.name==='Cook':a.name==='Mira')
      a.update(t,speaker===a.name,speaking&&speaker===a.name&&data.motion)
    }
    station.setVelaSpeaking(speaking&&speaker==='Vela')
    tail.rotation.z=.44+.45*Math.sin(t*2.5)
-   pads.forEach((pad,i)=>pad.material.emissiveIntensity=(speaker==='Kabir'?i===0:i===1)?1.1:.06)
+   pads.forEach((pad,i)=>pad.material.emissiveIntensity=(speaker==='Kabir'||speaker==='Norman'?i===0:i===1)?1.1:.06)
  }
  station.viewer.addEventListener('preFrame' as never,animate as never)
  return {

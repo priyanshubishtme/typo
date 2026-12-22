@@ -1,3 +1,4 @@
+import {speak,silence} from './sound'
 import {$,main,cleanups,clock,esc,data} from './state'
 import {captions,lrc,targetAt,type Cue} from './captions'
 import {demo} from './demo-track'
@@ -30,6 +31,54 @@ export function airplay(){
      tape.style.setProperty('--yaw',(((e.clientX-box.left)/box.width-.5)*16)+'deg')
    }
    tape.onpointerleave=()=>{tape.style.removeProperty('--pitch');tape.style.removeProperty('--yaw')}
+ }
+ const host=$('#stereo'),toggle=btn('deckMode'),volume=$<HTMLInputElement>('#mediaVolume')
+ let rig:ReturnType<typeof import('./stereo').stereo>|undefined
+ let three=data.graphics!=='2D',loadingDeck=false
+ video.volume=.8
+ volume.oninput=()=>{
+   if(data.mute&&+volume.value)$('#mute').click()
+   video.volume=+volume.value/100
+   stage.focus({preventScroll:true})
+ }
+ function action(id:string){
+   if(id.startsWith('Volume')){
+     volume.value=String(+volume.value+(id==='Volume up'?10:-10))
+     volume.dispatchEvent(new Event('input'))
+   }else btn(id).click()
+ }
+ function fallback(){
+   three=false;rig?.dispose();rig=undefined
+   present()
+   note('3D unavailable. Continue in the 2D player.')
+ }
+ function present(){
+   const active=three&&!!rig&&!song.live
+   toggle.hidden=!!song.live
+   toggle.textContent=three?'2D player':'3D player'
+   toggle.title='Switch to the '+toggle.textContent
+   tape.hidden=!!song.video||active
+   video.hidden=!song.video||active
+   host.hidden=!active
+   rig?.show(song.title,!!song.video,active)
+   if(three&&!rig&&!loadingDeck&&!song.live){
+     loadingDeck=true
+     import('./stereo').then(({stereo})=>{
+       if(disposed)return
+       rig=stereo(host,video,action,fallback)
+       present()
+     }).catch(()=>{if(!disposed)fallback()}).finally(()=>loadingDeck=false)
+   }
+ }
+ toggle.onclick=()=>{three=!three;present();stage.focus({preventScroll:true})}
+ $('#readLine').onclick=()=>{
+   const line=session.cues[active]||session.cues.find(c=>c.start>=video.currentTime)
+   if(!line&&!session.draft)return note('Add captions or type a line first.')
+   video.pause();session.pause()
+   if(data.mute||!data.volume[3])return note('Enable sound and narrator volume to read aloud.')
+   if(!window.speechSynthesis)return note('Your browser has no speech synthesis.')
+   speak('Vela',line?.text||session.draft)
+   note('Press Play to stop the voice and continue.')
  }
  const sample=demo()
  const lib=library({file:sample.file,title:'Night orbit',artist:'Kestrel',id:'demo',genre:'Instrumentals',kind:'Beat drill',lines:sample.lines},open)
@@ -145,8 +194,7 @@ export function airplay(){
    $('#airTitle').textContent=item.title
    $('#tapeName').textContent=item.title
    $('#artist').textContent=item.artist
-   $('#tape').hidden=!!item.video
-   video.hidden=!item.video
+   silence();present()
    video.playbackRate=Number(speed.value)
    $('#listen').hidden=!item.file||item.id==='demo'
    $('#credit').hidden=!!item.live||!!item.file&&item.id!=='demo'
@@ -186,6 +234,7 @@ export function airplay(){
    active=-2;tick()
  }
  async function play(first=true){
+   silence()
    if(done){reset();jump(0)}
    const id=tuning
    if(first&&video.currentTime===0&&session.cues[0]?.start>1&&!song.live){
@@ -252,7 +301,7 @@ export function airplay(){
  $('#tune').onclick=()=>{
    try{
      const u=new URL($<HTMLInputElement>('#stream').value)
-     if(u.protocol!=='https:'||u.username||u.password)throw Error()
+     if(u.protocol!=='https:'||u.username||u.password||/(^|\.)(youtube\.com|youtu\.be)$/.test(u.hostname))throw Error()
      dialog('live').close()
      lib.add([{title:u.hostname,artist:'Live TV',record:u.href,video:true,live:true,genre:'Stream',id:crypto.randomUUID()}])
      if(!/\.m3u8$/i.test(u.pathname)||video.canPlayType('application/vnd.apple.mpegurl'))void play()
@@ -361,7 +410,7 @@ export function airplay(){
  mute();$('header').addEventListener('click',mute)
  window.addEventListener('pagehide',save)
  cleanups.add(()=>{
-   disposed=true;++tuning;save();stopWork();hls?.destroy();cancelAnimationFrame(frame)
+   disposed=true;rig?.dispose();silence();++tuning;save();stopWork();hls?.destroy();cancelAnimationFrame(frame)
    window.removeEventListener('pagehide',save);$('header').removeEventListener('click',mute)
    window.removeEventListener('dragover',drag);window.removeEventListener('drop',drag);window.removeEventListener('dragleave',leave)
    document.removeEventListener('keydown',key)

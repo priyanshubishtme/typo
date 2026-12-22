@@ -15,6 +15,8 @@ const playing=()=>p.waitForFunction(()=>!document.querySelector('#movie').paused
 try{
  await p.goto(base+'#music')
  await ready()
+ await p.waitForSelector('#stereo canvas')
+ await click('#deckMode')
  await p.waitForSelector('#tape.depth')
  await p.hover('#tape',{position:{x:22,y:15}})
  assert.ok(await p.locator('#tape').evaluate(e=>e.style.getPropertyValue('--yaw')))

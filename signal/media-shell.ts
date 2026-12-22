@@ -23,8 +23,8 @@ export function shell(){
  <div class="airGrid"><div class="airDeck">
  <section class="receiver">
  <div class="faceplate">
- <div class="maker"><span>KESTREL &nbsp; <b>FM</b></span><span class="grate"></span><span id="onAir">STANDBY</span></div>
- <div class="airTV">${deck}<video id="movie" playsinline preload="metadata" controls hidden></video></div>
+ <div class="maker"><span>TYPO &nbsp; <b>HI-FI</b></span><button id="deckMode" type="button">3D player</button><span class="grate"></span><span id="onAir">STANDBY</span></div>
+ <div class="airTV"><div id="stereo" hidden></div>${deck}<video id="movie" playsinline preload="metadata" controls hidden></video></div>
  <div class="display"><div class="trackID"><b id="airTitle"></b><span id="artist"></span></div>
  <button id="credit" hidden>Credits</button><span id="timing"></span></div>
  <input type="range" aria-label="Seek" min="0" max="1" step=".05" id="seek" value="0">
@@ -33,11 +33,12 @@ export function shell(){
  <button id="repeatLine" title="Retry current line" aria-label="Retry current line">${icon(Repeat1)}</button>
  <button id="nextLine" title="Jump to next line" aria-label="Jump to next line">${icon(StepForward)}</button>
  <select id="speed" aria-label="Playback speed">${[.25,.5,.75,1,1.25,1.5].map(r=>`<option value="${r}" ${r===1?'selected':''}>${r}×</option>`).join('')}</select>
+ <label class="volumeLabel">Vol <input type="range" aria-label="Media volume" min="0" max="100" value="80" id="mediaVolume"></label>
  <label><input id="hold" type="checkbox" checked> Wait for me</label></div></div></section>
  <section class="lyricPanel">
  <div class="lyricHead"><span id="source"></span><div>
  <button id="listen" hidden>${icon(Mic)} Transcribe</button>
- <button id="editText">${icon(FileText)} Lyrics</button></div></div>
+ <button id="readLine" title="Pause and read this line aloud">Read aloud</button><button id="editText">${icon(FileText)} Lyrics</button></div></div>
  <div id="typingStage" tabindex="0" role="region" aria-label="Typing area. Escape pauses playback.">
  <div id="nowLine"></div><div id="upNext"></div><progress id="pace" max="1" value="0"></progress></div>
  <div class="airMetrics"><span><b id="wpm">—</b>WPM</span><span><b id="raw">—</b>Raw WPM</span>
@@ -50,7 +51,11 @@ export function shell(){
  <select aria-label="Filter collection"></select></div>
  <div class="picks"></div><div class="libTip" id="libTip"></div></aside></div>
  <div class="dropNotice">Drop audio, video or captions here</div>
- ${dialog('live','Live TV',`<p>Paste a direct HTTPS video or HLS playlist (.m3u8). Website links and protected channels won’t play. The provider receives your connection.</p>
+ ${dialog('live','Live TV',`<p>Use a direct stream from a provider that allows playback here.</p><ol>
+ <li>Copy the provider’s secure stream address ending in .m3u8 or a playable media file such as .mp4.</li>
+ <li>Paste it below and select Tune in. Website pages and protected channels won’t play.</li>
+ <li>Type what you hear and press Enter after each line. Open Lyrics &amp; sync to export your lines.</li></ol>
+ <p>Live channels use the browser player. They can restrict seeking. Your browser connects directly to the provider.</p>
  <input type="url" id="stream" placeholder="https://…" aria-label="Direct stream address"><p class="warning" role="alert"></p>
  <button id="tune">Tune in</button>`)}
  ${dialog('editor','Lyrics & timing',`<div class="actions">${selectFile('lyrics','Import captions','.srt,.lrc,.vtt,.txt')}

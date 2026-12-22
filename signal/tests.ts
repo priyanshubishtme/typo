@@ -49,6 +49,7 @@ export function tests(){
  main.innerHTML=`<section class="launch">
  <small>KESTREL 09 &nbsp; / &nbsp; EARTH UPLINK</small>
  <h2>Typing test</h2><p>Send a message to Earth. The clock starts on your first key.</p>
+ <a href="#music" class="musicEntry">♫ &nbsp; Type to the beat · Songs, video &amp; live TV →</a>
  <div class="booth">
  ${link('games',operator(false)+'Typing games ↗','wing')}
  <div class="setup">

@@ -111,7 +111,7 @@ const music=[
  [98,146.83,196,246.94,329.63,440]
 ]
 setInterval(()=>{
- if(document.hidden||!ctx||!data.volume[2]||data.mute)return
+ if(document.hidden||document.body.dataset.page==='music'||!ctx||!data.volume[2]||data.mute)return
  const chord=music[(Math.floor(beat/12)+data.radio)%music.length].map(f=>f*[1,.75,1.125][data.radio])
  const step=beat%12
  if(!step){

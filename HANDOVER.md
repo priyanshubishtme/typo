@@ -74,3 +74,4 @@ No known failing release checks remain. If development continues, use this check
 18a - Boot a resource-limited Linux VM with selectable private disks and program import. Next — Check host storage and a private enrollment policy before cloud use
 18b - Explain VM resources, installation and recovery across days. Next — Back up Drive while the VM is stopped
 19a - Parse timed lyrics and captions and add optional local speech recognition. Next — Integrate playlist, editable lyric timings and scoring
+19b - Type to a song playlist or video and rehearse lines in sync. Next — Keep media local and recheck on the published HTTPS origin

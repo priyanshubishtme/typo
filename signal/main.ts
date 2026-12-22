@@ -9,6 +9,7 @@ import {settings,credits} from './settings'
 import {story,world} from './story'
 import {gamesPage} from './games'
 import {tests} from './tests'
+import {airplay} from './airplay'
 import {progress} from './flight'
 import './stats.css'
 import {course} from './course'
@@ -102,6 +103,7 @@ function route(){
  if(name==='systems')return gallery()
  if(name==='course')return course()
  if(name==='test')return tests()
+ if(name==='music'){document.title='Typo • Type to the beat';return airplay()}
  if(name==='progress')return progress()
  if(name==='games')return gamesPage()
  if(name==='story')return story()

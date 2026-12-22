@@ -1,0 +1,39 @@
+.musicEntry{width:fit-content;margin:10px auto;color:#ffd29a;font-size:15px}
+.airHead,.airGrid,.airTransport,.airMetrics{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+body[data-page=music] main{width:min(1180px,94%);padding:3vh 0 6vh}
+.airHead{margin-bottom:22px}.airHead h2{font:600 clamp(27px,4vw,42px)/1.2 'Space Grotesk',sans-serif;margin:6px 0}
+.airGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(295px,31%);align-items:start;gap:clamp(15px,2.2vw,30px)}
+.airplay aside,.airDeck{min-width:0}.airplay aside,#typingStage{background:#211f2df5;border-radius:18px;padding:20px;border:1px solid var(--line)}
+.airTV{position:relative;background:#0b0a0f;border:9px solid #403845;outline:2px solid #746175;box-shadow:0 8px 0 #17131f,0 18px 50px #07051270;border-radius:25px;overflow:hidden}
+.airTV video{width:100%;height:clamp(215px,34vh,410px);display:block}
+#turntable{position:absolute;inset:0 0 52px;background:repeating-linear-gradient(0deg,#15101a22 0 1px,transparent 1px 4px),linear-gradient(128deg,#584674,#d4908a 52%,#f3b874);pointer-events:none;overflow:hidden}
+.record{position:absolute;left:50%;top:52%;translate:-50% -50%;height:91%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f9d8ac 2%,#201828 2% 4%,transparent 4% 18%,#140f1b 18% 20%,transparent 20%),conic-gradient(#fca667,#ff9777,#cd577b,#fca667);box-shadow:0 12px 24px #27122470;animation:vinyl 4s linear infinite paused}
+.record:after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 2px,#b9b4ef20 2px 3px),repeating-conic-gradient(#151321,#3b3549 30deg,#110e16 80deg,#191521 125deg);mask:radial-gradient(circle,transparent 0 26%,black 27%)}
+.spinning .record{animation-play-state:running}
+@keyframes vinyl{to{rotate:360deg}}
+.toneArm{position:absolute;left:68%;top:8%;height:63%;width:9px;background:linear-gradient(90deg,#675568,#fff4d6,#6d5f69);rotate:22deg;box-shadow:6px 6px 8px #210e214d}
+.toneArm:before,.toneArm:after{content:"";position:absolute;top:-10px;left:-14px;width:36px;height:36px;border-radius:50%;background:#312337;box-shadow:inset 0 0 0 6px #dcc8b6}
+.toneArm:after{top:88%;left:-7px;width:22px;height:33px;border-radius:4px;box-shadow:inset 0 -7px #ffb16b}
+#onAir{position:absolute;top:14px;left:16px;background:#17121cc9;color:#ffddac;border-radius:6px;padding:5px 10px;font:12px var(--mono);letter-spacing:2px;pointer-events:none}
+.airTransport{margin:18px 0;gap:9px;justify-content:flex-start;font-size:14px}
+.airplay button,.airPick,.airplay select,.airplay input[type=url]{border:1px solid var(--line);padding:9px 12px;border-radius:9px;background:#343041;color:var(--cream);font:inherit;cursor:pointer}
+.airplay button:hover,.airPick:hover,.airPick:focus-within,.airplay button[aria-pressed=true]{color:#ffce94;border-color:#e7b27a}
+.airplay button:disabled{opacity:.45;cursor:default}.airplay #playMusic{background:#ffb183;color:#211422;min-width:86px;justify-content:center}
+.airplay input{accent-color:var(--mint)}.airplay input[type=url]{width:100%;margin-bottom:7px}
+.airplay #typingStage{outline-offset:3px}#typingStage:focus{outline:2px solid #e5b184}
+.airMetrics{font:13px var(--mono);color:var(--mint)}#nowLine{font:500 clamp(22px,2.35vw,35px)/1.5 var(--mono);padding:18px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#nowLine .hit{color:#b6a0ff}#nowLine .miss{background:#a83d51;color:white}#nowLine .caret{border-left:3px solid #ffd896;background:#ffc38d28}
+#pace{width:100%;accent-color:#efac7d;height:6px;display:block}
+#upNext,#airResult{margin-top:15px;overflow-wrap:anywhere;color:#ccbed7;font:15px/1.6 var(--mono)}
+.airplay aside{font-size:14px}.airplay aside small{margin-bottom:10px}
+.airPick{display:block;position:relative;overflow:hidden;text-align:center}
+.airPick input{position:absolute;opacity:0;inset:0;width:100%;cursor:pointer}
+#tracklist{max-height:138px;overflow:auto;margin:12px 0}#tracklist button{width:100%;background:#171620;overflow-wrap:anywhere;text-align:left;margin-bottom:6px}
+#tracklist span{font:12px var(--mono);color:var(--mint)}
+.airplay details{padding:12px 0;border-top:1px solid var(--line);margin-bottom:10px}
+.airplay summary{cursor:pointer}.airplay p{overflow-wrap:anywhere;color:#d7cfe3}
+.airplay textarea{font:14px/1.65 var(--mono);width:100%;background:#14121e;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--cream);resize:vertical}
+.airplay [hidden]{display:none!important}.still .record{animation:none}
+@media(prefers-reduced-motion:reduce){.record{animation:none}}
+@media(max-width:830px){.airGrid{grid-template-columns:minmax(0,1fr)}.airTransport{gap:7px}.airplay button{padding:9px}.airTV video{height:240px}}
+

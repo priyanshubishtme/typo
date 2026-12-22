@@ -5,7 +5,7 @@ self.onmessage=async({data})=>{
    const {pipeline,env}=await import(base+'transformers.min.js')
    env.allowLocalModels=false
    env.backends.onnx.wasm.numThreads=1
-   const asr=await pipeline('automatic-speech-recognition','onnx-community/whisper-tiny.en',{
+   const asr=await pipeline('automatic-speech-recognition','Xenova/whisper-tiny.en',{
      device:'wasm',dtype:'q8',progress_callback:p=>{
        if(p.status==='progress')postMessage({status:'Loading '+p.file.split('/').pop()+' · '+Math.round(p.progress)+'%'})
      }

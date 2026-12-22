@@ -1,14 +1,15 @@
 import {main,$,data,fresh,repairCases,save,link} from './state'
 import {unlock,user,logout} from './vault'
 export function account(){
+ const plan=link('routine','Daily practice →','asGuest')
  const signup=location.hash.endsWith('/signup')
  if(user){
-   main.innerHTML=`<section class="panel signForm"><small>LOCAL PROFILE</small><h2>${user.name}</h2><p>Your results, saved tracks and course progress are encrypted in this browser. Reloading signs you out.</p>
+   main.innerHTML=`<section class="panel signForm">${plan}<small>LOCAL PROFILE</small><h2>${user.name}</h2><p>Your results and course progress are encrypted in this browser. Kept media files use separate, unencrypted device storage. Reloading signs you out.</p>
    <div class="actions">${link('insights','Insights')}<button class="btn hot" id="logout">Sign out</button></div></section>`
    $('#logout').onclick=logout
    return
  }
- main.innerHTML=`<form class="panel signForm"><small>ON THIS DEVICE</small><h2>${signup?'Sign up':'Sign in'}</h2>
+ main.innerHTML=`<form class="panel signForm">${plan}<small>ON THIS DEVICE</small><h2>${signup?'Sign up':'Sign in'}</h2>
  <p>${signup?'Start a separate profile. Guest progress stays with the guest.':'Return to your private practice history.'} Saved only in this browser. Reloading signs you out. Clearing site data removes profiles. There is no password reset.</p>
  <label>Username<input id="handle" autocomplete="username" required pattern="[a-zA-Z0-9_\\-]{3,24}" maxlength="24" placeholder="3–24 letters, numbers, _ or -"></label>
  <label>Password<input type="password" id="pass" required autocomplete="${signup?'new':'current'}-password" minlength="12" maxlength="128" placeholder="At least 12 characters"></label>

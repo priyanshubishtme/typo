@@ -32,7 +32,7 @@ import './copper.css'
 import './dusk.css'
 import './workspace.css'
 import './bridge.css'
-import {arrival,dailyRun} from './arrival'
+import {arrival,dailyRun,routine} from './arrival'
 import './finish.css'
 import {tourCamera} from './tour-camera'
 import {silence,mix} from './sound'
@@ -50,10 +50,10 @@ function header(page:string){
  <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`}
  <details class="drawer"><summary title="Menu" aria-label="Menu">${icon(Menu)}</summary>
  <div>${nav.map(([id,name,i])=>link(id,icon(i)+name,'shortcut mainLink')).join('')}
- ${link('titan',icon(Compass)+'Titan Hunt','shortcut')}${link('routine','Daily practice','shortcut')}${link('account',icon(User)+(user?.name||'Account'),'shortcut')}
- ${link('welcome','About Typo','shortcut')}${link('credits','Credits','shortcut')}
- ${document.querySelector('meta[name=luma]')?'<a class="shortcut" href="./studio/">Veyra OS ↗</a>':''}</div></details>`
- if(!$('#mute'))return
+ ${link('account',icon(User)+(user?.name||'Account'),'shortcut')}
+ ${link('credits','Credits','shortcut')}
+ </div></details>`
+ if(page==='welcome'){$('.drawer').remove();return}
  $('#mute').onclick=()=>{data.mute=!data.mute;silence();mix();save();header(page);if($('#music'))$('#music').textContent=data.mute?'Unmute & play music':!data.volume[2]?'Play music':'Stop music'}
 }
 function missions(){
@@ -112,6 +112,13 @@ function gallery(){
  </section>`
 }
 function route(){
+ try{renderPage()}catch(error){
+   console.error(error)
+   document.title='Typo • Could not open page'
+   main.innerHTML='<section class="panel" role="alert"><h2>Could not open this page</h2><p>Reload to try again or return to the station.</p><a class="btn" href="#home">Station</a></section>'
+ }
+}
+function renderPage(){
  const sub=location.hash.match(/^#music\/history(?:\/(\d+))?$/)
  const player=document.querySelector<HTMLElement>('.airplay')
  if(player&&(sub||location.hash==='#music')){
@@ -125,7 +132,7 @@ function route(){
  silence();clear()
  const [page='home']=location.hash.slice(1).split('/')
  const path=location.hash.slice(1)
- if(path==='routine'){document.title='Typo • Daily practice';document.body.dataset.page='welcome';pageView();header('welcome');home(true);$('#routine').scrollIntoView();return}
+ if(path==='routine'){document.title='Typo • Daily practice';document.body.dataset.page='welcome';pageView();header('routine');main.innerHTML='<div class="arrival"><section id="routine"></section></div>';routine();return}
  if(/^#daily\/([1-9]|[12]\d|30)$/.test(location.hash)){document.title='Typo • Daily drill';document.body.dataset.page='course';header('course');dailyRun(Number(path.split('/')[1])-1);return}
  const name=path.includes('/')&&!/^(story\/[1-8]|course\/(?:[1-7]|place|library(?:\/[1-7])?|practice)|map\/(?:hunt|inbox)|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-5]|insights\/(?:[0-9]|10|11|12)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
  document.body.dataset.page=name
@@ -163,7 +170,7 @@ function route(){
  }
  home()
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$<HTMLDetailsElement>('.drawer').open=false})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.drawer')?.removeAttribute('open')})
 document.addEventListener('click',e=>{
  const menu=$<HTMLDetailsElement>('.drawer')
  if(menu&&!(e.target as Element).closest('summary'))menu.open=false

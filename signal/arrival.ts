@@ -68,7 +68,7 @@ export function arrival(){
  <h2>One ship. Two voices.</h2><p>Kabir hears his sister Mira calling from orbit. A second signal repeats her words. Which one is real?</p>
  <div class="actions">${link('map','Explore the island','btn hot')}<button class="btn" id="guideHere">How to play</button></div></div>
  <div class="lineup">${['Mira','Kabir','Norman'].map(n=>`<figure><div></div><figcaption>${n}</figcaption></figure>`).join('')}</div></section>
- <footer><a href="#home" class="brand">${icon(MonitorDot)}typo</a>${link('test','Typing test','')}${link('progress','Flight log','')}${link('account','Account','')}${link('credits','Credits','')}${document.querySelector('meta[name=luma]')?'<a href="./studio/">Veyra OS ↗</a>':''}<button data-jump="top">Back to top ↑</button></footer></div>`)
+ <footer><a href="#home" class="brand">${icon(MonitorDot)}typo</a>${link('test','Typing test','')}${link('progress','Flight log','')}${link('account','Account','')}${link('credits','Credits','')}<button data-jump="top">Back to top ↑</button></footer></div>`)
  document.querySelectorAll<HTMLElement>('.lineup figure').forEach(f=>portrait(f.querySelector('div')!)(f.querySelector('figcaption')!.textContent!))
  $('#guideHere').onclick=()=>$('#firstTour').click()
  rooftops($('.roofGame'),n=>{

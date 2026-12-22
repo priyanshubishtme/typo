@@ -299,7 +299,7 @@ export function memory(el:HTMLElement,index:number,chart=false){
  }
  render(0)
  if(!chart)broadcast=c.canvas
- const id=data.motion?setInterval(()=>{if(!document.hidden)render(performance.now()/1000)},84):undefined
+ const id=data.motion?setInterval(()=>{if(!document.hidden&&!el.classList.contains('mode3'))render(performance.now()/1000)},84):undefined
  cleanups.add(()=>{
    clearInterval(id)
    if(broadcast===c.canvas)broadcast=undefined

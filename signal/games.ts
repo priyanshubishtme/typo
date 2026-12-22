@@ -87,7 +87,7 @@ export function gamesPage(){
    cleanups.add(()=>clearInterval(timer))
  }
 }
-type Mission={title:string,text:string,reward:string,assisted:boolean,earn:()=>void,complete:()=>void}
+type Mission={objective:string,title:string,text:string,reward:string,assisted:boolean,earn:()=>void,complete:()=>void}
 export function game(i:number,mission?:Mission,level?:number,duration=120){
  const [title,,goal]=games[i]
  const lv=level??difficulty(i)
@@ -142,7 +142,7 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
    const count=r.input.length
    const pct=r.hits?100*(r.hits-r.errors)/r.hits:100
    $('#score').textContent=mission?'Signal '+Math.round(fraction*100)+'%':Math.max(0,count*10-r.errors*5)+' pts'
-   $('#goal').textContent=mission?mission.title+' · '+minimum+'% accuracy':
+   $('#goal').textContent=mission?'Type the highlighted message · '+minimum+'% accuracy':
      count+'/'+quota+' keys  ·  '+pct.toFixed(1)+'% / '+minimum+'%'+(i===1?'  ·  '+won+'/'+Math.ceil(legs/2)+' wins':'')
    $('#goal').classList.toggle('warning',pct<minimum)
    const boardText=$('#target')
@@ -181,7 +181,7 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
        hurt:data.motion?(t-hitAt)/.34:1,burst:data.motion?(t-clearedAt)/.55:1,showcase:false,level:lv})
    }
  }
- const target=mission?mission.title:goal
+ const target=mission?mission.objective:goal
  play({name:mission?.title||title+' · Lv '+pad(lv)+' · '+seconds/60+' min',text,strict:true,seconds,guide:true,
  visual:`<div class="viewport game${i} ${mission?'storyTask':''}" style="--accent:${colors[i]}">
  <div class="instruments"><span id="score"></span><span id="goal"></span><time id="gameTime"></time></div>

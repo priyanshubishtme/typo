@@ -38,7 +38,7 @@ narrow.addEventListener('change',()=>stationView(view))
 
 export function stationView(next:StationView){
  view=next
- const enabled=data.graphics!=='2D'&&!unavailable&&!narrow.matches
+ const enabled=!(document.body.dataset.page==='map'&&next==='overview')&&data.graphics!=='2D'&&!unavailable&&!narrow.matches
  document.body.dataset.view=next
  document.body.classList.toggle('immersive',enabled&&!!station)
  if(station){

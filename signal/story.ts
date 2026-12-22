@@ -1,23 +1,17 @@
 import {sceneChapter,SYSTEMS} from './station'
 import {portrait} from './portraits'
-import {memory,points} from './memories'
+import {memory} from './memories'
+import {expedition} from './expedition'
 import {main,$,data,link,pad,save,clear,cleanups} from './state'
 import {speak,fx,silence} from './sound'
 import {game} from './games'
-import {chapters,earthMessages} from './transcript'
+import {chapters} from './transcript'
 import './story.css'
 
 export function world(){
  clear()
  silence()
- main.innerHTML=`<small>THE LAST SIGNAL · ${data.chapter}/7 CLUES</small><h2>Island map</h2>
- <div class="case"><div class="island">${chapters.map((c,i)=>`<button title="${c.name}" aria-label="${c.name}" style="left:${points[i][0]}%;top:${points[i][1]}%" data-id="${i}" ${i>data.chapter?'disabled':''}>${i+1}</button>`).join('')}</div>
- <div class="board">${chapters.map((c,i)=>`<button data-id="${i}" ${i>data.chapter?'disabled':''}>${pad(i+1)} · ${i<data.chapter?c.clue:i===data.chapter?c.name:'Locked'}</button>`).join('')}</div></div>
- <section class="panel letters"><small>INBOX / EARTH</small>
- ${data.mail.map(i=>`<p>${pad(i+1)} &nbsp; ${earthMessages[i]}</p>`).join('')||'<p>Send ten correct characters in a typing test to receive a message from Earth.</p>'}
- <div class="actions">${link('test','Send a transmission')}${link('story',data.chapter===7?'See ending':'Continue story','btn hot')}</div></section>`
- memory($('.island'),4,true)
- main.querySelectorAll<HTMLButtonElement>('[data-id]').forEach(b=>b.onclick=()=>story(Number(b.dataset.id)))
+ expedition(story)
 }
 export function story(index=data.chapter){
  clear()
@@ -37,6 +31,7 @@ export function story(index=data.chapter){
  let line=index===data.chapter?Math.min(data.storyLine,chapter.lines.length-1):0
  let timer=0,awaiting=false
  main.innerHTML=`<div class="sceneTitle"><div><small>CHAPTER ${pad(index+1)} / 07</small><h2>${chapter.name}</h2></div>
+ <p class="missionBrief">${chapter.objective}</p>
  <button id="map" class="btn">Island map ↗</button></div>
  <div class="monitor"></div>
  <section class="dialogue"><div class="portrait"></div><div class="row"><small id="who"></small>
@@ -115,7 +110,7 @@ export function story(index=data.chapter){
    speak('Vela',question)
  }
  function transmit(){
-   game(chapter.game,{title:'Chapter '+(index+1)+' · '+chapter.name,text:chapter.text,reward:chapter.clue,assisted:restored,complete:()=>story(index+1),earn:()=>{
+   game(chapter.game,{title:'Chapter '+(index+1)+' · '+chapter.name,text:chapter.text,objective:chapter.objective,reward:chapter.clue,assisted:restored,complete:()=>story(index+1),earn:()=>{
      if(index===data.chapter){
        data.chapter++
        data.storyLine=0

@@ -1,9 +1,10 @@
 type Chapter={
- name:string,game:number,text:string,clue:string,lines:string[],place:string,
+ objective:string,name:string,game:number,text:string,clue:string,lines:string[],place:string,
  puzzle?:[string,string[],number,string]
 }
 export const chapters:Chapter[]=[
  {
+   objective:'Answer the distress call. Clear static so Mira can hear you.',
    name:'After hours',place:'Records office',game:0,text:'flash a flag',clue:'Caller · Mira',
    lines:[
      'Kabir|I used to be the last one out of the office. First week running the night desk in orbit, and I still have to turn off the lights.',
@@ -13,6 +14,7 @@ export const chapters:Chapter[]=[
    ]
  },
  {
+   objective:'Prove you are the real Kabir with a secret knock.',
    name:'Two knocks',place:'Radio desk',game:3,text:'two taps then wait',clue:'Pattern · Two taps',
    lines:[
      'Kabir|Dot, get off the receiver. Wait. Listen to that. Two knocks against the glass.',
@@ -22,6 +24,7 @@ export const chapters:Chapter[]=[
    puzzle:['Which pattern will Mira recognise?',['One long tone','Two short taps','Three taps'],1,'Think of the wall between your bedrooms.']
  },
  {
+   objective:'Trace the last bus to recover the escape route.',
    name:'Last bus',place:'Stop 09',game:1,text:'take the last bus east',clue:'Route · East',
    lines:[
      'Mira|You were soaked through. You held your briefcase over that stray cat like an umbrella.',
@@ -31,6 +34,7 @@ export const chapters:Chapter[]=[
    puzzle:['Recover the route from the bus stop.',['09 East','04 North','90 West'],0,'The sign reads 09 E.']
  },
  {
+   objective:'Decode the cook’s drawing to find a landing beacon.',
    name:'One more cup',place:'Night Owl diner',game:0,text:'Two cups, one road.',clue:'Beacon · Lighthouse',
    lines:[
      'Cook|Two coffees. A saucer of milk. And a very important message from the tall one in the flight suit.',
@@ -40,6 +44,7 @@ export const chapters:Chapter[]=[
    puzzle:['Which landmark did Mira draw?',['The inland tower','The diner sign','The lighthouse'],2,'Look for stripes and a beam over the sea.']
  },
  {
+   objective:'Calculate sunrise and send the docking coordinates.',
    name:'First light',place:'Island relay',game:4,text:'06:00, 200 km.',clue:'Time · 06:00',
    lines:[
      'Vela|The lighthouse sees the capsule once a day, at dawn. I can send a rescue command from there if you give me a time.',
@@ -49,6 +54,7 @@ export const chapters:Chapter[]=[
    puzzle:['Set the lighthouse clock to dawn.',['18:00','00:00','06:00'],2,'Subtract twelve hours from 18:00.']
  },
  {
+   objective:'Separate Mira’s reply from the instant echo.',
    name:'The echo',place:'Far orbit',game:3,text:'link #2 @ 100%',clue:'Carrier · Channel 2',
    lines:[
      'Mira|I’m almost out of sunlight. I can see two signals. Same shape, same voice. How do I tell which one to follow?',
@@ -58,6 +64,7 @@ export const chapters:Chapter[]=[
    puzzle:['Pick the live channel.',['Channel 1','Channel 2'],1,'The echo repeats immediately. Mira waited.']
  },
  {
+   objective:'Combine the clues and guide the capsule home.',
    name:'Leave a light on',place:'East coast',game:2,text:'Follow the light to the coast road. I am here.',clue:'Rescue · Home',
    lines:[
      'Vela|The capsule is over the island. One command left. Where should I point the rescue beam?',

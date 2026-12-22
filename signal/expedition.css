@@ -1,0 +1,41 @@
+body[data-page=map]:before{background:radial-gradient(ellipse at 25% 45%,#203851,#101327 68%)}
+body[data-page=map]{--mint:#ffcd80;--cream:#fff3d8}
+.chartHeader,.mapTabs,.mapTools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.chartHeader,.mapTools{justify-content:space-between}
+.chartHeader{margin-bottom:18px}
+.chartHeader h2{margin:9px 0 0}
+.chartHeader small,.manifest small{color:#ffcf87}
+.mapTabs,.mapTools{background:#101322;padding:6px;border-radius:10px;border:1px solid #ffffff26;gap:6px}
+.mapTabs button,.mapTools button{padding:9px 15px;border-radius:6px;font-size:15px}
+.mapTabs button[aria-pressed=true],.mapTools button:hover{background:#ffcd80;color:#131422}
+.case .island{border:2px solid #758ba3;box-shadow:0 12px 50px #04091c66;isolation:isolate}
+.island.mode3 canvas:not(.relief){display:none}
+.island canvas.relief{display:block;image-rendering:auto;cursor:grab;touch-action:none}
+.island canvas.relief:active{cursor:grabbing}
+.case .island button{background:#1a1935;color:#fff5d2;border-color:#fff0b6;box-shadow:0 4px 10px #0a122799;font:15px var(--mono);z-index:1}
+.case .island button.here{background:#ffbd5e;color:#241833;box-shadow:0 0 0 6px #ffda7650,0 2px 9px #0007}
+.case .island button:disabled{background:#16213bce;border-color:#e0ebff8a;color:#f9f9fc}
+.case .island button.found{background:#245e5b;color:#b5f5d5;border-color:#8fe8cc}
+.case .island button.searched{opacity:.45}
+.mapTools{margin-top:12px;font:14px var(--mono);color:#b7c9e2}
+.mapTools span{margin:0 auto 0 10px}
+.mapTools button{background:#21273e;padding:8px 15px}
+.mapTools.paperMap button:not(#mapMode){display:none}
+.manifest{padding:22px;border-radius:12px;border:1px solid #7daada44;background:linear-gradient(150deg,#242940,#181c30)}
+.manifest p{font-size:15px;color:#c8d5ef;min-height:3em;margin:6px 0 16px}
+.manifest .board{border:0;padding:0;background:none;gap:5px;margin:0}
+.manifest .board button{transform:none;background:#14192d;color:#e3e6f5;border:1px solid #41465d;border-radius:6px;font:14px var(--mono)}
+.manifest .board .here,.manifest .board button:enabled:hover{background:#ffc472;color:#13162b}
+.manifest .board .found{color:#9aead4;opacity:1}
+[data-page=map] .letters{margin-top:24px;background:#151b30;border-color:#b3c9ef42}
+.missionBrief{max-width:380px;line-height:1.5;color:#ffe7ca;font-size:16px;margin:0}
+.sceneTitle{gap:14px;flex-wrap:wrap}
+@media(max-width:800px){
+ .chartHeader h2{font-size:22px}
+ .mapTools span{width:100%}
+ .mapTabs button,.mapTools button{font-size:13px;padding:7px 10px}
+ .manifest{margin-top:12px}
+ .manifest p{min-height:auto}
+ .missionBrief{font-size:14px}
+ .sceneTitle{flex-wrap:wrap}
+}

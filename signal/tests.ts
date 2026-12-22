@@ -1,7 +1,7 @@
 import {library} from './assessments'
 import {passages,vocabulary,snippets} from './passages'
 import {programming} from './programming'
-import {operator} from './operator'
+import {createElement,GraduationCap,Gamepad2} from 'lucide'
 import {play} from './session'
 import {$,main,link,data} from './state'
 const words='light deep blue moon star sky wave coast desk map home type signal quiet lake after spring rain train ocean bird radio cloud glass paper green red car yellow little call under sea keep walk look night summer fast still story near the last open read far dream water word from here land down wind turn new coast west hand sound door carry chair day only one way line hill first sun warm when go'.split(' ')
@@ -48,12 +48,9 @@ let selection:{mode:number,time:number,level:number,flags:boolean[]}|undefined
 export function tests(){
  if(location.hash==='#test/library')return library()
  let text='',name=''
- main.innerHTML=`<section class="launch">
- <div class="testTabs"><a href="#course/place">Placement test ↗</a><a href="#test/library">Browse 100 tests →</a></div>
- <h2>Typing test</h2><p>Send a message to Earth. The clock starts on your first key.</p>
- <a href="#music" class="musicEntry">♫ &nbsp; Type to the beat · Songs, video &amp; live TV →</a>
- <div class="booth">
- ${link('games',operator(false)+'Typing games ↗','wing')}
+ main.innerHTML=`<section class="testing"><div class="row"><h2>Typing test</h2><a href="#test/library" class="btn">Browse 100 tests →</a></div>
+ <div class="quickTests"><strong>Quick start</strong>${[60,120,180,300,600].map(t=>`<button data-time="${t}">${t/60} min</button>`).join('')}</div>
+ <div class="testGrid">
  <div class="setup">
  ${select('duration','Duration',times.map(duration))}
  ${select('mode','Text',modes)}
@@ -62,11 +59,10 @@ export function tests(){
  <textarea hidden maxlength="12000" aria-label="Custom text" placeholder="Type or paste a passage"></textarea>
  <button class="btn hot" id="begin">Start test →</button>
  <small id="best"></small></div>
- ${link('course',operator(true)+'Typing lessons ↗','wing')}
- </div>
- <div class="excerpt"><button id="shuffle">↻ New sample</button><span id="sample"></span></div>
- <div class="quickTests"><strong>Quick start</strong>${[60,120,180,300,600].map(t=>`<button data-time="${t}">${t/60} min</button>`).join('')}</div>
- </section>`
+ <div class="previewBox"><div class="row"><small>TEXT PREVIEW</small><button id="shuffle">↻ New sample</button></div><p id="sample"></p>
+ <p>Time starts with your first key. Press Esc to pause.</p>
+ <div class="related">${link('course',createElement(GraduationCap).outerHTML+'Lessons','')}${link('games',createElement(Gamepad2).outerHTML+'Arcade','')}</div></div>
+ </div></section>`
  const area=$<HTMLTextAreaElement>('textarea')
  const type=$<HTMLSelectElement>('#mode'),timer=$<HTMLSelectElement>('#duration')
  const flags=Array.from(main.querySelectorAll<HTMLInputElement>('#mix input'))

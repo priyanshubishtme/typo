@@ -1,4 +1,4 @@
-import {workshop,library} from './practice'
+import {library} from './practice'
 import {record} from './analytics'
 import {drills,reviewText} from './drills'
 import {createElement,LockKeyhole,Check,Play,Activity} from 'lucide'
@@ -22,10 +22,19 @@ export function course(){
  const weak=analyze(data.stats).weak.filter(k=>k!==' ').slice(0,6)
  const focus=Number(location.hash.split('/')[1])-1
  const current=Number.isInteger(focus)&&focus>=0&&focus<7?focus:Math.min(6,data.lesson)
- const stars=Object.values(data.medals).reduce((sum,s)=>sum+s,0)
+ if(location.hash==='#course/library'){library(lessons,drill);return}
+ const technique=[
+   'Rest A S D F under the left little, ring, middle and index fingers. Mirror them on J K L ;. Start with F and J, then add one pair at a time.',
+   'Move F up to R and J up to U. Let the index fingers also reach T and Y. Practise the return trip before joining words.',
+   'Use the left index for V and B, the right for N and M. Alternate F V F and J M J. Keep your other fingers close to home.',
+   'Capital A uses right Shift with the left little finger. For a question mark hold left Shift and tap slash with the right little finger.',
+   'Use the same finger columns as the letters. Try F 4 F, then J 7 J. Add pairs of digits before entering times and dates.',
+   'On a US keyboard, read the upper legend while holding the opposite Shift. Practise ! and ? separately, then alternate them.',
+   'Practise a short phrase in even bursts. Read one word ahead. If accuracy falls under 95%, slow down and repeat the missed pair.'
+ ]
  const icon=(i:typeof Check)=>createElement(i).outerHTML
- main.innerHTML=`<div class="repairTitle"><div><small>TRAINING · ${data.lesson}/7 SYSTEMS ONLINE · 42 EXERCISES</small><h2>Restore the station</h2></div>
- <button class="btn hot" id="browse">All 42 exercises ↓</button><span class="medal">★ ${stars} / 63</span></div>
+ main.innerHTML=`<div class="repairTitle"><div><small>${data.lesson} / 7 LESSONS COMPLETE</small><h2>Typing course</h2></div>
+ <div class="actions"><a class="btn" href="#course/place" id="place">Placement test</a><a class="btn" id="browse" href="#course/library">42 exercises →</a></div></div>
  <div class="syllabus"><div class="sequence">${lessons.map(([name],i)=>`<button class="tile ${i===current?'focus':''}" data-l="${i}" ${i>data.lesson?'disabled':''}>
  <span class="unit" style="--lamp:${SYSTEMS[i].color}">${pad(i+1)}</span>
  <span class="unitTitle">${name}<small>${SYSTEMS[i].name}</small></span>
@@ -34,26 +43,21 @@ export function course(){
  <section class="panel warm"><small>${icon(Activity)} ${SYSTEMS[current].name.toUpperCase()} · ${current>data.lesson?'LOCKED':'WARM-UP'}</small>
  <h3>${lessons[current][0]}</h3>
  <p>${current>data.lesson?'Pass '+lessons[current-1][0]+' with 95% accuracy to unlock these exercises.':lessons[current][3]}</p>
- ${drills[current].map(([title,demo],j)=>`<button data-drill="${j}" ${current>data.lesson?'disabled':''}><span>${title}<code>${demo}</code></span><span class="medal">${'★'.repeat(data.medals[current+'-'+j]||0)}${'☆'.repeat(3-(data.medals[current+'-'+j]||0))}</span></button>`).join('')}
+ <p>${technique[current]}</p>
+ <div class="lessonSteps"><b>1 &nbsp; Watch the keys</b><b>2 &nbsp; Type with guidance</b><b>3 &nbsp; Pass at 95% accuracy</b></div>
  <button class="btn hot" id="continue">${current>data.lesson?'Go to '+lessons[data.lesson][0]:current<data.lesson?'Repeat lesson':'Start lesson'} →</button></section>
- <section class="panel practiceShelf"><button id="workshop" aria-expanded="false">Practise ${lessons[Math.min(current,data.lesson)][0]} <span>6 exercises ＋</span></button><div class="workbench" hidden></div></section>
- <section class="panel placement"><h3>Placement test</h3><p>${esc(data.placement)||'Check your pace. Reach 95% accuracy in each lesson challenge to unlock the next system.'}</p>
- <div class="actions"><button class="btn" id="place">${data.placement?'Retake':'Find my level'}</button>
- ${weak.length?`<button class="btn" id="review">Review ${esc(weak.join(' '))}</button>`:''}</div></section></aside></div>`
- $('.syllabus').before($('.placement'))
- library(lessons,drill)
- const unlocked=Math.min(current,data.lesson)
- workshop(unlocked,lessons[unlocked][0],j=>drill(unlocked,j))
+ <div class="placementNote">${esc(data.placement)||'New here? The placement test recommends a starting pace.'}</div>
+ ${weak.length?`<button class="btn" id="review">Review missed keys · ${esc(weak.join(' '))}</button>`:''}</aside></div>`
  $('#continue').onclick=()=>lesson(Math.min(data.lesson,current))
  main.querySelectorAll<HTMLButtonElement>('[data-drill]').forEach(b=>b.onclick=()=>drill(current,Number(b.dataset.drill)))
- $('#place').onclick=()=>play({name:'Placement',guide:true,text:'Ask Mira to send 5 short waves, then wait for a reply.',
+ if(location.hash==='#course/place')return play({name:'Placement',back:'course',guide:true,text:'Ask Mira to send 5 short waves, then wait for a reply.',
  after:r=>{
    const level=r.accuracy<95?'Accuracy first':r.wpm<30?'Foundation':r.wpm<60?'Steady':'Fluent'
    data.placement=`${level} · ${r.wpm.toFixed(1)} WPM. ${r.accuracy<95?'Start slowly and review missed keys.':'Keep this rhythm through your next challenge.'}`
    save()
    return data.placement
- },next:()=>lesson(Math.min(data.lesson,6)),button:'Start lesson'})
- if(location.hash==='#course/place'){history.replaceState(null,'','#course');$('#place').click()}
+ },next:()=>{history.replaceState(null,'','#course');lesson(Math.min(data.lesson,6))},button:'Start lesson'})
+
  if($('#review'))$('#review').onclick=()=>play({name:'Key review',text:reviewText(weak),guide:true,strict:true})
  main.querySelectorAll<HTMLButtonElement>('[data-l]').forEach(b=>b.onclick=()=>lesson(Number(b.dataset.l)))
 }
@@ -73,10 +77,7 @@ function lesson(i:number){
  <div class="row"><button class="btn hot" id="guide">Guided practice →</button><button id="watch" class="btn">Hold demo</button><label>Speed <select id="tempo" aria-label="Demo speed"><option value="950">Slow</option><option value="520">Normal</option><option value="270">Fast</option></select></label><code></code></div>
  <div class="demoCopy">${demo} <span>Type ${demo[0]} to start</span></div><div class="actions prep"><button id="allDrills">All 6 exercises →</button>${drills[i].map(([title],j)=>`<button data-practice="${j}">${title} ↗</button>`).join('')}</div><div id="desk"></div>`
  $('#allDrills').onclick=()=>{
-   clear()
-   history.replaceState(null,'','#course/'+(i+1))
-   course()
-   $('#workshop').click()
+   location.hash='course/library'
  }
  speak('Vela',tip)
  const update=keyboard($('#desk'))

@@ -34,7 +34,7 @@ export function expedition(open:(index:number)=>void){
  <div class="case"><div><div class="island">${locations.map((name,i)=>`<button title="${name}" aria-label="${i+1} · ${name}" data-id="${i}">${i+1}</button>`).join('')}</div>
  <div class="mapTools"><span id="chartType">Island chart</span><button id="leftTurn" aria-label="Rotate left">↶</button><button id="resetView">Reset</button><button id="rightTurn" aria-label="Rotate right">↷</button><button id="zoomMap">Zoom</button><button id="mapMode">2D</button></div></div>
  <aside class="manifest"><small id="missionLabel"></small><h3 id="missionName"></h3><p id="missionGoal" aria-live="polite"></p><div class="board"></div></aside></div>
- <div class="letters"><div class="actions">${link('map/inbox',glyph(Mail)+'Inbox ('+data.mail.length+')')}${link('test','Send a transmission') }<button id="resumeStory" class="btn hot">${data.chapter===7?'See ending':'Continue story'}</button></div></div>`
+ <div class="letters"><div class="actions">${link('map/inbox',glyph(Mail)+'Inbox ('+data.mail.length+')')}<button id="resumeStory" class="btn hot">${data.chapter===7?'See ending':'Continue rescue'}</button></div></div>`
  $('.manifest').prepend($('.letters'))
  for(const [id,label,icon] of [['leftTurn','Rotate left',RotateCcw],['rightTurn','Rotate right',RotateCw],['resetView','Reset view',Focus],['zoomMap','Zoom in',ZoomIn]] as const){
    const b=$('#'+id)

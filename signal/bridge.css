@@ -66,6 +66,46 @@ body .manifest p{min-height:auto;margin:6px 0 12px}
 .signForm input{color:#fff5e5;background:#141320;border:1px solid #74687a;border-radius:9px;font:16px 'Space Grotesk';padding:13px;width:100%}
 .asGuest{margin-top:22px;color:#ffc58d}
 body[data-save-error=true]:after{content:'Save failed. Check storage or other open sessions.';position:fixed;bottom:10px;left:10px;z-index:100;color:white;background:#97394a;padding:10px}
+body:is([data-page=test],[data-page=course]) main:not(:has(.console)){padding-block:clamp(14px,3.3vh,42px);width:min(1080px,92vw)}
+body[data-page=test]:has(.testing):before{background:radial-gradient(ellipse at 70% 0%,#332636,#15141f 64%)}
+.testing h2,.repairTitle h2,.trials h2{margin:8px 0;font-size:clamp(30px,3vw,45px);letter-spacing:-.04em}
+.testing .quickTests{justify-content:start;margin:14px 0 20px;max-width:none;padding-block:9px;gap:12px}
+.testGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.testing .setup,.previewBox{width:100%;margin:0;max-width:none;border:1px solid #56495f;border-radius:18px;padding:22px}
+.previewBox{display:flex;flex-direction:column;background:linear-gradient(130deg,#282337,#1d1b29)}
+.previewBox small,.previewBox button{color:#ffcc8b;font-size:14px}
+.previewBox #sample{font:clamp(17px,1.6vw,21px)/1.7 var(--mono);color:#f8ede0;overflow-wrap:anywhere;margin:20px 0}
+.previewBox p{font-size:15px;color:#cfc5d1;margin:4px 0 16px}
+.related{display:flex;gap:12px;margin-top:auto}
+.related a{flex:1;padding:14px;border-radius:12px;border:1px solid #514658;justify-content:center}
+.related svg{color:#ffc988}.related a:last-child svg{color:#cbb8ff}
+.related a:hover{background:#44394b}
+.pages{margin-top:18px}
+body .sequence button.tile{padding:clamp(5px,1vh,12px) 15px;border-radius:10px}
+body .unit{height:36px;width:36px}
+.repairTitle{margin-bottom:16px}
+.lessonSteps{display:grid;gap:11px;font-size:15px;margin-bottom:20px;color:#ffdea4}
+.placementNote{color:#ded3df;font-size:15px;line-height:1.5}
+.exerciseTabs{flex-wrap:wrap;margin-bottom:22px}
+.exerciseTabs .btn{padding:10px 14px}
+.exerciseTabs [aria-pressed=true]{color:#ffce92;border-color:#ffce92}
+body .exercises .blocks{display:grid;grid-template-columns:repeat(3,1fr)}
+@media(min-width:800px) and (max-width:1100px){body #shelf{grid-template-columns:repeat(4,1fr)}body #shelf button{padding:10px}}
+@media(max-width:800px){.testing .row,.repairTitle,.repairTitle .actions,.testing .quickTests{flex-wrap:wrap}.testGrid{grid-template-columns:1fr}.testGrid>*{min-width:0}body .exercises .blocks{grid-template-columns:1fr 1fr}}
+.testing #difficulty:not([hidden]){display:flex;gap:4px;padding:4px;background:#171520;border-radius:10px}
+.testing .difficulty{flex:1;justify-content:center;padding:9px;font-size:15px;border-radius:7px}
+.testing .difficulty[aria-pressed=true]{background:#594439;color:#ffdaa5}
+.testing .row,.trials .row{justify-content:space-between}
+.testing .setup label select{max-width:64%;width:64%;min-width:0}
+body[data-page=course]:has(.syllabus):before{background:radial-gradient(ellipse at 60% 0%,#332636,#15141f 64%)}
+body .syllabus .panel,body .syllabus .sequence .tile{background:#282431}
+body .syllabus .sequence .tile:disabled{background:#201d29}
+body .manifest .letters{margin-top:0;background:none;padding:0}
+.manifest .letters .actions{margin:0}
+body .manifest .board{margin-top:6px}
+@media(max-height:770px) and (min-width:801px){body[data-page=map] main:not(:has(.console)){padding-block:12px}body .manifest .board button{padding-block:5px}body .chartHeader{margin-bottom:10px}}
+
+
 
 
 

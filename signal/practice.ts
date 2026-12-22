@@ -1,4 +1,4 @@
-import {$,data,main,pad} from './state'
+import {data,main,pad} from './state'
 import {play} from './session'
 import {drills} from './drills'
 
@@ -37,22 +37,27 @@ const practice=[
 const entriesFor=(i:number)=>[...drills[i].map(([name,,text])=>[name,text]),...practice[i]]
 export function library(lessons:string[][],open:(i:number,j:number)=>void){
  const section=document.createElement('section')
- section.className='library'
- section.innerHTML=`<h3 tabindex="-1">Free practice · 42 exercises</h3>
- <p>Choose any block. Pass guided lesson challenges above to restore station systems.</p>
- ${lessons.map(([lesson],i)=>`<h4>${lesson}</h4><div class="blocks">${entriesFor(i).map(([title,text],j)=>{
+ section.className='library exercises'
+ section.innerHTML=`<a href="#course">← Guided course</a><h2>Exercise library</h2>
+ <p>Choose a skill for extra practice. These drills earn stars. Guided challenges unlock the next lesson.</p>
+ <div class="actions exerciseTabs">${lessons.map(([lesson],i)=>`<button class="btn" data-topic="${i}">${lesson}</button>`).join('')}</div>
+ ${lessons.map(([lesson],i)=>`<article><h4>${lesson}</h4><div class="blocks">${entriesFor(i).map(([title,text],j)=>{
    const result=data.extra[i+'-'+j]
    const stars=j<3?data.medals[i+'-'+j]||0:result?result===100?3:result>=95?2:1:0
    return `<button data-block="${i*6+j}" title="${text.length} keystrokes"><small>${pad(i*6+j+1)}</small><span>${title}</span>
    <span class="stars">${'★'.repeat(stars)}<i>${'☆'.repeat(3-stars)}</i></span></button>`
- }).join('')}</div>`).join('')}`
+ }).join('')}</div></article>`).join('')}`
  main.append(section)
- section.querySelectorAll('button').forEach((button,n)=>button.onclick=()=>{
+ section.querySelectorAll<HTMLButtonElement>('[data-block]').forEach((button,n)=>button.onclick=()=>{
    const i=Math.floor(n/6),j=n%6
    if(j<3)open(i,j)
    else startPractice(i,j,lessons[i][0])
  })
- $('#browse').onclick=()=>{section.scrollIntoView();section.querySelector('h3')!.focus({preventScroll:true})}
+ const tabs=section.querySelectorAll<HTMLButtonElement>('[data-topic]')
+ tabs.forEach((b,i)=>b.onclick=()=>{
+   section.querySelectorAll('article').forEach((a,k)=>{a.hidden=k!==i;tabs[k].ariaPressed=String(i===k)})
+ })
+ tabs[Math.min(data.lesson,6)].click()
 }
 function startPractice(i:number,j:number,lesson:string){
  const entries=entriesFor(i)
@@ -70,20 +75,4 @@ function startPractice(i:number,j:number,lesson:string){
  start(j)
 }
 
-export function workshop(i:number,lesson:string,open:(j:number)=>void){
- const tab=$<HTMLButtonElement>('#workshop')
- const tray=$('.workbench')
- const entries=entriesFor(i)
- const start=(j:number)=>j<3?open(j):startPractice(i,j,lesson)
- tray.innerHTML=entries.map(([name,text],j)=>{
-   const id=i+'-'+j
-   const result=j<3?data.medals[id]?'★'.repeat(data.medals[id]):'':data.extra[id]?data.extra[id].toFixed(1)+'%':''
-   return `<button data-exercise="${j}"><span>${pad(j+1)} · ${name}</span><code>${text.length} keys</code><b>${result||'→'}</b></button>`
- }).join('')
- main.querySelectorAll<HTMLButtonElement>('[data-exercise]').forEach((b,j)=>b.onclick=()=>start(j))
- tab.onclick=()=>{
-   tray.hidden=!tray.hidden
-   tab.ariaExpanded=String(!tray.hidden)
-   if(!tray.hidden)tray.scrollIntoView({block:'nearest'})
- }
-}
+

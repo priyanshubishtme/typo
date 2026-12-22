@@ -37,18 +37,26 @@ export const bank=stories.flatMap(([theme,a,b,c],i)=>{
  })
 })
 export function library(){
- main.innerHTML=`<section class="panel trials"><div class="row"><a href="#test">← Timed tests</a><a href="#course/place">Placement test ↗</a></div>
- <h2>Test library</h2><p>Finish each passage at your own pace. The clock starts on the first key.</p>
+ main.innerHTML=`<section class="panel trials"><div class="row"><a href="#test">← Timed tests</a><small>100 FIXED PASSAGES</small></div>
+ <h2>Test library</h2><p>Practise one skill without a countdown. Repeat the same passage to beat your best speed and check your accuracy.</p>
  <div class="row"><label>Skill <select id="skill"><option>All skills</option>${drills.map(d=>'<option>'+d+'</option>').join('')}</select></label>
  <label><input id="remaining" type="checkbox"> Unfinished only</label><strong>${bank.filter(b=>b.name in data.best).length} / ${bank.length} completed</strong></div>
- <div id="shelf"></div></section>`
+ <div id="shelf"></div><div class="row pages"><button class="btn" id="prev">← Previous</button><span id="pages"></span><button class="btn" id="nextPage">Next →</button></div></section>`
  const skill=$<HTMLSelectElement>('#skill'),remaining=$<HTMLInputElement>('#remaining')
+ let page=0
+ $('#prev').onclick=()=>{page--;filter()}
+ $('#nextPage').onclick=()=>{page++;filter()}
  function filter(){
    const list=bank.filter(b=>(!remaining.checked||!(b.name in data.best))&&(!skill.selectedIndex||skill.value===b.skill))
-   $('#shelf').innerHTML=list.map(b=>`<button data-trial="${b.id}"><small>${b.number} · ${b.skill}</small><strong>${b.theme}</strong>
+   const n=8
+   const pages=Math.max(1,Math.ceil(list.length/n))
+   $('#pages').textContent='Page '+(page+1)+' of '+pages
+   $<HTMLButtonElement>('#prev').disabled=page===0
+   $<HTMLButtonElement>('#nextPage').disabled=page+1>=pages
+   $('#shelf').innerHTML=list.slice(page*n,page*n+n).map(b=>`<button data-trial="${b.id}"><small>${b.number} · ${b.skill}</small><strong>${b.theme}</strong>
    <span>${b.text.length} characters · ${b.name in data.best?data.best[b.name].toFixed(1)+' WPM':'Start →'}</span></button>`).join('')||'<p>All caught up for this skill.</p>'
  }
- skill.onchange=remaining.onchange=filter
+ skill.onchange=remaining.onchange=()=>{page=0;filter()}
  $('#shelf').onclick=e=>{
    const button=(e.target as Element).closest<HTMLElement>('[data-trial]')
    if(!button)return

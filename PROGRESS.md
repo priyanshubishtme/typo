@@ -130,3 +130,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 22j - Document screen controls, scoring, local history and server requirements
 - [x] 23a - Separate the landing tour, station and mission hub and surface rescue actions
 - [x] 23b - Add browser sign-up with separate encrypted profiles and guest saves
+- [x] 23c - Separate guided lessons and free exercises and paginate the fixed test library

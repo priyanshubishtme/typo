@@ -34,9 +34,12 @@ a{color:#5446ab;text-decoration:none}
 <button type="submit">Open workspace →</button>
 <output aria-live="polite"></output></form>
 <a href="../#home">← Back to Typo</a>
+<a id="windows" href="../VeyraSetup.exe" download style="float:right" title="Unsigned beta · WebView2 required">Windows x64 beta ↓</a>
 </main>
 <script type="module">
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})
+const bundled=location.hostname==='veyra.example'
+if(bundled)document.querySelector('#windows').remove()
+if(!bundled&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})
 const slot='veyra.invite'
 const secret=location.hash.slice(1)
 if(secret)history.replaceState(null,'',location.pathname)
@@ -56,7 +59,7 @@ async function enter(token){
    const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt'])
    const file='./seat-'+seat+'.bin'
    const stored=await caches.open('veyra.encrypted').catch(()=>null)
-   const response=navigator.onLine?await fetch(file,{cache:'no-store'}).catch(()=>stored?.match(file)):await stored?.match(file)
+   const response=bundled||navigator.onLine?await fetch(file,{cache:'no-store'}).catch(()=>stored?.match(file)):await stored?.match(file)
    if(!response?.ok)throw Error()
    const data=new Uint8Array(await response.arrayBuffer())
    message=retry

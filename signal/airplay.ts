@@ -1,3 +1,4 @@
+import {connectTiming} from './mark-lines'
 import {notices} from './night-records'
 import {speak,silence} from './sound'
 import {$,main,cleanups,clock,esc,data} from './state'
@@ -330,7 +331,9 @@ export function airplay(){
    $('#creditText').innerHTML=original?'<p>'+esc(song.title)+' · Original Typo production</p>':'<p>'+esc(song.title+' · '+song.artist)+'</p><a href="'+(song.source||'https://incompetech.com/music/royalty-free/index.html?isrc='+song.id)+'" target="_blank" rel="noopener">Recording source ↗</a><a href="'+(song.license||'https://creativecommons.org/licenses/by/4.0/')+'" target="_blank" rel="noopener">Rights & license ↗</a>'+(notices.has(song.id)?'<p>'+esc(notices.get(song.id)!)+'</p>':song.subtitles?'<p>'+(song.id==='dream'?'© 2006 Blender Foundation / Netherlands Media Art Institute / www.elephantsdream.org · CC BY 2.5 · Selected dialogue timed by Typo using local speech recognition. Approximate cues.':'© Blender Foundation | '+(song.id==='sintel'?'www.sintel.org':'www.tearsofsteel.org')+' · CC BY 3.0 · English subtitles from Blender.')+' Full film transcoded for browser playback.</p>':song.source?'<p>Timing data from JamendoLyrics. The lyrics were grouped into short lines. Audio unchanged.</p>':'')
    modal('credits')
  }
+ connectTiming(video,field)
  $('#editText').onclick=()=>{
+   $('#startTiming').hidden=!!song.live
    field.value=song.lines||(song.cues?lrc(song.cues):'')
    $<HTMLInputElement>('#offset').value=String(song.offset||0)
    $('#editor .warning').textContent=''

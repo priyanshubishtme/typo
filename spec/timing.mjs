@@ -1,0 +1,47 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({executablePath:process.env.BROWSER_EXE||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'})
+try{
+ const p=await browser.newPage({viewport:{width:1280,height:800}})
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ p.setDefaultTimeout(9000)
+ await p.addInitScript(()=>localStorage['typo.radio.1']=JSON.stringify({graphics:'2D',mute:true}))
+ await p.goto((process.env.TYPO_URL||'http://127.0.0.1:4391/')+'#music')
+ await p.waitForFunction(()=>document.querySelector('#movie').duration>0&&!document.querySelector('#playMusic').disabled)
+ await p.click('#editText')
+ const input='raat ki hawa\nsubah ki roshni'
+ await p.fill('#lines',input)
+ await p.click('#startTiming')
+ await p.waitForFunction(()=>document.querySelector('#timingAudio').currentTime>0)
+ await p.click('#cancelTiming')
+ assert.equal(await p.inputValue('#lines'),input)
+ await p.click('#startTiming')
+ await p.waitForFunction(()=>document.querySelector('#timingAudio').currentTime>0)
+ const seek=async t=>{
+   await p.locator('#timingAudio').evaluate((a,t)=>{a.pause();a.currentTime=t},t)
+   await p.waitForFunction(()=>!document.querySelector('#timingAudio').seeking)
+ }
+ await seek(3.2)
+ await p.keyboard.press('Space')
+ assert.equal(await p.textContent('#timingLine'),'subah ki roshni')
+ await seek(1)
+ await p.click('#markLine')
+ assert.match(await p.textContent('#editor .warning'),/previous mark/)
+ await seek(6)
+ await p.click('#markLine')
+ await p.click('#undoLine')
+ await seek(7.85)
+ await p.click('#markLine')
+ await p.click('#finishTiming')
+ assert.equal(await p.inputValue('#lines'),'[00:03.20] raat ki hawa\n[00:07.85] subah ki roshni')
+ assert.equal(await p.locator('#timingAudio').evaluate(a=>a.paused&&!a.hasAttribute('src')),true)
+ await p.click('#apply')
+ await p.click('#playMusic')
+ await p.waitForFunction(()=>!!document.querySelector('#nowLine .caret'))
+ await p.keyboard.type('raat')
+ assert.equal(await p.innerText('#score'),'100.0%')
+ await p.keyboard.press('Escape')
+ assert.deepEqual(errors,[])
+ console.log('Lyric sync preview, cancel, keyboard timing, undo, validation and replay scoring passed')
+}finally{await browser.close()}

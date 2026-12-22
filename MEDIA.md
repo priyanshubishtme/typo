@@ -62,3 +62,11 @@ To use your own recording choose My files → Upload audio or video. Add a match
 Use npm run songbook for development or npm run build:songbook for the optional noncommercial distribution. See [credits and conditions](noncommercial/README.md). Choose Media → Songs → Synced lyrics only for all languages or English · synced to exclude the English drills. This build starts on the synced filter and adds 67 English vocal recordings with timed lyric lines. There are 70 English titles with synced lyrics including three pre-existing Jamendo recordings. The Hindi folk and pop items in All remain drills until their transcriptions and lyric rights have been checked. No generated words or instrumentals count toward the synced total.
 
 To check a production build use the account server on port 4391, then run node spec/songbook.mjs. The script checks every optional recording, cue bounds, first line and first-key score. Use node spec/library.mjs on the standard build. Browser tests run with isolated profiles.
+
+## Time lyrics by ear
+
+1. Choose a song or upload a recording you can use. Open Lyrics & sync. Paste the actual lyrics with one line per phrase. Roman Hindi works with a Latin keyboard.
+2. Choose Tap to sync. A separate preview plays at the selected speed and volume. Turn off mute before opening the preview if needed.
+3. Click Mark line or press Space with that button focused when each phrase begins. Scrub the audio bar to skip instrumental sections. Undo rewinds two seconds for another attempt.
+4. Choose Use timings. Save text exports a timestamped copy for your next visit. Apply & return restarts scoring with the new lines. Closing without applying discards your edits.
+5. To use saved timestamps later, import them alongside a recording in My files. Keep stores personal files on this device only. The preview does not send your lyrics to the account server.

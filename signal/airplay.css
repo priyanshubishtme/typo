@@ -247,3 +247,11 @@ body .airplay .airMetrics[hidden]{display:none!important}
  body .airplay:not(.cinema) .airTV :is(#stereo,video){max-height:clamp(150px,calc(100svh - 556px),310px)}
  body .airplay:not(.cinema) .lyricPanel{padding:8px 16px}
 }
+
+#editor [hidden]{display:none!important}
+#timingAudio{width:100%;margin:.45rem 0}
+#timingPosition{font:600 .9rem monospace;letter-spacing:.08em}
+#timingLine{display:block;font-size:clamp(1.3rem,3vw,1.85rem);line-height:1.35;color:#ffcd8b}
+#timingLine,#timingNext{overflow-wrap:anywhere}
+#editor #markLine:enabled,#editor #finishTiming:enabled{background:#ffcd8b;color:#201925}
+#editor #markLine:focus-visible{outline:2px solid white;outline-offset:3px}

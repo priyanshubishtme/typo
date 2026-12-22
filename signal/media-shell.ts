@@ -58,11 +58,20 @@ export function shell(){
  <p>Live channels use the browser player. They can restrict seeking. Your browser connects directly to the provider.</p>
  <input type="url" id="stream" placeholder="https://…" aria-label="Direct stream address"><p class="warning" role="alert"></p>
  <button id="tune">Tune in</button>`)}
- ${dialog('editor','Lyrics & timing',`<div class="actions">${selectFile('lyrics','Import captions','.srt,.lrc,.vtt,.txt')}
+ ${dialog('editor','Lyrics & timing',`<div id="timingInput"><div class="actions">${selectFile('lyrics','Import captions','.srt,.lrc,.vtt,.txt')}
  <button id="exportLines">Save text ↓</button><button id="dictate">Use my typing</button></div>
- <p>Drop LRC, SRT or VTT here, or paste one line per cue. Plain text is spaced evenly. Applying edits starts a new attempt.</p>
+ <p>Drop LRC, SRT or VTT here, or paste one line per cue. Tap along to time plain text, or apply directly for evenly spaced lines. Applying starts a new attempt.</p>
  <textarea id="lines" rows="6" aria-label="Timed lyrics" placeholder="[00:03.00] First line&#10;[00:07.50] Second line"></textarea>
- <div class="actions"><label>${icon(Settings2)} Shift lyrics <input type="number" step=".1" value="0" min="-300" max="300" id="offset"> s</label>
+ </div>
+ <section id="timingPanel" hidden>
+ <p id="timingPosition"></p>
+ <strong id="timingLine" aria-live="polite"></strong>
+ <p id="timingNext"></p>
+ <audio id="timingAudio" controls></audio>
+ <p>Mark each line as the singer starts it. Use Space while Mark line has focus. Undo rewinds for another try.</p>
+ <div class="actions"><button id="markLine">Mark line</button><button id="undoLine">Undo</button>
+ <button id="finishTiming">Use timings</button><button id="cancelTiming">Cancel</button></div></section>
+ <div class="actions" id="applyRow"><button id="startTiming">Tap to sync</button><label>${icon(Settings2)} Shift lyrics <input type="number" step=".1" value="0" min="-300" max="300" id="offset"> s</label>
  <button id="apply">Apply & return</button></div><p class="warning" role="alert"></p>`)}
  ${dialog('credits','Recording credits','<div id="creditText"></div>')}
  </section>`

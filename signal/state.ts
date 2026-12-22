@@ -2,7 +2,7 @@ import {migrate,type Log} from './analytics'
 import type {Stats,Result} from './engine'
 export type Entry=Result & {name:string,date:number,score:number,passed?:boolean}
 const defaults={
-  arcadeFrame:true,scanlines:false,roundLength:120,radio:0,titan:0,log:{} as Log,treasure:0,intro:0,extra:{} as Record<string,number>,
+  liveRating:false,largeText:false,arcadeFrame:true,scanlines:false,roundLength:120,radio:0,titan:0,log:{} as Log,treasure:0,intro:0,extra:{} as Record<string,number>,
   storyLine:0,mail:[] as number[],arcade:{} as Record<string,{best:number,next:number}>,medals:{} as Record<string,number>,chapter:0,lesson:0,placement:'',stats:{} as Stats,history:[] as Entry[],best:{} as Record<string,number>,
   graphics:'High',motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,
   hands:true,mute:false,volume:[28,38,12,75]

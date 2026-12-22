@@ -1,0 +1,24 @@
+body.immersive:has(.console) main{width:min(73vw,125vh);padding:0;margin:0 auto}
+body.immersive .console,body.immersive .console[data-cabinet]{position:fixed;top:7vh;left:50%;transform:translateX(-50%);width:min(73vw,125vh);padding:0;border:0;box-shadow:none;background:#1c1823;border-radius:14px;z-index:2}
+body.immersive .console>.row,body.immersive .console[data-cabinet]>.row{border:0;box-shadow:none;padding:6px 14px;gap:8px;background:#211e2b}
+body.immersive .console[data-cabinet] .viewport{box-shadow:none;border:0}
+body.immersive .console:not(:has(.viewport)) .crt{box-shadow:none;padding:1vh 3%}
+body.immersive .console:not(:has(.viewport)) #line{font-size:clamp(17px,min(2vw,3.25vh),32px);margin:.75vh 0;line-height:1.55;height:4.65em}
+body .console.bigPrompt:not(:has(.viewport)) #line{font-size:clamp(22px,min(2.6vw,4.1vh),42px)}
+body.immersive .console #cue{margin:5px 0}
+body.immersive .console .instruments,body.immersive .console .directive{padding:5px 13px}
+body.immersive:has(.console):before{background:transparent}
+body .console [hidden]{display:none!important}
+.console[data-modifier]:not([data-modifier=""]):after{content:attr(data-modifier);position:absolute;top:103%;left:10px;padding:6px 12px;background:#352838;color:#ffd08c;border-radius:7px}
+#desk kbd{cursor:pointer;user-select:none}
+@media(max-height:650px){body.immersive .console{top:5vh}body.immersive .console>.row small{font-size:11px}}
+body[data-page] main .console:not(:has(.viewport)) .crt:has(#rating[hidden]){padding-left:3%}
+body .console>.row #guideHands{width:auto;padding:6px 9px;font-size:13px}
+body:not(.immersive) #guideHands{display:none}
+body.immersive .console>.row small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0;flex:1}
+body.immersive .console>.row{flex-wrap:nowrap}
+body.immersive .console>.row :is(a,button){flex-shrink:0}
+body.immersive .console[data-cabinet]{top:5.5vh;width:min(71vw,115vh)}
+@media(max-height:700px){body.immersive .console[data-cabinet] .directive{font-size:11px;flex-wrap:nowrap}body.immersive .console[data-cabinet] .instruments{font-size:11px}}
+
+

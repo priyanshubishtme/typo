@@ -7,6 +7,8 @@ export function settings(){
  <label>Graphics <select id="graphics">${['High','Medium','Low','2D'].map(g=>`<option ${g===data.graphics?'selected':''}>${g}</option>`).join('')}</select></label>
  <label>Reduce motion <input type="checkbox" id="motion" ${data.motion?'':'checked'}></label>
  <label>3D hand guides <input type="checkbox" id="hands" ${data.hands?'checked':''}></label>
+ <label>Live speed and accuracy <input type="checkbox" id="showRate" ${data.liveRating?'checked':''}></label>
+ <label>Large typing text <input type="checkbox" id="bigText" ${data.largeText?'checked':''}></label>
  <p>2D uses a flat keyboard and animated pixel scenes. Reduce motion stops camera drift and prints dialogue instantly.</p>
  ${link('credits','Credits ↗')}</div>
  <div class="panel"><h3>Audio mixer</h3><p>Use the speaker in the header to mute everything.</p>
@@ -16,6 +18,8 @@ export function settings(){
  <section class="receiverBox"><h3>Radio tuner</h3><label>Station <select id="dial"><option>108.4 · Night shift</option><option>96.2 · Late bus</option><option>88.5 · First light</option></select></label>
  <button class="btn hot" id="music"></button></section><small id="voiceState" role="status"></small></div></div>
  <small>${permanent?'Saved automatically in this browser':'Storage unavailable. Progress lasts for this session.'}</small>`
+ $('#showRate').onchange=()=>{data.liveRating=$<HTMLInputElement>('#showRate').checked;save()}
+ $('#bigText').onchange=()=>{data.largeText=$<HTMLInputElement>('#bigText').checked;save()}
  const select=$<HTMLSelectElement>('select')
  select.onchange=()=>{data.graphics=select.value;adjust();save()}
  $('#motion').onchange=()=>{data.motion=!$<HTMLInputElement>('#motion').checked;document.body.classList.toggle('still',!data.motion);adjust();save()}

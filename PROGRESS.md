@@ -120,3 +120,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 21i - Add a dedicated upload control to My files
 - [x] 21i - Add a dedicated upload control to My files
 - [x] 22a - Chart key transition accuracy and per-mode progress
+- [x] 22b - Mount games and practice inside the 3D monitor with working desk controls

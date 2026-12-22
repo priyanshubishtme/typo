@@ -93,3 +93,4 @@ No known failing release checks remain. If development continues, use this check
 21i - Add a dedicated upload control to My files. Next — Verify the shelf upload and publish its preview
 21i - Add a dedicated upload control to My files. Next — Verify the shelf upload and publish its preview
 22a - Chart key transition accuracy and per-mode progress. Next — Fit the live console to the station monitor
+22b - Mount games and practice inside the 3D monitor with working desk controls. Next — Add a 3D media deck with playback and speaker controls

@@ -13,6 +13,7 @@ export function keyboard(el:HTMLElement){
       if(k.length===1&&k!==' '&&!/[a-z]/.test(k))key.dataset.shift=shiftKey(k)
       key.style.borderBottomColor=colors[k==='ShiftLeft'?0:finger(k)]
       if(row===rows[0])key.className='dark'
+      key.onclick=()=>window.dispatchEvent(new CustomEvent('deskkey',{detail:k}))
       line.append(key)
       keys.set(k,key)
     }

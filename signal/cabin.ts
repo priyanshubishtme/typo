@@ -127,12 +127,13 @@ export function cabin(scene:StationScene){
  label.rotation.z=.004
  for(let i=0;i<5;i++)box(crt,-.26+i*.031,.217,.418,.028,.036,.012,[amber,'#efb73d','#72aa6f','#4baabe','#4778b4'][i])
  for(let i=0;i<13;i++)box(crt,-.037+i*.018,.218,.415,.008,.046,.01,dark)
- for(let i=0;i<2;i++)cylinder(crt,.43+.107*i,.216,.438,.039,.053,dark,true)
+ for(let i=0;i<2;i++)cylinder(crt,.43+.107*i,.216,.438,.039,.053,dark,true).name=i?'Speaker':'Pause or resume'
  const lights=Array.from({length:7},(_,i)=>box(crt,.235+.023*i,.215,.424,.013,.021,.014,dark))
  for(let i=0;i<13;i++)box(crt,.737,.83,-.276+.029*i,.005,.397,.012,'#3e2c27')
  type(crt,-.34,.051,.38,.27,.033,'KESTREL SYSTEMS','#331f13')
  box(crt,.326,.057,.38,.481,.019,.018,dark)
  box(crt,.605,.057,.381,.036,.019,.019,green,0,true)
+ const stand=crt.children.filter(child=>child.position.y<=.114)
  // Shortwave receiver with tuner and a live equalizer.
  shade(parent,-1,.622,-.09,.91,.59)
  const radio=group(parent,-1.087,.633,-.14)
@@ -144,7 +145,8 @@ export function cabin(scene:StationScene){
  scope.material.transparent=false
  scope.material.depthWrite=true
  for(let i=0;i<3;i++){
-   cylinder(radio,.239-i*.115,.111,.27,.045,.068,'#a79376',true)
+   const knob=cylinder(radio,.239-i*.115,.111,.27,.045,.068,'#a79376',true)
+   knob.name=['Tune station','Volume up','Volume down'][i]
    box(radio,.24-i*.115,.132,.306,.006,.032,.005,dark).rotation.z=-.25
  }
  for(let i=0;i<8;i++)box(radio,-.176,.06+i*.015,.248,.2,.005,.01,'#806952')
@@ -218,12 +220,40 @@ export function cabin(scene:StationScene){
    {page:'games',label:'Arcade break',body:mug},
    {page:'progress',label:'Flight log',body:books}
  ])
+ // Match the physical glass to the live HTML layer, including during camera motion.
+ const point=new Vector3(),offset=new Vector3()
+ let aligned=false
+ function attachScreen(desk:boolean){
+   const panel=desk?document.querySelector<HTMLElement>('.console'):null
+   if(!panel){
+     if(aligned){
+       crt.position.set(.07,.626,-.385);crt.rotation.set(0,-.115,0);crt.scale.setScalar(1)
+       radio.position.set(-1.087,.633,-.14);books.position.set(1.21,.63,-.24)
+       tv.visible=true;aligned=false;stand.forEach(o=>o.visible=true);radio.scale.setScalar(1)
+     }
+     return
+   }
+   if(!aligned){
+     radio.position.set(-.95,.633,.36);radio.scale.setScalar(.64);stand.forEach(o=>o.visible=false);books.position.set(1.14,.63,-.08)
+     tv.visible=false;aligned=true
+   }
+   const box=panel.getBoundingClientRect(),cam=scene.viewer.scene.mainCamera
+   const depth=1.32
+   const unit=2*depth/cam.projectionMatrix.elements[5]/innerHeight
+   crt.scale.set(box.width*unit/1.21,box.height*unit/.767,.48)
+   crt.quaternion.copy(cam.quaternion)
+   point.set((box.left+box.width/2-innerWidth/2)*unit,(innerHeight/2-box.top-box.height/2)*unit,-depth)
+   offset.set(0,.69,.46).multiply(crt.scale)
+   crt.position.copy(point.sub(offset).applyQuaternion(cam.quaternion).add(cam.position))
+ }
+ let lastTune=-1
  let lastArea='',tick=-1,lastPower=-1,feed:HTMLCanvasElement|undefined
  return (show:boolean,t:number,power:number)=>{
    parent.visible=show
    for(const o of old)o.visible=!show
    if(!show)return
    const deskView=scene.getView()==='operator'
+   attachScreen(deskView)
    surveyor.visible=!deskView
    if(!deskView){
      orbit(t)
@@ -233,7 +263,8 @@ export function cabin(scene:StationScene){
      sunbeam.material.opacity=.83+.04*Math.cos(t*3)
    }
    steam.visible=scene.getView()!=='story'&&scene.getGraphics()!=='low'
-   if(Math.floor(t*12)===tick&&lastPower===power&&feed===broadcast&&lastArea===document.body.dataset.page)return
+   if(Math.floor(t*12)===tick&&lastTune===data.radio+data.volume[2]*10+Number(data.mute)*2000&&lastPower===power&&feed===broadcast&&lastArea===document.body.dataset.page)return
+   lastTune=data.radio+data.volume[2]*10+Number(data.mute)*2000
    lastArea=document.body.dataset.page??''
    feed=broadcast
    lastPower=power

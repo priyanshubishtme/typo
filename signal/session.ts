@@ -4,7 +4,7 @@ import {plan} from './coach'
 import {record} from './analytics'
 import {power,SYSTEMS,pageView,station,stationView} from './station'
 import {speak} from './sound'
-import {Run,weakKeys,combine,analyze,type Result} from './engine'
+import {shiftKey,Run,weakKeys,combine,analyze,type Result} from './engine'
 import {keyboard} from './keyboard'
 import {fx,keySound,silence} from './sound'
 import {$,main,data,cleanups,clear,save,clock,esc,link} from './state'
@@ -69,8 +69,8 @@ export function play(o:Round){
  fx('start')
  const run=new Run(o.text)
  const limit=(o.seconds||0)*1000
- main.innerHTML=`<section class="console"><div class="row">
- <small>${esc(o.name)}</small>${o.visual?'<button id="cabinetMode"></button><button id="expandGame"></button>':''}<button id="soundRound"></button><button id="pause"></button><button id="restart"></button>
+ main.innerHTML=`<section class="console ${data.largeText?'bigPrompt':''}"><div class="row">
+ <small>${esc(o.name)}</small>${o.visual?'<button id="cabinetMode"></button><button id="expandGame"></button>':''}<button id="guideHands" aria-label="Show or hide hands" title="Show or hide hands">Hands</button><button id="soundRound"></button><button id="pause"></button><button id="restart"></button>
  ${o.visual?'':'<button id="hideKeys" aria-pressed="false"></button><button id="details" aria-pressed="false"></button>'}
  ${link(o.back||location.hash.slice(1),'','exit')}</div>
  ${o.visual||''}
@@ -92,13 +92,22 @@ export function play(o:Round){
  }
  $('.exit').onclick=()=>{if(!o.back)window.dispatchEvent(new Event('hashchange'))}
  const guide=keyboard($('#desk'))
+ $('#guideHands').ariaPressed=String(data.hands)
+ $('#guideHands').onclick=()=>{
+   data.hands=!data.hands
+   $('#guideHands').ariaPressed=String(data.hands)
+   station?.setHandsVisible(data.hands)
+   save()
+ }
  const line=$('#line'),hint=$('#hint'),live=$('#live'),bar=$<HTMLProgressElement>('progress')
  const metrics=$('#metrics'),rating=$('#rating')
  metrics.hidden=true
+ if(rating)rating.hidden=!data.liveRating
  const controls=(selector:string,el:HTMLElement)=>{
    const button=$(selector)
    if(button)button.onclick=()=>{
      el.hidden=!el.hidden
+     if(rating)rating.hidden=el.hidden&&!data.liveRating
      button.ariaPressed=String(!el.hidden)
      draw()
      tick()
@@ -280,6 +289,26 @@ export function play(o:Round){
      if(!ended&&!paused)o.animate?.(run,elapsed()/1000)
    })
  }
+ let caps=false,shift=false
+ function virtual(e:Event){
+   const k=(e as CustomEvent<string>).detail
+   station?.keyboard.pressKey(k,true)
+   if(k==='CapsLock'||k.startsWith('Shift')){
+     if(k==='CapsLock')caps=!caps
+     else shift=!shift
+     $('.console').dataset.modifier=[caps?'Caps lock':'',shift?'Shift':''].filter(Boolean).join(' + ')
+     return
+   }
+   if(k==='Enter'){if(paused)pause();else if(o.text[run.input.length]===' ')key(new KeyboardEvent('keydown',{key:' '}));else pause();return}
+   const letter=k==='Space'?' ':k
+   if(letter.length!==1&&letter!=='Backspace')return
+   const upper=letter.length===1&&(/[a-z]/.test(letter)?caps!==shift:shift)
+   key(new KeyboardEvent('keydown',{key:upper?shiftKey(letter):letter}))
+   shift=false
+   if(!ended)$('.console').dataset.modifier=caps?'Caps lock':''
+ }
+ window.addEventListener('deskkey',virtual)
+ cleanups.add(()=>window.removeEventListener('deskkey',virtual))
  const blur=()=>{if(run.hits&&!paused&&!o.name.startsWith('Test'))pause()}
  window.addEventListener('blur',blur)
  window.addEventListener('keydown',key)

@@ -1,1 +1,1 @@
-Preview source beta at bb4c133. This is an isolated copy of dist/nightshift. Full Veyra notes remain in BETA.md. Keep the default user preview unchanged.
+Preview source beta at 2515789. Media player, timed English captions and locally hosted licensed tracks verified. The full Veyra notes remain in BETA.md.

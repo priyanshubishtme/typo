@@ -19,7 +19,7 @@ const hunt=[
  [6,'Find the striped tower that guides ships home.','Leave the light on.','The keeper’s journal','“They saw my lamp from the last ferry. I went aboard and sailed home.” The keeper survived.']
 ] as const
 
-export function expedition(open:(index:number)=>void){
+export function expedition(){
  if(location.hash==='#map/inbox'){
    main.innerHTML=`<section class="panel"><div class="row">${link('map','← Rescue route')}${link('test','Send transmission')}</div><h2>Inbox from Earth</h2>
    ${data.mail.map(i=>`<p>${pad(i+1)} · ${earthMessages[i]}</p>`).join('')||'<p>Type ten correct characters in a test to receive a message from Earth.</p>'}</section>`
@@ -32,7 +32,7 @@ export function expedition(open:(index:number)=>void){
  main.innerHTML=`<div class="chartHeader"><div><small>THE LAST SIGNAL · ${data.chapter}/7 CLUES</small><h2>Island map</h2></div>
  <div class="mapTabs"><button id="routeTab" aria-pressed="true">Rescue route</button><button id="huntTab" aria-pressed="false">Treasure hunt · ${step}/7</button></div></div>
  <div class="case"><div><div class="island">${locations.map((name,i)=>`<button title="${name}" aria-label="${i+1} · ${name}" data-id="${i}">${i+1}</button>`).join('')}</div>
- <div class="mapTools"><span id="chartType">Island chart</span><button id="leftTurn" aria-label="Rotate left">↶</button><button id="resetView">Reset</button><button id="rightTurn" aria-label="Rotate right">↷</button><button id="zoomMap">Zoom</button><button id="mapMode">2D</button></div></div>
+ <div class="mapTools"><span id="chartType">Island chart</span><button id="leftTurn" aria-label="Rotate left">↶</button><button id="resetView">Reset</button><button id="rightTurn" aria-label="Rotate right">↷</button><button id="zoomMap">Zoom</button><button id="zoomOut" aria-label="Zoom out" title="Zoom out">${glyph(ZoomOut)}</button></div></div>
  <aside class="manifest"><small id="missionLabel"></small><h3 id="missionName"></h3><p id="missionGoal" aria-live="polite"></p><div class="board"></div></aside></div>
  <div class="letters"><div class="actions">${link('map/inbox',glyph(Mail)+'Inbox ('+data.mail.length+')')}<button id="resumeStory" class="btn hot">${data.chapter===7?'See ending':'Continue rescue'}</button></div></div>`
  $('.manifest').prepend($('.letters'))
@@ -51,8 +51,7 @@ export function expedition(open:(index:number)=>void){
    model=undefined
    host.classList.remove('mode3')
    tools.classList.add('paperMap')
-   $('#mapMode').textContent='3D'
-   $('#chartType').textContent='2D · Select a numbered stop'
+   $('#chartType').textContent='Select a numbered stop'
    markers.forEach((b,i)=>{b.style.left=points[i][0]+'%';b.style.top=points[i][1]+'%'})
  }
  async function relief(){
@@ -62,8 +61,7 @@ export function expedition(open:(index:number)=>void){
      model=islandModel(host,flat)
      host.classList.add('mode3')
      tools.classList.remove('paperMap')
-     $('#chartType').textContent='3D · Drag to explore'
-     $('#mapMode').textContent='2D'
+     $('#chartType').textContent='Drag to explore'
    }catch{
      if(disposed)return
      flat()
@@ -73,18 +71,13 @@ export function expedition(open:(index:number)=>void){
  if(station)station.viewer.enabled=false
  flat()
  if(data.graphics!=='2D'&&innerWidth>760)void relief()
- $('#mapMode').onclick=()=>model?flat():void relief()
  $('#leftTurn').onclick=()=>model?.turn(-1)
  $('#rightTurn').onclick=()=>model?.turn(1)
  
- let zoom=false
- function zoomLabel(){
-   const b=$('#zoomMap')
-   b.title=b.ariaLabel=zoom?'Zoom out':'Zoom in'
-   b.innerHTML=glyph(zoom?ZoomOut:ZoomIn)
- }
- $('#zoomMap').onclick=()=>{model?.turn(2);zoom=!zoom;zoomLabel()}
- $('#resetView').onclick=()=>{model?.turn(0);zoom=false;zoomLabel()}
+ $('#zoomMap').onclick=()=>model?.turn(2)
+ $('#zoomOut').onclick=()=>model?.turn(-2)
+ $('#resetView').onclick=()=>model?.turn(0)
+ function open(i:number){location.hash='story/'+(i+1)}
  cleanups.add(()=>{disposed=true;model?.dispose();silence()})
  $('#resumeStory').onclick=()=>open(data.chapter)
  function choose(i:number){

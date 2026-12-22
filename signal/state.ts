@@ -1,10 +1,11 @@
+import {restoreCases} from './cases'
 import {validEntry,cleanStats} from './records'
 import {user,persist} from './vault'
 import {migrate,type Log} from './analytics'
 import type {Stats,Result} from './engine'
 export type Entry=Result & {name:string,date:number,score:number,hits?:number,passed?:boolean}
 const defaults={
-  liveRating:false,largeText:false,arcadeFrame:true,scanlines:false,roundLength:120,radio:0,titan:0,log:{} as Log,treasure:0,intro:0,extra:{} as Record<string,number>,
+  liveRating:false,largeText:false,arcadeFrame:true,scanlines:false,roundLength:120,radio:0,titan:0,caseDates:[] as number[],investigation:1,log:{} as Log,treasure:0,intro:0,extra:{} as Record<string,number>,
   storyLine:0,mail:[] as number[],arcade:{} as Record<string,{best:number,next:number}>,medals:{} as Record<string,number>,chapter:0,lesson:0,placement:'',stats:{} as Stats,history:[] as Entry[],best:{} as Record<string,number>,
   graphics:'High',motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,
   hands:true,mute:false,volume:[28,38,12,75]
@@ -22,7 +23,7 @@ try{
    }
  }
  if(![0,1,2].includes(data.radio))data.radio=0
- if(!Number.isInteger(data.titan)||data.titan>4||data.titan<0)data.titan=0
+ repairCases()
  data.history=data.history.filter(validEntry).slice(0,100)
  data.stats=cleanStats(data.stats)
  data.mail=data.mail.filter(i=>Number.isInteger(i)&&i>=0&&i<7)
@@ -34,10 +35,16 @@ try{
  else data.log=Object.fromEntries(Object.entries(data.log).filter(([date,d])=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&d&&typeof d.keys==='string'&&[d.passed,d.incomplete,d.failed,d.learning,d.earlier,d.weighted,d.hits,d.errors,d.runs].every(Number.isFinite)))
  if(data.graphics==='Low')data.graphics='Medium'
  if(!['High','Medium','2D'].includes(data.graphics))data.graphics=defaults.graphics
- for(const k of ['lesson','chapter','storyLine','treasure'] as const)if(!Number.isInteger(data[k])||data[k]<0||data[k]>7)data[k]=0
+ for(const k of ['lesson','chapter','treasure'] as const)if(!Number.isInteger(data[k])||data[k]<0||data[k]>7)data[k]=0
+ if(!Number.isInteger(data.storyLine)||data.storyLine<0)data.storyLine=0
  data.volume=defaults.volume.map((s,i)=>Number.isFinite(data.volume[i])?Math.max(0,Math.min(data.volume[i],100)):s)
  localStorage.setItem(slot,JSON.stringify(data))
 }catch{permanent=false}
+export function repairCases(){
+ data.caseDates=restoreCases(data.investigation===2?[]:data.history,data.caseDates)
+ data.titan=data.caseDates.length
+ data.investigation=2
+}
 export function save(){
   if(user){persist(data);return}
   try{localStorage.setItem(slot,JSON.stringify(data));permanent=true}

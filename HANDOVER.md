@@ -112,3 +112,4 @@ No known failing release checks remain. If development continues, use this check
 23i - Validate stored records and verify profile isolation and saved certificates. Next — Publish isolated preview after asset check
 23j - Document local accounts, navigation, controls and scoring after production checks. Next — Check the hosted build. Server identity and cross-device sync remain outside the static preview
 24a - Give Typo a rooftop explorer, 30 playable daily drills and a nine-step interactive guide. Next — Extend the island story and track terminal cases by completed command
+24b - Open Story on the island, expand seven chapters and require evidence for eight Titan cases. Next — Verify per-activity history and broaden the media player

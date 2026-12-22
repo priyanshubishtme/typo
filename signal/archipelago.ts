@@ -146,7 +146,7 @@ export function islandModel(host:HTMLElement,onLost:()=>void){
    turn(dir:number){
      if(!dir){angle=.16;tilt=.87;zoom=1}
      else if(Math.abs(dir)===1)angle+=dir*Math.PI/6
-     else zoom=zoom===1?1.12:1
+     else zoom=Math.max(.7,Math.min(1.45,zoom+Math.sign(dir)*.12))
      schedule()
    },
    dispose(){

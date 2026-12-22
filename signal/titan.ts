@@ -1,4 +1,5 @@
-import {createElement,Mail,FolderOpen,Radio,Terminal,Minus,X,Monitor,Gamepad2,Map} from 'lucide'
+import {cases,totalCases} from './cases'
+import {createElement,Mail,FolderOpen,Radio,Terminal,Minus,X,Monitor} from 'lucide'
 import {main,$,data,save,clear,link,pad,cleanups} from './state'
 import {play} from './session'
 import {speak,fx,silence} from './sound'
@@ -6,28 +7,6 @@ import {stars,surface} from './landscape'
 import {portrait} from './portraits'
 import './titan.css'
 
-const cases=[
- {title:'The black box',who:'Mira',
- message:'Kabir, my flight recorder says Norman cut my engine. He says he never touched it. Find the recorder that was actually on my ship.',
- file:'Launch ledger',evidence:['T-14  ·  Training deck','T-41  ·  Mira / launch 06:14','T-44  ·  Norman / ground control'],
- question:'Enter Mira’s recorder ID.',answer:'T-41',hint:'Read the launch ledger in Files. Include the dash.',
- command:'mount T-41 as read only',result:'A shutdown packet was signed with Norman’s key. Check its timestamp.'},
- {title:'A borrowed voice',who:'Norman',
- message:'I recorded that order during a drill. Listen to the receiver. My real call ends with two knocks. The copy drops the second one.',
- file:'Receiver notes',evidence:['Select Radio. Tune each frequency.','The archive repeats a single knock.','Live pilots send two.'],
- question:'Which frequency is live? Enter the number in MHz.',answer:'108.4',hint:'Listen or read the caption on each radio preset. Look for two knocks.',
- command:'isolate 108.4 MHz and trace source',result:'The second signal came from a simulator called Titan.'},
- {title:'Six minutes missing',who:'Mira',
- message:'Norman’s voice is on the recording, but he was talking before I even launched. Find the delay between the two orders.',
- file:'Titan event history',evidence:['06:08  ·  Drill order stored','06:14  ·  Mira lifted off','06:20  ·  Same order sent again'],
- question:'Minutes from the original order to its replay?',answer:'12',hint:'Subtract 08 from 20. Ignore the launch time.',
- command:'reject packets older than 12 minutes',result:'The simulator was still forwarding drills to flight control.'},
- {title:'One way home',who:'Norman',
- message:'I wired the simulator to the wrong antenna. I can pull the cable, but we need a safe backup for Mira first. Find the only relay that can reach her.',
- file:'Relay status',evidence:['WEST   ·  simulator only','NORTH  ·  no power','EAST   ·  live, isolated'],
- question:'Which relay can carry the rescue signal?',answer:'east',hint:'Find the live relay in Files.',
- command:'switch to EAST, disconnect Titan, restore thrust.',result:'The rescue channel is clear. Mira has control again.'}
-]
 const channels=[
  ['88.5','Vela','Weather buoy. Wind from the north.'],
  ['96.2','Norman','Stop the engine. [Knock]'],
@@ -78,10 +57,9 @@ export function desktop(){
  const mission=cases[n]
  const solved=n===cases.length
  main.innerHTML=`<section class="terminalOS">
- <div class="osMenu"><b>${glyph(Monitor)} Titan Hunt</b><span>${pad(n)} / 04 solved</span>${link('home','Return to station ↗','')}</div>
+ <div class="osMenu"><b>${glyph(Monitor)} Titan Hunt</b><span>${pad(n)} / ${pad(totalCases)} solved</span>${link('home','Return to station ↗','')}</div>
  <div class="workspace">
- <div class="launchpad">${apps.map((a,i)=>`<button data-app="${i}">${glyph(icons[i])}${a}</button>`).join('')}
- ${link('games',glyph(Gamepad2)+'Arcade','') }${link('map',glyph(Map)+'Map','')}</div></div>
+ <div class="launchpad">${apps.map((a,i)=>`<button data-app="${i}">${glyph(icons[i])}${a}</button>`).join('')}</div></div>
  <div class="taskbar">${apps.map((a,i)=>`<button hidden data-task="${i}">${glyph(icons[i])}${a}</button>`).join('')}<time></time></div>
  </section>`
  const desk=$('.workspace')
@@ -126,7 +104,7 @@ export function desktop(){
  }
  const [inbox,files,radio,consoleApp]=windows.map(w=>w.querySelector<HTMLElement>('.appBody')!)
  radio.innerHTML=`<small>Receiver · MHz</small><div class="row">${channels.map(([hz])=>`<button class="btn">${hz}</button>`).join('')}</div>
- <p id="tuned" aria-live="polite">Choose a frequency to hear the signal.</p>
+ <p id="tuned" aria-live="polite">Choose a frequency to hear the signal.</p><button class="btn hot" id="radioReply">Open terminal →</button>
  <button class="btn" id="stopSignal">Stop voice</button>`
  radio.querySelectorAll('.row button').forEach((b,i)=>b.addEventListener('click',()=>{
    const [hz,who,caption]=channels[i]
@@ -134,13 +112,14 @@ export function desktop(){
    speak(who,caption.replaceAll('[Knock]','Knock.'))
  }))
  $('#stopSignal').onclick=silence
+ $('#radioReply').onclick=()=>open(3)
  if(solved){
-   inbox.innerHTML=`<small>Case closed · Mira</small><h3>Manual control restored</h3>
-   <p>“Norman told me everything. I asked him to stay on the line. He’s been reading me the bus timetable for twenty minutes.”</p>
+   inbox.innerHTML=`<small>Case closed · Mira</small><h3>Paper Moon recovered</h3>
+   <p>“All those years I thought I’d lost my first ship. Come to the hangar on Saturday. I’ll show you how to land her.”</p>
    ${link('story','Follow the rescue →','btn hot')}`
    files.innerHTML=cases.map(c=>`<p>✓ ${c.result}</p>`).join('')
    consoleApp.innerHTML='<p>Titan isolated. All commands accepted.</p><button id="replayCase" class="btn">Replay investigation</button>'
-   $('#replayCase').onclick=()=>{data.titan=0;save();desktop()}
+   $('#replayCase').onclick=()=>{if(confirm('Start again from case one? Past reports stay in Insights.')){data.titan=0;data.caseDates=[];data.investigation=2;save();desktop()}}
  }else{
    inbox.innerHTML=`<div id="sender"></div><small>Case ${pad(n+1)} · ${mission.who}</small><h3>${mission.title}</h3>
    <p>${mission.message}</p><button id="listen">▷ Play message</button>
@@ -153,7 +132,7 @@ export function desktop(){
    ${mission.evidence.map(line=>`<pre>${line}</pre>`).join('')}
    <button id="send" class="btn hot">Open terminal →</button>`
    $('#send').onclick=()=>open(3)
-   consoleApp.innerHTML=`<small>Diagnosis · ${pad(n+1)} / 04</small>
+   consoleApp.innerHTML=`<small>Diagnosis · ${pad(n+1)} / ${pad(totalCases)}</small>
    <form><label for="command">${mission.question}</label><input id="command" required maxlength="40" autocomplete="off" spellcheck="false">
    <div class="row"><button class="btn hot">Verify ↵</button><button type="button" id="hintCase">Show hint</button></div>
    <p role="status"></p></form>`
@@ -169,12 +148,12 @@ export function desktop(){
      play({name:'Titan Hunt · '+mission.title,guide:true,text:mission.command,strict:true,
        stage:'Type the recovery command with at least 95% accuracy.',
        pass:r=>r.accuracy>=95,after:(_,ok)=>{
-         if(ok)data.titan=Math.max(n+1,data.titan)
+         if(ok&&n===data.titan){data.caseDates.push(Date.now());data.titan=data.caseDates.length}
          return ok?mission.result:'The command is safe to retry. Check your punctuation.'
-       },button:n===3?'Read Mira’s reply':'Next case',next:desktop})
+       },button:n===totalCases-1?'Read Mira’s reply':'Next case',next:desktop})
    }
  }
  open(0)
- if(!solved&&innerWidth>980)open(3)
+ if(!solved){inbox.insertAdjacentHTML('beforeend','<p class="titanStep">Find the clue, enter your answer in Terminal, then type the command at 95% accuracy.</p>')}
 }
 

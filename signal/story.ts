@@ -11,7 +11,7 @@ import './story.css'
 export function world(){
  clear()
  silence()
- expedition(story)
+ expedition()
 }
 export function story(index=data.chapter){
  clear()
@@ -20,7 +20,7 @@ export function story(index=data.chapter){
    name:'Welcome home',place:'Night Owl diner',objective:'Mira has landed. At sunrise, the crew meets over coffee.',
    lines:[
      'Norman|I signed the report. I left the training line open. I should have told you as soon as I knew.',
-     data.titan===4?'Mira|I brought the Titan recording. Put it in the report, Norman. No one else gets to fly with that switch.':'Mira|The recording is still on Titan. Seal that switch before another crew takes off.',
+     data.titan>=4?'Mira|I brought the Titan recording. Put it in the report, Norman. No one else gets to fly with that switch.':'Mira|The recording is still on Titan. Seal that switch before another crew takes off.',
      'Norman|I will. I kept your booth by the window. Dot’s been saving your seat.',
      'Mira|There you are, Dot. Coffee first, Norman. Then we rebuild it together.'
    ]
@@ -36,7 +36,7 @@ export function story(index=data.chapter){
  <span class="soundbars" aria-hidden="true">${Array.from({length:11},(_,i)=>`<i style="--bar:${i}"></i>`).join('')}</span>
  <small id="position"></small></div>
  <p id="words"></p><div class="actions">
- <button id="advance" class="btn hot"></button><button id="repeat">Replay voice</button><button id="stopVoice">Stop voice</button>
+ <button id="rewind" class="btn">← Previous</button><button id="advance" class="btn hot"></button><button id="repeat">Replay voice</button><button id="stopVoice">Stop voice</button>
  <button id="shot" aria-pressed="false">Wide shot</button><button id="log">Transcript</button><span class="online">${restored?SYSTEMS[index].name+' online · +5% assist':chapter.place}</span></div></section>
  <dialog class="paper"><form method="dialog"><button class="btn">Close ×</button></form><small>RADIO LOG / ${pad(index+1)}</small><article></article></dialog>`
  const display=portrait($('.portrait'))
@@ -68,6 +68,8 @@ export function story(index=data.chapter){
  function show(){
    if(!finale&&index===data.chapter){data.storyLine=line;save()}
    const [who,text]=chapter.lines[line].split('|')
+   $<HTMLButtonElement>('#rewind').disabled=!line
+   $('#rewind').onclick=()=>{if(line){line--;show()}}
    $('.dialogue').dataset.speaker=who
    $('#position').textContent=pad(line+1)+' / '+pad(chapter.lines.length)
    const frame=()=>frameDialogue(who,line,wide)
@@ -124,7 +126,7 @@ export function story(index=data.chapter){
  }
  function transmit(){
    const chapter=chapters[index]
-   game(chapter.game,{title:'Chapter '+(index+1)+' · '+chapter.name,text:chapter.text,objective:chapter.objective,reward:chapter.clue,assisted:restored,complete:()=>story(index+1),earn:()=>{
+   game(chapter.game,{title:'Chapter '+(index+1)+' · '+chapter.name,text:chapter.text,objective:chapter.objective,reward:chapter.clue,assisted:restored,complete:()=>{location.hash="story/"+(index+2)},earn:()=>{
      if(index===data.chapter){
        data.chapter++
        data.storyLine=0

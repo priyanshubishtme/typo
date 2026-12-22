@@ -1,3 +1,4 @@
+import {totalCases} from './cases'
 import {Group,Mesh,BoxGeometry,CylinderGeometry,SphereGeometry,TorusGeometry,MeshStandardMaterial,MeshBasicMaterial,
  TubeGeometry,CatmullRomCurve3,Vector3,CanvasTexture,PlaneGeometry,SRGBColorSpace,NearestFilter,PointLight,ExtrudeGeometry,Shape,Color} from 'threepipe'
 import {earth} from './earth'
@@ -300,7 +301,7 @@ export function cabin(scene:StationScene){
      screen.fillRect(62,168,196,26)
      screen.font='bold 13px monospace'
      screen.fillStyle='#ffda96'
-     screen.fillText('> TITAN HUNT  /  '+data.titan+' OF 4',79,186)
+     screen.fillText('> TITAN HUNT  /  '+data.titan+' OF '+totalCases,79,186)
    }
    const area=document.body.dataset.page
    const transmit=area==='test'

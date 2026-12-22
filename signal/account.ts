@@ -1,4 +1,4 @@
-import {main,$,data,fresh,save,link} from './state'
+import {main,$,data,fresh,repairCases,save,link} from './state'
 import {unlock,user,logout} from './vault'
 export function account(){
  const signup=location.hash.endsWith('/signup')
@@ -22,7 +22,7 @@ export function account(){
    button.disabled=true;status.textContent='Opening profile…'
    try{
      const profile=await unlock($<HTMLInputElement>('#handle').value.toLowerCase(),$<HTMLInputElement>('#pass').value,signup,fresh())
-     Object.assign(data,profile);save()
+     Object.assign(data,fresh(),profile);repairCases();save()
      location.hash='home'
    }catch(err){status.textContent=err instanceof Error?err.message:'Storage unavailable.';button.disabled=false}
  }

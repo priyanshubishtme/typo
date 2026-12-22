@@ -1,3 +1,4 @@
+import {totalCases} from './cases'
 import {mediaHistory} from './media-history'
 import {resultPage} from './session'
 import {account} from './account'
@@ -11,7 +12,7 @@ import {cleanups} from './state'
 import {adjust,pageView,SYSTEMS,inspectSystem} from './station'
 import './station.css'
 import {settings,credits} from './settings'
-import {world} from './story'
+import {story,world} from './story'
 import {gamesPage} from './games'
 import {tests} from './tests'
 import {airplay} from './airplay'
@@ -56,7 +57,7 @@ function header(page:string){
 }
 function missions(){
  main.innerHTML=`<div class="missionList"><small>THE LAST SIGNAL</small><h2>Choose a mission</h2>
- ${[['map','Rescue route','Help Mira reach Earth through seven story chapters.',data.chapter,7],['map/hunt','Treasure hunt','Trace the missing lighthouse keeper through seven hidden caches.',data.treasure,7],['titan','Titan Hunt','Search the desktop and run recovery commands to solve four cases.',data.titan,4]].map(([route,name,desc,count,total])=>`<a href="#${route}"><span><b>${name}</b>${desc}</span><strong>${count} / ${total} ↗</strong></a>`).join('')}
+ ${[['map','Rescue route','Help Mira reach Earth through seven story chapters.',data.chapter,7],['map/hunt','Treasure hunt','Trace the missing lighthouse keeper through seven hidden caches.',data.treasure,7],['titan','Titan Hunt','Search the desktop and run recovery commands to solve eight cases.',data.titan,totalCases]].map(([route,name,desc,count,total])=>`<a href="#${route}"><span><b>${name}</b>${desc}</span><strong>${count} / ${total} ↗</strong></a>`).join('')}
  ${link('home','← Back to station','btn')}</div>`
 }
 function home(landing=false){
@@ -125,7 +126,7 @@ function route(){
  const path=location.hash.slice(1)
  if(path==='routine'){document.body.dataset.page='welcome';pageView();header('welcome');home(true);$('#routine').scrollIntoView();return}
  if(/^#daily\/([1-9]|[12]\d|30)$/.test(location.hash)){document.body.dataset.page='course';header('course');dailyRun(Number(path.split('/')[1])-1);return}
- const name=path.includes('/')&&!/^(course\/(?:[1-7]|place|library|practice)|map\/(?:hunt|inbox)|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-5]|insights\/(?:[0-9]|10|11)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
+ const name=path.includes('/')&&!/^(story\/[1-8]|course\/(?:[1-7]|place|library|practice)|map\/(?:hunt|inbox)|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-5]|insights\/(?:[0-9]|10|11)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
  document.body.dataset.page=name
  document.title='Typo • '+({music:'Type to the beat',insights:'Insights',titan:'Titan Hunt',home:'The Last Signal',course:'Course',test:'Typing test',story:'Story',progress:'Flight log',games:'Arcade',map:'Island map',systems:'Station tour',settings:'Settings',credits:'Credits'}[name]||'The Last Signal')
  document.body.classList.toggle('still',!data.motion)
@@ -145,7 +146,11 @@ function route(){
  if(name==='insights'){document.title='Typo • Insights';return insights()}
  if(name==='progress')return progress()
  if(name==='games')return gamesPage()
- if(name==='story'){history.replaceState(null,'','#map');route();return}
+ if(name==='story'){
+   const chapter=Number(path.split('/')[1])-1
+   if(Number.isInteger(chapter)&&chapter<=data.chapter)return story(chapter)
+   history.replaceState(null,'','#map');route();return
+ }
  if(name==='map')return world()
  if(name==='credits')return credits()
  if(name==='settings')return settings()

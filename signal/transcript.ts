@@ -73,6 +73,75 @@ export const chapters:Chapter[]=[
    puzzle:['Which rescue route fits the clues?',['West hill · 06:00 · CH 2','East coast · 06:00 · CH 2','East coast · 00:00 · CH 1'],1,'The bus ran east. Use the sunrise and the channel that waited.']
  }
 ]
+// The same chapter script drives voice, captions, portraits and the 3D cast.
+const intercepts=[
+ [
+  'Mira|My cabin lights just went out. I can see the city upside down in the glass.',
+  'Kabir|Count the lights on your recorder. I used to fix these when the night shift got quiet.',
+  'Mira|Four amber. One white. There’s a strip of paper coming out of it.',
+  'Kabir|Read the top line. Leave the time stamp until last.',
+  'Mira|Flight T-41. Training copy. Signed at 06:08. Kabir, at eight past I was still on the ground.',
+  'Norman|I ran the last drill at eight past. I pulled the plug myself.',
+  'Vela|Ten seconds to lockout. Choose which flight to release.'
+ ],
+ [
+  'Vela|A second ship just checked in with the same number. Both pilots know the family password.',
+  'Kabir|The first one even said my name the way you used to when I’d broken something.',
+  'Mira|You usually had. Remember that clock you made me for my birthday?',
+  'Kabir|You kept it behind the wall because you hated the tick.',
+  'Mira|It was the only thing that kept going when the lights went out.',
+  'Norman|An old recording can repeat a password. It can’t wait for you to finish a new question.',
+  'Kabir|Then let’s try the wall again. I’ll knock first.'
+ ],
+ [
+  'Mira|Kabir, there’s a yellow line on my scope. It’s moving down the coast at thirty kilometres an hour.',
+  'Vela|It stops every four hundred metres. The last stop is a field of antennas.',
+  'Kabir|I can hear coins falling down a slot. That’s a ticket machine.',
+  'Norman|Dispatch has two routes tonight. North is electric. East still uses a roof aerial.',
+  'Kabir|I found an old ticket in my wallet. Dot chewed off the corner with the route number.',
+  'Mira|Turn it over. You wrote the time we got him home.',
+  'Kabir|And a little sun coming up over the sea. Now I remember.'
+ ],
+ [
+  'Cook|Your driver’s here. He’s waving a ticket at me like it’s a warrant.',
+  'Kabir|He’s got my radio. Keep him there. Do you still have a spare antenna on the roof?',
+  'Cook|It rusted through last winter. I’ve got a length of copper and a grill that hasn’t worked since Tuesday.',
+  'Norman|Run the wire up the exhaust pipe. Keep the grill off.',
+  'Cook|I’m getting a voice. It’s a child asking for two coffees, one with extra milk.',
+  'Mira|That was me. I recorded that in the simulator when I was sixteen. It’s playing my first landing.',
+  'Kabir|So the old route ends at a runway that closed years ago. We’ll make a new one with the light.'
+ ],
+ [
+  'Vela|The coast guard found a canvas tent beside the lighthouse. Someone’s been sleeping next to the relay.',
+  'Norman|It’s mine. I’ve been watching a light come on at the wrong end of the day.',
+  'Mira|How long have you known?',
+  'Norman|Three nights. I thought I could fix it before anybody noticed.',
+  'Kabir|I signed the maintenance slip you left in my tray. I didn’t read past the first page.',
+  'Mira|We’ll read it together on the ground. Both pages. What does the real clock say?',
+  'Vela|The keeper’s log is stamped at sunrise. The lamp burns for exactly one minute.'
+ ],
+ [
+  'Norman|One more thing before you cut the line. The simulator is storing its own version of this call.',
+  'Kabir|If we shut it down, do we lose the recording?',
+  'Norman|We lose my signature on the drill. I’d rather you kept it.',
+  'Mira|Then copy it now. The sea’s so close I can see the white tips of the waves.',
+  'Vela|Copy complete. Both pilots are asking you to open the gate.',
+  'Kabir|Only one waited for me. I’m going to close the other channel.',
+  'Mira|If it goes quiet, count to three. I’ll still be here.'
+ ],
+ [
+  'Vela|I’ve lost the return signal. There is one minute of fuel left.',
+  'Kabir|One. Two. Three.',
+  'Mira|Still here. I can see the striped tower but I can’t tell the lamp from its reflection.',
+  'Cook|I’ve got every driver in town lined up on the coast road. Watch their headlights.',
+  'Norman|They’re switching them on in sequence. Follow the light that moves.',
+  'Mira|It looks like the yellow line from the bus. All the way home.',
+  'Kabir|Dot’s asleep on the receiver. Talk softly when you land.',
+  'Mira|Read me the coast, the time and the channel. Then you can let go.'
+ ]
+]
+chapters.forEach((chapter,i)=>chapter.lines.push(...intercepts[i]))
+chapters[0].puzzle=['Which ship is still in flight?',['T-14','T-41','The training copy'],1,'Read the paper that came from Mira’s recorder.']
 export const earthMessages=[
  'Ground control heard two knocks. We’re keeping the channel clear.',
  'A driver at stop nine remembers you both. He asked about the cat.',

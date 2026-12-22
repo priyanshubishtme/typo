@@ -6,6 +6,8 @@ import {main,$,data,pad,save,clear,cleanups} from './state'
 import {speak,fx,silence} from './sound'
 import {game} from './games'
 import {chapters} from './transcript'
+import {episodes} from './after'
+import {play} from './session'
 import './story.css'
 
 export function world(){
@@ -13,10 +15,11 @@ export function world(){
  silence()
  expedition()
 }
-export function story(index=data.chapter){
+export function story(index=data.chapter,episode=-1){
  clear()
  const finale=index>=7
- const chapter=finale?{
+ const special=episodes[episode]
+ const chapter=special??(finale?{
    name:'Welcome home',place:'Night Owl diner',objective:'Mira has landed. At sunrise, the crew meets over coffee.',
    lines:[
      'Norman|I signed the report. I left the training line open. I should have told you as soon as I knew.',
@@ -24,11 +27,11 @@ export function story(index=data.chapter){
      'Norman|I will. I kept your booth by the window. Dot’s been saving your seat.',
      'Mira|There you are, Dot. Coffee first, Norman. Then we rebuild it together.'
    ]
- }:chapters[index]
+ }:chapters[index])
  const restored=data.lesson>index
  let line=!finale&&index===data.chapter?Math.min(data.storyLine,chapter.lines.length-1):0
  let timer=0,awaiting=false,wide=false
- main.innerHTML=`<div class="sceneTitle"><div><small>${finale?'07 / 07 · SIGNAL RESTORED':'CHAPTER '+pad(index+1)+' / 07'}</small><h2>${chapter.name}</h2></div>
+ main.innerHTML=`<div class="sceneTitle"><div><small>${special?'AFTER HOURS · '+(episode+1)+' / 03':finale?'07 / 07 · SIGNAL RESTORED':'CHAPTER '+pad(index+1)+' / 07'}</small><h2>${chapter.name}</h2></div>
  <p class="missionBrief">${chapter.objective}</p>
  <button id="map" class="btn">Rescue route ↗</button></div>
  <div class="monitor"></div>
@@ -45,7 +48,7 @@ export function story(index=data.chapter){
  function logbook(){
    const heard=chapter.lines.slice(0,line+1)
    $('article').innerHTML=heard.map(s=>`<p><b>${s.split('|')[0]}</b> ${s.split('|')[1]}</p>`).join('')+
-   '<small>RECOVERED CLUES</small>'+chapters.slice(0,index).map(c=>`<p>${c.clue}</p>`).join('')
+   '<small>RECOVERED CLUES</small>'+(special?[]:chapters.slice(0,index)).map(c=>`<p>${c.clue}</p>`).join('')
    log.showModal()
  }
  $('#log').onclick=logbook
@@ -95,9 +98,10 @@ export function story(index=data.chapter){
    else words.textContent=text
    speak(who,text)
    $('#repeat').onclick=()=>{repeatPerformance();speak(who,text)}
+   if(special&&line===chapter.lines.length-1){$('#advance').textContent='Solve clue →';$('#advance').onclick=puzzle;return}
    if(finale&&line===chapter.lines.length-1){
-     $('#advance').textContent='Back to station →'
-     $('#advance').onclick=()=>{location.hash='home'}
+     $('#advance').textContent='Visit Night Owl →'
+     $('#advance').onclick=()=>{location.hash='diner'}
      return
    }
    $('#advance').textContent=line+1<chapter.lines.length?'Next →':chapters[index].puzzle?'Solve clue →':'Transmit →'
@@ -112,7 +116,7 @@ export function story(index=data.chapter){
    awaiting=true
    frameDialogue('Vela',line,true)
    clearInterval(timer)
-   const [question,answers,right,hint]=chapters[index].puzzle!
+   const [question,answers,right,hint]=special?[special.question,special.answers,special.right,special.hint] as const:chapters[index].puzzle!
    $('.dialogue').innerHTML=`<small>DECODE / ${chapter.place.toUpperCase()}</small><p id="answer" aria-live="polite">${question}</p>
    <div class="actions">${answers.map(x=>`<button class="btn" data-answer>${x}</button>`).join('')}<button id="log">Transcript</button></div>`
    $('#log').onclick=logbook
@@ -125,6 +129,16 @@ export function story(index=data.chapter){
    speak('Vela',question)
  }
  function transmit(){
+   if(special){
+     play({name:'After hours · '+special.name,text:special.text,guide:true,strict:true,back:'after/'+(episode+1),
+       stage:'Type the dispatch with 95% accuracy.',pass:r=>r.accuracy>=95,
+       after:(_,ok)=>{
+         if(!ok)return 'The line is still open. Try the message again at a steady pace.'
+         data.afterHours=Math.max(episode+1,data.afterHours);save()
+         return special.result
+       },button:episode===2?'Return to diner':'Next chapter',next:()=>{location.hash=episode===2?'diner':'after/'+(episode+2)}})
+     return
+   }
    const chapter=chapters[index]
    game(chapter.game,{title:'Chapter '+(index+1)+' · '+chapter.name,text:chapter.text,objective:chapter.objective,reward:chapter.clue,assisted:restored,complete:()=>{location.hash="story/"+(index+2)},earn:()=>{
      if(index===data.chapter){

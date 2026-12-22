@@ -1,0 +1,15 @@
+body[data-page=diner] main{padding:0;max-width:none;width:100%}
+#diner{position:relative;height:calc(100dvh - 84px);min-height:340px;overflow:hidden;background:#181526}
+#diner canvas{width:100%;height:100%;touch-action:none;cursor:grab;outline:0}
+#diner canvas:active{cursor:grabbing}
+.dinerBar,.dinerHelp{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;background:#120f20e8;border:1px solid #ffdfc438;padding:12px 18px;border-radius:14px;width:max-content;max-width:95%;font-size:15px}
+.dinerBar{top:14px;color:#ffd38e;z-index:2}
+.dinerBar b{font:13px var(--pixel)}
+.dinerBar summary{cursor:pointer;color:var(--teal)}
+.dinerBar details[open]{display:grid;gap:12px}
+.dinerBar a:hover{text-decoration:underline}
+.dinerHelp{bottom:14px}
+.dinerHelp div{display:flex;gap:4px}
+.dinerHelp [data-walk]{padding:9px 13px;touch-action:none;user-select:none}
+#diner .btn{min-height:40px}
+@media(max-width:840px){.dinerHelp span,.dinerBar b{display:none}.dinerHelp{flex-wrap:wrap;justify-content:center;padding:8px;gap:6px}.deskTools{flex-wrap:wrap}}

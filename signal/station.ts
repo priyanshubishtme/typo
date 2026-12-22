@@ -44,7 +44,7 @@ const narrow=matchMedia('(max-width: 760px)')
 narrow.addEventListener('change',()=>stationView(view))
 
 function needsRoom(){
- return !(view==='overview'&&['map','welcomeInfo','course','test','account','results','missions','insights','progress','credits','titan','music'].includes(document.body.dataset.page||''))&&data.graphics!=='2D'&&!unavailable&&!narrow.matches
+ return !(view==='overview'&&['map','after','diner','welcomeInfo','course','test','account','results','missions','insights','progress','credits','titan','music'].includes(document.body.dataset.page||''))&&data.graphics!=='2D'&&!unavailable&&!narrow.matches
 }
 export function stationView(next:StationView){
  view=next

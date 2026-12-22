@@ -75,7 +75,7 @@ function home(landing=false){
  <div class="actions">${link('story',icon(Play)+(data.chapter?'Continue story':'Story map'),'btn hot')}${link('titan',icon(Compass)+'Titan Hunt')}</div>`}
  </section>
  <div class="deskTools"><div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D</button><button id="roomMode">3D</button></div>
- <button id="firstTour">${icon(HelpCircle)} Guide</button></div></div>
+ <a href="#diner">Night Owl ↗</a><button id="firstTour">${icon(HelpCircle)} Guide</button></div></div>
  `
  if(landing){arrival();$('#learnMore').onclick=()=>$('#routine').scrollIntoView({behavior:data.motion?'smooth':'instant'})}
  tourCamera(landing)
@@ -135,7 +135,7 @@ function renderPage(){
  const path=location.hash.slice(1)
  if(path==='routine'){document.title='Typo • Daily practice';document.body.dataset.page='welcome';pageView();header('routine');main.innerHTML='<div class="arrival"><section id="routine"></section></div>';routine();return}
  if(/^#daily\/([1-9]|[12]\d|30)$/.test(location.hash)){document.title='Typo • Daily drill';document.body.dataset.page='course';header('course');dailyRun(Number(path.split('/')[1])-1);return}
- const name=path.includes('/')&&!/^(story\/[1-8]|course\/(?:[1-7]|place|library(?:\/[1-7])?|practice)|map\/(?:hunt|inbox)|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-5]|insights\/(?:[0-9]|10|11|12)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
+ const name=path.includes('/')&&!/^(after\/[1-3]|story\/[1-8]|course\/(?:[1-7]|place|library(?:\/[1-7])?|practice)|map\/(?:hunt|inbox)|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-5]|insights\/(?:[0-9]|10|11|12)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
  document.body.dataset.page=name
  document.title='Typo • '+({music:'Type to the beat',insights:'Insights',titan:'Titan Hunt',home:'The Last Signal',course:'Course',test:'Typing test',story:'Story',progress:'Flight log',games:'Arcade',map:'Island map',systems:'Station tour',settings:'Settings',credits:'Credits'}[name]||'The Last Signal')
  document.body.classList.toggle('still',!data.motion)
@@ -143,6 +143,15 @@ function renderPage(){
  header(name==='map'?'story':name==='titan'?'home':name==='systems'?'home':name)
  document.querySelector('nav .active')?.setAttribute('aria-current','page')
  if(name==='results'&&resultPage(Number(path.split('/')[1]))){document.title='Typo • Session report';return}
+ if(name==='diner'){
+   document.title='Typo • Night Owl diner'
+   main.innerHTML='<section class="panel" role="status">Opening the Night Owl…</section>'
+   const pending=main.firstElementChild
+   import('./diner').then(m=>{if(main.firstElementChild===pending)m.diner()}).catch(()=>{
+     if(main.firstElementChild===pending)main.innerHTML='<a class="btn" href="#home">Room unavailable · Back to station</a>'
+   })
+   return
+ }
  if(name==='account')return account()
  if(name==='welcome')return home(true)
  if(name==='missions')return missions()
@@ -155,6 +164,11 @@ function renderPage(){
  if(name==='insights'){document.title='Typo • Insights';return insights()}
  if(name==='progress')return progress()
  if(name==='games')return gamesPage()
+ if(name==='after'){
+   const episode=Number(path.split('/')[1])-1
+   if(Number.isInteger(episode)&&episode<=data.afterHours)return story(7,episode)
+   location.replace('#diner');return
+ }
  if(name==='story'){
    const chapter=Number(path.split('/')[1])-1
    if(Number.isInteger(chapter)&&chapter<=data.chapter)return story(chapter)

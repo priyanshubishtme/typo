@@ -1,0 +1,152 @@
+import {Keyboard,createElement} from 'lucide'
+import {reviewText} from './drills'
+import {analyze,base,rows,fingers,finger,shiftKey} from './engine'
+import {keys,keyProfile,ranked} from './analytics'
+import {play} from './session'
+import {$,main,esc,data,colors,cleanups} from './state'
+
+const label=(k:string)=>k===' '?'Space':k.toUpperCase()
+const cap=(k:string)=>esc(label(k))
+const pairLabel=(s:string)=>esc(s.replaceAll(' ','␣'))
+const ms=(n:number|null)=>n===null?'—':Math.max(1,Math.round(n))+' ms'
+const pct=(n:number|null)=>n===null?'—':+n.toFixed(1)+'%'
+const fingerName=(k:string)=>fingers[finger(k)]
+const modes=['Fingers','Speed','Accuracy','Usage']
+const scales=[
+ ['Pinky','Ring','Middle','Index L','Thumbs','Index R'],
+ ['Fastest','Faster','Slower','Slowest'],
+ ['98% +','95–<98%','90–<95%','Below 90%'],
+ ['Most','High','Low','Least']
+]
+const heat=['#acf390','#76d2cd','#eecd84','#fa9781']
+
+export function keymap(){
+ const {weak,pairs,speed}=analyze(data.stats)
+ const profile=keyProfile(data.stats)
+ const order=ranked(profile)
+ const fast=order[0],slow=order.length>1?order.at(-1):undefined
+ const missed=[...profile].filter(p=>p.errors).sort((a,b)=>b.errors-a.errors)[0]
+ const fingerOrder=speed.filter(f=>f.count>=3)
+ const top=fingerOrder[0]
+ const topKey=order.find(p=>fingerName(p.key)===top?.name)?.key??
+   profile.filter(p=>fingerName(p.key)===top?.name).sort((a,b)=>b.count-a.count)[0]?.key
+ let mode=0,before=false
+ let selected=keys.indexOf('a')
+ const highlight=(title:string,key?:string,note='Keep typing')=>`<button data-pick="${key?keys.indexOf(key):-1}" ${key?'':'disabled'}>
+ ${title}<b>${key?cap(key):'—'}</b><span>${note}</span></button>`
+ $('#keyboardLog').innerHTML=`<div class="logRow"><h3>${createElement(Keyboard).outerHTML} Keyboard insights</h3><small>US QWERTY · ALL TIME</small></div>
+ <div class="keyHighlights">
+ ${highlight('Fastest key',fast?.key,fast?ms(fast.time)+' · '+fast.count+' samples':undefined)}
+ ${highlight('Slowest key',slow?.key,slow?ms(slow.time)+' · '+slow.count+' samples':undefined)}
+ ${highlight('Most missed',missed?.key,missed?missed.errors+' misses in '+missed.hits:'No misses')}
+ <button data-pick="${topKey?keys.indexOf(topKey):-1}" ${top?'':'disabled'}>Fastest finger<b>${top?.name??'—'}</b><span>${top?ms(top.time)+' · '+top.count+' samples':'Keep typing'}</span></button>
+ </div>
+ <div class="bindingGrid"><div class="keyExplorer">
+ <div class="mapModes">${modes.map(m=>`<button>${m}</button>`).join('')}</div>
+ <div class="matrix" role="group" aria-label="Select a key">${rows.map(row=>`<div>${[...row].map(k=>`<button>${k===' '?'Space':esc(k)}</button>`).join('')}</div>`).join('')}</div>
+ <div id="keyScale"></div>
+ <p class="logNote">Click a key or press it on your keyboard. Shifted characters share a key.</p></div>
+ <aside id="binding" aria-live="polite"></aside></div>
+ <div class="logRow pairHeading"><h4 id="pairTitle"></h4>
+ <div class="pairModes"><button>After</button><button>Before</button></div></div>
+ <section id="nextPairs"></section>
+ <div class="logRow pairHeading"><h4>Slow pairs</h4>${weak.length?'<button class="btn" id="weak">Practise missed keys →</button>':''}</div>
+ <section id="slowPairs"></section>
+ <p class="logNote">Pairs show average time and sample count, slowest first. Select one to practise it.</p>
+ <div class="fingerReport">
+ <div><h3>Fastest finger · ${top?.name??'Keep typing'}</h3>
+ <p class="logNote">Finger assignments follow US QWERTY. Speed is the average time from the previous correct key. Lower is faster.</p>
+ <p class="logNote">Rankings require three clean transitions. Mistakes, corrections and gaps over two seconds break a sequence.</p></div>
+ <div>${fingerOrder.map(f=>`<div class="meter" title="${f.count} samples">${f.name}<span style="background:${colors[fingers.indexOf(f.name)]};width:${100*Math.max(1,top.time)/Math.max(1,f.time)}%"></span>${ms(f.time)}</div>`).join('')||'<p class="logNote">Finish a few words to compare fingers.</p>'}</div>
+ </div>`
+ const buttons=[...main.querySelectorAll<HTMLButtonElement>('.matrix button')]
+ const maxHits=Math.max(1,...profile.map(p=>p.hits))
+ function tint(i:number){
+   const p=profile[i]
+   if(!mode)return colors[finger(p.key)]
+   if(mode===1){
+     if(p.count<3)return ''
+     const span=(slow?.time??fast.time!)-fast.time!
+     return heat[span?Math.round((p.time!-fast.time!)*3/span):0]
+   }
+   if(!p.hits)return ''
+   if(mode===2)return heat[p.accuracy!>=98?0:p.accuracy!>=95?1:p.accuracy!>=90?2:3]
+   return heat[Math.round(3*(1-p.hits/maxHits))]
+ }
+ function paint(){
+   buttons.forEach((b,i)=>{
+     const p=profile[i]
+     const color=tint(i)
+     b.style.setProperty('--key',color||'#49594e')
+     b.classList.toggle('known',!!color)
+     b.dataset.value=[fingerName(p.key),p.count>=3?String(Math.round(p.time!)):'',p.hits?Math.round(p.accuracy!)+'%':'',String(p.hits)][mode]
+     b.title=[label(p.key),fingerName(p.key),ms(p.time),pct(p.accuracy),p.hits+' attempts'].join(' · ')
+     b.ariaLabel=b.title
+   })
+   $('#keyScale').innerHTML=scales[mode].map((v,i)=>`<span style="--key:${mode?heat[i]:colors[i]}">${esc(v)}</span>`).join('')+
+      (mode?`<span style="--key:#49594e">${mode===1?'Fewer than 3 samples':'Untried'}</span>`:'')
+   if(mode===1)$('#keyScale').insertAdjacentHTML('beforeend','<b>ms</b>')
+ }
+ function drawPairs(q:string,list:typeof pairs){
+   const host=$(q)
+   host.innerHTML=list.map(p=>`<button class="${q==='#nextPairs'?'transition':'slowPair'}">${pairLabel(p.key)} <b>${ms(p.time)}</b> ×${p.n} ↗</button>`).join('')||
+     '<span class="logNote">No clean pairs recorded yet.</span>'
+   host.querySelectorAll('button').forEach((button,j)=>{
+     const pair=list[j].key
+     button.title='Practise '+pair.replaceAll(' ',' Space ')
+     button.onclick=()=>play({name:'Pair drill · '+pair,guide:true,strict:true,
+       text:Array(8).fill(pair.includes(' ')?'f'+pair+'j':pair).join(' '),
+       stage:'Release the first key as the next finger moves.'})
+   })
+ }
+ function showPairs(){
+   const k=keys[selected]
+   $('#pairTitle').textContent=(before?'Keys before ':'Keys after ')+label(k)
+   drawPairs('#nextPairs',pairs.filter(p=>p.key[before?1:0]===k))
+ }
+ function inspect(i:number){
+   selected=i
+   buttons.forEach((b,j)=>b.ariaPressed=String(b.classList.toggle('selected',i===j)))
+   const {key:k,hits,errors,count,time,accuracy}=profile[i]
+   const shift=finger(k)<4?'Right':'Left'
+   const binding=k===' '?'Use either thumb':`${shift} Shift + ${esc(k)} → ${esc(shiftKey(k))}`
+   $('#binding').innerHTML=`<div class="bindHead" style="--key:${colors[finger(k)]}"><kbd>${cap(k)}</kbd><div>${fingerName(k)}<span>${binding}</span></div></div>
+   <dl>${[['Attempts',hits],['Correct',hits-errors],['Misses',errors],['Accuracy',pct(accuracy)],['Avg. time',ms(time)],['Clean transitions',count]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+   <button class="btn hot" id="singleDrill">Practise ${cap(k)} →</button>`
+   $('#singleDrill').onclick=()=>play({name:'Key drill · '+label(k),guide:true,strict:true,
+     text:k===' '?'a s d f j k l job by the sea':reviewText([k])+' '+[k,shiftKey(k),k,shiftKey(k)].join(' ')})
+   showPairs()
+ }
+ function switcher(q:string,update:(i:number)=>void){
+   const group=main.querySelectorAll<HTMLButtonElement>(q+' button')
+   group.forEach((b,i)=>{
+     b.ariaPressed=String(i===0)
+     b.onclick=()=>{
+       group.forEach((item,n)=>item.ariaPressed=String(i===n))
+       update(i)
+     }
+   })
+ }
+ switcher('.mapModes',i=>{mode=i;paint()})
+ switcher('.pairModes',i=>{before=!!i;showPairs()})
+ buttons.forEach((b,i)=>b.onclick=()=>inspect(i))
+ main.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach(b=>b.onclick=()=>inspect(Number(b.dataset.pick)))
+ if($('#weak'))$('#weak').onclick=()=>play({name:'Flight log · Review',guide:true,strict:true,text:reviewText(weak.slice(0,5))})
+ function press(e:KeyboardEvent){
+   if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.key.length!==1)return
+   if((e.target as Element)?.closest?.('input,select,textarea,[contenteditable]'))return
+   const i=keys.indexOf(base(e.key))
+   if(i<0)return
+   if(e.key===' '){
+     if((e.target as Element)?.closest?.('button,a,summary')||!$('#keyboardLog').matches(':hover'))return
+     e.preventDefault()
+   }
+   inspect(i)
+   $('.matrix').scrollIntoView({block:'nearest'})
+ }
+ window.addEventListener('keydown',press)
+ cleanups.add(()=>window.removeEventListener('keydown',press))
+ paint()
+ inspect(selected)
+ drawPairs('#slowPairs',pairs.slice(0,5))
+}

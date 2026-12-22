@@ -3,12 +3,6 @@
 #sample{font:20px/1.8 var(--mono);color:var(--mint);margin:34px 0;overflow-wrap:anywhere}
 .meter{display:grid;grid-template-columns:120px 1fr 72px;align-items:center;font:14px/2 var(--mono)}
 .meter span{height:10px;border-radius:2px}
-.matrix{margin:20px 0}
-.matrix>div{display:flex;gap:4px;justify-content:center;margin-top:4px}
-.matrix>div>button{background:#100e1c;justify-content:center;width:min(5vw,55px);aspect-ratio:1;border-radius:4px;font:16px var(--mono)}
-.matrix>div>button:only-child{width:26%;aspect-ratio:5}
-.matrix .miss{color:var(--orange);border:1px solid}
-.matrix .selected,.matrix>div>button:hover{background:var(--mint);color:#14121f}
 details{border-bottom:1px solid var(--line);padding:15px 0}
 summary{cursor:pointer}
 summary:hover{color:var(--mint)}
@@ -35,11 +29,6 @@ body .lab button.btn{padding:10px 16px}
 .fingerReport{display:grid;grid-template-columns:1fr 1.4fr;gap:30px;border-top:1px solid var(--line);margin-top:16px;padding-top:20px}
 .fingerReport p{font-size:15px}
 .meter span{max-width:94%}
-.matrix>div>button{background:#0a130e;border:1px solid #c2dfcb30}
-#nextPairs{display:flex;flex-wrap:wrap;gap:8px}
-#nextPairs button{font:13px var(--mono);background:#0c1a14;border:1px solid #3c5347;padding:9px;border-radius:5px;color:#cad9cd}
-#nextPairs button:hover{border-color:var(--mint)}
-.transition b{color:#a8f895}
 .legend{display:flex;align-items:center;gap:14px;color:#a7dcab;font:12px var(--mono);margin-top:16px}
 .legend span:nth-child(2){color:#fff4ca}
 .legend span:last-of-type{color:var(--orange)}

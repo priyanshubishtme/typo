@@ -79,3 +79,4 @@ No known failing release checks remain. If development continues, use this check
 19d - Publish player instructions, project syllabus and server data flows. Next — Check the public preview against the release files and keep server enrollment private
 20a - Curate 100 English songs, 11 Hindi songs and 20 videos with original drills. Next — Connect the shelf to the official embedded player and local caption editor
 20b - Connect searchable music and video shelves to the retro screen. Next — Check the production origin for publisher-specific playback restrictions
+20c - Include five attributed Kevin MacLeod recordings for the turntable. Next — Keep the credit links with any redistribution

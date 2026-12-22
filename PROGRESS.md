@@ -107,3 +107,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 19d - Publish player instructions, project syllabus and server data flows
 - [x] 20a - Curate 100 English songs, 11 Hindi songs and 20 videos with original drills
 - [x] 20b - Connect searchable music and video shelves to the retro screen
+- [x] 20c - Include five attributed Kevin MacLeod recordings for the turntable

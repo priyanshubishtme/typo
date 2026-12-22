@@ -1,6 +1,9 @@
 export const rows = ["`1234567890-=", "qwertyuiop[]\\", "asdfghjkl;'", "zxcvbnm,./", " "]
 const shifted = '~!@#$%^&*()_+{}|:"<>?'
 const plain = "`1234567890-=[]\\;',./"
+export function shiftKey(key:string){
+  return shifted[plain.indexOf(key)]??key.toUpperCase()
+}
 export function base(key:string){
   return plain[shifted.indexOf(key)] ?? key.toLowerCase()
 }

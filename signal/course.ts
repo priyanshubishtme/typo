@@ -1,3 +1,4 @@
+import {record} from './analytics'
 import {drills,reviewText} from './drills'
 import {createElement,LockKeyhole,Check,Play,Activity} from 'lucide'
 import './course.css'
@@ -67,7 +68,7 @@ function lesson(i:number){
  speak('Vela',tip)
  const update=keyboard($('#desk'))
  let index=0,hold=false
- $('#watch').onclick=()=>{hold=!hold;$('#watch').textContent=hold?'Play demo':'Hold demo'}
+ $('#watch').onclick=()=>{hold=!hold;track();$('#watch').textContent=hold?'Play demo':'Hold demo'}
  main.querySelectorAll<HTMLButtonElement>('[data-practice]').forEach(b=>b.onclick=()=>drill(i,Number(b.dataset.practice)))
  function show(){
    if(hold)return
@@ -77,7 +78,25 @@ function lesson(i:number){
  show()
  if(!data.motion){hold=true;$('#watch').textContent='Play demo'}
  const timer=setInterval(show,data.placement.startsWith('Fluent')?520:data.placement.startsWith('Steady')?760:1100)
- cleanups.add(()=>clearInterval(timer))
+ let start:number|null=hold||document.hidden?null:performance.now()
+ function track(stop=false){
+   const now=performance.now()
+   if(start!==null){
+     record(data.log,new Date(),'learning',now-start)
+     save()
+   }
+   start=stop||hold||document.hidden?null:now
+ }
+ const visibility=()=>track()
+ const leave=()=>track(true)
+ document.addEventListener('visibilitychange',visibility)
+ window.addEventListener('pagehide',leave)
+ cleanups.add(()=>{
+   leave()
+   document.removeEventListener('visibilitychange',visibility)
+   window.removeEventListener('pagehide',leave)
+   clearInterval(timer)
+ })
  $('#guide').onclick=()=>play({name:name+' · Guided',text:Array(data.placement.startsWith('Accuracy')?3:2).fill(demo).join(' '),guide:true,strict:true,
  stage:'Follow the highlighted key. Mistakes wait for you.',button:'Take challenge',
  next:()=>play({name:name+' · Challenge',text:target,repair:i,stage:'Reach 95% accuracy to restore '+SYSTEMS[i].name+'.',

@@ -1,3 +1,4 @@
+import {record} from './analytics'
 import {power,SYSTEMS,pageView,station,stationView} from './station'
 import {speak} from './sound'
 import {Run,weakKeys,combine,analyze,type Result} from './engine'
@@ -91,7 +92,9 @@ export function play(o:Round){
    const score=Math.max(0,r.correct*10-r.errors*5)
    const msg=o.after?.(r,passed)??''
    combine(data.stats,run.stats)
-   data.history.unshift({...r,name:o.name,date:Date.now(),score})
+   const date=Date.now()
+   record(data.log,new Date(date),passed?'passed':'failed',ms,r,run.stats)
+   data.history.unshift({...r,name:o.name,date,score,passed})
    data.history.length=Math.min(100,data.history.length)
    const best=Math.max(data.best[o.name]||0,r.wpm)
    data.best[o.name]=best
@@ -181,7 +184,21 @@ export function play(o:Round){
  const scene=o.animate&&data.motion?setInterval(()=>{
    if(!ended&&!paused&&run.hits&&!document.hidden)o.animate?.(run,elapsed()/1000)
  },42):undefined
+ function interrupt(){
+   if(ended||!run.hits)return
+   ended=true
+   const ms=elapsed()
+   record(data.log,new Date(),'incomplete',limit?Math.min(limit,ms):ms)
+   save()
+ }
+ function leave(e:PageTransitionEvent){
+   if(!e.persisted)interrupt()
+   else if(!paused)pause()
+ }
+ window.addEventListener('pagehide',leave)
  cleanups.add(()=>{
+   window.removeEventListener('pagehide',leave)
+   interrupt()
    ended=true
    cancelAnimationFrame(animation)
    clearInterval(timer)

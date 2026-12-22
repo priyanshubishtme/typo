@@ -1,0 +1,64 @@
+/* Shared shell and test desk */
+body[data-page]{--mint:#ffbd60;--gold:#ffbf63;--cream:#fff4e4;--line:#ffdcac30;--orange:#ffac64;--type:#d6c7bb;--surface:#272321;--ink:#181615}
+body[data-page] header{background:#151313fa;border-color:var(--line)}
+body .tools>*{color:var(--cream);background:#272321;border-color:var(--line);border-radius:9px}
+body .brand svg,body nav a.active{color:var(--mint)}
+body:not(.immersive)[data-page=test]:before,body[data-page=progress]:before{background:radial-gradient(ellipse at top,#342922,transparent 70%),#161515}
+body.immersive[data-page=test]:not(:has(.console)):before{background:linear-gradient(#191416cc,#191416ef)}
+.launch{max-width:1040px;text-align:center;margin:auto}
+.launch small{justify-content:center}
+.launch h2{margin:14px auto;font:600 clamp(36px,4vw,58px)/1.1 'Space Grotesk';letter-spacing:-.05em}
+.launch p{margin:0 0 22px;color:var(--type)}
+.booth{display:grid;align-items:center;grid-template-columns:1fr minmax(370px,42%) 1fr;gap:30px}
+.booth a{justify-content:center;color:#ffd399;flex-direction:column}
+.booth svg{width:100%;max-width:240px;height:auto;transition:transform .2s}
+.booth a:hover svg{transform:translateY(-7px)}
+body:not(.still) .booth .tap{animation:typeTap .85s infinite alternate}
+body:not(.still) .booth g:nth-last-child(6) .tap{animation-delay:-.7s}
+@keyframes typeTap{to{transform:translate(1px,-5px)}}
+.setup{display:grid;gap:13px;background:linear-gradient(145deg,#37302b,#252120);padding:24px;border-radius:20px;border:1px solid #ffe1b437;box-shadow:0 14px 42px #0003}
+.setup>label{font:13px var(--mono);display:grid;align-items:center;grid-template-columns:30% 70%;text-align:left;color:#d1bdae}
+.launch select{font:600 17px 'Space Grotesk';color:#201c19;background:#ffefda;border:0;border-radius:24px;padding:11px 15px;cursor:pointer;width:100%}
+.launch #difficulty:not([hidden]),#mix:not([hidden]){display:flex;justify-content:space-between;gap:5px}
+.launch #difficulty{padding:4px;border-radius:13px;background:#1e1a19}
+.launch #difficulty button{justify-content:center;font-size:15px;flex:1;padding:7px;border-radius:9px}
+.launch #difficulty [aria-pressed=true]{background:#594331;color:#ffda9b}
+#mix label{display:flex;align-items:center;gap:5px;font-size:14px;cursor:pointer}
+#mix input{margin:0;accent-color:#ffb95c;width:16px;height:16px}
+.setup textarea{height:112px;background:#191716}
+.setup #best{font-size:11px;color:var(--type)}
+.launch #begin{width:100%;justify-content:center}
+.launch .excerpt,.quickTests{display:flex;align-items:center;justify-content:center;gap:20px;margin:26px auto;font:14px/1.6 var(--mono);color:var(--type)}
+.launch .excerpt{max-width:740px;text-align:left}
+.launch #sample{overflow-wrap:anywhere}
+.launch #shuffle{color:var(--mint);white-space:nowrap;flex-shrink:0}
+.quickTests{padding:20px 0;border-top:1px solid var(--line);gap:12px;flex-wrap:wrap}
+.quickTests strong{background:none;color:var(--cream);margin-right:12px}
+.quickTests button,.console>.row :is(button,a){justify-content:center;border:1px solid var(--line);background:#302927;border-radius:9px;padding:10px 20px}
+body .console>.row :is(button,a){width:36px;height:36px;padding:0;flex:none}
+body .console>.row svg{width:17px}
+body .console>.row :is(button,a):hover,.quickTests button:hover{background:#574231}
+.console .crt{position:relative}
+#rating{display:flex;align-items:baseline;gap:9px;font:14px var(--mono);color:var(--type)}
+#rating b{font-size:18px;color:var(--mint)}
+#rating em{color:var(--cream)}
+@media(min-width:950px){
+ body .console:not(:has(.viewport)) .crt{padding-left:17%}
+ #rating{position:absolute;left:0;top:50%;transform:translateY(-50%);width:14%;text-align:center;align-items:center;flex-direction:column;border-right:1px solid var(--line);gap:3px}
+ #rating b{font-size:clamp(22px,2.2vw,38px);letter-spacing:-.07em}
+ #rating b:nth-child(2),#rating em{margin-top:12px}
+}
+@media(max-width:850px){
+ .booth{grid-template-columns:1fr 1fr;gap:12px}
+ .booth .setup{grid-area:1/1/2/3;max-width:440px;width:100%;margin:auto;padding:16px}
+ .booth svg{display:none}
+ .booth a{font-size:14px}
+ .launch #mix label{font-size:12px}
+ .launch .excerpt{font-size:12px;flex-direction:column;gap:8px}
+ #rating{flex-wrap:wrap;font-size:12px}
+}
+@media(max-height:740px) and (min-width:850px){
+ .setup{gap:9px;padding:16px}
+ .launch .excerpt,.quickTests{margin:15px auto}
+ .launch h2{font-size:38px}
+}

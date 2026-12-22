@@ -3,9 +3,9 @@
 .syllabus{align-items:start;gap:2vw}
 .sequence{flex:1.45;display:grid;gap:8px}
 body .sequence button.tile{padding:12px 17px;gap:16px;border-radius:5px}
-.sequence button.tile.focus{border-color:#b3ed87;box-shadow:inset 3px 0 #b3ed87,0 3px #040c06}
+.sequence button.tile.focus{border-color:#e1c8bb;box-shadow:inset 3px 0 #e1c8bb,0 3px #0c0907}
 .sequence button.tile:disabled{opacity:.72}
-.unit{display:grid;place-items:center;border:1px solid currentColor;width:44px;height:44px;background:#0a120f;color:var(--lamp);font:13px var(--pixel);border-radius:4px}
+.unit{display:grid;place-items:center;border:1px solid currentColor;width:44px;height:44px;background:#130f0d;color:var(--lamp);font:13px var(--pixel);border-radius:4px}
 .unitTitle{margin-right:auto;font-size:19px}
 .unitTitle small{display:block;font:13px var(--mono);color:var(--type)}
 .milestone{font:11px var(--mono);color:var(--mint);gap:9px}
@@ -22,7 +22,7 @@ body .sequence button.tile{padding:12px 17px;gap:16px;border-radius:5px}
 #continue{margin-top:14px;width:100%}
 .prep button{font:14px var(--mono);border-bottom:1px dotted var(--type)}
 .prep{margin-top:10px}
-body[data-page=course][data-view=operator] main:not(:has(.console)){padding:14px 24px;background:#06150eeb;border-radius:6px;margin-top:14px}
+body[data-page=course][data-view=operator] main:not(:has(.console)){padding:14px 24px;background:#160f0ceb;border-radius:6px;margin-top:14px}
 body[data-page=course] main:not(:has(.console)) #desk{margin:0;height:auto}
 body[data-page=course][data-view=operator] h2{margin:8px 0;font-size:23px}
 body[data-page=course][data-view=operator] p{margin:5px 0 10px}
@@ -35,5 +35,5 @@ body[data-page=course][data-view=operator] p{margin:5px 0 10px}
  .unit{width:35px;height:35px;font-size:10px}
  .repairTitle .medal{display:none}
 }
-[data-page=course] .sequence .tile:disabled{background:repeating-linear-gradient(-45deg,#0c1913f5 0 8px,#112117f5 8px 10px)}
-[data-page=course] .sequence .tile:enabled{border-color:#8af58c88}
+[data-page=course] .sequence .tile:disabled{background:repeating-linear-gradient(-45deg,#1a1411f5 0 8px,#221b17f5 8px 10px)}
+[data-page=course] .sequence .tile:enabled{border-color:#ffc46c88}

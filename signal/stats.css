@@ -1,5 +1,5 @@
-[data-page=test]:before{background:linear-gradient(120deg,#0c1a20da,#0d0f1a),repeating-linear-gradient(90deg,#377575 0 1px,transparent 1px 32px),repeating-linear-gradient(#377575 0 1px,#07101a 1px 32px)}
-.lab{border:5px solid #766056;background:#14221fee;box-shadow:0 0 0 6px #352739,inset 0 0 30px #0006}
+[data-page=test]:before{background:linear-gradient(120deg,#201712da,#16110d),repeating-linear-gradient(90deg,#7d6456 0 1px,transparent 1px 32px),repeating-linear-gradient(#7d6456 0 1px,#180f0b 1px 32px)}
+.lab{border:5px solid #766056;background:#241d1aee;box-shadow:0 0 0 6px #302f2e,inset 0 0 30px #0006}
 #sample{font:20px/1.8 var(--mono);color:var(--mint);margin:34px 0;overflow-wrap:anywhere}
 .meter{display:grid;grid-template-columns:120px 1fr 72px;align-items:center;font:14px/2 var(--mono)}
 .meter span{height:10px;border-radius:2px}
@@ -7,7 +7,7 @@ details{border-bottom:1px solid var(--line);padding:15px 0}
 summary{cursor:pointer}
 summary:hover{color:var(--mint)}
 .trend{display:flex;align-items:end;gap:4px;border-bottom:1px solid var(--line);height:96px;margin:10px 0 28px}
-.trend div{flex:1;background:linear-gradient(#72f8ca,#1e7869);max-width:54px;border-radius:4px 4px 0 0}
+.trend div{flex:1;background:linear-gradient(#ffc46c,#755c4e);max-width:54px;border-radius:4px 4px 0 0}
 .trend div:hover{background:var(--orange)}
 
 .uplink{display:grid;grid-template-columns:2.25fr 1fr;gap:22px}
@@ -15,9 +15,9 @@ summary:hover{color:var(--mint)}
 .lab .row:last-child{margin:24px 0 0;gap:24px}
 body .lab button.btn{padding:10px 16px}
 .lab textarea{width:100%;height:96px;font:16px var(--mono);margin-bottom:18px}
-.copy,#orbit{background:#071610;border:1px solid #506252;border-radius:5px;box-shadow:0 2px #36463b,inset 0 0 32px #040a06}
+.copy,#orbit{background:#17110d;border:1px solid #625a55;border-radius:5px;box-shadow:0 2px #473f3b,inset 0 0 32px #0a0806}
 .copy{padding:17px 23px}
-.copy small{justify-content:space-between;color:#8fbd91}
+.copy small{justify-content:space-between;color:#bca79c}
 #shuffle{color:var(--cream)}
 #shuffle[hidden]{display:none}
 #sample{margin:14px 0 0;font:19px/1.55 var(--mono);min-height:86px}
@@ -29,14 +29,14 @@ body .lab button.btn{padding:10px 16px}
 .fingerReport{display:grid;grid-template-columns:1fr 1.4fr;gap:30px;border-top:1px solid var(--line);margin-top:16px;padding-top:20px}
 .fingerReport p{font-size:15px}
 .meter span{max-width:94%}
-.legend{display:flex;align-items:center;gap:14px;color:#a7dcab;font:12px var(--mono);margin-top:16px}
+.legend{display:flex;align-items:center;gap:14px;color:#dbc3b6;font:12px var(--mono);margin-top:16px}
 .legend span:nth-child(2){color:#fff4ca}
 .legend span:last-of-type{color:var(--orange)}
 .legend time{margin-left:auto}
 .graph{margin-top:12px}
 .graph g:hover rect{fill:#ffd09655}
 #line span i{display:inline-block;animation:printKey 130ms ease-out;font-style:normal}
-@keyframes printKey{from{color:#fffccd;text-shadow:0 0 9px #baff89;transform:translateY(2px)}}
+@keyframes printKey{from{color:#fffccd;text-shadow:0 0 9px #ffc46c;transform:translateY(2px)}}
 @media(max-width:960px){
  .uplink,.fingerReport{grid-template-columns:1fr}
  #orbit{max-width:280px}

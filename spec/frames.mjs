@@ -18,7 +18,7 @@ try{
  for(const preset of ['High','Low','Medium','High']){
    await p.selectOption('select',preset)
    await p.click('nav a[href="#test"]')
-   await p.locator('.mode').last().click()
+   await p.selectOption('#mode','Custom')
    await p.fill('textarea','0123456789 fjdk sala Reach for the moon. '.repeat(12))
    await p.click('#begin')
    await p.waitForTimeout(2500)

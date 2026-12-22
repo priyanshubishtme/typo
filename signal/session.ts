@@ -1,3 +1,4 @@
+import {createElement,Pause,Play,RotateCcw,ChartColumn,Keyboard,X,Volume2,VolumeX} from 'lucide'
 import {record} from './analytics'
 import {power,SYSTEMS,pageView,station,stationView} from './station'
 import {speak} from './sound'
@@ -7,7 +8,7 @@ import {fx,keySound,silence} from './sound'
 import {$,main,data,cleanups,clear,save,clock,esc,link} from './state'
 import './session.css'
 type Round={
- repair?:number,name:string,text:string,seconds?:number,strict?:boolean,guide?:boolean,stage?:string,
+ blind?:boolean,repair?:number,name:string,text:string,seconds?:number,strict?:boolean,guide?:boolean,stage?:string,
  pass?:(r:Result)=>boolean,after?:(r:Result,pass:boolean)=>string,next?:()=>void,
  stop?:(run:Run,seconds:number)=>boolean,button?:string,visual?:string,animate?:(run:Run,seconds:number)=>void,back?:string
 }
@@ -23,7 +24,7 @@ export function graph(r:Result){
  <div class="speedAxis">${[peak,peak/2,0].map(v=>`<span>${v}</span>`).join('')}</div>
  <svg class="graph" viewBox="0 0 960 153" preserveAspectRatio="none" role="img" aria-label="Running WPM, per-second raw speed and error locations">
  ${[9,42.5,76,109.5,143].map(y=>`<path d="M0 ${y}H960" stroke="#c6c7ed24"/>`).join('')}
- <path d="${path(r.series)}" fill="none" stroke="#aaaed1" stroke-dasharray="5 5" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+ <path d="${path(r.series)}" fill="none" stroke="#d5baa3" stroke-dasharray="5 5" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
  <path d="${speed}" fill="none" stroke="#ffd07b" stroke-width="3" vector-effect="non-scaling-stroke"/>
  ${r.series.map((v,i)=>`<g><title>${i+1}s · ${v} raw WPM · ${pace[i]??'—'} WPM · ${miss.get(i)||0} errors</title>
  <rect x="${width*i}" y="0" width="${width}" height="153" fill="transparent"/>
@@ -36,6 +37,12 @@ export function summary(r:Result){
  return `<section class="breakdown"><div class="headlines">${item('WPM',r.wpm)}${item('Accuracy',r.accuracy,'%')}</div>${graph(r)}
  <div class="numbers">${item('Raw WPM',r.raw)}${item('Consistency',r.consistency,'%')}${item('Correct',r.correct)}${item('Incorrect',r.incorrect)}${item('Errors',r.errors)}${item('Time',r.ms/1000,' s')}</div></section>`
 }
+function control(target:string,title:string,shape:typeof Pause){
+ const el=$(target)
+ el.title=title
+ el.setAttribute('aria-label',title)
+ el.replaceChildren(createElement(shape))
+}
 export function play(o:Round){
  clear()
  silence()
@@ -43,19 +50,28 @@ export function play(o:Round){
  const run=new Run(o.text)
  const limit=(o.seconds||0)*1000
  main.innerHTML=`<section class="console"><div class="row">
- <small>${esc(o.name)}</small><button id="soundRound" aria-label="Toggle sound">${data.mute?'Unmute':'Mute'}</button><button id="pause">Pause</button><button id="restart">Restart</button>
- ${o.visual?'':'<button id="hideKeys" aria-pressed="false">Hide keyboard</button><button id="transcript" aria-pressed="false">Transcript</button><button id="details" aria-pressed="false">Stats</button>'}
- ${link(o.back||location.hash.slice(1),'Exit','exit')}</div>
+ <small>${esc(o.name)}</small><button id="soundRound"></button><button id="pause"></button><button id="restart"></button>
+ ${o.visual?'':'<button id="hideKeys" aria-pressed="false"></button><button id="details" aria-pressed="false"></button>'}
+ ${link(o.back||location.hash.slice(1),'','exit')}</div>
  ${o.visual||''}
  <div class="crt"><div class="row"><span id="live"></span><span id="hint"></span></div>
  <div class="telemetry" id="metrics"></div><div id="line" aria-label="Typing prompt"></div><progress aria-label="Session progress" max="1" value="0"></progress>
- <div id="typed" hidden></div>
+ ${o.visual?'':'<aside id="rating"></aside>'}
  <div id="cue">${o.stage||'Type to begin'}</div></div>
  <div id="desk"></div></section>`
+ const soundIcon=()=>control('#soundRound',data.mute?'Unmute':'Mute',data.mute?VolumeX:Volume2)
+ soundIcon()
+ control('#pause','Pause (Esc)',Pause)
+ control('#restart','Restart',RotateCcw)
+ control('.exit','Exit',X)
+ if(!o.visual){
+   control('#details','Detailed stats',ChartColumn)
+   control('#hideKeys','Hide keyboard',Keyboard)
+ }
  $('.exit').onclick=()=>{if(!o.back)window.dispatchEvent(new Event('hashchange'))}
  const guide=keyboard($('#desk'))
  const line=$('#line'),hint=$('#hint'),live=$('#live'),bar=$<HTMLProgressElement>('progress')
- const metrics=$('#metrics'),typed=$('#typed')
+ const metrics=$('#metrics'),rating=$('#rating')
  metrics.hidden=true
  const controls=(selector:string,el:HTMLElement)=>{
    const button=$(selector)
@@ -69,11 +85,11 @@ export function play(o:Round){
  if($('#hideKeys'))$('#hideKeys').onclick=()=>{
    const hidden=$('.console').classList.toggle('focusText')
    $('#hideKeys').ariaPressed=String(hidden)
-   $('#hideKeys').textContent=hidden?'Show keyboard':'Hide keyboard'
+   control('#hideKeys',hidden?'Show keyboard':'Hide keyboard',Keyboard)
    station?.setHandsVisible(!hidden&&data.hands)
    measure()
  }
- controls('#transcript',typed)
+
  controls('#details',metrics)
  let follow=0
  function scrollCaret(){
@@ -101,10 +117,9 @@ export function play(o:Round){
    const stride=Math.max(1,windowChars)
    const chunk=pos<stride*2?0:(Math.floor(pos/stride)-1)*stride
    const left=chunk?Math.max(chunk-16,o.text.lastIndexOf(' ',chunk)+1):0
-   const prev=run.input.slice(o.visual?Math.max(0,pos-32):left).split('').map((c,i)=>o.visual||c===o.text[left+i]?esc(c):`<mark>${esc(o.text[left+i])}</mark>`).join('')
+   const prev=run.input.slice(o.visual?Math.max(0,pos-32):left).split('').map((c,i)=>o.blind?'•':o.visual||c===o.text[left+i]?esc(c):`<mark>${esc(o.text[left+i])}</mark>`).join('')
    line.innerHTML=`<span>${prev}</span><strong>${esc(ch)}</strong>${esc(o.text.slice(pos+1,pos+(o.visual?160:660)))}`
    if(!o.visual&&!follow)follow=requestAnimationFrame(scrollCaret)
-   if(!typed.hidden)typed.textContent=run.input.slice(-90)||'Your keystrokes will appear here'
    if(!o.visual&&data.motion&&k&&k.length===1&&(!o.strict||ok)){
      const span=line.querySelector('span')!
      // Only animate the new glyph. The caret and its neighbours never reflow.
@@ -189,7 +204,10 @@ export function play(o:Round){
      return
    }
    const pace=run.live(ms)
-   live.textContent=clock(limit?Math.ceil((limit-ms)/1000):Math.floor(ms/1000))+'  ·  '+(ms<1000?'—':Math.round(pace.wpm))+' WPM  ·  '+pace.accuracy.toFixed(1)+'%'
+   live.textContent=clock(limit?Math.ceil((limit-ms)/1000):Math.floor(ms/1000))
+   const rate=ms<1000?'Ready':pace.accuracy<95?'Slow down':pace.wpm>=Math.max(40,data.best[o.name]||0)?'Flying':'Steady'
+   const value=`<b>${ms<1000?'—':Math.round(pace.wpm)}</b> WPM <b>${pace.accuracy.toFixed(1)}%</b> Accuracy <em>${rate}</em>`
+   if(rating.dataset.last!==value){rating.innerHTML=value;rating.dataset.last=value}
    if(limit&&!o.strict)bar.value=ms/limit
    if(metrics.hidden)return
    const r=run.result(ms)
@@ -203,7 +221,7 @@ export function play(o:Round){
    paused=!paused
    run.last=-1
    fx('pause')
-   $('#pause').textContent=paused?'Resume':'Pause'
+   control('#pause',paused?'Resume (Esc)':'Pause (Esc)',paused?Play:Pause)
    $('.console').classList.toggle('halted',paused)
    line.style.visibility=paused?'hidden':'visible'
    live.textContent=paused?'Paused':''
@@ -211,7 +229,7 @@ export function play(o:Round){
  }
  $('#soundRound').onclick=()=>{
    $('#mute').click()
-   $('#soundRound').textContent=data.mute?'Unmute':'Mute'
+   soundIcon()
  }
  $('#pause').onclick=pause
  $('#restart').onclick=()=>play(o)

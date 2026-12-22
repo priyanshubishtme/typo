@@ -4,9 +4,9 @@ import {createElement,ChartSpline,Clock3,ChevronLeft,ChevronRight} from 'lucide'
 
 const icon=(shape:typeof Clock3)=>createElement(shape).outerHTML
 const parts=['Passed attempts','Incomplete','Failed attempts','Learning time','Earlier sessions']
-const palette=['#83caff','#ab90f8','#ff947e','#bae477','#91a59e']
+const palette=['#fbc05c','#f8e6c3','#f07864','#c28d6b','#988678']
 const metrics=['Practice time','Speed','Accuracy','Coverage']
-const ink=['#8b81fa','#dfaaff','#76d9ff','#bce979']
+const ink=['#a16a46','#ffbb43','#ffedcf','#f38072']
 const fields=['time','wpm','accuracy','coverage'] as const
 const ranges=[{n:7,months:false},{n:14,months:false},{n:12,months:true},{n:24,months:true}]
 export function duration(ms:number,long=false){
@@ -36,7 +36,7 @@ function overview(){
  $('#timeSummary').innerHTML=`<div class="timeTotal">${stat(duration(sum.time),'Total time spent')}</div>
  <div class="timeParts">${categories.map((c,i)=>c==='earlier'&&!sum[c]?'':`<div style="--swatch:${palette[i]}" title="${duration(sum[c],true)} · ${value(sum.time?100*sum[c]/sum.time:0,'%')}">${stat(duration(sum[c]),parts[i])}</div>`).join('')}</div>
  <div class="timeRing"><svg viewBox="0 0 120 120" fill="none" stroke-width="18" aria-hidden="true">
- <circle cx="60" cy="60" r="50" stroke="#253c31"/>${segments}</svg><time>${duration(sum.time,true)}</time></div>`
+ <circle cx="60" cy="60" r="50" stroke="#443531"/>${segments}</svg><time>${duration(sum.time,true)}</time></div>`
  $('#periodStats').innerHTML=stat(sum.runs.toLocaleString(),'Finished runs')+stat(value(sum.wpm,''),'Average WPM')+
    stat(value(sum.accuracy,'%'),'Accuracy')+stat(value(sum.coverage,'%'),'Key coverage')
  $('#scopeNote').textContent=(sum.earlier?'Earlier sessions include saved scores without outcome or key coverage. ':'')+

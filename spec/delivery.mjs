@@ -21,7 +21,7 @@ try{
    await p.waitForTimeout(950)
    await p.screenshot({path:'.tmp/'+(process.env.RUN||'prod')+'-'+mode+'-home.png'})
    await p.click('nav a[href="#test"]')
-   await p.locator('.mode').nth(2).click()
+   await p.selectOption('#mode',{index:2})
    await p.click('#begin')
    await p.waitForTimeout(1700)
    const perf=await p.evaluate(async()=>{

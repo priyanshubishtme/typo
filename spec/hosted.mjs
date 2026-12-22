@@ -20,7 +20,7 @@ try{
  const title=await p.textContent('.repairs')
  assert.ok(title.includes('0/7'))
  await p.click('nav a[href="#test"]')
- await p.locator('.mode').last().click()
+ await p.selectOption('#mode','Custom')
  await p.fill('textarea','a walk along the coast')
  await p.click('#begin')
  await p.keyboard.type('a walk along the coast',{delay:120})

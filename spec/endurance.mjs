@@ -18,8 +18,8 @@ try{
    const interval=[220,170,120,95][cycle%4]
    try{
      await page.goto('http://127.0.0.1:4297/?round='+cycle+'#test')
-     await page.locator('.mode').nth(cycle%4).click()
-     await page.locator('.duration').last().click()
+     await page.selectOption('#mode',{index:cycle%4})
+     await page.selectOption('#duration','5 minutes')
      await page.click('#begin')
      log({cycle,interval,version:await page.title()})
      const res=await page.evaluate(async interval=>{

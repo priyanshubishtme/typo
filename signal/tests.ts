@@ -1,5 +1,5 @@
 import {passages,vocabulary,snippets} from './passages'
-import {relay} from './relay'
+import {operator} from './operator'
 import {play} from './session'
 import {$,main,link,data} from './state'
 const words='light deep blue moon star sky wave coast desk map home type signal quiet lake after spring rain train ocean bird radio cloud glass paper green red car yellow little call under sea keep walk look night summer fast still story near the last open read far dream water word from here land down wind turn new coast west hand sound door carry chair day only one way line hill first sun warm when go'.split(' ')
@@ -32,44 +32,89 @@ function deck(pool:string[],count:number){
  }
  return output.join(' ')
 }
+const modes=['Words','Sentences','Paragraphs','Code','Tricky spelling','Story','Professional','Blind typing','Custom']
+const times=[15,30,60,120,180,300,600]
+const extras=[
+ 'accommodate rhythm necessary definitely conscience privilege separate pronunciation embarrass queue parallel occasion maintenance mischievous calendar exaggerate tomorrow receipt recommend vacuum beginning experience'.split(' '),
+ ['Norman left the key under the last seat. Mira had forgotten about the bus until she heard the hiss of its brakes on an empty radio channel.', 'The ferry had stopped running that winter. Kabir walked the long road to the tower, carrying a radio in one hand and a tin of biscuits in the other.', 'Someone in the control room was still awake. On the fogged glass, a finger drew the outline of a little ship.'],
+ ['Please confirm receipt of the updated schedule before our weekly review.', 'The operations team will send a revised estimate once the inspection is complete.', 'I have attached a summary of the incident and a list of recommended changes.', 'To reduce delays, please include the reference number with each request.']
+]
+const duration=(t:number)=>t<60?t+' seconds':t/60+' minute'+(t===60?'':'s')
+const select=(id:string,label:string,items:string[])=>`<label>${label}<select id="${id}">${items.map(t=>`<option>${t}</option>`).join('')}</select></label>`
 export function tests(){
- const modes=['Words','Sentences','Paragraphs','Code','Custom']
- let mode=0,seconds=60,level=1
- main.innerHTML=`<div class="testTitle"><small>KESTREL 09 &nbsp; / &nbsp; EARTH UPLINK</small><h2>Typing test</h2></div>
- <div class="uplink"><section class="panel lab">
- <small>01 / MESSAGE</small><div class="row">${modes.map(m=>`<button class="btn mode">${m}</button>`).join('')}</div>
- <small>02 / DURATION</small><div class="row">${['15 sec','60 sec','3 min','5 min'].map(m=>`<button class="btn duration">${m}</button>`).join('')}</div>
- <div id="difficulty"><small>03 / DIFFICULTY</small><div class="row">${['Easy','Medium','Hard'].map(m=>`<button class="btn difficulty">${m}</button>`).join('')}</div></div>
- <textarea hidden maxlength="12000" aria-label="Custom text" placeholder="Type or paste a passage"></textarea>
- <div class="copy"><small>PREVIEW <button id="shuffle">↻ Shuffle</button></small><p id="sample"></p></div>
- <div class="row"><button class="btn hot" id="begin">Start test →</button><small id="best"></small></div>
- </section><aside class="panel receiver"><small><i></i> EARTH · RX 09</small><div id="orbit"></div>
- <h3>Ready to transmit</h3><p>The timer starts on your first key. Finish a word correctly to earn WPM. Backspace repairs the text, while the original miss stays in your accuracy score.</p>
- <p>Send 10 correct characters to receive a reply from Earth.</p>
- ${link('progress','View flight log ↗')}</aside></div>`
- relay($('#orbit'))
- const area=$<HTMLTextAreaElement>('textarea')
  let text='',name=''
+ main.innerHTML=`<section class="launch">
+ <small>KESTREL 09 &nbsp; / &nbsp; EARTH UPLINK</small>
+ <h2>Typing test</h2><p>Send a message to Earth. The clock starts on your first key.</p>
+ <div class="booth">
+ ${link('games',operator(false)+'Typing games ↗','wing')}
+ <div class="setup">
+ ${select('duration','Duration',times.map(duration))}
+ ${select('mode','Text',modes)}
+ <div id="difficulty">${['Easy','Medium','Hard'].map(m=>`<button class="difficulty">${m}</button>`).join('')}</div>
+ <div id="mix">${['Punctuation','Numbers','Capitals'].map((m,i)=>`<label><input type="checkbox" id="mix${i}">${m}</label>`).join('')}</div>
+ <textarea hidden maxlength="12000" aria-label="Custom text" placeholder="Type or paste a passage"></textarea>
+ <button class="btn hot" id="begin">Start test →</button>
+ <small id="best"></small></div>
+ ${link('course',operator(true)+'Typing lessons ↗','wing')}
+ </div>
+ <div class="excerpt"><button id="shuffle">↻ Shuffle</button><span id="sample"></span></div>
+ <div class="quickTests"><strong>Quick start</strong>${[60,120,180,300,600].map(t=>`<button data-time="${t}">${t/60} min</button>`).join('')}</div>
+ </section>`
+ const area=$<HTMLTextAreaElement>('textarea')
+ const type=$<HTMLSelectElement>('#mode'),timer=$<HTMLSelectElement>('#duration')
+ const flags=Array.from(main.querySelectorAll<HTMLInputElement>('#mix input'))
+ let level=1
+ timer.selectedIndex=2
  function update(deal=true){
-   area.hidden=mode!==4
-   $('#difficulty').hidden=mode===4
-   const prose=passages(level)
-   const pool=[level===1?words:vocabulary(level),level===1?sentences:prose.flatMap(s=>s.split(/(?<=[.!?]) /)),prose,snippets[level]][mode]
-   $('#shuffle').hidden=mode===4
-   if(deal)text=mode===4?area.value.replace(/\s+/g,' ').trim():deck(pool,mode===0?3000:320)
-   name=`Test · ${modes[mode]} · ${seconds}s${level===1||mode===4?'':' · '+(level?'Hard':'Easy')}`
-   $('#sample').textContent=mode===4?(/[^ -~]/.test(text)?'Please replace non-US keyboard characters.':text.length+' characters · Whitespace is combined. Stops at the end of the text or the time limit.'):text.slice(0,100)+'…'
+   const mode=type.selectedIndex,seconds=times[timer.selectedIndex]
+   const custom=mode===8, mixable=!custom&&mode!==3
+   const graded=mode<4||mode===7
+   area.hidden=!custom
+   $('#difficulty').hidden=!graded
+   $('#mix').hidden=!mixable
+   $('#shuffle').hidden=custom
+   const [punctuation,numbers,capitals]=flags.map(f=>f.checked)
+   if(deal){
+     const prose=passages(level)
+     const pool=[level===1?words:vocabulary(level),level===1?sentences:prose.flatMap(s=>s.split(/(?<=[.!?]) /)),prose,snippets[level],...extras,vocabulary(level)][mode]
+     text=custom?area.value.replace(/\s+/g,' ').trim():deck(pool,mode===0||mode===4||mode===7?3500:400)
+     if(mixable){
+       if(!punctuation)text=text.replace(/[^a-zA-Z0-9 ]/g,'')
+       if(!numbers)text=text.replace(/\d+/g,'')
+       if(!capitals)text=text.toLowerCase()
+       text=text.trim().split(/\s+/).map((word,i)=>{
+         if(numbers&&i%8===4)word+=' '+Math.floor(Math.random()*1000)
+         if(punctuation&&i%5===2&&!/[.,!?]$/.test(word))word+=',.!?'[i%4]
+         if(capitals&&i%6===0)word=word[0].toUpperCase()+word.slice(1)
+         return word
+       }).join(' ')
+     }
+   }
+   const tags=mixable?flags.map((f,i)=>f.checked?['P','N','C'][i]:'').join(''):''
+   name=`Test · ${modes[mode]} · ${seconds}s${level===1||!graded?'':' · '+(level?'Hard':'Easy')}${tags?' · '+tags:''}`
+   $('#sample').textContent=custom?(/[^ -~]/.test(text)?'Please replace non-US keyboard characters.':text.length+' characters · Whitespace is combined. Stops at the end of the text or the time limit.'):text.slice(0,100)+'…'
    $('#best').textContent='BEST · '+(data.best[name]?.toFixed(1)??'—')+' WPM'
    $<HTMLButtonElement>('#begin').disabled=!text||/[^ -~]/.test(text)
-   main.querySelectorAll('.difficulty').forEach((b,i)=>b.setAttribute('aria-pressed',String(b.classList.toggle('hot',level===i))))
-   main.querySelectorAll('.mode').forEach((b,i)=>b.setAttribute('aria-pressed',String(b.classList.toggle('hot',mode===i))))
-   main.querySelectorAll('.duration').forEach((b,i)=>b.setAttribute('aria-pressed',String(b.classList.toggle('hot',seconds===[15,60,180,300][i]))))
+   main.querySelectorAll('.difficulty').forEach((b,i)=>b.setAttribute('aria-pressed',String(level===i)))
  }
  main.querySelectorAll<HTMLButtonElement>('.difficulty').forEach((b,i)=>b.onclick=()=>{level=i;update()})
- main.querySelectorAll<HTMLButtonElement>('.mode').forEach((b,i)=>b.onclick=()=>{mode=i;update()})
- main.querySelectorAll<HTMLButtonElement>('.duration').forEach((b,i)=>b.onclick=()=>{seconds=[15,60,180,300][i];update(false)})
+ type.onchange=()=>{
+   const prose=[1,2,5,6].includes(type.selectedIndex)
+   flags[0].checked=flags[2].checked=prose
+   flags[1].checked=false
+   update()
+ }
+ flags.forEach(f=>f.onchange=()=>update())
+ timer.onchange=()=>update(false)
  $('#shuffle').onclick=()=>update()
  area.oninput=()=>update()
- $('#begin').onclick=()=>play({name,text,seconds,guide:true,stage:'Backspace to correct · Esc to pause'})
+ $('#begin').onclick=()=>play({name,text,seconds:times[timer.selectedIndex],guide:type.selectedIndex!==7,blind:type.selectedIndex===7,stage:type.selectedIndex===7?'Blind typing · Review mistakes at the end':'Backspace to correct · Esc to pause'})
+ main.querySelectorAll<HTMLButtonElement>('[data-time]').forEach(b=>b.onclick=()=>{
+   timer.selectedIndex=times.indexOf(Number(b.dataset.time))
+   update(false)
+   if($<HTMLButtonElement>('#begin').disabled)area.focus()
+   else $('#begin').click()
+ })
  update()
 }

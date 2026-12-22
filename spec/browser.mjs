@@ -38,7 +38,7 @@ try{
  await p.evaluate(()=>{const d=JSON.parse(localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]);d.graphics='2D';d.motion=false;localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]=JSON.stringify(d)})
  await p.reload()
  await go('test')
- for(const b of await p.locator('.mode,.duration').all())await b.click()
+ for(let i=0;i<9;i++)await p.selectOption('#mode',{index:i})
  await p.fill('textarea','abcdef')
  await click('#begin')
  await type('x')
@@ -49,7 +49,7 @@ try{
  await click('summary')
  await check('Fastest finger')
  await go('test')
- await click('.duration')
+ await p.selectOption('#duration','15 seconds')
  await click('#begin')
  await type('hello ')
  await click('#pause')
@@ -144,8 +144,8 @@ try{
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),page)
  }
  for(const [i,sec] of [60,180,300].entries()){
-   await p.locator('.mode').nth(i+1).click()
-   await p.locator('.duration').nth(i+1).click()
+   await p.selectOption('#mode',{index:i+1})
+   await p.selectOption('#duration',{index:[0,2,4,5][i+1]})
    await click('#begin')
    await type('abc')
    await p.clock.fastForward(sec*1000+120)

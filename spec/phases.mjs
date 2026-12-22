@@ -12,7 +12,7 @@ try{
  const go=hash=>page.goto((process.env.TYPO_URL||'http://127.0.0.1:5297/')+'#'+hash)
  const shot=async name=>page.screenshot({path:'.tmp/'+name+'.png'})
  await go('test')
- await page.locator('.mode').last().click()
+ await page.selectOption('#mode','Custom')
  await page.fill('textarea','mira can you hear me')
  await page.click('#begin')
  await page.keyboard.type('mira can you hear me',{delay:65})

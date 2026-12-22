@@ -70,8 +70,8 @@ try{
    await click('a[href="#settings"]')
    await p.selectOption('select',profile)
    await click('nav a[href="#test"]')
-   await p.locator('.mode').nth(i).click()
-   await p.locator('.duration').nth(i).click()
+   await p.selectOption('#mode',{index:i})
+   await p.selectOption('#duration',{index:[0,2,4,5][i]})
    await click('#begin')
    await shot('test'+sec)
    const timings=await p.evaluate(async()=>{

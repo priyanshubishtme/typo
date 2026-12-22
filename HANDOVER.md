@@ -43,3 +43,4 @@ No known failing release checks remain. If development continues, use this check
 09f - Separate HTML arcade targets from scene drawing and verify 54 level goals. Next — Publish the isolated preview and run delivery, expedition, onboarding and gameplay checks on the hosted bundle. Local production completed 54 virtual clock runs including game identity assertions.
 09g - Record verified Night Shift release a9e44af and hosted timing across four graphics modes. Next — Preview a468fb5 is live. Compare High frame scheduling on physical GPUs before further tuning. Use VERIFY.md for updated suites. No main branch changes.
 10a - Define the Titan Hunt product plan and reference layouts. Next — Build the test desk and exercise library first.
+10b - Build a copper test desk with nine modes, quick tests, live rating and keyboard controls. Next — Add the direct course grid and case desktop. Uplink and TypeScript passed.

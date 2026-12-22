@@ -8,6 +8,9 @@ body[data-page] :is(.setup,.paper,.report,.blocks button,.nextPractice,.welcome)
 body .nextPractice .btn{color:var(--mint)}
 body .console .crt,body.immersive .crt{background:linear-gradient(130deg,#1c1925fb,#15141ffb)}
 body .blocks button:hover{background:#453753}
+body .setup :is(select,textarea),body .quickTests button,body .console>.row :is(button,a){background:#272432;color:var(--cream)}
+body .quickTests button:hover,body .console>.row :is(button,a):hover{background:#41364f}
+body .setup :is(select,textarea):focus-visible{outline:2px solid var(--mint)}
 .flightGuide{padding:12px 0;margin-bottom:10px;border-block:1px solid var(--line);font:15px/1.6 'Space Grotesk',sans-serif}
 .flightGuide summary{color:var(--mint);cursor:pointer}
 .flightGuide video{width:100%;margin-top:12px;border-radius:9px}

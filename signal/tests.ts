@@ -1,4 +1,5 @@
 import {passages,vocabulary,snippets} from './passages'
+import {programming} from './programming'
 import {operator} from './operator'
 import {play} from './session'
 import {$,main,link,data} from './state'
@@ -32,7 +33,7 @@ function deck(pool:string[],count:number){
  }
  return output.join(' ')
 }
-const modes=['Words','Sentences','Paragraphs','Code','Tricky spelling','Story','Professional','Blind typing','Custom','Benchmark (2 min)']
+const modes=['Words','Sentences','Paragraphs','Code','Tricky spelling','Story','Professional','Blind typing','Custom','Benchmark (2 min)',...programming.map(x=>x.name)]
 const times=[15,30,60,120,180,300,600]
 const extras=[
  'accommodate rhythm necessary definitely conscience privilege separate pronunciation embarrass queue parallel occasion maintenance mischievous calendar exaggerate tomorrow receipt recommend vacuum beginning experience'.split(' '),
@@ -41,6 +42,8 @@ const extras=[
 ]
 const duration=(t:number)=>t<60?t+' seconds':t/60+' minute'+(t===60?'':'s')
 const select=(id:string,label:string,items:string[])=>`<label>${label}<select id="${id}">${items.map(t=>`<option>${t}</option>`).join('')}</select></label>`
+// Remember the selection only while this tab is open. Never store pasted text.
+let selection:{mode:number,time:number,level:number,flags:boolean[]}|undefined
 export function tests(){
  let text='',name=''
  main.innerHTML=`<section class="launch">
@@ -64,11 +67,15 @@ export function tests(){
  const area=$<HTMLTextAreaElement>('textarea')
  const type=$<HTMLSelectElement>('#mode'),timer=$<HTMLSelectElement>('#duration')
  const flags=Array.from(main.querySelectorAll<HTMLInputElement>('#mix input'))
- let level=1
- timer.selectedIndex=2
+ let level=selection?.level??1
+ timer.selectedIndex=selection?.time??2
+ if(selection){
+   type.selectedIndex=selection.mode
+   flags.forEach((f,i)=>f.checked=selection!.flags[i])
+ }
  function update(deal=true){
    const mode=type.selectedIndex,seconds=times[timer.selectedIndex]
-   const custom=mode===8, benchmark=mode===9, mixable=!custom&&!benchmark&&mode!==3
+   const custom=mode===8, benchmark=mode===9, mixable=mode<8&&mode!==3
    const standard=[1,2,5,6].includes(mode)
    timer.disabled=benchmark
    const graded=mode<4||mode===7
@@ -79,7 +86,7 @@ export function tests(){
    const [punctuation,numbers,capitals]=flags.map(f=>f.checked)
    if(deal){
      const prose=passages(level,numbers)
-     const pool=[level===1?words:vocabulary(level),level===1?sentences:prose.flatMap(s=>s.split(/(?<=[.!?]) /)),prose,snippets[level],...extras,vocabulary(level)][mode]
+     const pool=mode>=10?programming[mode-10].examples:[level===1?words:vocabulary(level),level===1?sentences:prose.flatMap(s=>s.split(/(?<=[.!?]) /)),prose,snippets[level],...extras,vocabulary(level)][mode]
      text=benchmark?Array(32).fill(passages(1).join(' ')).join(' '):custom?area.value.replace(/\s+/g,' ').trim():deck(pool,mode===0||mode===4||mode===7?3500:400)
      if(mixable){
        if(standard&&numbers&&!/\d/.test(text)){
@@ -115,9 +122,13 @@ export function tests(){
  timer.onchange=()=>update(false)
  $('#shuffle').onclick=()=>update()
  area.oninput=()=>update()
- $('#begin').onclick=()=>play({name,text,seconds:times[timer.selectedIndex],guide:type.selectedIndex!==7,blind:type.selectedIndex===7,stage:type.selectedIndex===7?'Blind typing · Review mistakes at the end':'Backspace to correct · Esc to pause'})
+ $('#begin').onclick=()=>{
+   if(!text||/[^ -~]/.test(text))return
+   selection=type.selectedIndex===9||type.selectedIndex===8?undefined:{mode:type.selectedIndex,time:timer.selectedIndex,level,flags:flags.map(f=>f.checked)}
+   play({name,text,seconds:times[timer.selectedIndex],guide:type.selectedIndex!==7,blind:type.selectedIndex===7,stage:type.selectedIndex===7?'Blind typing · Review mistakes at the end':'Backspace to correct · Esc to pause'})
+ }
  main.querySelectorAll<HTMLButtonElement>('[data-time]').forEach(b=>b.onclick=()=>{
-   if(timer.disabled){
+   if(timer.disabled||type.selectedIndex===8&&!area.value.trim()){
      type.selectedIndex=2
      flags.forEach((f,i)=>f.checked=i!==1)
      update()

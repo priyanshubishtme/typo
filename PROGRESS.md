@@ -117,3 +117,5 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 21f - Host the complete Blender film and its English subtitles with source credits
 - [x] 21g - Finish responsive media player and verify playback flows
 - [x] Publish the local media library, licensed film, and responsive player to isolated beta preview
+- [x] 21i - Add a dedicated upload control to My files
+- [x] 21i - Add a dedicated upload control to My files

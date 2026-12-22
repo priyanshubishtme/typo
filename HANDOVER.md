@@ -90,3 +90,5 @@ No known failing release checks remain. If development continues, use this check
 21g - Finish responsive media player and verify playback flows. Next — Publish tested media player preview
 21g production preview published to the isolated codex/typo-preview branch. Browser checks passed locally and on GitHub Pages.
 21h Next — Gather beta feedback on the Media page.
+21i - Add a dedicated upload control to My files. Next — Verify the shelf upload and publish its preview
+21i - Add a dedicated upload control to My files. Next — Verify the shelf upload and publish its preview

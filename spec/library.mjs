@@ -49,6 +49,12 @@ try{
      await p.keyboard.press('Escape')
    }
  }
+ await shelf('My files')
+ const chooser=p.waitForEvent('filechooser')
+ await click('#library .addLocal')
+ assert.ok(await chooser)
+ assert.ok(await p.locator('#library .addLocal').isVisible())
+ assert.match(await p.locator('#library .addLocal').innerText(),/Upload audio or video/)
  await shelf('Songs')
  await p.locator('.libPick').first().click()
  await ready()

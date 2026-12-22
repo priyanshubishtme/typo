@@ -42,7 +42,8 @@ export function library(sample:Track,select:(t:Track)=>void){
        rows.querySelectorAll<HTMLButtonElement>('.libStar')[i]?.focus({preventScroll:true})
      }
    })
-   $('.libTip').textContent=['Synced vocals first · E marks explicit content.','English film with captions · Walkthroughs for dictation.','Files stay in this tab. Export captions before leaving.','Favorites are saved in this browser.'][shelf]
+   const tip=['Synced vocals first · E marks explicit content.','English film with captions · Walkthroughs for dictation.','Files stay in this tab. Export captions before leaving.','Favorites are saved in this browser.'][shelf]
+   $('.libTip').innerHTML=shelf===2?'<p>'+tip+'</p><label class="addLocal" for="tracks">'+glyph.upload+' Upload audio or video</label>':tip
  }
  function change(i:number){
    shelf=i;search.value='';rows.scrollTop=0

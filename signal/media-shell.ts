@@ -1,6 +1,6 @@
 import {createElement,Radio,AudioLines,Upload,History,Tv,Settings2,RotateCcw,Play,Pause,Repeat1,StepForward,FileText,Music2,Disc3,Star,X,Search,Mic,FolderOpen} from 'lucide'
 const icon=(i:typeof Radio)=>createElement(i).outerHTML
-export const glyph={play:icon(Play),pause:icon(Pause),star:icon(Star),song:icon(Music2),video:icon(Tv),disc:icon(Disc3),folder:icon(FolderOpen)}
+export const glyph={play:icon(Play),pause:icon(Pause),star:icon(Star),song:icon(Music2),video:icon(Tv),disc:icon(Disc3),folder:icon(FolderOpen),upload:icon(Upload)}
 const selectFile=(id:string,label:string,accept:string)=>`<label class="fileKey">${label}<input type="file" id="${id}" accept="${accept}" ${id==='tracks'?'multiple':''}></label>`
 const reel='<div class="hub"><span></span></div>'
 const deck=`<div id="tape" aria-hidden="true">
@@ -48,7 +48,7 @@ export function shell(){
  <div class="shelves"></div>
  <div class="libSearch"><label>${icon(Search)}<input type="search" placeholder="Find a track" aria-label="Search library"></label>
  <select aria-label="Filter collection"></select></div>
- <div class="picks"></div><div class="libTip"></div></aside></div>
+ <div class="picks"></div><div class="libTip" id="libTip"></div></aside></div>
  <div class="dropNotice">Drop audio, video or captions here</div>
  ${dialog('live','Live TV',`<p>Paste a direct HTTPS video or HLS playlist (.m3u8). Website links and protected channels won’t play. The provider receives your connection.</p>
  <input type="url" id="stream" placeholder="https://…" aria-label="Direct stream address"><p class="warning" role="alert"></p>

@@ -1,4 +1,4 @@
-export type Cue={start:number,end:number,text:string}
+export type Cue={start:number,end:number,text:string,words?:number[]}
 function time(value:string){
  return value.replace(',','.').split(':').reduce((sec,v)=>sec*60+Number(v),0)
 }
@@ -27,7 +27,10 @@ export function captions(input:string,duration:number):Cue[]{
  return cleaned.map((c,i)=>({...c,end:Math.min(c.end,cleaned[i+1]?.start??Infinity,duration||Infinity,c.start+60)}))
    .filter(c=>c.end>c.start)
 }
-export const stamp=(n:number)=>String(Math.floor(n/60)).padStart(2,'0')+':'+(n%60).toFixed(2).padStart(5,'0')
+export const stamp=(n:number)=>{
+ const cs=Math.round(n*100)
+ return String(Math.floor(cs/6000)).padStart(2,'0')+':'+(cs%6000/100).toFixed(2).padStart(5,'0')
+}
 export const lrc=(cues:Cue[])=>cues.map(c=>'['+stamp(c.start)+'] '+c.text).join('\n')
 export function targetAt(cues:Cue[],time:number){
  let lo=0,hi=cues.length

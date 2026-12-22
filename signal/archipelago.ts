@@ -113,7 +113,7 @@ export function islandModel(host:HTMLElement,onLost:()=>void){
    const w=host.clientWidth,h=host.clientHeight
    if(!w||!h)return
    renderer.setSize(w,h,false)
-   const half=Math.max(11.2,10.9*w/h*(.63+.23*Math.abs(Math.sin(angle))))/zoom
+   const half=Math.max(11.2,11.1*w/h*(.58+.42*Math.abs(Math.sin(angle)))*Math.sin(tilt))/zoom
    camera.left=-half;camera.right=half;camera.top=half*h/w;camera.bottom=-camera.top
    camera.position.set(26*Math.sin(angle)*Math.cos(tilt),26*Math.sin(tilt),26*Math.cos(angle)*Math.cos(tilt))
    camera.lookAt(0,.36,0)

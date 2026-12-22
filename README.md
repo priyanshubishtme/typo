@@ -1,6 +1,6 @@
 # Typo • The Last Signal
 
-[Play Night Shift](https://priyanshubishtme.github.io/typo/nightshift/) · [Training](https://priyanshubishtme.github.io/typo/nightshift/#course) · [Arcade](https://priyanshubishtme.github.io/typo/nightshift/#games)
+[Treasure hunt](https://priyanshubishtme.github.io/typo/nightshift/#map/hunt) · [Play Night Shift](https://priyanshubishtme.github.io/typo/nightshift/) · [Training](https://priyanshubishtme.github.io/typo/nightshift/#course) · [Arcade](https://priyanshubishtme.github.io/typo/nightshift/#games)
 
 You’re Kabir on the night desk aboard Kestrel 09. Mira’s capsule is drifting. Repair the station, follow memories from Earth and decide which signal will bring her home.
 
@@ -8,10 +8,12 @@ You’re Kabir on the night desk aboard Kestrel 09. Mira’s capsule is drifting
 
 Use a desktop browser with a physical US QWERTY keyboard. The home screen doubles as a menu. The CRT opens the story, the keyboard opens transmissions, the receiver opens settings, the books open your flight log and the mug opens the arcade. The seven system lights open the station tour. All destinations also have keyboard-accessible links.
 
-- **Course** offers placement, optional warm-ups and seven graded challenges. A 95% challenge restores a system. That repair lowers the corresponding story transmission threshold from 90% to 85%. The course threshold stays at 95%.
-- **Typing test** starts on the first character. Choose words, sentences, paragraphs, code or custom text. Custom passages use printable ASCII and combine whitespace. A transmission with ten correct characters unlocks a letter on the island chart.
-- **Arcade** offers nine levels per game. Choose a game with Up or Down and launch it with Enter. Each game suggests a level based on your last result.
+- **How to play** introduces the rescue, finger placement and the first transmission in three steps. Select 2D Focus or 3D Station at the desk.
+- **Course** offers placement, 42 exercises, adjustable demos and seven graded challenges. A 95% challenge restores a system. That repair lowers the corresponding story transmission threshold from 90% to 85%. The course threshold stays at 95%.
+- **Typing test** starts on the first character. Pick a difficulty for built-in texts. Toggle the transcript and detailed stats during practice. In 2D you can hide the keyboard. Choose words, sentences, paragraphs, code or custom text. Custom passages use printable ASCII and combine whitespace. A transmission with ten correct characters unlocks a letter on the island chart.
+- **Arcade** offers six games with nine levels each. Choose two, three or five minutes. Meet the correct key count and accuracy targets. Night express also needs half the sprints, Camp relay needs a live fire at the finish and Orbit lock needs a remaining shield. Choose a game with Up or Down and launch it with Enter. Each game suggests a level based on your last result.
 - **Story** saves the current line and successful transmissions. Reopen a chapter from the island chart. Replay voice or open the transcript to check a clue.
+- **Treasure hunt** has seven clues. Rotate or drag the 3D model, or switch to the 2D chart. Pick a location and type its inscription at 90% accuracy to earn the next clue. The collection is separate from the rescue route.
 - **Flight log** keeps the 100 most recent finished sessions, personal bests, lifetime key statistics and a separate daily log. Toggle practice time, WPM, accuracy and key coverage on the chart. Hover or focus a date for exact values, then use the arrow keys to move between dates.
 - **Keyboard insights** shows finger assignments, speed, accuracy and usage. Select a physical key to see the Shift binding and its incoming and outgoing pairs. Click any pair to practise it. Rankings need three clean arrivals and exclude gaps over two seconds. Finger speed is estimated from US QWERTY assignments. Typo uses no camera or finger tracking.
 - **Time spent** includes completed attempts, active time before leaving an unfinished run and visible lesson demo playback. The local end date determines the day. WPM is weighted by duration, accuracy by character attempts and coverage by distinct keys correctly typed in finished runs. Older saves contribute the available results under Earlier sessions because the earlier format lacked outcomes and dated key counts.
@@ -35,6 +37,9 @@ Open [the development server](http://127.0.0.1:5297/). To run the release build,
 npm.cmd test
 # With the local server on port 5297, or set TYPO_URL to its URL
 node spec/flight.mjs
+node spec/guide.mjs
+node spec/arcade.mjs --levels
+node spec/expedition.mjs
 npm.cmd run build
 npm.cmd run preview -- --port 4297 --strictPort
 ```

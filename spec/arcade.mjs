@@ -28,5 +28,22 @@ try{
    await p.click('#back')
    console.log(i,seconds,'passed')
  }
+ if(process.argv.includes('--levels')){
+   await p.selectOption('#length','120')
+   for(let i=0;i<6;i++){
+     await p.selectOption('#gameSelect',String(i))
+     await p.selectOption('#level','1')
+     await p.click('#launch')
+     for(let level=1;level<=9;level++){
+       await p.waitForSelector('#playfield')
+       const title=await p.textContent('.console small')
+       assert.ok(title.includes('Lv 0'+level),title+' expected '+level)
+       assert.ok(title.startsWith(['Static swarm','Night express','Camp relay','Key keeper','Orbit lock','Sky mail'][i]),title)
+       await round(p,120,55)
+       await p.click('#next')
+     }
+     console.log('Game',i+1,'all nine levels passed')
+   }
+ }
  assert.deepEqual(errors,[])
 }finally{await b.close()}

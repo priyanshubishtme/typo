@@ -66,4 +66,19 @@ body.immersive[data-page=games]:not(:has(.console)):before{background:linear-gra
  .viewChoice{display:none}
  .machine{padding:10px}
 }
+.console>.row #soundRound{color:#c3c8e4}
+body .console>.row{gap:14px}
+@media(max-height:680px) and (min-width:761px){
+ .instruments,.directive,body .console>.row{padding:6px 14px}
+ body:has(.viewport) main{width:min(94%,155vh)}
+}
+@media(max-width:760px){
+ body .console>.row{gap:10px 13px}
+ .console>.row small{flex-basis:100%}
+ .console #keyCue{display:block}
+}
+.cabinet .selection{margin-bottom:20px;gap:12px}
+.cabinet .screenTitle{margin:0}
+.cabinet #gameSelect{font-size:14px}
+@media(max-width:760px){.selection{flex-wrap:wrap}}
 

@@ -43,7 +43,7 @@ export function play(o:Round){
  const run=new Run(o.text)
  const limit=(o.seconds||0)*1000
  main.innerHTML=`<section class="console"><div class="row">
- <small>${esc(o.name)}</small><button id="pause">Pause</button><button id="restart">Restart</button>
+ <small>${esc(o.name)}</small><button id="soundRound" aria-label="Toggle sound">${data.mute?'Unmute':'Mute'}</button><button id="pause">Pause</button><button id="restart">Restart</button>
  ${o.visual?'':'<button id="hideKeys" aria-pressed="false">Hide keyboard</button><button id="transcript" aria-pressed="false">Transcript</button><button id="details" aria-pressed="false">Stats</button>'}
  ${link(o.back||location.hash.slice(1),'Exit','exit')}</div>
  ${o.visual||''}
@@ -208,6 +208,10 @@ export function play(o:Round){
    line.style.visibility=paused?'hidden':'visible'
    live.textContent=paused?'Paused':''
    if(!paused)tick()
+ }
+ $('#soundRound').onclick=()=>{
+   $('#mute').click()
+   $('#soundRound').textContent=data.mute?'Unmute':'Mute'
  }
  $('#pause').onclick=pause
  $('#restart').onclick=()=>play(o)

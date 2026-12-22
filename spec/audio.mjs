@@ -70,7 +70,7 @@ try{
  const miss=await sounds()-count
  assert.equal(ok,2)
  assert.equal(miss,4)
- await click('#mute')
+ await click('#soundRound')
  count=await sounds()
  await p.keyboard.type('test')
  assert.equal(await sounds(),count)

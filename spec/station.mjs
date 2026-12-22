@@ -10,10 +10,10 @@ try{
  p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  await p.addInitScript(()=>localStorage.setItem('typo.radio.1'+new URL('.',location.href).pathname.slice(1),JSON.stringify({chapter:7,graphics:'Low',mute:true,motion:false})))
  await p.goto((process.env.TYPO_URL||'http://127.0.0.1:5297/')+'#map')
- await p.waitForSelector('body.immersive #station')
+ await p.waitForSelector('.island.mode3')
  for(let i=0;i<7;i++){
    await p.locator('.board button').nth(i).click()
-   await p.waitForSelector('[data-view=story]')
+   await p.waitForSelector('body.immersive[data-view=story]')
    await p.waitForTimeout(800)
    await p.screenshot({path:'.tmp/actor'+i+'.png'})
    await p.click('#advance')

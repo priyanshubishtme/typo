@@ -1,3 +1,4 @@
+import {targetView} from './arcade/target'
 import {challenge} from './arcade/rounds'
 import {balloons} from './arcade/balloons'
 import {lock} from './arcade/lock'
@@ -45,7 +46,8 @@ export function gamesPage(){
  ${createElement(icons[i]).outerHTML}<span>${title}<small>${skill}</small></span>
  <code>LV ${pad(difficulty(i))}</code></button>`).join('')}</div>
  <div class="cabinet">
- <small class="screenTitle"></small>
+ <div class="row selection"><small class="screenTitle"></small>
+ <select id="gameSelect" aria-label="Choose game">${games.map(([title],j)=>`<option value="${j}">${title}</option>`).join('')}</select></div>
  <div class="inset"><canvas></canvas></div>
  <div class="row"><h3></h3><code id="record"></code></div><p id="rules"></p>
  <div class="row"><button class="btn hot" id="launch">${createElement(Play).outerHTML} Play</button>
@@ -56,9 +58,12 @@ export function gamesPage(){
  const level=$<HTMLSelectElement>('#level')
  const length=$<HTMLSelectElement>('#length')
  const render=()=>stages[selected](p,{energy:.88,text:samples[selected],at:0,misses:0,progress:.35,clock:.5,time:0,t:data.motion?performance.now()/1000:0,hurt:1,burst:1,showcase:true,level:+level.value})
+ const picker=$<HTMLSelectElement>('#gameSelect')
+ picker.onchange=()=>select(+picker.value)
  const controls=Array.from(main.querySelectorAll<HTMLButtonElement>('.cartridge'))
  function select(i:number){
    selected=i
+   picker.value=String(i)
    const [title,,goal]=games[i]
    const previous=data.history.filter(h=>h.name.startsWith(title))
    const high=Math.max(data.arcade[title]?.best||0,...previous.map(h=>h.score))
@@ -72,7 +77,10 @@ export function gamesPage(){
    render()
  }
  controls.forEach((b,i)=>{
-   b.onpointerenter=b.onfocus=()=>{if(i!==selected)select(i)}
+   b.onfocus=()=>{if(i!==selected)select(i)}
+   b.onpointermove=e=>{
+     if(e.pointerType==='mouse'&&i!==selected&&(e.movementX||e.movementY))select(i)
+   }
    b.onclick=()=>game(i,undefined,i===selected?+level.value:difficulty(i),+length.value)
    b.onkeydown=e=>{
      if(!['ArrowUp','ArrowDown'].includes(e.key))return
@@ -94,6 +102,9 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
  const seconds=mission?0:duration
  const {text:stream,quota,accuracy,pace}=challenge(i,lv,seconds,data.stats)
  const text=mission?.text??stream
+ const boundaries=new Uint16Array(text.length+1)
+ for(let j=0;j<text.length;j++)boundaries[j+1]=boundaries[j]+Number(text[j]===' ')
+ const tokens=text.split(' ')
  const minimum=mission?(mission.assisted?85:90):accuracy
  const sprint=20,legs=seconds/sprint
  let leg=0,won=0,base=0
@@ -123,6 +134,7 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
    lastTime=t
    lastFuel=r.input.length
  }
+ let targetDisplay:ReturnType<typeof targetView>
  let damage=0
  let paintBoard:ReturnType<typeof painter>|undefined
  let hitAt=-1,clearedAt=-1,lastStep=0
@@ -134,8 +146,9 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
      damage=r.errors
      hitAt=t
    }
-   const fraction=Math.min(1,r.input.length/(mission?text.length:quota))
-   const step=i===5?r.input.length:r.input.split(' ').length-1
+   const fraction=mission?r.input.length/text.length:i===2?t/seconds:
+     i===4?Math.min(1,r.input.length/quota)*(.22+.78*t/seconds):Math.min(1,r.input.length/quota)
+   const step=i===5?r.input.length:boundaries[r.input.length]
    if(step>lastStep){clearedAt=t;cue(i)}
    lastStep=step
    const board=$<HTMLCanvasElement>('#playfield')
@@ -145,38 +158,14 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
    $('#goal').textContent=mission?'Type the highlighted message · '+minimum+'% accuracy':
      count+'/'+quota+' keys  ·  '+pct.toFixed(1)+'% / '+minimum+'%'+(i===1?'  ·  '+won+'/'+Math.ceil(legs/2)+' wins':'')
    $('#goal').classList.toggle('warning',pct<minimum)
-   const boardText=$('#target')
-   const stamp=count+'-'+r.errors
-   if(boardText.dataset.stamp!==stamp){
-     boardText.dataset.stamp=stamp
-     const start=i===5?count:text.lastIndexOf(' ',count-1)+1
-     const end=i===5?count+1:text.indexOf(' ',count)
-     const wordEnd=end===-1?text.length:end
-     const word=text.slice(start,wordEnd)
-     const preview=text.slice(wordEnd+1,wordEnd+21).split(' ',2).join(' ')
-     const offset=count-start
-     boardText.replaceChildren()
-     const typed=document.createElement('span'),cursor=document.createElement('b'),ahead=document.createElement('em')
-     if(i===0||i===3||i===5){
-       boardText.style.left=(i===0?(40+80*(step%6)):i===3?(33+59*(count%8)):(35+68*(count%7)))/4.8+'%'
-       if(i===0){
-         boardText.style.fontSize=Math.min(2.8,19/word.length)+'cqw'
-         typed.textContent=word.slice(0,offset)
-         cursor.textContent=word[offset]??''
-         boardText.append(typed,cursor,word.slice(offset+1))
-       }else boardText.textContent=text[count]===' '?'SPC':text[count]
-     }else{
-       typed.textContent=word.slice(0,offset)
-       cursor.textContent=word[offset]??'·'
-       ahead.textContent=' '+preview
-       boardText.append(typed,cursor,word.slice(offset+1),ahead)
-     }
-   }
    {
-     if(paintBoard?.canvas!==board)paintBoard=painter(board)
+     if(paintBoard?.canvas!==board){
+       paintBoard=painter(board)
+       targetDisplay=targetView($('#target'),i,text)
+     }
      const race=i===1&&!mission
-     if(i===5)boardText.style.top=((41+11*Math.sin((data.motion?t:0)*1.9+count%7*1.7))/1.08)+'%'
-     stages[i](paintBoard,{energy:i===0?pct/100:energy,text,at:count,misses:i===4?3-shield:r.errors,progress:race?Math.min(1,(count-base)/Math.floor(quota/legs)):fraction,
+     targetDisplay(count,step,data.motion?t:0)
+     stages[i](paintBoard,{energy:i===0?pct/100:energy,text,tokens,step,at:count,misses:i===4?3-shield:r.errors,progress:race?Math.min(1,(count-base)/Math.floor(quota/legs)):fraction,
        clock:race?t%sprint/sprint:seconds?t/seconds:0,time:t,t:data.motion?t:0,
        hurt:data.motion?(t-hitAt)/.34:1,burst:data.motion?(t-clearedAt)/.55:1,showcase:false,level:lv})
    }

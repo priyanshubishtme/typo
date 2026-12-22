@@ -36,9 +36,8 @@ const board=tileBackground(({r,sky})=>{
 })
 export const swarm:PixelStage=({c,r,sprite,label,sparks},f)=>{
  c.drawImage(board,0,0)
- const tokens=f.text.split(' ')
- const sent=f.text.slice(0,f.at).split(' ')
- const n=sent.length-1
+ const tokens=f.tokens??f.text.split(' ')
+ const n=f.step??0
  const start=Math.floor(n/6)*6
  for(let j=0;j<6;j++){
    const i=start+j,x=40+80*j
@@ -60,7 +59,7 @@ export const swarm:PixelStage=({c,r,sprite,label,sparks},f)=>{
    sprite(x-15,y,bug,{a:active&&f.hurt<1?'#ff3049':color,x:'#1a1230',w:'#fff5ca',d:'#6b396a','.':'#fffaf1'},2)
    if(f.showcase||!active)label(tokens[i],x,86,active?'#191532':'#fff6e6',13,57)
    if(active){
-     const done=sent.at(-1)!.length
+     const done=f.at-(f.text.lastIndexOf(' ',f.at-1)+1)
      r(x-29,90,58*done/tokens[i].length,2,'#45b78a')
      if(done===tokens[i].length)label('SPACE',x,65,'#fffdd4',10)
    }

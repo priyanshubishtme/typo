@@ -89,7 +89,7 @@ export function expedition(open:(index:number)=>void){
        return reward+' · '+note
      },button:step===6?'Open the collection':'Follow the clue',next:()=>{
        window.dispatchEvent(new Event('hashchange'))
-       $('#huntTab').click()
+       if(location.hash!=='#map/hunt')$('#huntTab').click()
      }})
  }
  function tab(hunting:boolean){
@@ -114,7 +114,7 @@ export function expedition(open:(index:number)=>void){
    }).join('')
    main.querySelectorAll<HTMLButtonElement>('.board button').forEach((b,i)=>b.onclick=()=>choose(i))
  }
- $('#huntTab').onclick=()=>tab(true)
- $('#routeTab').onclick=()=>tab(false)
+ $('#huntTab').onclick=()=>{history.replaceState(null,'','#map/hunt');tab(true)}
+ $('#routeTab').onclick=()=>{history.replaceState(null,'','#map');tab(false)}
  tab(location.hash==='#map/hunt')
 }

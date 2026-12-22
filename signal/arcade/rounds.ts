@@ -43,7 +43,7 @@ export function challenge(i:number,level:number,seconds:number,stats:Stats){
      if(tier)s=s[0].toUpperCase()+s.slice(1)+'.'
      if(n&&chunks.at(-1)===s)continue
    }else if(i===3){
-     const pair=slow[n%slow.length]?.key
+     const pair=slow.length?slow[Math.floor(n/2)%slow.length].key:undefined
      s=n%2&&pair?pair:target[n%target.length]+pick('aeiou')+pick(target)
      if(tier)s+=pick(target)
    }else if(i===4){

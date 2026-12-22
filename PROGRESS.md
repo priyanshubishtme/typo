@@ -68,3 +68,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 09c - Add graded passages, multiline reading, optional live transcript and a pace chart
 - [x] 09d - Build a rotatable island, seven treasure puzzles and mission objectives
 - [x] 09e - Guide new players, offer 42 course exercises and streamline live score updates
+- [x] 09f - Separate HTML arcade targets from scene drawing and verify 54 level goals

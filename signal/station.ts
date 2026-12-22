@@ -18,7 +18,7 @@ export function talking(name:string,on:boolean){
  characters?.speak(name,on)
 }
 let inspect=-1
-let pending=false
+let pending=false,scheduled=false
 let expected:string|null=null
 let unavailable=false
 let slowFrames=0
@@ -37,9 +37,12 @@ stage.addEventListener('webglcontextrestored',()=>{
 const narrow=matchMedia('(max-width: 760px)')
 narrow.addEventListener('change',()=>stationView(view))
 
+function needsRoom(){
+ return !(view==='overview'&&['map','progress','credits'].includes(document.body.dataset.page||''))&&data.graphics!=='2D'&&!unavailable&&!narrow.matches
+}
 export function stationView(next:StationView){
  view=next
- const enabled=!(next==='overview'&&['map','progress','credits'].includes(document.body.dataset.page||''))&&data.graphics!=='2D'&&!unavailable&&!narrow.matches
+ const enabled=needsRoom()
  document.body.dataset.view=next
  document.body.classList.toggle('immersive',enabled&&!!station)
  if(station){
@@ -57,9 +60,21 @@ export function stationView(next:StationView){
    if(next==='window'&&inspect>=0)aim(inspect)
    station.setExpectedChar(expected)
  }else if(enabled&&!pending){
+   if(scheduled)return
+   scheduled=true
+   // Present the working flat UI first, including the user's 2D switch.
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     scheduled=false
+     if(needsRoom())loadRoom()
+   }))
+ }
+}
+function loadRoom(){
+   if(pending||station)return
    pending=true
    Promise.all([import('../legacy/src/three/station'),import('./cast'),import('./cabin'),import('./hardware')]).then(async([{StationScene},{cast},{cabin},{hardware}])=>{
      if(!stage.getContext('webgl2',{antialias:true}))throw Error('WebGL2 unavailable')
+     if(data.graphics==='2D'){pending=false;return}
      station=await StationScene.create({canvas:stage,view,graphics:data.graphics.toLowerCase() as GraphicsLevel,
        online:SYSTEMS.slice(0,data.lesson).map(s=>s.id),reducedMotion:!data.motion})
      const current=station
@@ -83,7 +98,6 @@ export function stationView(next:StationView){
      console.warn('Using flat instruments',e)
      stationView(view)
    })
- }
 }
 export function guideKey(ch:string|null){
  expected=ch

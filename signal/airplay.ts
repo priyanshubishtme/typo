@@ -33,7 +33,7 @@ export function airplay(){
    }
    tape.onpointerleave=()=>{tape.style.removeProperty('--pitch');tape.style.removeProperty('--yaw')}
  }
- const host=$('#stereo'),toggle=btn('deckMode'),volume=$<HTMLInputElement>('#mediaVolume')
+ const host=$('#stereo'),volume=$<HTMLInputElement>('#mediaVolume')
  let rig:ReturnType<typeof import('./stereo').stereo>|undefined
  let three=data.graphics!=='2D',loadingDeck=false
  video.volume=.55
@@ -51,7 +51,7 @@ export function airplay(){
  function fallback(){
    three=false;rig?.dispose();rig=undefined
    present()
-   note('3D unavailable. Continue in the 2D player.')
+   note('Using the standard player on this device.')
  }
  function present(){
    const active=three&&!!rig&&!song.live
@@ -60,12 +60,12 @@ export function airplay(){
    $('.airplay').classList.toggle('watching',wide)
    if(!wide)setCinema(false)
    $('#wideTV').hidden=!wide
-   toggle.hidden=!!song.live
-   toggle.textContent=three?'Switch to 2D':'Switch to 3D'
+
+
    $('#angle').hidden=!active
    $('#rigTip').textContent=active?(wide?'Drag to turn the TV':'Drag the tape to seek · Drag the case to turn'):''
    $('#angle').onclick=()=>rig?.reset()
-   toggle.title=toggle.textContent
+
    tape.hidden=!!song.video||active
    video.controls=false
    video.hidden=!song.video||active
@@ -86,7 +86,7 @@ export function airplay(){
    $('#wideTV').setAttribute('aria-pressed',String(wide))
  }
  $('#wideTV').onclick=()=>{setCinema(!$('.airplay').classList.contains('cinema'));stage.focus({preventScroll:true})}
- toggle.onclick=()=>{three=!three;present();stage.focus({preventScroll:true})}
+
  $('#readLine').onclick=()=>{
    const line=session.cues[active]||session.cues.find(c=>c.start>=video.currentTime)
    if(!line&&!session.draft)return note('Add captions or type a line first.')
@@ -282,7 +282,6 @@ export function airplay(){
  video.onseeked=()=>{waiting=false;active=-2;tick()}
  video.onended=()=>{
    done=true;session.pause();session.commit();save();render()
-   $('.airMetrics').hidden=!session.hits
    const m=session.report()
    $('#airResult').textContent=m.lines?m.complete+' / '+m.lines+' lines · '+m.matched+' / '+m.total+' characters · '+Math.round(100*m.matched/m.total)+'% coverage':m.hits+' keystrokes · Open Lyrics to replay your timed lines.'
    note(m.hits?'Practice saved in History.':'Press Play to try again.')

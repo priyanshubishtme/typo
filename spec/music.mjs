@@ -17,6 +17,10 @@ try{
  await p.goto(base+'#music')
  await ready()
  assert.equal(await p.locator('.depth').count(),0)
+ assert.ok(await p.isHidden('.airMetrics'))
+ await click('#readLine')
+ assert.match(await p.innerText('#airNote'),/Press Play|Enable sound|speech synthesis/)
+
  await click('#playMusic')
  await playing()
  await p.waitForSelector('#nowLine .caret')
@@ -26,6 +30,7 @@ try{
  await p.keyboard.type(line)
  assert.match(await p.innerText('#linesDone'),/^1 /)
  assert.equal(await p.innerText('#errors'),'1')
+ assert.ok(await p.isVisible('.airMetrics'))
  await p.keyboard.press('Escape')
  await click('#past')
  assert.match(await p.innerText('#sessions'),/WPM/)

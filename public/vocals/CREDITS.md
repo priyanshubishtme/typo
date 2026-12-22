@@ -31,3 +31,9 @@ MP3 conversions retain the source licences below. Timed drills are original Typo
 - [Shenandoah](https://commons.wikimedia.org/wiki/File:Shenandoah.ogg) by US Air Force Singing Sergeants · arr. Floyd Werle and Michael Davis — [licence](https://creativecommons.org/publicdomain/mark/1.0/) · shenandoah.mp3
 - [Ave Maria](https://commons.wikimedia.org/wiki/File:Ave_Maria_(USNB).ogg) by Anton Bruckner · U.S. Navy Band — [licence](https://creativecommons.org/publicdomain/mark/1.0/) · maria.mp3
 - [Jingle Bells · 90 BPM](https://commons.wikimedia.org/wiki/File:Jingle_Bells_(90bpm)_(Kevin_MacLeod)_(ISRC_USUAN1100187).oga) by Kevin MacLeod (incompetech.com) — [licence](https://creativecommons.org/licenses/by/3.0/) · bells.mp3
+- [Bhagwan Ka Geet](https://commons.wikimedia.org/wiki/File:भगवान_का_गीत.webm) by अनुश्री साव — [licence](https://creativecommons.org/publicdomain/zero/1.0/) · Audio excerpt converted from WebM to bhagwan.mp3
+- [Beti Ka Geet](https://commons.wikimedia.org/wiki/File:बेटी_का_गीत.webm) by अनुश्री साव — [licence](https://creativecommons.org/publicdomain/zero/1.0/) · Audio excerpt converted from WebM to beti.mp3
+- [Bete Ke Shaadi Geet](https://commons.wikimedia.org/wiki/File:बेटे_के_शादी_गीत.webm) by Gayatri2612 — [licence](https://creativecommons.org/publicdomain/zero/1.0/) · Audio excerpt converted from WebM to shaadi.mp3
+- [Vivah Geet](https://commons.wikimedia.org/wiki/File:विवाह_गीत.webm) by Gayatri2612 — [licence](https://creativecommons.org/publicdomain/zero/1.0/) · Audio excerpt converted from WebM to vivah.mp3
+- [Haldi Geet](https://commons.wikimedia.org/wiki/File:लड़की_की_शादी_की_हल्दी_गीत.webm) by Gayatri2612 — [licence](https://creativecommons.org/licenses/by-sa/4.0/) · Audio excerpt converted from WebM to haldi.mp3
+- [Binbataye · Music video](https://commons.wikimedia.org/wiki/File:Binbataye_Hindi_pop_video.webm) by Gadadharadas — [licence](https://creativecommons.org/licenses/by-sa/3.0/) · H.264 video binfilm.mp4

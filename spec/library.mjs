@@ -16,10 +16,12 @@ try{
  await p.goto(base+'#music')
  await ready()
  await p.waitForSelector('#stereo canvas')
- await click('#deckMode')
- await p.waitForSelector('#tape.depth')
- await p.hover('#tape',{position:{x:22,y:15}})
- assert.ok(await p.locator('#tape').evaluate(e=>e.style.getPropertyValue('--yaw')))
+ assert.ok(await p.isHidden('.airMetrics'))
+ await p.goto(base+'#home')
+ await click('#flatMode')
+ await p.goto(base+'#music')
+ await ready()
+ await p.waitForSelector('#tape')
  await p.locator('.libStar').first().click()
  await shelf('Saved')
  assert.equal(await p.locator('.libPick').count(),1)
@@ -27,9 +29,9 @@ try{
  await p.selectOption('.libSearch select','English')
  assert.equal(await p.locator('.libPick').count(),7)
  await p.selectOption('.libSearch select','Hindi')
- assert.equal(await p.locator('.libPick').count(),3)
+ assert.equal(await p.locator('.libPick').count(),8)
  await p.selectOption('.libSearch select','')
- for(const [group,count] of [['Songs',29],['Videos',5]]){
+ for(const [group,count] of [['Songs',34],['Videos',6]]){
    await shelf(group)
    const picks=p.locator('.libPick')
    assert.equal(await picks.count(),count)
@@ -38,7 +40,7 @@ try{
      await ready()
      const source=await video.evaluate(v=>v.currentSrc)
      assert.ok(source.startsWith(base)||source.startsWith('blob:'))
-     if((group==='Songs'&&i<23)||(group==='Videos')){
+     if((group==='Songs'&&i<28)||(group==='Videos')){
        assert.match(await p.innerText('#source'),i>=(group==='Songs'?10:3)?/Timed drill/i:/synced/i)
        await click('#editText')
        const lines=(await p.inputValue('#lines')).trim().split('\n')
@@ -70,5 +72,5 @@ try{
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  assert.ok(await p.locator('.picks').evaluate(e=>e.scrollHeight>e.clientHeight))
  assert.deepEqual(errors,[])
- console.log('All 34 local sources, cue starts, 3D tilt, mobile width, favorites and credits passed')
+ console.log('All 40 local sources, cue starts, 3D boot and global display mode, mobile width, favorites and credits passed')
 }finally{await b.close()}

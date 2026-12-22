@@ -20,7 +20,7 @@ try{
  await shot('transmission')
  await go('progress')
  await page.locator('details').waitFor()
- await page.selectOption('select',{index:1})
+ await page.selectOption('[aria-label="Filter results"]',{index:1})
  await page.click('summary')
  await page.locator('.graph').waitFor()
  await shot('dashboard')

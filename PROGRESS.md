@@ -59,3 +59,4 @@ Station → guided course or story → emergency arcade → transmission test �
 
 The measured browser was Edge on Windows. Other browser engines, subjective narration quality and sustained rates on the player's GPU remain unverified. The first load of the 3D library is about 528 kB gzipped. Vite reports the large chunk and direct eval warnings inside Threepipe's decoder bundle. Finger timing assumes US QWERTY, custom passages use printable ASCII with normalized spaces, and speech depends on local browser support.
 - [x] 08a - Track daily practice time, outcomes and qualified US key timings
+- [x] 08b - Add time breakdown and navigable practice, WPM, accuracy and coverage charts

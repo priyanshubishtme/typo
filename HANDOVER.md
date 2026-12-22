@@ -31,3 +31,4 @@ The public preview is https://priyanshubishtme.github.io/typo/nightshift/ . Appl
 
 No known failing release checks remain. If development continues, use this checkout on codex/nightshift. For additional coverage test real hardware on a slower GPU and check Firefox and Safari voice selection. Read PROGRESS.md for the limits of the measurements. The timed checks were split across a session interruption.
 08a - Track daily practice time, outcomes and qualified US key timings. Next — Render the Flight log charts and interactive keyboard. Earlier results have no outcome or dated coverage. Typecheck, 13 unit cases and Edge uplink passed.
+08b - Add time breakdown and navigable practice, WPM, accuracy and coverage charts. Next — Expand keyboard analysis and history. Edge flight and uplink pass locally including mobile width and chart interactions.

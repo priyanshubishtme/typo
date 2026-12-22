@@ -3,8 +3,12 @@ import {captions,lineScore,targetAt,type Cue} from './captions'
 import {demo} from './demo-track'
 import {transcribe} from './listen'
 import './airplay.css'
+import {youtube} from './youtube'
+import {library} from './library'
+import {practice} from './prompts'
+import type {PickItem} from './catalog'
 
-type Track={name:string,file?:File,url?:string,lines:string}
+type Track={name:string,file?:File,url?:string,lines:string,pick?:PickItem}
 export function airplay(){
  const sample=demo()
  const list:Track[]=[{...sample,name:'Night orbit · demo'}]
@@ -13,12 +17,15 @@ export function airplay(){
  let answers:string[]=[]
  let hls:import('hls.js').default|undefined
  let tuning=0
+ let remote:ReturnType<typeof youtube>|undefined
  main.innerHTML=`<section class="airplay">
  <div class="airHead"><div><small>KESTREL FM &nbsp; / &nbsp; 09</small><h2>Type to the beat</h2></div>${link('test','Typing test ↗')}</div>
  <div class="airGrid"><div class="airDeck">
- <div class="airTV"><video id="movie" playsinline preload="metadata" controls></video>
+ <div class="airTV"><div id="ytBox" hidden></div><video id="movie" playsinline preload="metadata" controls></video>
  <div id="turntable" aria-hidden="true"><div class="record"></div><div class="toneArm"></div></div>
  <span id="onAir">STANDBY</span></div>
+ <div class="airSource" hidden><strong id="airTitle"></strong><a id="watch" target="_blank" rel="noopener">Open YouTube ↗</a></div>
+ <div id="ytHint" role="status" hidden></div>
  <div class="airTransport"><button id="playMusic" class="btn hot">Play</button>
  <button id="repeatLine">↺ Line</button><label>Speed <select id="speed">${[.25,.5,.75,1,1.25,1.5].map(r=>`<option ${r===1?'selected':''}>${r}×</option>`).join('')}</select></label>
  <label><input id="hold" type="checkbox"> Wait for me</label><button id="restartTrack">Restart</button></div>
@@ -27,6 +34,7 @@ export function airplay(){
  <div id="nowLine"></div><progress id="pace" max="1" value="0"></progress><div id="upNext"></div></div>
  <div id="airResult" role="status"></div>
  </div><aside>
+ <div id="library"></div>
  <small>01 &nbsp; PLAYLIST</small>
  <label class="airPick">＋ Add songs or videos<input type="file" multiple id="tracks" accept="audio/*,video/*"></label>
  <div id="tracklist"></div>
@@ -44,21 +52,32 @@ export function airplay(){
  </aside></div></section>`
  const video=$<HTMLVideoElement>('#movie'),stage=$('#typingStage'),field=$<HTMLTextAreaElement>('#lines')
  video.muted=data.mute
- const syncMute=()=>{video.muted=data.mute}
+ const syncMute=(e:MouseEvent)=>{
+   if((e.target as Element).closest('#mute')){video.muted=data.mute;remote?.mute(data.mute)}
+ }
  const header=$('header')
  header.addEventListener('click',syncMute)
  const speed=$<HTMLSelectElement>('#speed'),hold=$<HTMLInputElement>('#hold')
  const note=(s:string)=>$('#airNote').textContent=s
  const track=()=>list[index]
- const duration=()=>Number.isFinite(video.duration)?video.duration:0
+ const duration=()=>remote?.duration??(Number.isFinite(video.duration)?video.duration:0)
  const button=(id:string)=>$<HTMLButtonElement>('#'+id)
- const rate=()=>video.playbackRate=parseFloat(speed.value)
- const pos=()=>video.currentTime
+ const rate=()=>remote?remote.rate(parseFloat(speed.value)):video.playbackRate=parseFloat(speed.value)
+ const pos=()=>remote?.currentTime??video.currentTime
+ const paused=()=>remote?.paused??video.paused
+ const pause=()=>remote?remote.pause():video.pause()
+ const move=(s:number)=>{if(remote)remote.seek(s);else video.currentTime=s}
+ const highlight=library($('#library'),pick=>{
+   let i=list.findIndex(t=>t.pick?.id===pick.id)
+   if(i<0)i=list.push({name:pick.title+' · '+pick.artist,pick,lines:''})-1
+   if(i!==index)open(i)
+   if(innerWidth<=830)$('.airTV').scrollIntoView({block:'start'})
+ })
  const next=()=>active<0?cues.find(c=>c.start>pos()):cues[active+1]
  let waiting=false,dirty=false
  function render(){
    const cue=cues[active],typed=answers[active]||''
-   const status=done?'Track complete':cue?null:cues.length?'Listen for the next line':'Add lyrics or transcribe this track'
+   const status=done?'Track complete':cue?null:cues.length?'Listen for the next line':remote?'Press play to begin':'Add lyrics or transcribe this track'
    if(status)$('#nowLine').textContent=status
    else $('#nowLine').innerHTML=Array.from(cue.text).map((ch,i)=>{
      const style=i<typed.length?typed[i]===ch?'hit':'miss':i===typed.length?'caret':''
@@ -77,15 +96,15 @@ export function airplay(){
    cancelAnimationFrame(frame)
    const t=pos(),i=targetAt(cues,t),prev=cues[active]
    const holdAt=prev&&duration()===prev.end?prev.end-.12:prev?.end
-   if(!done&&prev&&hold.checked&&t>=holdAt&&!video.seeking&&answers[active]!==prev.text&&!video.paused){
-     video.pause();waiting=true;render()
+   if(!waiting&&!done&&prev&&hold.checked&&t>=holdAt&&!video.seeking&&answers[active]!==prev.text&&!paused()){
+     pause();waiting=true;render()
    }
    if(!waiting&&!done&&active!==i){active=i;render()}
    const c=cues[active]
    $<HTMLProgressElement>('#pace').value=c?(t-c.start)/(c.end-c.start):0
-   const timing=clock(Math.floor(t))+' / '+(duration()?clock(Math.floor(duration())):'LIVE')+' · '+(c?active+1:0)+' of '+cues.length
+   const timing=clock(Math.floor(t))+' / '+(duration()?clock(Math.floor(duration())):remote?'–:––':'LIVE')+' · '+(c?active+1:0)+' of '+cues.length
    if($('#timing').textContent!==timing)$('#timing').textContent=timing
-   if(!video.paused&&!video.ended)frame=requestAnimationFrame(tick)
+   if(!paused()&&!done)frame=requestAnimationFrame(tick)
  }
  function parse(){
    cues=captions(field.value,duration()||Infinity)
@@ -117,14 +136,50 @@ export function airplay(){
  function open(i:number){
    stopWork()
    ++tuning;hls?.destroy();hls=undefined
+   remote?.close();remote=undefined
+   cancelAnimationFrame(frame)
+   for(const opt of speed.options)opt.disabled=false
    video.pause()
    if(url)URL.revokeObjectURL(url)
    index=i
    const song=track()
+   const pick=song.pick
+   highlight(pick?.id)
+   video.hidden=$('#onAir').hidden=Boolean(pick)
+   $('#ytBox').hidden=$('.airSource').hidden=$('#ytHint').hidden=!pick
+   $('#playMusic').textContent='Play'
+   $('#onAir').textContent='STANDBY'
+   $('.airTV').classList.remove('spinning')
    field.value=song.lines
    url=song.file?URL.createObjectURL(song.file):''
    const stream=song.url&&/\.m3u8$/i.test(new URL(song.url).pathname)&&!video.canPlayType('application/vnd.apple.mpegurl')
-   if(stream){
+   if(pick){
+     video.removeAttribute('src');video.load()
+     $('#airTitle').textContent=song.name
+     $<HTMLAnchorElement>('#watch').href='https://www.youtube.com/watch?v='+pick.id
+     const notice=(msg:string)=>$('#ytHint').textContent=msg
+     notice('Connecting to YouTube…')
+     const instructions='Original typing prompts · Import timed lyrics below to follow the words.'
+     const prepare=()=>{
+       if(!duration()||dirty||song.lines||field.value)return
+       field.value=practice(pick,duration())
+       parse()
+     }
+     remote=youtube($('#ytBox'),pick.id,song.name,{
+       notice,
+       ready(rates){
+         for(const opt of speed.options)opt.disabled=rates.length>0&&!rates.includes(parseFloat(opt.value))
+         if(speed.selectedOptions[0]?.disabled)speed.value='1×'
+         remote?.mute(data.mute);rate();prepare()
+         notice(instructions)
+       },
+       state(live,ended){
+         if(live){prepare();if(dirty||done)parse();notice(instructions)}
+         playback()
+         if(ended)finish()
+       }
+     })
+   }else if(stream){
      video.removeAttribute('src');video.load()
      void connect(song.url!,tuning)
    }else video.src=url||song.url!
@@ -132,31 +187,33 @@ export function airplay(){
    $('#turntable').hidden=!song.file?.type.startsWith('audio/')
    $('#tracklist').innerHTML=list.map((s,k)=>`<button aria-pressed="${k===i}"><span>${String(k+1).padStart(2,'0')}</span>${esc(s.name)}</button>`).join('')
    main.querySelectorAll<HTMLButtonElement>('#tracklist button').forEach((b,k)=>b.onclick=()=>open(k))
-   note(song.lines?'Press Play, then type the line. Escape pauses.':'Add lyrics or a caption file. Transcribe runs locally for short English clips.')
+   note(pick?'YouTube plays inside the TV. Automatic transcription is available for local files only.':song.lines?'Press Play, then type the line. Escape pauses.':'Add lyrics or a caption file. Transcribe runs locally for short English clips.')
    button('listen').disabled=!song.file
    parse()
    return stream
  }
  async function play(){
    if(dirty)parse()
-   if(done){video.currentTime=0;parse()}
+   if(done){move(0);parse()}
    waiting=false
    stage.focus({preventScroll:true})
+   if(remote)return remote.play()
    try{await video.play()}catch(e){if((e as Error).name!=='AbortError'&&stage.isConnected)note('Playback unavailable. Try a browser-supported file or stream.')}
  }
  function playback(){
-   const live=!video.paused
+   const live=!paused()
    $('#playMusic').textContent=live?'Pause':'Play'
    $('#onAir').textContent=live?'● ON AIR':'STANDBY'
    $('.airTV').classList.toggle('spinning',live)
    if(live){waiting=false;stage.focus({preventScroll:true})}
    tick()
  }
- video.onloadedmetadata=()=>{rate();if(!dirty)parse()}
- video.onplay=video.onpause=playback
- video.onseeked=seek
+ video.onloadedmetadata=()=>{if(!remote){rate();if(!dirty)parse()}}
+ video.onplay=video.onpause=()=>{if(!remote)playback()}
+ video.onseeked=()=>{if(!remote)seek()}
  video.onerror=()=>note('Cannot open this media. Try a browser-supported file or direct URL.')
- video.onended=()=>{
+ video.onended=()=>{if(!remote)finish()}
+ function finish(){
    done=true;waiting=false
    const completed=cues.filter((c,i)=>answers[i]===c.text).length
    const matched=cues.reduce((n,c,i)=>n+lineScore(c.text,answers[i]),0)
@@ -165,24 +222,24 @@ export function airplay(){
    $('#airResult').textContent=all?completed+' / '+cues.length+' lines complete · '+matched+' / '+all+' characters matched · '+Math.round(100*matched/all)+'% coverage':'Playback finished'
    if(index+1<list.length){
      const advance=document.createElement('button')
-     advance.textContent='Play next →';advance.onclick=()=>{open(index+1);void play()}
+     advance.textContent='Play next →';advance.onclick=()=>{open(index+1);if(!remote)void play()}
      $('#airResult').append(advance)
    }
  }
- $('#playMusic').onclick=()=>video.paused?void play():video.pause()
- $('#restartTrack').onclick=()=>{video.pause();video.currentTime=0;parse();void play()}
+ $('#playMusic').onclick=()=>paused()?void play():pause()
+ $('#restartTrack').onclick=()=>{pause();move(0);parse();void play()}
  $('#repeatLine').onclick=()=>{
    if(!cues[active])return
-   answers[active]='';video.currentTime=cues[active].start;seek();void play()
+   answers[active]='';move(cues[active].start);seek();void play()
  }
  speed.onchange=()=>{rate();stage.focus()}
  hold.onchange=()=>{stage.focus();if(waiting&&!hold.checked)void play()}
  function key(e:KeyboardEvent){
    if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return
-   if(e.key==='Escape'){video.pause();return}
+   if(e.key==='Escape'){pause();return}
    if(e.target!==stage||e.key.length!==1&&e.key!=='Backspace')return
    e.preventDefault()
-   if(video.paused&&!waiting||done||e.repeat)return
+   if(paused()&&!waiting||done||e.repeat)return
    tick()
    const cue=cues[active]
    if(!cue)return
@@ -197,8 +254,8 @@ export function airplay(){
  }
  stage.onclick=()=>stage.focus()
  document.addEventListener('keydown',key)
- field.oninput=()=>{video.pause();dirty=true;track().lines=field.value;note('Apply edits to reset the score and update the timing.')}
- $('#apply').onclick=()=>{video.pause();parse();note(cues.length+' timed lines · Play to practise')}
+ field.oninput=()=>{pause();dirty=true;track().lines=field.value;note('Apply edits to reset the score and update the timing.')}
+ $('#apply').onclick=()=>{pause();parse();note(cues.length+' timed lines · Play to practise')}
  $<HTMLInputElement>('#tracks').onchange=e=>{
    const files=e.target as HTMLInputElement,first=list.length
    for(const file of Array.from(files.files||[]))list.push({file,name:file.name,lines:''})
@@ -217,7 +274,7 @@ export function airplay(){
    const source=e.target as HTMLInputElement,f=source.files?.[0],song=track()
    if(!f)return
    if(f.size>250000)return void note('Use a caption file under 250 KB.')
-   stopWork();video.pause()
+   stopWork();pause()
    try{
      const text=await f.text()
      if(track()!==song||!stage.isConnected)return
@@ -250,6 +307,7 @@ export function airplay(){
  }
  cleanups.add(()=>{
    header.removeEventListener('click',syncMute)
+   remote?.close()
    ++tuning;hls?.destroy()
    stopWork();document.removeEventListener('keydown',key)
    video.onerror=video.onplay=video.onpause=video.onended=video.onseeked=video.onloadedmetadata=null

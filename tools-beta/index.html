@@ -38,8 +38,9 @@ a{color:#5446ab;text-decoration:none}
 </main>
 <script type="module">
 const bundled=location.hostname==='veyra.example'
+const managed=!!document.querySelector('meta[name=managed]')
 if(bundled)document.querySelector('#windows').remove()
-if(!bundled&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})
+if(!managed&&!bundled&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})
 const slot='veyra.invite'
 const secret=location.hash.slice(1)
 if(secret)history.replaceState(null,'',location.pathname)
@@ -58,8 +59,9 @@ async function enter(token){
    const bytes=Uint8Array.from(atob(raw.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0))
    const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt'])
    const file='./seat-'+seat+'.bin'
-   const stored=await caches.open('veyra.encrypted').catch(()=>null)
-   const response=bundled||navigator.onLine?await fetch(file,{cache:'no-store'}).catch(()=>stored?.match(file)):await stored?.match(file)
+   const stored=managed?null:await caches.open('veyra.encrypted').catch(()=>null)
+   const response=managed?await fetch(file,{cache:'no-store',headers:{Authorization:'Bearer '+token}}):bundled||navigator.onLine?await fetch(file,{cache:'no-store'}).catch(()=>stored?.match(file)):await stored?.match(file)
+   if(managed&&response?.status===401)message=retry
    if(!response?.ok)throw Error()
    const data=new Uint8Array(await response.arrayBuffer())
    message=retry

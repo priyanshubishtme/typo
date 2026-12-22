@@ -64,3 +64,4 @@ No known failing release checks remain. If development continues, use this check
 15d - Run a real gRPC client with a loopback Greeter and three transport checks. Next — Verify Docker deployment when Render connects
 15e - Run a RESP socket lab and pipeline interpreter inside Alpine. Next — Retest the live image on Render
 16a - Control desktop downloads with per-seat server checks and a UTC calendar. Next — Connect managed desktop client and exercise live permissions
+16b - Require authenticated package requests on managed Veyra servers. Next — Start the private desktop with the new gate

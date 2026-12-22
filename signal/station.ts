@@ -38,7 +38,7 @@ const narrow=matchMedia('(max-width: 760px)')
 narrow.addEventListener('change',()=>stationView(view))
 
 function needsRoom(){
- return !(view==='overview'&&['map','progress','credits'].includes(document.body.dataset.page||''))&&data.graphics!=='2D'&&!unavailable&&!narrow.matches
+ return !(view==='overview'&&['map','progress','credits','titan'].includes(document.body.dataset.page||''))&&data.graphics!=='2D'&&!unavailable&&!narrow.matches
 }
 export function stationView(next:StationView){
  view=next

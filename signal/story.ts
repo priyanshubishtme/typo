@@ -32,13 +32,13 @@ export function story(index=data.chapter){
  let timer=0,awaiting=false
  main.innerHTML=`<div class="sceneTitle"><div><small>CHAPTER ${pad(index+1)} / 07</small><h2>${chapter.name}</h2></div>
  <p class="missionBrief">${chapter.objective}</p>
- <button id="map" class="btn">Island map ↗</button></div>
+ ${link('titan','Titan Hunt ↗','btn hot')}<button id="map" class="btn">Island map ↗</button></div>
  <div class="monitor"></div>
  <section class="dialogue"><div class="portrait"></div><div class="row"><small id="who"></small>
  <span class="soundbars" aria-hidden="true">${Array.from({length:11},(_,i)=>`<i style="--bar:${i}"></i>`).join('')}</span>
  <small id="position"></small></div>
  <p id="words"></p><div class="actions">
- <button id="advance" class="btn hot"></button><button id="repeat">Replay voice</button>
+ <button id="advance" class="btn hot"></button><button id="repeat">Replay voice</button><button id="stopVoice">Stop voice</button>
  <button id="log">Transcript</button><span class="online">${restored?SYSTEMS[index].name+' online · +5% assist':chapter.place}</span></div></section>
  <dialog class="paper"><form method="dialog"><button class="btn">Close ×</button></form><small>RADIO LOG / ${pad(index+1)}</small><article></article></dialog>`
  const display=portrait($('.portrait'))
@@ -85,6 +85,7 @@ export function story(index=data.chapter){
    },21)
    else words.textContent=text
    speak(who,text)
+   $('#stopVoice').onclick=silence
    $('#repeat').onclick=()=>speak(who,text)
    $('#advance').textContent=line+1<chapter.lines.length?'Next →':chapter.puzzle?'Solve clue →':'Transmit →'
    $('#advance').onclick=()=>{

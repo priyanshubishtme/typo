@@ -45,3 +45,4 @@ No known failing release checks remain. If development continues, use this check
 10a - Define the Titan Hunt product plan and reference layouts. Next — Build the test desk and exercise library first.
 10b - Build a copper test desk with nine modes, quick tests, live rating and keyboard controls. Next — Add the direct course grid and case desktop. Uplink and TypeScript passed.
 10c - Expose all 42 drills and give arcade cartridges playable previews. Next — Connect the Titan console to the station and story.
+10d - Add Titan Hunt with movable apps, four evidence puzzles and scored command missions. Next — Desktop cases passed on both viewport sizes. Rework flight narrative and radio next.

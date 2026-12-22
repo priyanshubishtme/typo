@@ -2,7 +2,7 @@ import {migrate,type Log} from './analytics'
 import type {Stats,Result} from './engine'
 export type Entry=Result & {name:string,date:number,score:number,passed?:boolean}
 const defaults={
-  log:{} as Log,treasure:0,intro:0,extra:{} as Record<string,number>,
+  titan:0,log:{} as Log,treasure:0,intro:0,extra:{} as Record<string,number>,
   storyLine:0,mail:[] as number[],arcade:{} as Record<string,{best:number,next:number}>,medals:{} as Record<string,number>,chapter:0,lesson:0,placement:'',stats:{} as Stats,history:[] as Entry[],best:{} as Record<string,number>,
   graphics:'High',motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,
   hands:true,mute:false,volume:[28,38,12,75]
@@ -18,6 +18,7 @@ try{
      Object.assign(data,{[key]:prior[key]})
    }
  }
+ if(!Number.isInteger(data.titan)||data.titan>4||data.titan<0)data.titan=0
  if(!prior.log)data.log=migrate(data.history)
  if(!['High','Medium','Low','2D'].includes(data.graphics))data.graphics=defaults.graphics
  for(const k of ['lesson','chapter','storyLine','treasure'] as const)if(!Number.isInteger(data[k])||data[k]<0||data[k]>7)data[k]=0

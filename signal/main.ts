@@ -1,3 +1,4 @@
+import {desktop} from './titan'
 import {welcome} from './welcome'
 import './welcome.css'
 import {vista} from './landscape'
@@ -45,7 +46,7 @@ function home(){
  <div class="actions">${link('story',icon(Play)+(data.chapter?'Continue story':'Start story'),'btn hot')}
  ${link('course',icon(GraduationCap)+(data.lesson?'Resume course':'Learn to type'))}</div>
  <div class="quickStart"><button id="firstTour">${icon(Keyboard)} ${data.intro?'How to play':'New here? Try the guide'}</button>
- ${link('map/hunt','Treasure hunt ↗','huntLink')}</div>
+ ${link('titan',icon(MonitorDot)+'Titan Hunt ↗','huntLink')}</div>
  <div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D · Focus</button><button id="roomMode">3D · Station</button></div>
  <div class="repairs">${link('course',`SYSTEMS ONLINE · ${data.lesson}/7 ↗`,'tag')}
  <div>${SYSTEMS.map((s,i)=>`<a href="#systems/${i+1}" aria-label="${s.name}" title="${s.name}" style="--system:${i<data.lesson?s.color:'#676b5a'}">${s.short}</a>`).join('')}</div></div>
@@ -90,11 +91,12 @@ function route(){
  const [page='home']=location.hash.slice(1).split('/')
  const name=page||'home'
  document.body.dataset.page=name
- document.title='Typo • '+({home:'The Last Signal',course:'Course',test:'Typing test',story:'Story',progress:'Flight log',games:'Arcade',map:'Island map',systems:'Station tour',settings:'Settings',credits:'Credits'}[name]||'The Last Signal')
+ document.title='Typo • '+({titan:'Titan Hunt',home:'The Last Signal',course:'Course',test:'Typing test',story:'Story',progress:'Flight log',games:'Arcade',map:'Island map',systems:'Station tour',settings:'Settings',credits:'Credits'}[name]||'The Last Signal')
  document.body.classList.toggle('still',!data.motion)
  pageView()
- header(name==='map'?'story':name==='systems'?'home':name)
+ header(name==='map'||name==='titan'?'story':name==='systems'?'home':name)
  document.querySelector('nav .active')?.setAttribute('aria-current','page')
+ if(name==='titan')return desktop()
  if(name==='systems')return gallery()
  if(name==='course')return course()
  if(name==='test')return tests()

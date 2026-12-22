@@ -152,7 +152,7 @@ export function cabin(scene:StationScene){
  screenLight.position.set(0,1.23,.31);parent.add(screenLight)
  scene.viewer.scene.addObject(parent)
  instrumentDesk(scene,[
-   {page:'story',label:'The Last Signal',body:crt},
+   {page:'titan',label:'Titan Hunt',body:crt},
    {page:'settings',label:'Audio mixer',body:radio},
    {page:'test',label:'Typing test',body:scene.keyboard.group},
    {page:'games',label:'Arcade break',body:mug},

@@ -23,7 +23,7 @@ export function expedition(open:(index:number)=>void){
  let search=false
  const chapter=Math.min(data.chapter,6)
  main.innerHTML=`<div class="chartHeader"><div><small>THE LAST SIGNAL · ${data.chapter}/7 CLUES</small><h2>Island map</h2></div>
- <div class="mapTabs"><button id="routeTab" aria-pressed="true">Rescue route</button><button id="huntTab" aria-pressed="false">Treasure hunt · ${step}/7</button></div></div>
+ <div class="mapTabs">${link('titan','Titan Hunt ↗','btn')}<button id="routeTab" aria-pressed="true">Rescue route</button><button id="huntTab" aria-pressed="false">Treasure hunt · ${step}/7</button></div></div>
  <div class="case"><div><div class="island">${locations.map((name,i)=>`<button title="${name}" aria-label="${i+1} · ${name}" data-id="${i}">${i+1}</button>`).join('')}</div>
  <div class="mapTools"><span id="chartType">Island chart</span><button id="leftTurn" aria-label="Rotate left">↶</button><button id="resetView">Reset</button><button id="rightTurn" aria-label="Rotate right">↷</button><button id="zoomMap">Zoom</button><button id="mapMode">2D</button></div></div>
  <aside class="manifest"><small id="missionLabel"></small><h3 id="missionName"></h3><p id="missionGoal" aria-live="polite"></p><div class="board"></div></aside></div>

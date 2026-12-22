@@ -7,7 +7,8 @@ const beats:Mood[][]=[
  ['doubt','alarm','resolve'],
  ['regret','resolve','doubt'],
  ['alarm','resolve','relief'],
- ['regret','relief']
+ ['regret','relief'],
+ ['regret','resolve','warm','relief']
 ]
 export const moodAt=(chapter:number,line:number):Mood=>beats[chapter]?.[line]??'resolve'
 // Brow slope, eye openness, mouth curvature, head tilt, forward lean.

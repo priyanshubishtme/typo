@@ -15,22 +15,20 @@ export function world(){
 }
 export function story(index=data.chapter){
  clear()
- if(index>=7){
-   main.innerHTML=`<section class="reunion"><div class="island"></div><div>
-   <small>07 / 07 · SIGNAL RESTORED</small><h2>Welcome home</h2>
-   <p>Mira lands beside the lighthouse. Norman is waiting at the diner with a coil of cable and a letter taking responsibility for the accident.</p>
-   <p>${data.titan===4?'Your Titan recording proves what happened. Mira signs the report as a witness.':'The flight recorder is still sealed. Open Titan Hunt to recover the evidence.'}</p>
-   <h3>Mira</h3><p>“Coffee first. Then we rebuild it together.”</p>
-   <div class="actions">${link('map','Replay a chapter','btn hot')}${link('titan','Titan Hunt')}</div></div></section>`
-   memory($('.island'),7)
-   speak('Mira','Coffee first. Then we rebuild it together.')
-   return
- }
- const chapter=chapters[index]
+ const finale=index>=7
+ const chapter=finale?{
+   name:'Welcome home',place:'Night Owl diner',objective:'Mira has landed. At sunrise, the crew meets over coffee.',
+   lines:[
+     'Norman|I signed the report. I left the training line open. I should have told you as soon as I knew.',
+     data.titan===4?'Mira|I brought the Titan recording. Put it in the report, Norman. No one else gets to fly with that switch.':'Mira|The recording is still on Titan. Seal that switch before another crew takes off.',
+     'Norman|I will. I kept your booth by the window. Dot’s been saving your seat.',
+     'Mira|There you are, Dot. Coffee first, Norman. Then we rebuild it together.'
+   ]
+ }:chapters[index]
  const restored=data.lesson>index
- let line=index===data.chapter?Math.min(data.storyLine,chapter.lines.length-1):0
+ let line=!finale&&index===data.chapter?Math.min(data.storyLine,chapter.lines.length-1):0
  let timer=0,awaiting=false,wide=false
- main.innerHTML=`<div class="sceneTitle"><div><small>CHAPTER ${pad(index+1)} / 07</small><h2>${chapter.name}</h2></div>
+ main.innerHTML=`<div class="sceneTitle"><div><small>${finale?'07 / 07 · SIGNAL RESTORED':'CHAPTER '+pad(index+1)+' / 07'}</small><h2>${chapter.name}</h2></div>
  <p class="missionBrief">${chapter.objective}</p>
  ${link('titan','Titan Hunt ↗','btn hot')}<button id="map" class="btn">Island map ↗</button></div>
  <div class="monitor"></div>
@@ -68,7 +66,7 @@ export function story(index=data.chapter){
  memory($('.monitor'),index)
  sceneChapter(index)
  function show(){
-   if(index===data.chapter){data.storyLine=line;save()}
+   if(!finale&&index===data.chapter){data.storyLine=line;save()}
    const [who,text]=chapter.lines[line].split('|')
    $('.dialogue').dataset.speaker=who
    $('#position').textContent=pad(line+1)+' / '+pad(chapter.lines.length)
@@ -95,10 +93,15 @@ export function story(index=data.chapter){
    else words.textContent=text
    speak(who,text)
    $('#repeat').onclick=()=>{repeatPerformance();speak(who,text)}
-   $('#advance').textContent=line+1<chapter.lines.length?'Next →':chapter.puzzle?'Solve clue →':'Transmit →'
+   if(finale&&line===chapter.lines.length-1){
+     $('#advance').textContent='Back to station →'
+     $('#advance').onclick=()=>{location.hash='home'}
+     return
+   }
+   $('#advance').textContent=line+1<chapter.lines.length?'Next →':chapters[index].puzzle?'Solve clue →':'Transmit →'
    $('#advance').onclick=()=>{
      if(line+1<chapter.lines.length){line++;show()}
-     else if(chapter.puzzle)puzzle()
+     else if(chapters[index].puzzle)puzzle()
      else transmit()
    }
  }
@@ -107,7 +110,7 @@ export function story(index=data.chapter){
    awaiting=true
    frameDialogue('Vela',line,true)
    clearInterval(timer)
-   const [question,answers,right,hint]=chapter.puzzle!
+   const [question,answers,right,hint]=chapters[index].puzzle!
    $('.dialogue').innerHTML=`<small>DECODE / ${chapter.place.toUpperCase()}</small><p id="answer" aria-live="polite">${question}</p>
    <div class="actions">${answers.map(x=>`<button class="btn" data-answer>${x}</button>`).join('')}<button id="log">Transcript</button></div>`
    $('#log').onclick=logbook
@@ -120,6 +123,7 @@ export function story(index=data.chapter){
    speak('Vela',question)
  }
  function transmit(){
+   const chapter=chapters[index]
    game(chapter.game,{title:'Chapter '+(index+1)+' · '+chapter.name,text:chapter.text,objective:chapter.objective,reward:chapter.clue,assisted:restored,complete:()=>story(index+1),earn:()=>{
      if(index===data.chapter){
        data.chapter++

@@ -79,3 +79,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 11a - Direct story close-ups and animate the cast with dialogue cues, articulated arms and facial expressions
 - [x] 11b - Anchor touch typing to the wrists and animate the cabin and key travel
 - [x] 11c - Specify the invitation beta and isolate its private workspace
+- [x] 11d - Stage a four-line diner reunion and carry Norman through reaction shots

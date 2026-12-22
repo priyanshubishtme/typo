@@ -107,3 +107,9 @@ body .console>.row :is(button,a):hover,.quickTests button:hover{background:#5742
  .launch .excerpt,.quickTests{margin:15px auto}
  .launch h2{font-size:38px}
 }
+footer{flex-wrap:wrap}
+footer .studioLink{color:#f8c37e}
+.dialogue[data-speaker="Vela"] #shot{display:none}
+@media (max-width:849px){body.immersive #shot{display:none}}
+@media (max-width:540px){footer .studioLink{order:2}}
+

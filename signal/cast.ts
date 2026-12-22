@@ -145,7 +145,7 @@ function actor(parent:Group,name:string,x:number){
    head.rotation.x=.012*breath+(talking?.02*Math.sin(t*8):0)+emphasis*(.083*nod+(uncertain?.11:-.053))
    expression(t,dt,age,mood,focus,talking,side)
    for(const {shoulder,elbow,wrist,s} of arms){
-     const radio=mira&&s===1&&(mood==='alarm'||mood==='resolve')
+     const radio=mira&&focus&&s===1&&(mood==='alarm'||mood==='resolve')
      if(radio){
        // From the shoulder to the comms cup. Keep the forearm outside the helmet.
        shoulder.rotation.z+=(1.88+.09*beat-shoulder.rotation.z)*blend
@@ -193,10 +193,11 @@ export function cast(station:StationScene){
  group.add(glow)
  const pads=[-1,1].map(s=>part(group,new CylinderGeometry(.53,.56,.045,32),s<0?'#ffa05a':'#44ffcc',s*2.26,.017,0,true))
  let speaker='',chapter=-1,speaking=false,focus='',line=0
- let last=0,start=0
+ let last=0,start=0,left='Kabir'
  function frame(name:string,index:number,wide:boolean){
    if(name!==focus||index!==line)start=performance.now()
    focus=name
+   if(name==='Norman'||name==='Kabir')left=name
    line=index
    const sign=name==='Mira'||name==='Cook'?1:-1
    if(wide||name==='Vela'||innerWidth<850){
@@ -216,7 +217,7 @@ export function cast(station:StationScene){
    last=now
    const mood=moodAt(chapter,line)
    for(const a of actors){
-     a.root.visible=a.name===(focus==='Norman'?'Norman':'Kabir')||(chapter===3?a.name==='Cook':a.name==='Mira')
+     a.root.visible=a.name===left||(chapter===3?a.name==='Cook':a.name==='Mira')
      if(a.root.visible)a.update(t,dt,age,mood,focus===a.name,speaking&&speaker===a.name&&data.motion)
    }
    station.setVelaSpeaking(speaking&&speaker==='Vela')
@@ -227,7 +228,7 @@ export function cast(station:StationScene){
  return {
    frame,
    replay(){start=performance.now()},
-   show(i:number){chapter=i;last=0;focus='';group.visible=i>=0;animate()},
+   show(i:number){chapter=i;left=i===6||i===7?'Norman':'Kabir';last=0;focus='';group.visible=i>=0;animate()},
    speak(name:string,on:boolean){speaker=name;speaking=on;station.setVelaSpeaking(name==='Vela'&&on)}
  }
 }

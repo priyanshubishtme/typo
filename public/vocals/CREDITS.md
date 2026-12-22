@@ -37,3 +37,12 @@ MP3 conversions retain the source licences below. Timed drills are original Typo
 - [Vivah Geet](https://commons.wikimedia.org/wiki/File:विवाह_गीत.webm) by Gayatri2612 — [licence](https://creativecommons.org/publicdomain/zero/1.0/) · Audio excerpt converted from WebM to vivah.mp3
 - [Haldi Geet](https://commons.wikimedia.org/wiki/File:लड़की_की_शादी_की_हल्दी_गीत.webm) by Gayatri2612 — [licence](https://creativecommons.org/licenses/by-sa/4.0/) · Audio excerpt converted from WebM to haldi.mp3
 - [Binbataye · Music video](https://commons.wikimedia.org/wiki/File:Binbataye_Hindi_pop_video.webm) by Gadadharadas — [licence](https://creativecommons.org/licenses/by-sa/3.0/) · H.264 video binfilm.mp4
+
+## Hand-timed vocal lines
+
+The following JSON files transcribe the lead vocal by ear. Lines are normalized for typing with approximate start times. The regional folk songs use phonetic Roman spellings. Recordings may include spoken introductions, overlapping voices and repeated echoes that are omitted from the typing line. The source links and credits above also apply to these files.
+
+- binbataye.json accompanies Gadadharadas’s Binbataye audio and music video under CC BY-SA 3.0. The transcription is shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- haldi.json accompanies Gayatri2612’s Haldi Geet and is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- bhagwan.json, beti.json, shaadi.json and vivah.json accompany the CC0 performances credited above. The transcriptions are dedicated under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- ball.json and shenandoah.json follow the public domain performances credited above. The line timings are available under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).

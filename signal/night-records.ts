@@ -16,6 +16,17 @@ export const archive:Track[]=[]
 export const notices=new Map<string,string>()
 function add(id:string,title:string,artist:string,genre:string,file:string,license:string,seconds:number,theme:keyof typeof text){
  const video=genre==='Video',pool=text[theme]
+ const aligned=['binbataye','binfilm','bhagwan','beti','shaadi','vivah','haldi','ball','shenandoah'].includes(id)
+ const credit=license===pd?'Public domain':license.includes('/zero/')?'CC0 1.0':'CC '+license.split('/').slice(-3,-1).join(' ').toUpperCase()
+ if(aligned){
+   const key=id==='binfilm'?'binbataye':id
+   archive.push({id,title,artist,genre,source:commons+file,license,video,
+     record:video?'./films/'+id+'.mp4':'./vocals/'+id+'.mp3',
+     cueFile:'./vocals/'+key+'.json',kind:'Synced lyrics'})
+   const script=theme!=='hindi'?'':key==='binbataye'?' Roman Hindi.':' Regional folk performance in Roman script. Dialect spelling varies.'
+   notices.set(id,credit+' · Transcoded for browser playback. Lead vocal transcribed by ear with approximate line starts.'+script+' The same source terms apply to the transcription.')
+   return
+ }
  const n=Math.max(6,Math.floor(seconds/6))
  const lines=Array.from({length:n},(_,i)=>{
    const j=(i+Math.floor(i/pool.length)*5)%pool.length
@@ -24,7 +35,7 @@ function add(id:string,title:string,artist:string,genre:string,file:string,licen
  }).join('\n')
  archive.push({id,title,artist,genre,source:file.startsWith('https:')?file:commons+file,license,
    record:video?'./films/'+id+'.mp4':'./vocals/'+id+'.mp3',lines,video,kind:'Timed drill'})
- notices.set(id,(license===pd?'Public domain':license.includes('/zero/')?'CC0 1.0':'CC '+license.split('/').slice(-3,-1).join(' ').toUpperCase())+
+ notices.set(id,credit+
    ' · Transcoded for browser playback. Original Typo practice phrases, independent of the recording.'+
    (id==='bunny'?' © 2008 Blender Foundation / www.bigbuckbunny.org':''))
 }

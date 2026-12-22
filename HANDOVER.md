@@ -138,3 +138,4 @@ Add 34 artist recordings with licensed karaoke timings and per-track attribution
 Enable the optional synced songbook and add five more licensed vocal tracks. Next — Verify Hindi timing candidates and server workflow
 Filter synced English vocals and protect account data from public asset paths. Next — Check remaining Hindi alignments and support accurate manual line timing
 Let listeners mark real lyric starts by ear with replay and undo. Next — Continue sourcing Hindi tracks with permission and checked line timings
+Sync eight sung recordings by ear and share Hindi timing with the music video. Next — Find another 22 cleared vocal performances and provision the public profile server

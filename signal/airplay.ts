@@ -231,7 +231,7 @@ export function airplay(){
        const cues:Cue[]=item.subtitles?captions(await response.text(),Infinity):(await response.json()).cues
        if(!cues.length)throw Error()
        if(id!==tuning||disposed)return
-       if(!item.lines){item.cues=cues;item.kind=item.id==='dream'?'Synced excerpts · approximate':item.video?'Synced captions':'Synced lyrics'}
+       if(!item.lines){item.cues=cues;item.kind=item.id==='dream'?'Synced excerpts · approximate':item.video&&!item.cueFile?'Synced captions':'Synced lyrics'}
      }catch{if(id!==tuning||disposed)return;note('Lyrics unavailable. Drop a caption file to practise.')}
    }
    if(item.genre==='Instrumentals'&&!item.lines){item.lines=practice(item,duration()||300);item.kind='Beat drill'}

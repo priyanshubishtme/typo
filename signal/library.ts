@@ -49,11 +49,12 @@ export function library(sample:Track,select:(t:Track)=>void){
  let current=music[0],shelf=0
  $('.shelves').innerHTML=groups.map(g=>'<button>'+g+'</button>').join('')
  const tabs=Array.from(document.querySelectorAll<HTMLButtonElement>('.shelves button'))
- const aligned=new Set([...songs,...songbook].map(t=>t.id))
+ const aligned=new Set([...songs,...music.filter(t=>t.cueFile)].map(t=>t.id))
  function matches(t:Track){
    if(shelf!==0||!filter.value)return true
    if(filter.value==='vocals')return aligned.has(t.id)
    if(filter.value==='english-synced')return aligned.has(t.id)&&t.genre==='English'
+   if(filter.value==='hindi-synced')return aligned.has(t.id)&&t.genre==='Hindi'
    return filter.value===t.genre
  }
  function render(){
@@ -83,13 +84,13 @@ export function library(sample:Track,select:(t:Track)=>void){
        rows.querySelectorAll<HTMLButtonElement>('.libStar')[i]?.focus({preventScroll:true})
      }
    })
-   const tip=['Use Synced lyrics only for singing. Timed drills are separate. E = explicit.','Timed drills use original practice text. Elephants Dream has dialogue excerpts.','Keep saves an unencrypted copy and captions in this browser. Unsaved files disappear when you leave.','Favorites are saved in this browser.'][shelf]
+   const tip=['Synced lyrics follow the vocals. Hindi + folk uses Roman script. E = explicit.','Binbataye has synced Hindi lyrics. Elephants Dream has dialogue excerpts. Timed drills use practice text.','Keep saves an unencrypted copy and captions in this browser. Unsaved files disappear when you leave.','Favorites are saved in this browser.'][shelf]
    tipBox.innerHTML=shelf===2?'<p>'+esc(warning||tip)+'</p><label class="addLocal" for="tracks">'+glyph.upload+' Upload audio or video</label>':tip
  }
  function change(i:number){
    shelf=i;search.value='';rows.scrollTop=0
    tabs.forEach((b,k)=>b.ariaPressed=String(i===k))
-   filter.replaceChildren(new Option('All',''),new Option('Synced lyrics only','vocals'),new Option('English · synced','english-synced'),...Array.from(new Set(music.map(t=>t.genre)),t=>new Option(t,t)))
+   filter.replaceChildren(new Option('All',''),new Option('Synced lyrics only','vocals'),new Option('English · synced','english-synced'),new Option('Hindi + folk · synced','hindi-synced'),...Array.from(new Set(music.map(t=>t.genre)),t=>new Option(t,t)))
    filter.hidden=i!==0
    if(i===0&&songbook.length)filter.value='vocals'
    render()

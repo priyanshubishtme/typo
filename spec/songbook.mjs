@@ -12,7 +12,7 @@ try{
  await p.goto((process.env.TYPO_URL||'http://127.0.0.1:4391/')+'#music')
  assert.equal(await p.inputValue('.libSearch select'),'vocals')
  await p.selectOption('.libSearch select','english-synced')
- assert.equal(await p.locator('.libPick').count(),70)
+ assert.equal(await p.locator('.libPick').count(),72)
  assert.equal(await p.locator('.libPick').filter({hasText:/timed drill/i}).count(),0)
  await p.selectOption('.libSearch select','vocals')
  const picks=p.locator('.libPick').filter({hasText:/CSD|Jonathan Coulton|Shearer|Joshua Morin|Steven Dunston|Silver Note|Wasteland Wailers|Madpix|LUNABLIND|Avercage|Jason Miller/i})

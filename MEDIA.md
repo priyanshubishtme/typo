@@ -1,6 +1,6 @@
 # Type to the beat
 
-[Open the player](https://priyanshubishtme.github.io/typo/nightshift/#music) directly or select Media in the navigation.
+Open Media from the navigation or use #music on your build. The public Pages preview is separate from beta and does not automatically include the noncommercial collection.
 
 ## Browse the built-in library
 
@@ -42,7 +42,7 @@ Choose Videos, pick a film and press Play. The text area follows the media clock
 
 ## Night Line additions
 
-The player now has 34 audio choices and six videos. Filter Songs by Hindi or English. New tracks use original timed typing exercises, including Roman Hindi. These are separate from the recordings’ lyrics. Use Lyrics & sync to provide your own timed text. Files are transcoded to MP3 or H.264/AAC for local playback.
+The standard build has 34 audio choices and six videos. Choose Songs → Hindi + folk · synced for six transcribed performances. Binbataye is available as audio and as a music video. Both use the same timing file. Kirtana and Honge Kaamyab remain timed drills. Files are transcoded to MP3 or H.264/AAC for local playback.
 
 - [Binbataye](https://commons.wikimedia.org/wiki/File:Binbataye_Hindi_pop.oga) by Gadadharadas, recording and transcode [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - [Honge Kaamyab](https://commons.wikimedia.org/wiki/File:Honge_Kaamyab_Hindi_-_Aao_Milkar_Gaayein.opus) by NCERT Official, Aao Milkar Gaayein. The Commons listing indicates [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) and marks the external source review as pending.
@@ -53,15 +53,15 @@ The player now has 34 audio choices and six videos. Filter Songs by Hindi or Eng
 
 Choose Media → Songs → Hindi, Spanish, English or another filter. Choose a track and press Play. WPM and accuracy appear after the first typed key. The station graphics setting applies to both the cassette and television. On supported hardware you can rotate the 3D deck. Live streams use the standard player.
 
-Synced tracks score the provided words. Timed drills score original phrases against the clock, including Roman Hindi practice on the new folk recordings. Open Credits for the recording source and licence. The source register is in public/vocals/CREDITS.md and signal/night-records.ts. MP3 conversions and the Binbataye video retain the source licences. Lyrics can be replaced locally with timed captions. Hear line pauses the recording and requests a browser voice when available.
+Synced tracks score the provided words. Timed drills score original phrases against the clock. Open Credits for the recording source and licence. The source register is in public/vocals/CREDITS.md and signal/night-records.ts. MP3 conversions and the Binbataye video retain the source licences. Lyrics can be replaced locally with timed captions. Hear line pauses the recording and requests a browser voice when available.
 
 To use your own recording choose My files → Upload audio or video. Add a matching timed caption file or use Lyrics to edit cues. Keep stores the media on this device. Test imported words before a timed session, especially with non-English speech. Imported personal media is never published as part of the catalogue.
 
 ## Noncommercial songbook edition
 
-Use npm run songbook for development or npm run build:songbook for the optional noncommercial distribution. See [credits and conditions](noncommercial/README.md). Choose Media → Songs → Synced lyrics only for all languages or English · synced to exclude the English drills. This build starts on the synced filter and adds 67 English vocal recordings with timed lyric lines. There are 70 English titles with synced lyrics including three pre-existing Jamendo recordings. The Hindi folk and pop items in All remain drills until their transcriptions and lyric rights have been checked. No generated words or instrumentals count toward the synced total.
+Use npm run songbook for development or npm run build:songbook for the optional noncommercial distribution. See [credits and conditions](noncommercial/README.md). Choose Media → Songs → Synced lyrics only for all languages or English · synced to exclude the English drills. This build starts on the synced filter and adds 67 English vocal recordings with timed lyric lines. There are 72 English tracks with synced lyrics including three Jamendo recordings from the standard collection and two hand-timed performances. Six additional recordings are available in Hindi + folk · synced. They include one Hindi pop song and five regional folk performances in Roman script. The total of 78 excludes the duplicate music video and seven recordings in other languages. No generated words or instrumentals count toward the synced total.
 
-To check a production build use the account server on port 4391, then run node spec/songbook.mjs. The script checks every optional recording, cue bounds, first line and first-key score. Use node spec/library.mjs on the standard build. Browser tests run with isolated profiles.
+To check a production build use the account server on port 4391, then run node spec/songbook.mjs. The script checks every optional recording, cue bounds, first line and first-key score. Run node spec/folk.mjs for all eight hand-timed recordings and the matching video, and node spec/timing.mjs to check the line editor. Use node spec/library.mjs on the standard build. Browser tests run with isolated profiles.
 
 ## Time lyrics by ear
 

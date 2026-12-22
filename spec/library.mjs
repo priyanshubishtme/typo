@@ -41,7 +41,8 @@ try{
      const source=await video.evaluate(v=>v.currentSrc)
      assert.ok(source.startsWith(base)||source.startsWith('blob:'))
      if((group==='Songs'&&i<28)||(group==='Videos')){
-       assert.match(await p.innerText('#source'),i>=(group==='Songs'?10:3)?/Timed drill/i:/synced/i)
+       const aligned=/\/(binbataye|binfilm|bhagwan|beti|shaadi|vivah|haldi|ball|shenandoah)\./.test(source)
+       assert.match(await p.innerText('#source'),aligned||i<(group==='Songs'?10:3)?/synced/i:/Timed drill/i)
        await click('#editText')
        const lines=(await p.inputValue('#lines')).trim().split('\n')
        assert.ok(lines.length>5)

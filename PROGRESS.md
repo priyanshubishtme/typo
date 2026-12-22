@@ -149,3 +149,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 25b - Add five Hindi and English recordings plus two locally played films with attributed timing drills
 - [x] 25c - Remember selected imports and edited captions in IndexedDB and verify deletion
 - [x] Separate welcome and account routes and simplify the room menu
+- [x] Unify contrast focus and panel tokens with section accents

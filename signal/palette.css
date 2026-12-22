@@ -1,0 +1,23 @@
+/* Shared interaction and surface tokens. Keep gameplay and paper certificates independent. */
+:root {
+ --ink:#0e0d16; --surface:#1c1a2b; --cream:#fff6e5; --quiet:#c5bfd6;
+ --amber:#ffc46b; --teal:#4fe3c1; --pink:#ff8bbd; --error:#ff7584; --repair:#ffe066;
+ --accent:var(--amber); --unit:8px; --radius:16px; --measure:1200px;
+ --lift:0 16px 48px #07061155; --ease:160ms ease-out;
+ --body-size:clamp(16px,1.12vw,19px);
+}
+body[data-page=music],body[data-page=games]{--accent:var(--pink)}
+body[data-page=progress],body[data-page=course],body[data-page=insights]{--accent:var(--teal)}
+body{--mint:var(--accent);color:var(--cream);background-color:var(--ink)}
+body main>.panel,body main>.missionList{
+ max-width:min(var(--measure),96vw);border-radius:var(--radius);box-shadow:var(--lift);
+ background:radial-gradient(ellipse at 100% 0,color-mix(in srgb,var(--accent) 8%,transparent),transparent 64%),var(--surface)
+}
+main>.panel>p{color:var(--quiet);font-size:var(--body-size);line-height:1.6}
+body header nav a.active,main>.panel>small{color:var(--accent)}
+body .btn.hot{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+body .btn{border-radius:var(--unit);transition:background-color var(--ease),box-shadow var(--ease)}
+body :is(button,a,input,select,textarea):focus-visible{outline:3px solid var(--repair);outline-offset:3px}
+body.still,.still *{--ease:0s}
+.signForm .asGuest:first-child{display:block;margin:0 auto 16px;text-align:right}
+@media(prefers-reduced-motion:reduce){:root{--ease:0s}}

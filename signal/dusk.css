@@ -11,6 +11,22 @@ body .blocks button:hover{background:#453753}
 body .setup :is(select,textarea),body .quickTests button,body .console>.row :is(button,a){background:#272432;color:var(--cream)}
 body .quickTests button:hover,body .console>.row :is(button,a):hover{background:#41364f}
 body .setup :is(select,textarea):focus-visible{outline:2px solid var(--mint)}
+.screenOptions{display:flex;gap:22px;flex-wrap:wrap;margin:14px 0;color:var(--type);font-size:14px}
+.screenOptions input{accent-color:var(--mint)}
+.screenOptions label{cursor:pointer}
+.machine .inset.flatScreen{box-shadow:none;border:none;border-radius:0}
+.inset.tubes,.console.tubes .field{position:relative}
+.inset.tubes:after,.console.tubes .field:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,#0c0b1a2a 3px 4px);pointer-events:none}
+.console[data-cabinet=on]{--glass:#211f2b;padding:clamp(5px,1vw,14px)}
+.console[data-cabinet=on]>.row{box-shadow:0 -5px #665d72,0 -7px #a199aa}
+body .console[data-cabinet=on]>.row,body .console[data-cabinet=on] .viewport{border-inline:6px solid #665d72}
+body .console[data-cabinet=on] .viewport{border-bottom:7px solid #665d72;box-shadow:0 3px #1a1722,0 9px 18px #0005}
+body .console[data-cabinet]>.row{background:#171620;gap:10px;flex-wrap:wrap;padding:7px 15px}
+.console[data-cabinet=on] .viewport{border:3px solid #13101b;box-shadow:0 2px 2px #ffffff20}
+.console[data-cabinet=on] .instruments:before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+body .console>.row :is(#expandGame,#cabinetMode){font-size:13px;width:auto;white-space:nowrap;color:#ffe6c4;min-height:32px;padding:4px 10px}
+#screenStatus:not(:empty){padding:8px;background:var(--ink)}
+@media(max-width:700px){body .console[data-cabinet]>.row{gap:4px;padding:5px}body .console[data-cabinet]>.row small{width:100%}}
 .flightGuide{padding:12px 0;margin-bottom:10px;border-block:1px solid var(--line);font:15px/1.6 'Space Grotesk',sans-serif}
 .flightGuide summary{color:var(--mint);cursor:pointer}
 .flightGuide video{width:100%;margin-top:12px;border-radius:9px}

@@ -1,0 +1,35 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+const b=await chromium.launch({executablePath:process.env.BROWSER_EXE||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'})
+const url=process.env.TYPO_URL||'http://127.0.0.1:4297/'
+const p=await b.newPage({viewport:{width:1440,height:900}})
+p.setDefaultTimeout(7000)
+const errors=[]
+p.on('pageerror',e=>errors.push(e.message))
+try{
+ await p.addInitScript(()=>localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]??=JSON.stringify({graphics:'2D',mute:true}))
+ await p.goto(url+'#unmapped')
+ await p.getByText('Page not found').waitFor()
+ await p.getByText('Open Arcade').click()
+ await p.selectOption('#length','180')
+ await p.check('#scan')
+ await p.click('#launch')
+ await p.waitForSelector('.console.tubes')
+ await p.click('#expandGame')
+ await p.waitForFunction(()=>document.fullscreenElement)
+ await p.click('#expandGame')
+ await p.waitForFunction(()=>!document.fullscreenElement)
+ await p.click('#cabinetMode')
+ assert.equal(await p.getAttribute('.console','data-cabinet'),'off')
+ await p.click('.exit')
+ await p.reload()
+ assert.equal(await p.inputValue('#length'),'180')
+ assert.ok(await p.isDisabled('#scan'))
+ await p.check('#bezel')
+ await p.click('[data-game="5"]')
+ await p.waitForSelector('.console.tubes')
+ await p.waitForTimeout(350)
+ await p.screenshot({path:'.tmp/retro16.png'})
+ assert.deepEqual(errors,[])
+ console.log('404, two display modes, scanlines, full screen and saved duration passed')
+}finally{await b.close()}

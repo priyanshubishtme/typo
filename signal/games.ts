@@ -12,7 +12,7 @@ import {cleanups} from './state'
 import {station} from './station'
 import {play} from './session'
 import {type Run} from './engine'
-import {$,main,data,pad} from './state'
+import {$,main,data,pad,save} from './state'
 import {cue} from './sound'
 import './arcade.css'
 const games=[
@@ -53,11 +53,24 @@ export function gamesPage(){
  <div class="row gameOptions"><button class="btn hot" id="launch">${createElement(Play).outerHTML} Play</button>
  <label>Round <select id="length"><option value="120">2 min</option><option value="180">3 min</option><option value="300">5 min</option></select></label>
  <label>Level <select id="level">${Array.from({length:9},(_,i)=>`<option value="${i+1}">${pad(i+1)}</option>`).join('')}</select></label></div>
+ <div class="screenOptions"><label><input type="checkbox" id="bezel" ${data.arcadeFrame?'checked':''}> Retro frame</label>
+ <label><input type="checkbox" id="scan" ${data.scanlines?'checked':''}> Scanlines</label></div>
  <p class="arcadeTip">Select a game above to set your round, or press a cartridge for quick play.</p>
  </div></section>`
  const p=painter($<HTMLCanvasElement>('.inset canvas'))
  const level=$<HTMLSelectElement>('#level')
  const length=$<HTMLSelectElement>('#length')
+ length.value=String([120,180,300].includes(data.roundLength)?data.roundLength:120)
+ length.onchange=()=>{data.roundLength=Number(length.value);save()}
+ const bezel=$<HTMLInputElement>('#bezel')
+ const scan=$<HTMLInputElement>('#scan')
+ function display(){
+   scan.disabled=!bezel.checked
+   $('.inset').classList.toggle('tubes',bezel.checked&&scan.checked)
+   $('.inset').classList.toggle('flatScreen',!bezel.checked)
+ }
+ bezel.onchange=scan.onchange=()=>{data.arcadeFrame=bezel.checked;data.scanlines=scan.checked;display();save()}
+ display()
  const render=()=>stages[selected](p,{energy:.88,text:samples[selected],at:0,misses:0,progress:.35,clock:.5,time:0,t:data.motion?performance.now()/1000:0,hurt:1,burst:1,showcase:true,level:+level.value})
  const picker=$<HTMLSelectElement>('#gameSelect')
  picker.onchange=()=>select(+picker.value)

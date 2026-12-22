@@ -69,3 +69,4 @@ No known failing release checks remain. If development continues, use this check
 17a - Add programming typing modes and retain timed test choices. Next — Confirm the new preset list in production
 17b - Separate short samples from ranked typing records. Next — Review historical scores before any migration
 17c - Add a missing page route with clear return links. Next — Verify cabinet routing and upload the preview
+17d - Make the arcade screen switchable and remember the round length. Next — Run the cabinet and full screen checks on the production assets

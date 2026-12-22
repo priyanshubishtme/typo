@@ -1,22 +1,40 @@
 import {analyze,rows,fingers,finger} from './engine'
 import {play,summary} from './session'
-import {$,main,link,esc,data,colors,save} from './state'
+import {$,main,link,esc,data,colors,save,clock} from './state'
 import {LEVELS,MODES,DURATIONS,durationLabel,buildTest,testName,levelProblem,type Level,type Mode,type TestMode} from './pools'
+
+type Preset={name:string,mode:Mode,level:Level,seconds:number,blind?:boolean,note:string}
+const PRESETS:Preset[]=[
+ {name:'1 Minute Test',mode:'Words',level:'Easy',seconds:60,note:'The classic pace test. Everyday words, common marks.'},
+ {name:'Benchmark',mode:'Paragraphs',level:'Easy',seconds:120,note:'Two minutes of full sentences. Compare your pace over time.'},
+ {name:'Certificate',mode:'Sentences',level:'Easy',seconds:180,note:'Three minutes of sentences. A steady, careful run.'},
+ {name:'Tricky spelling',mode:'Words',level:'Hard',seconds:60,note:'Long words, numbers and marks that catch fast hands.'},
+ {name:'Blind typing',mode:'Words',level:'Easy',seconds:60,blind:true,note:'No key hints. Trust your fingers and keep the rhythm.'},
+ {name:'Story typing',mode:'Quotes',level:'Easy',seconds:60,note:'Lines from The Last Signal. Type the story back to life.'},
+ {name:'Professional',mode:'Code',level:'Hard',seconds:120,note:'Code and symbols for working hands. Hold Shift with care.'},
+ {name:'Quick 15',mode:'Words',level:'Soft',seconds:15,note:'Short, kind words. A fast warm-up before a long run.'}
+]
 
 export function tests(){
  const saved=data.test
  let mode:Mode=saved.mode as Mode, level:Level=saved.level as Level, seconds:number=saved.seconds
- let text='', name='', custom=''
- main.innerHTML=`<small>TRANSMISSION / EARTH</small><h2>Typing test</h2>
- <p>Send a flight log to Earth. Choose the words, the level and the time. The clock starts on your first key.</p>
- <section class="panel lab">
+ let text='', name='', custom='', blind=false
+ main.innerHTML=`<section class="testhead"><small>TRANSMISSION / EARTH</small><h2 id="title">Typing test</h2>
+ <p id="sub">Check your speed and accuracy. The clock starts on your first key.</p></section>
+ <section class="panel testsetup">
+  <div class="presets" role="group" aria-label="Test presets">${PRESETS.map((p,i)=>`<button class="preset" data-p="${i}"><b>${p.name}</b><span>${durationLabel(p.seconds)} · ${p.level}</span></button>`).join('')}</div>
+  <div class="flow">
+   <button class="btn hot startbtn" id="begin"><span>START<br>TYPING</span><i>▶</i></button>
+   <div class="doc">
+    <div class="docbar"><span class="clockbox" id="clock">01:00</span><span id="modename"></span><span id="levelname"></span><span id="timename"></span><span class="best-chip" id="best"></span></div>
+    <div id="sample" class="doctext" aria-hidden="true"></div>
+    <p id="note"></p>
+   </div>
+  </div>
   <div class="labrow"><small>MODE</small><div class="row modes">${MODES.map(m=>`<button class="btn" data-m="${m.id}">${m.name}</button>`).join('')}</div></div>
   <div class="labrow"><small>LEVEL</small><div class="row levels">${LEVELS.map(l=>`<button class="btn" data-lv="${l.id}" title="${esc(l.note)}">${l.name}</button>`).join('')}</div></div>
   <div class="labrow"><small>TIME</small><div class="row times">${DURATIONS.map(s=>`<button class="btn" data-s="${s}">${durationLabel(s)}</button>`).join('')}</div></div>
-  <p id="note"></p>
   <textarea hidden maxlength="12000" aria-label="Custom text" placeholder="Paste your own text here. Standard keyboard characters only."></textarea>
-  <p id="sample"></p>
-  <div class="row"><button class="btn hot" id="begin">Start test →</button><small id="best"></small></div>
  </section>
  <details class="panel guide"><summary>How the numbers work</summary><dl class="metric-help">
   <dt>WPM</dt><dd>Correct characters divided by five, then divided by minutes. Only fully correct words count.</dd>
@@ -43,13 +61,23 @@ export function tests(){
    }else{
      note.textContent=MODES.find(m=>m.id===mode)!.note+' '+LEVELS.find(l=>l.id===level)!.note
    }
-   $('#sample').textContent=text?text.slice(0,110)+(text.length>110?'…':''):'…'
+   $('#title').textContent=mode==='Custom'?'Custom typing test':seconds%60===0?`${seconds/60} Minute${seconds>60?'s':''} Typing Test`:`${seconds} Second Typing Test`
+   $('#sub').textContent='Check your speed and accuracy. The clock starts on your first key.'
+   $('#clock').textContent=clock(seconds)
+   $('#modename').textContent=mode==='Custom'?'Custom':mode
+   $('#levelname').textContent=mode==='Custom'?'Your text':level+' text'
+   $('#timename').textContent=durationLabel(seconds)
+   $('#sample').innerHTML=text?`<span>${esc(text.slice(0,Math.min(24,text.length)))}</span>${esc(text.slice(24,118))}${text.length>118?' …':''}`:'…'
    $('#best').textContent='BEST · '+(data.best[name]?.toFixed(1)??'—')+' WPM'
    const ready=mode==='Custom'?text.length>=10&&!levelProblem(text,'Hard'):text.length>0
    $<HTMLButtonElement>('#begin').disabled=!ready
    main.querySelectorAll<HTMLButtonElement>('.modes .btn').forEach(b=>b.classList.toggle('hot',b.dataset.m===mode))
    main.querySelectorAll<HTMLButtonElement>('.levels .btn').forEach(b=>b.classList.toggle('hot',b.dataset.lv===level))
    main.querySelectorAll<HTMLButtonElement>('.times .btn').forEach(b=>b.classList.toggle('hot',Number(b.dataset.s)===seconds))
+   main.querySelectorAll<HTMLButtonElement>('.preset').forEach(b=>{
+     const p=PRESETS[Number(b.dataset.p)]
+     b.classList.toggle('on',!!p&&p.mode===mode&&p.level===level&&p.seconds===seconds&&!blind)
+   })
    $('#bestmode').textContent=mode
    const table=$('#bests')
    if(mode==='Custom'){ table.innerHTML='<p>Custom text keeps one best for each time.</p>' }
@@ -66,7 +94,7 @@ export function tests(){
  function start(){
    data.test={mode,level,seconds}
    save()
-   play({name,text,seconds,stage:'Earth link · Begin typing to transmit. Backspace repairs the last character.',
+   play({name,text,seconds,blind,premium:true,stage:blind?'Blind typing · No key hints. Follow your fingers.':'Start typing. The clock starts on your first key.',back:'test',
     after:r=>{
       const grade=r.accuracy>=98&&r.wpm>=50?'Sharp and steady. The link is crystal clear.'
        :r.accuracy>=95?'Clean transmission. Keep this rhythm.'
@@ -76,9 +104,13 @@ export function tests(){
     },
     again:mode==='Custom'?undefined:{label:'New text',go:()=>{text=buildTest(mode as TestMode,level,seconds);start()}}})
  }
- main.querySelectorAll<HTMLButtonElement>('.modes .btn').forEach(b=>b.onclick=()=>{mode=b.dataset.m as Mode;update()})
+ main.querySelectorAll<HTMLButtonElement>('.modes .btn').forEach(b=>b.onclick=()=>{mode=b.dataset.m as Mode;if(mode==='Custom')blind=false;update()})
  main.querySelectorAll<HTMLButtonElement>('.levels .btn').forEach(b=>b.onclick=()=>{level=b.dataset.lv as Level;update()})
  main.querySelectorAll<HTMLButtonElement>('.times .btn').forEach(b=>b.onclick=()=>{seconds=Number(b.dataset.s);update()})
+ main.querySelectorAll<HTMLButtonElement>('.preset').forEach(b=>b.onclick=()=>{
+   const p=PRESETS[Number(b.dataset.p)]
+   mode=p.mode;level=p.level;seconds=p.seconds;blind=!!p.blind;update()
+ })
  area.oninput=()=>{custom=area.value;update()}
  $('#begin').onclick=start
  update()

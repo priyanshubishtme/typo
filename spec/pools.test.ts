@@ -59,6 +59,6 @@ it('builds long enough text for every mode, level and duration',()=>{
      }
    }
  }
- expect(DURATIONS.map(durationLabel)).toEqual(['15 sec','30 sec','1 min','3 min','5 min'])
+ expect(DURATIONS.map(durationLabel)).toEqual(['15 sec','30 sec','1 min','2 min','3 min','5 min','10 min'])
  expect(testName('Words','Soft',30)).toBe('Test · Words · Soft · 30s')
 })

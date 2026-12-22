@@ -16,12 +16,34 @@ summary:hover{color:var(--mint)}
 .trend div{flex:1;background:linear-gradient(#72f8ca,#1e7869);max-width:54px;border-radius:4px 4px 0 0}
 .trend div:hover{background:var(--orange)}
 
-/* Typing test setup: mode, level and time rows plus the personal-best table. */
+/* Typing test setup: presets, a big typing preview with a Start tab, and the settings rows. */
+.testhead{margin-bottom:18px}
+.testhead h2{margin:10px 0 8px;font-size:clamp(26px,3.4vw,46px)}
+.testsetup{padding:22px 24px;border:1px solid #7ec2c359;background:linear-gradient(160deg,#0d1f27ee,#0b1522f2);box-shadow:0 14px 40px #02040f77}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.preset{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 14px;border:1px solid #ffffff26;border-radius:10px;background:#13262e;text-align:left;transition:transform .12s ease,border-color .12s ease}
+.preset b{font-size:14px;color:#e9f5f4}
+.preset span{font:11px var(--mono);color:#8fb0b8;letter-spacing:.4px}
+.preset:hover{border-color:var(--mint);transform:translateY(-2px)}
+.preset.on{background:var(--mint);border-color:var(--mint)}
+.preset.on b,.preset.on span{color:#0f2325}
+.flow{display:flex;align-items:stretch;gap:16px;margin-bottom:16px}
+.startbtn{flex-direction:column;justify-content:center;gap:8px;padding:14px 16px;min-width:86px;font:12px/1.4 var(--pixel);letter-spacing:.5px;text-align:center}
+.startbtn i{font-style:normal;font-size:15px}
+.doc{flex:1;min-width:0;background:#0a171ee6;border:1px solid #ffffff1c;border-radius:12px;padding:14px 22px 10px;display:flex;flex-direction:column}
+.docbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:12px var(--mono);color:#9db9c0;letter-spacing:.4px}
+.docbar .clockbox{font-size:18px;color:var(--mint);padding:2px 10px;border:1px solid #72f8ca55;border-radius:6px;letter-spacing:1px;background:#0e2b2d}
+.docbar span:not(.clockbox):not(.best-chip):before{content:'·';margin-right:8px;color:#4c6a72}
+.docbar .best-chip{margin-left:auto;color:#ffcf8f;letter-spacing:.5px}
+.doctext{font:500 clamp(20px,2vw,30px)/1.75 var(--mono);color:#58727a;margin:16px 0 8px;padding-bottom:14px;border-bottom:1px solid #ffffff1a;min-height:3.4em;overflow:hidden;position:relative}
+.doctext span{color:var(--cream)}
+.doctext:after{content:'';position:absolute;left:0;bottom:-1px;width:74px;height:2px;background:var(--orange)}
+#note{font:12px/1.6 var(--mono);color:#93aab3;margin:2px 0 0;min-height:1.6em}
+@media(max-width:700px){.flow{flex-direction:column}.startbtn{flex-direction:row;padding:12px}.docbar .best-chip{margin-left:0}.testsetup{padding:16px 14px}}
 .labrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0;border-bottom:1px dashed #ffffff24}
 .labrow small{min-width:58px;color:var(--mint)}
 .labrow .btn{padding:8px 14px;font-size:14px;background:#1b2b30;box-shadow:0 3px #0b1519}
 .labrow .btn.hot{background:var(--orange);color:#220f20}
-#note{font:13px/1.6 var(--mono);color:#c3d3d6;margin:14px 0 0;min-height:1.6em}
 .guide{margin:16px 0;padding:0 22px}
 .guide summary{padding:16px 0;font:14px var(--mono);color:var(--mint);letter-spacing:1px}
 .metric-help{display:grid;grid-template-columns:110px 1fr;gap:8px 16px;font-size:15px;padding-bottom:18px}

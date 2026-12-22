@@ -17,7 +17,7 @@ export const MODES:{id:Mode,name:string,note:string}[]=[
  {id:'Code',name:'Code',note:'Small JavaScript-style lines.'},
  {id:'Custom',name:'Custom',note:'Paste your own text.'}
 ]
-export const DURATIONS=[15,30,60,180,300]
+export const DURATIONS=[15,30,60,120,180,300,600]
 export const durationLabel=(s:number)=>s<60?s+' sec':s/60+' min'
 
 const softWords=`a an am as at be by do go he if in is it me my no of on or so to up us we

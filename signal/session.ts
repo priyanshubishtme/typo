@@ -9,7 +9,7 @@ type Round={
  repair?:number,name:string,text:string,seconds?:number,strict?:boolean,guide?:boolean,stage?:string,
  pass?:(r:Result)=>boolean,after?:(r:Result,pass:boolean)=>string,next?:()=>void,
  stop?:(run:Run)=>boolean,button?:string,visual?:string,animate?:(run:Run,seconds:number,now:number)=>void,back?:string,
- onKey?:(run:Run,ok:boolean,key:string)=>void,again?:{label:string,go:()=>void}
+ onKey?:(run:Run,ok:boolean,key:string)=>void,again?:{label:string,go:()=>void},blind?:boolean,premium?:boolean
 }
 export function graph(r:Result){
  const peak=Math.max(10,...r.series)
@@ -27,7 +27,7 @@ export function play(o:Round){
  fx('start')
  const run=new Run(o.text)
  const limit=(o.seconds||0)*1000
- main.innerHTML=`<section class="console"><div class="row">
+ main.innerHTML=`<section class="console${o.premium?' premium':''}"><div class="row">
  <small>${esc(o.name)}</small><button id="pause">Pause</button><button id="restart">Restart</button>
  ${link(o.back||location.hash.slice(1),'Exit','exit')}</div>
  ${o.visual||''}
@@ -36,11 +36,11 @@ export function play(o:Round){
  <div id="cue">${o.stage||'Type to begin'}</div></div>
  <div id="desk"></div></section>`
  $('.exit').onclick=()=>{if(!o.back)window.dispatchEvent(new Event('hashchange'))}
- const guide=keyboard($('#desk'))
+ const guide=keyboard($('#desk'),o.blind)
  const line=$('#line'),hint=$('#hint'),live=$('#live'),bar=$<HTMLProgressElement>('progress')
  line.dataset.target=o.text
  let windowChars=20
- const measure=()=>{windowChars=Math.floor(line.clientWidth/parseFloat(getComputedStyle(line).fontSize)*.6)}
+ const measure=()=>{windowChars=Math.max(16,Math.floor(line.clientWidth/(parseFloat(getComputedStyle(line).fontSize)*.62)*(o.premium||o.blind?2.2:1)))}
  measure()
  window.addEventListener('resize',measure)
  cleanups.add(()=>window.removeEventListener('resize',measure))
@@ -52,8 +52,11 @@ export function play(o:Round){
    const pos=run.input.length
    const ch=o.text[pos]||''
    const left=Math.max(0,pos-windowChars)
-   const prev=run.input.slice(left).split('').map((c,i)=>c===o.text[left+i]?esc(c):`<mark>${esc(o.text[left+i])}</mark>`).join('')
-   line.innerHTML=`<span>${prev}</span><strong>${esc(ch)}</strong>${esc(o.text.slice(pos+1,pos+160))}`
+   let start=left
+   if(start>0){const sp=o.text.lastIndexOf(' ',start);start=sp<0?0:sp+1}
+   const prev=o.text.slice(start,pos).split('').map((c,i)=>run.input[start+i]===c?esc(c):`<mark>${esc(c)}</mark>`).join('')
+   const ahead=o.text.slice(pos+1,pos+1+Math.ceil(windowChars*(o.premium?2.1:1.3)))
+   line.innerHTML=`<span>${prev}</span><strong>${esc(ch)}</strong>${esc(ahead)}`
    const finger=guide(k,o.guide?ch:'',ok)
    hint.textContent=finger
    if(!k)return
@@ -77,7 +80,7 @@ export function play(o:Round){
    clear()
    fx(passed?'win':'retry')
    const {weak,pairs}=analyze(run.stats)
-   main.innerHTML=`<section class="panel"><small>${esc(o.name)} · BEST ${best.toFixed(1)} WPM</small>
+   main.innerHTML=`<section class="panel result${o.premium?' premium':''}"><small>${esc(o.name)} · BEST ${best.toFixed(1)} WPM</small>
    <h2>${passed?'Transmission sent':'Almost there'}</h2>
    <h3>${msg}</h3>${summary(r)}
    <p>Weak keys · ${esc(weak.slice(0,6).join(' · ').replaceAll(' ','␣')||'No misses')} &nbsp; Slow pairs · ${esc(pairs.slice(0,4).map(p=>p.key.replaceAll(' ','␣')+' '+p.time+'ms').join(' / ')||'—')}</p>
@@ -111,7 +114,8 @@ export function play(o:Round){
    const ms=elapsed()
    if(limit&&ms>=limit)return finish()
    const r=run.result(ms)
-   live.textContent=clock(limit?Math.ceil((limit-ms)/1000):Math.floor(ms/1000))+'  ·  '+(ms<1000?'—':Math.round(r.wpm))+' WPM  ·  '+r.accuracy.toFixed(1)+'%'
+   live.innerHTML=o.premium?`<b>${clock(limit?Math.ceil((limit-ms)/1000):Math.floor(ms/1000))}</b><i>·</i><b>${ms<1000?'—':Math.round(r.wpm)}</b> WPM<i>·</i><b>${r.accuracy.toFixed(1)}</b>%`
+     :clock(limit?Math.ceil((limit-ms)/1000):Math.floor(ms/1000))+'  ·  '+(ms<1000?'—':Math.round(r.wpm))+' WPM  ·  '+r.accuracy.toFixed(1)+'%'
    const misses=weakKeys(run.stats).slice(0,3).map(k=>k===' '?'Space':k).join(' ')
    $('#metrics').textContent=`Raw ${ms<1000?'—':Math.round(r.raw)} WPM   ·   Consistency ${Math.round(r.consistency)}%   ·   Characters ${r.correct}✓ ${r.incorrect}✗   ·   Errors ${r.errors}   ·   Weak keys ${misses||'—'}`
    if(limit&&!o.strict)bar.value=ms/limit

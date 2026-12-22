@@ -1,7 +1,7 @@
 import {station,stationView,guideKey,pageView} from './station'
 import {rows,base,finger,fingers} from './engine'
 import {colors,data,cleanups} from './state'
-export function keyboard(el:HTMLElement){
+export function keyboard(el:HTMLElement,blind=false){
   const keys=new Map<string,HTMLElement>()
   for(const row of rows){
     const line=document.createElement('div')
@@ -19,9 +19,9 @@ export function keyboard(el:HTMLElement){
   cleanups.add(()=>{guideKey(null);pageView()})
   return (key:string,ch:string,correct=true)=>{
     if(key)station?.onKey(key,correct)
-    guideKey(ch||null)
-    for(const [k,cap] of keys)cap.classList.toggle('lit',k===base(ch))
+    guideKey(blind?null:(ch||null))
+    for(const [k,cap] of keys)cap.classList.toggle('lit',!blind&&k===base(ch))
     if(!station?.viewer.enabled&&data.motion)keys.get(base(key))?.animate([{transform:'translateY(4px)',filter:'brightness(2)'},{}],160)
-    return ch?(base(ch)!==ch?'Shift + ':'')+fingers[finger(ch)]+' · '+(ch===' '?'Space':ch):''
+    return !ch||blind?'':(base(ch)!==ch?'Shift + ':'')+fingers[finger(ch)]+' · '+(ch===' '?'Space':ch)
   }
 }

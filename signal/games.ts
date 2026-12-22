@@ -146,12 +146,12 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
      count+'/'+quota+' keys  ·  '+pct.toFixed(1)+'% / '+minimum+'%'+(i===1?'  ·  '+won+'/'+Math.ceil(legs/2)+' wins':'')
    $('#goal').classList.toggle('warning',pct<minimum)
    const boardText=$('#target')
-   const start=text.lastIndexOf(' ',count-1)+1
-   const end=text.indexOf(' ',count)
-   const wordEnd=end===-1?text.length:end
    const stamp=count+'-'+r.errors
    if(boardText.dataset.stamp!==stamp){
      boardText.dataset.stamp=stamp
+     const start=i===5?count:text.lastIndexOf(' ',count-1)+1
+     const end=i===5?count+1:text.indexOf(' ',count)
+     const wordEnd=end===-1?text.length:end
      const word=text.slice(start,wordEnd)
      const preview=text.slice(wordEnd+1,wordEnd+21).split(' ',2).join(' ')
      const offset=count-start

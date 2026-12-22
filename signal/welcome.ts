@@ -1,0 +1,67 @@
+import {createElement,Keyboard,Map,Radio,ArrowRight,BookOpen,GraduationCap,Gamepad2} from 'lucide'
+import {data,$,main,save,cleanups,link} from './state'
+import {speak,keySound,fx,silence} from './sound'
+
+const icon=(shape:typeof Map)=>createElement(shape).outerHTML
+const steps=[
+ ['Take the night shift','You’re Kabir, the radio operator. Your sister Mira is adrift. Type to answer her calls, restore the station and uncover the route home.'],
+ ['Find your home keys','Feel the bumps on F and J. Rest an index finger on each. Type the glowing keys on your keyboard.'],
+ ['Choose your first mission','In the arcade, type the highlighted target and press Space between words. Escape pauses a round. Your Flight log records your progress on this device.']
+]
+export function welcome(){
+ const button=$('#firstTour')
+ const dialog=document.createElement('dialog')
+ dialog.className='welcome'
+ dialog.ariaLabel='How to play Typo'
+ main.append(dialog)
+ const target='fj jf'
+ let step=0,pos=0
+ function progress(){
+   $('#tourKeys').innerHTML=[...target].map((k,i)=>`<kbd class="${i===pos?'now':i<pos?'complete':''}">${k===' '?'Space':k.toUpperCase()}</kbd>`).join('')
+   $('#tourHint').textContent=pos===target.length?'Connected! Your first message is through.':target[pos]===' '?'Use a thumb for Space.':target[pos]==='f'?'Left index finger':'Right index finger'
+   if(pos===target.length)fx('win')
+ }
+ function show(){
+   const [title,body]=steps[step]
+   dialog.innerHTML=`<div class="walkRow"><small>${icon([Radio,Keyboard,Map][step])} GUIDE · 0${step+1} / 03</small><button id="skip">Close ×</button></div>
+   <h2>${title}</h2><p>${body}</p>
+   ${step===0?`<div class="introPaths"><span>${icon(BookOpen)} Solve clues in Story</span><span>${icon(GraduationCap)} Learn touch typing in Course</span><span>${icon(Keyboard)} Measure your pace in Typing test</span></div>`:step===1?
+    '<div id="tourKeys"></div><p id="tourHint" role="status"></p>':
+    `<div class="startChoices">${link('story','Answer Mira →','btn hot')}${link('course','Start training') }${link('map/hunt','Find treasure')}${link('games',icon(Gamepad2)+' Arcade')}</div>`}
+   <div class="walkRow">${step?'<button id="prevTour">← Back</button>':'<button id="voiceTour">Read aloud</button>'}
+   <button id="nextTour" class="btn hot">${step===0?'Try the keys':step===1?'Continue':'Finish'} ${icon(ArrowRight)}</button></div>`
+   if(step===1)progress()
+   $('#skip').onclick=()=>dialog.close()
+   if(step)$('#prevTour').onclick=()=>{silence();step--;show()}
+   else $('#voiceTour').onclick=()=>speak('Vela',body)
+   $('#nextTour').onclick=()=>{
+     silence()
+     if(step===2){dialog.close();return}
+     step++;show()
+   }
+   $('#nextTour').focus()
+ }
+ function key(e:KeyboardEvent){
+   if(!dialog.open||step!==1||e.ctrlKey||e.metaKey||e.altKey||e.key.length!==1||pos===target.length)return
+   e.preventDefault()
+   if(e.repeat)return
+   const ok=e.key===target[pos]
+   keySound(ok,e.key)
+   if(ok){pos++;progress()}
+   else $('#tourHint').textContent='Try '+(target[pos]===' '?'Space':target[pos].toUpperCase())+' again. Take your time.'
+ }
+ function finish(){
+   silence()
+   data.intro=1
+   save()
+   button.textContent='How to play'
+ }
+ dialog.onclose=finish
+ dialog.onclick=e=>{if((e.target as HTMLElement).closest('a'))dialog.close()}
+ button.onclick=()=>{pos=step=0;dialog.showModal();show()}
+ window.addEventListener('keydown',key)
+ cleanups.add(()=>{
+   window.removeEventListener('keydown',key)
+   if(dialog.open)dialog.close()
+ })
+}

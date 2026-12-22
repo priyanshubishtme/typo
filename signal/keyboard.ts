@@ -21,7 +21,7 @@ export function keyboard(el:HTMLElement){
   cleanups.add(()=>{guideKey(null);pageView()})
   let previous='',prevShift:string|null=null
   return (key:string,ch:string,correct=true)=>{
-    if(key)station?.onKey(key,correct)
+    if(key&&station?.viewer.enabled)station.onKey(key,correct)
     const next=base(ch),shift=shiftSideForChar(ch)
     if(previous!==next||prevShift!==shift){
       guideKey(ch||null)

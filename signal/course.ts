@@ -1,3 +1,4 @@
+import {workshop} from './practice'
 import {record} from './analytics'
 import {drills,reviewText} from './drills'
 import {createElement,LockKeyhole,Check,Play,Activity} from 'lucide'
@@ -23,7 +24,7 @@ export function course(){
  const current=Number.isInteger(focus)&&focus>=0&&focus<7?focus:Math.min(6,data.lesson)
  const stars=Object.values(data.medals).reduce((sum,s)=>sum+s,0)
  const icon=(i:typeof Check)=>createElement(i).outerHTML
- main.innerHTML=`<div class="repairTitle"><div><small>TRAINING · ${data.lesson}/7 SYSTEMS ONLINE</small><h2>Restore the station</h2></div>
+ main.innerHTML=`<div class="repairTitle"><div><small>TRAINING · ${data.lesson}/7 SYSTEMS ONLINE · 42 EXERCISES</small><h2>Restore the station</h2></div>
  <span class="medal">★ ${stars} / 63</span></div>
  <div class="syllabus"><div class="sequence">${lessons.map(([name],i)=>`<button class="tile ${i===current?'focus':''}" data-l="${i}" ${i>data.lesson?'disabled':''}>
  <span class="unit" style="--lamp:${SYSTEMS[i].color}">${pad(i+1)}</span>
@@ -35,9 +36,12 @@ export function course(){
  <p>${current>data.lesson?'Pass '+lessons[current-1][0]+' with 95% accuracy to unlock these exercises.':lessons[current][3]}</p>
  ${drills[current].map(([title,demo],j)=>`<button data-drill="${j}" ${current>data.lesson?'disabled':''}><span>${title}<code>${demo}</code></span><span class="medal">${'★'.repeat(data.medals[current+'-'+j]||0)}${'☆'.repeat(3-(data.medals[current+'-'+j]||0))}</span></button>`).join('')}
  <button class="btn hot" id="continue">${current>data.lesson?'Go to '+lessons[data.lesson][0]:current<data.lesson?'Repeat lesson':'Start lesson'} →</button></section>
+ <section class="panel practiceShelf"><button id="workshop" aria-expanded="false">Practise ${lessons[Math.min(current,data.lesson)][0]} <span>6 exercises ＋</span></button><div class="workbench" hidden></div></section>
  <section class="panel placement"><h3>Placement test</h3><p>${esc(data.placement)||'Check your pace. Reach 95% accuracy in each lesson challenge to unlock the next system.'}</p>
  <div class="actions"><button class="btn" id="place">${data.placement?'Retake':'Find my level'}</button>
  ${weak.length?`<button class="btn" id="review">Review ${esc(weak.join(' '))}</button>`:''}</div></section></aside></div>`
+ const unlocked=Math.min(current,data.lesson)
+ workshop(unlocked,lessons[unlocked][0],j=>drill(unlocked,j))
  $('#continue').onclick=()=>lesson(Math.min(data.lesson,current))
  main.querySelectorAll<HTMLButtonElement>('[data-drill]').forEach(b=>b.onclick=()=>drill(current,Number(b.dataset.drill)))
  $('#place').onclick=()=>play({name:'Placement',guide:true,text:'Ask Mira to send 5 short waves, then wait for a reply.',
@@ -63,21 +67,33 @@ function lesson(i:number){
  clear()
  const [name,demo,target,tip]=lessons[i]
  main.innerHTML=`<small>LESSON ${pad(i+1)} · ${SYSTEMS[i].name} · DEMO</small><h2>${name}</h2><p>${tip}</p>
- <div class="row"><button class="btn hot" id="guide">Guided practice →</button><button id="watch" class="btn">Hold demo</button><code></code></div>
- <div class="actions prep">${drills[i].map(([title],j)=>`<button data-practice="${j}">${title} ↗</button>`).join('')}</div><div id="desk"></div>`
+ <div class="row"><button class="btn hot" id="guide">Guided practice →</button><button id="watch" class="btn">Hold demo</button><label>Speed <select id="tempo" aria-label="Demo speed"><option value="950">Slow</option><option value="520">Normal</option><option value="270">Fast</option></select></label><code></code></div>
+ <div class="demoCopy">${demo} <span>Type ${demo[0]} to start</span></div><div class="actions prep"><button id="allDrills">All 6 exercises →</button>${drills[i].map(([title],j)=>`<button data-practice="${j}">${title} ↗</button>`).join('')}</div><div id="desk"></div>`
+ $('#allDrills').onclick=()=>{
+   clear()
+   history.replaceState(null,'','#course/'+(i+1))
+   course()
+   $('#workshop').click()
+ }
  speak('Vela',tip)
  const update=keyboard($('#desk'))
  let index=0,hold=false
  $('#watch').onclick=()=>{hold=!hold;track();$('#watch').textContent=hold?'Play demo':'Hold demo'}
  main.querySelectorAll<HTMLButtonElement>('[data-practice]').forEach(b=>b.onclick=()=>drill(i,Number(b.dataset.practice)))
  function show(){
-   if(hold)return
+   if(hold||document.hidden)return
    const k=demo[index++%demo.length]
    $('code').textContent=update('',k)
  }
  show()
  if(!data.motion){hold=true;$('#watch').textContent='Play demo'}
- const timer=setInterval(show,data.placement.startsWith('Fluent')?520:data.placement.startsWith('Steady')?760:1100)
+ const tempo=$<HTMLSelectElement>('#tempo')
+ tempo.value=data.placement.startsWith('Fluent')?'270':'520'
+ let timer=setInterval(show,+tempo.value)
+ tempo.onchange=()=>{
+   clearInterval(timer)
+   timer=setInterval(show,+tempo.value)
+ }
  let start:number|null=hold||document.hidden?null:performance.now()
  function track(stop=false){
    const now=performance.now()
@@ -97,6 +113,15 @@ function lesson(i:number){
    window.removeEventListener('pagehide',leave)
    clearInterval(timer)
  })
+ const ready=(e:KeyboardEvent)=>{
+   if(e.key===demo[0]&&!e.ctrlKey&&!e.metaKey&&!e.repeat&&!(e.target as HTMLElement).closest?.('select')){
+     e.preventDefault()
+     $('#guide').click()
+     window.dispatchEvent(new KeyboardEvent('keydown',{key:e.key}))
+   }
+ }
+ window.addEventListener('keydown',ready)
+ cleanups.add(()=>window.removeEventListener('keydown',ready))
  $('#guide').onclick=()=>play({name:name+' · Guided',text:Array(data.placement.startsWith('Accuracy')?3:2).fill(demo).join(' '),guide:true,strict:true,
  stage:'Follow the highlighted key. Mistakes wait for you.',button:'Take challenge',
  next:()=>play({name:name+' · Challenge',text:target,repair:i,stage:'Reach 95% accuracy to restore '+SYSTEMS[i].name+'.',

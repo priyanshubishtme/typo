@@ -116,5 +116,5 @@ export function expedition(open:(index:number)=>void){
  }
  $('#huntTab').onclick=()=>tab(true)
  $('#routeTab').onclick=()=>tab(false)
- tab(false)
+ tab(location.hash==='#map/hunt')
 }

@@ -101,7 +101,7 @@ export function play(o:Round){
    const stride=Math.max(1,windowChars)
    const chunk=pos<stride*2?0:(Math.floor(pos/stride)-1)*stride
    const left=chunk?Math.max(chunk-16,o.text.lastIndexOf(' ',chunk)+1):0
-   const prev=run.input.slice(left).split('').map((c,i)=>c===o.text[left+i]?esc(c):`<mark>${esc(o.text[left+i])}</mark>`).join('')
+   const prev=run.input.slice(o.visual?Math.max(0,pos-32):left).split('').map((c,i)=>o.visual||c===o.text[left+i]?esc(c):`<mark>${esc(o.text[left+i])}</mark>`).join('')
    line.innerHTML=`<span>${prev}</span><strong>${esc(ch)}</strong>${esc(o.text.slice(pos+1,pos+(o.visual?160:660)))}`
    if(!o.visual&&!follow)follow=requestAnimationFrame(scrollCaret)
    if(!typed.hidden)typed.textContent=run.input.slice(-90)||'Your keystrokes will appear here'
@@ -185,13 +185,14 @@ export function play(o:Round){
    if(o.stop?.(run,Math.min(ms,limit||ms)/1000)||limit&&ms>=limit)return finish()
    if(o.visual){
      $('#gameTime').textContent=limit?clock(Math.ceil((limit-ms)/1000)):clock(Math.floor(ms/1000))
-     o.animate?.(run,ms/1000)
+     if(!run.hits||!data.motion)o.animate?.(run,ms/1000)
      return
    }
-   const r=run.result(ms)
-   live.textContent=clock(limit?Math.ceil((limit-ms)/1000):Math.floor(ms/1000))+'  ·  '+(ms<1000?'—':Math.round(r.wpm))+' WPM  ·  '+r.accuracy.toFixed(1)+'%'
+   const pace=run.live(ms)
+   live.textContent=clock(limit?Math.ceil((limit-ms)/1000):Math.floor(ms/1000))+'  ·  '+(ms<1000?'—':Math.round(pace.wpm))+' WPM  ·  '+pace.accuracy.toFixed(1)+'%'
    if(limit&&!o.strict)bar.value=ms/limit
    if(metrics.hidden)return
+   const r=run.result(ms)
    const misses=weakKeys(run.stats).slice(0,3).map(k=>k===' '?'Space':k).join(' ')
    $('#metrics').textContent=`Raw ${ms<1000?'—':Math.round(r.raw)} WPM   ·   Consistency ${Math.round(r.consistency)}%   ·   Characters ${r.correct}✓ ${r.incorrect}✗   ·   Errors ${r.errors}   ·   Weak keys ${misses||'—'}`
 

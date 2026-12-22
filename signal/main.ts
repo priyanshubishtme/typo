@@ -1,3 +1,5 @@
+import {welcome} from './welcome'
+import './welcome.css'
 import {vista} from './landscape'
 import {cleanups} from './state'
 import {adjust,pageView,SYSTEMS,inspectSystem} from './station'
@@ -38,15 +40,18 @@ function home(){
  <small>${icon(Radio)} KESTREL 09 / NIGHT SHIFT</small>
  <h1 class="title">TYPO<span>THE LAST SIGNAL</span></h1>
  <div class="spectrum" aria-hidden="true">${['#ef6641','#ffa348','#f2d073','#9acc73','#53b8a9'].map(c=>`<b style="background:${c}"></b>`).join('')}</div>
- <p class="pitch">${data.chapter===7?'Mira is home. Keep the link alive.':'A voice cuts through the static.<br>Type to bring Mira home.'}</p>
+ <p class="pitch">${data.chapter===7?'Mira is home. Keep the link alive.':'Learn to type on a silent space station.<br>Every message brings Mira closer to home.'}</p>
  <div class="actions">${link('story',icon(Play)+(data.chapter?'Continue story':'Start story'),'btn hot')}
  ${link('course',icon(GraduationCap)+(data.lesson?'Resume course':'Learn to type'))}</div>
+ <div class="quickStart"><button id="firstTour">${icon(Keyboard)} ${data.intro?'How to play':'New here? Try the guide'}</button>
+ ${link('map/hunt','Treasure hunt ↗','huntLink')}</div>
  <div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D · Focus</button><button id="roomMode">3D · Station</button></div>
  <div class="repairs">${link('course',`SYSTEMS ONLINE · ${data.lesson}/7 ↗`,'tag')}
  <div>${SYSTEMS.map((s,i)=>`<a href="#systems/${i+1}" aria-label="${s.name}" title="${s.name}" style="--system:${i<data.lesson?s.color:'#676b5a'}">${s.short}</a>`).join('')}</div></div>
  </section>
  <footer><span><i></i> ${permanent?'Local save':'Session only'}</span><a href="#map">ISLAND CHART · ${pad(data.chapter)}/07 &nbsp; ↗</a>
  <a href="#credits">Credits</a></footer>`
+ welcome()
  const display=()=>{
    $('#flatMode').ariaPressed=String(data.graphics==='2D')
    $('#roomMode').ariaPressed=String(data.graphics!=='2D')

@@ -23,11 +23,11 @@ try{
  for(const [w,h] of [[1280,720],[1366,768],[1440,900],[1920,1080],[1024,768],[900,720]]){
    await p.setViewportSize({width:w,height:h})
    await p.waitForTimeout(800)
-   const box=await p.locator('.crt').boundingBox()
+   const box=await p.locator('.viewport').boundingBox()
    const percent=(box.y+box.height)/h
    console.log(w,Math.round(percent*100)+'%')
    await snap('hud'+w)
-   assert.ok(percent<.63,'HUD reaches '+percent)
+   assert.ok(percent<.59,'HUD reaches '+percent)
  }
  await click('.exit')
  await p.setViewportSize({width:1280,height:720})

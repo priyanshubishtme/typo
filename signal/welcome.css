@@ -1,0 +1,27 @@
+.quickStart,.walkRow,.startChoices,.introPaths span,#tourKeys{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.quickStart{margin-top:24px;font-size:15px}
+.quickStart #firstTour{color:#ffe3af}
+.quickStart a{color:#bccae8}
+.quickStart :is(a,button):hover{text-decoration:underline;text-underline-offset:5px}
+.welcome{padding:clamp(18px,3vw,40px);color:#fff2dc;background:linear-gradient(140deg,#292844,#131627);width:min(550px,93vw);border-radius:18px;border:1px solid #8884a6;box-shadow:0 32px 110px #050518bb}
+.welcome::backdrop{background:#060612b3;backdrop-filter:blur(6px)}
+.welcome .walkRow{justify-content:space-between;font-size:15px}
+.welcome h2{font:600 clamp(25px,3vw,36px) 'Space Grotesk',sans-serif;margin:24px 0 12px}
+.welcome p{color:#dfdfed;font-size:17px;line-height:1.65;margin:10px 0 22px}
+.introPaths{display:grid;gap:12px;background:#101525;border-radius:10px;padding:18px;font-size:15px}
+.welcome svg{color:#ffd091;width:20px}
+.welcome .hot svg{color:inherit}
+.welcome .walkRow:last-child{margin-top:26px}
+#tourKeys{justify-content:center;gap:6px}
+.welcome #tourKeys kbd{width:clamp(30px,10vw,54px);height:54px;color:#e1e1fa;background:#3d405b;border-color:#151628;border-bottom:4px solid #09091c}
+.welcome #tourKeys kbd:nth-child(3){width:24%}
+.welcome #tourKeys .now{color:#0f1220;background:#ffcf84;box-shadow:0 0 24px #ffb55b50}
+.welcome #tourKeys .complete{background:#85d9ba;color:#122e38}
+#tourHint{text-align:center}
+.startChoices a.btn:not(.hot){background:#272c45;border-color:#5e627c}
+@media(max-height:800px) and (min-width:761px){
+ [data-page=home] main .hero{padding-top:12px;padding-bottom:12px}
+ .quickStart{margin-top:16px}
+ .hero .viewChoice{margin-top:12px}
+}
+@media(max-width:760px){.quickStart{font-size:13px;gap:12px}}

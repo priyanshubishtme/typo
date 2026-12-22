@@ -110,6 +110,9 @@ export class Run {
     this.credits[bucket]=this.scored()
     return true
   }
+  live(ms:number){
+    return {wpm:ms?12000*this.scored()/ms:0,accuracy:this.hits?100*(this.hits-this.errors)/this.hits:100}
+  }
   result(ms:number){
     const {correct}=this.prefix[this.input.length]
     const earned=this.scored()

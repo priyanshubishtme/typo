@@ -21,6 +21,7 @@ let inspect=-1
 let pending=false
 let expected:string|null=null
 let unavailable=false
+let slowFrames=0
 const stage=document.createElement('canvas')
 stage.id='station'
 stage.ariaHidden='true'
@@ -38,7 +39,7 @@ narrow.addEventListener('change',()=>stationView(view))
 
 export function stationView(next:StationView){
  view=next
- const enabled=!(document.body.dataset.page==='map'&&next==='overview')&&data.graphics!=='2D'&&!unavailable&&!narrow.matches
+ const enabled=!(next==='overview'&&['map','progress','credits'].includes(document.body.dataset.page||''))&&data.graphics!=='2D'&&!unavailable&&!narrow.matches
  document.body.dataset.view=next
  document.body.classList.toggle('immersive',enabled&&!!station)
  if(station){
@@ -64,7 +65,11 @@ export function stationView(next:StationView){
      const current=station
      hardware(current)
      const render=cabin(current)
-     current.viewer.addEventListener('preFrame' as never,(()=>{
+     current.viewer.addEventListener('preFrame' as never,((e:{deltaTime:number})=>{
+       if(view==='operator'&&data.motion&&!document.hidden&&current.getGraphics()!=='low'){
+         slowFrames=Math.max(0,slowFrames+(e.deltaTime>40?1:-1))
+         if(slowFrames>=24){slowFrames=0;current.setGraphics('low')}
+       }else slowFrames=0
        const show=view==='story'||view==='home'||view==='operator'||view==='overview'
        render(show,data.motion?performance.now()/1000:0,data.lesson)
        current.vela.group.visible=false

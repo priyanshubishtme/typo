@@ -96,4 +96,33 @@ body:not(.immersive) .console.focusText:not(:has(.viewport)) #line{height:10.5em
 body:not(.immersive) .console.focusText .crt{margin-top:8vh}
 body .console>.row{flex-wrap:wrap}
 body .report .actions .btn:not(.hot),body .uplink .receiver .btn{background:#282c46;color:#e6e5f2;border-color:#595b80}
+body[data-page=course]:not(:has(#desk)):before{background:radial-gradient(ellipse at 60% 10%,#35345a,#15192a 65%)}
+body[data-page=course].immersive:not(:has(#desk)):before{background:linear-gradient(110deg,#0f1229f5,#181329bf)}
+body[data-page=course] .syllabus .panel,body[data-page=course] .sequence button.tile{background:linear-gradient(110deg,#262a43fa,#1b1d31fa);border:1px solid #7885ae55;border-radius:10px;color:#eeeafe}
+body[data-page=course] .sequence button.tile.focus{border-color:#9cded0;box-shadow:inset 3px 0 #9cded0,0 3px #0d1020}
+body[data-page=course] .sequence button.tile:enabled:hover{background:#343656}
+body[data-page=course] .sequence .unit{background:#131426}
+body[data-page=course] .training p,body[data-page=course] .unitTitle small{color:#c7c9e3}
+body[data-page=course][data-view=operator] main:not(:has(.console)){background:#171b2ff7;padding:22px 30px;border-radius:14px}
+body[data-page=course] main:not(:has(.console)) #desk{margin-top:2vh}
+.demoCopy{font:24px var(--mono);white-space:pre-wrap;margin:16px 0;color:#95e4d2}
+#tempo{font:14px var(--mono);padding:9px;background:#252742}
+#workshop,.workbench button{width:100%;justify-content:space-between;text-align:left}
+#workshop span,.workbench b{color:#ffcf85;font:13px var(--mono)}
+.workbench button{margin-top:10px;border-top:1px solid var(--line);padding:7px 0 0;font-size:15px}
+.workbench code{margin-left:auto;color:#cccbe2;letter-spacing:0;font-size:12px}
+@media(max-width:560px){
+ body[data-page=course][data-view=operator] main:not(:has(.console)){padding:14px}
+ .workbench code{display:none}
+ .demoCopy{font-size:17px}
+}
+.demoCopy span{font:14px var(--mono);color:#d4ccf5;margin-left:12px}
+body[data-page=course] .prep{flex-wrap:wrap}
+body[data-page=course] .prep #allDrills{color:#ffdb88}
+body[data-page=course] main:not(:has(.console)) #desk kbd{position:relative}
+body:not(.immersive) #desk kbd.lit{filter:none}
+body:not(.immersive) #desk>div:nth-child(2){transform:translateX(1%)}
+body:not(.immersive) #desk>div:nth-child(3){transform:translateX(-3%)}
+body:not(.immersive) #desk>div:nth-child(4){transform:translateX(-1%)}
+@media(max-width:760px){body .console>.row small{font-size:11px}}
 

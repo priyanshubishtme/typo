@@ -127,3 +127,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 22f - Add 100 skill tests and personal star certificates for print or PDF
 - [x] 22h - Keep the number row and two caption lines clear on shorter screens
 - [x] 22i - Provide installable Linux tools and an optional private Windows VM template
+- [x] 22j - Document screen controls, scoring, local history and server requirements

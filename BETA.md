@@ -55,3 +55,13 @@ The [web app manifest](https://developer.mozilla.org/en-US/docs/Web/Progressive_
 
 The guest desktop has no parent window frame. The desktop switcher changes layers and preserves windows. The host palette and typeface preferences are applied to both layers. File search, calendar notes, activity and check-based suggestions run locally. No external AI service is involved.
 
+## Using the widescreen beta
+
+The [station](https://priyanshubishtme.github.io/typo/nightshift/) offers 3D Station and 2D Focus. Threepipe drives the station camera and scene. The media deck uses the same Three.js build and a video texture with a separate renderer. The HTML prompts stay sharp above the display. GitHub Pages serves the files. The browser runs game logic, renders the scene and receives keyboard and pointer events.
+
+- Start a test or arcade game in 3D. Click the physical keys, the lower monitor buttons for pause and sound, or the radio controls for tuning and volume. Hold and drag the mug or books and release to put them back. The Hands control lets you see the full keyboard.
+- Open Typing test and choose Placement test, a timed session or Browse 100 tests. A fixed test ends at the last character. A certificate requires at least five character presses and one second. You may add a name locally and print or save as PDF from the result. It is a personal practice record. Its name is not stored and the certificate does not reopen from history.
+- In Flight log, pick T and select After or Before. Accuracy measures attempts at the intended second character following a correct first character. Earlier records without attempt counts show a dash. Finger speed uses standard QWERTY assignments. Click any transition to practise.
+- Insights compares recent completed attempts by activity and arcade game. It uses up to 100 typing records and 30 media records. Speed can change with content difficulty. The home screen now links directly to the rescue story, the separate keeper mystery and Titan Hunt. Progress stays in this browser.
+- See [media controls and privacy](MEDIA.md). For Linux use [the host guide](server/lab/README.md). Veyra Academy adds 40 project exercises alongside the 90-day path, with Python draft export to Linux Lab. The Windows VM is a separate optional host template requiring verification. The public preview serves encrypted Veyra builds and never runs a VM on GitHub.
+

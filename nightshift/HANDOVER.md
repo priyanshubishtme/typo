@@ -1,1 +1,1 @@
-Preview source beta at 2515789. Media player, timed English captions and locally hosted licensed tracks verified. The full Veyra notes remain in BETA.md.
+Preview source beta at d257abd. My files now includes a dedicated upload button. Browser checks verified the file picker and local media flows. Veyra details remain in BETA.md.

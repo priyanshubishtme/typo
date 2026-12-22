@@ -10,6 +10,7 @@ Run the production server from [README](README.md) before starting these tests.
 $env:TYPO_URL = 'http://127.0.0.1:4297/'
 npm.cmd test
 node spec/browser.mjs
+node spec/titan.mjs
 node spec/course.mjs
 node spec/guide.mjs
 node spec/expedition.mjs
@@ -55,9 +56,28 @@ node spec/guide.mjs
 node spec/arcade.mjs
 node spec/clues.mjs
 node spec/browser.mjs
+node spec/titan.mjs
 ```
 
 The hosted isolation test seeds a simulated older profile in its own browser context and verifies that a transmission and inbox message only modify the new profile. The two previews use different localStorage keys on the same origin.
+
+## Titan Hunt 10 on GitHub Pages
+
+Source c9fcb09, preview a62d138. The release module was index-D-NoX0KW.js. A disposable Edge profile at 1366 × 768 typed 72 characters per mode on the published build. All four positions reached 72 and the browser reported no console or page errors during the probe. Times are milliseconds.
+
+| Mode | Home usable | Station available | Key handler p95 | Next frame callback p95 |
+| --- | ---: | ---: | ---: | ---: |
+| 2D | 694 | — | 0.9 | 28.1 |
+| High | 387 | 4286 | 0.4 | 20.3 |
+| Medium | 856 | 2471 | 0.4 | 19.8 |
+| Low | 530 | 2521 | 0.4 | 18.9 |
+
+The first frame after a key may reach the display later than its callback. Network, GPU and installed voices vary. The 3D library is loaded separately and contributes about 450 kB compressed. Vite reports its size and direct eval inside Threepipe. No bundle warning was suppressed.
+
+- Hosted checks passed for the desktop, four recovery commands, free practice access, benchmark, modifiers, map switching, seven caches, separate save key, Earth inbox and custom test. The six screens checked at 390 px had no horizontal document overflow.
+- Local verification included 13 unit tests, the production build, all seven lessons and rescue chapters, a wrong answer and retry, saved progress, WebGL fallback, mouse targets, Shift reaches, audio start and stop, and 54 arcade levels with the accelerated browser clock. The course tests distinguish completing a drill from restoring a system.
+- The story and desktop share a case. Norman accidentally linked a training simulation to Mira’s craft. The four desktop cases affect the reunion and can be replayed separately. No access to the host computer is required.
+- Use the 2D focus switch for low-power devices. For the next performance comparison, run delivery.mjs on a physical integrated GPU and compare cold and warm cache measurements separately.
 
 ## Night Shift 09 on GitHub Pages
 

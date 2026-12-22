@@ -3,7 +3,7 @@ import {main,data,cleanups,$} from './state'
 import './diner.css'
 
 const spots=[
- ['Booth 9','after/'+Math.min(3,data.afterHours+1),-4,-3],['Jukebox','music',4,-3],['Orders','course',-4,2],
+ ['Booth 9','after/'+Math.min(3,data.afterHours+1),-4,-3],['Jukebox','music',3.15,-.45],['Orders','course',-4,2],
  ['Pinball','games',4,2],['Radio','titan',3,-5],['Exit','home',0,5]
 ] as const
 
@@ -69,12 +69,48 @@ export function diner(){
  box('#f0c39c',0,1.12,-5.3,10.2,.12,1)
  for(let i=-3;i<=3;i++){
    box('#413341',i,.46,-4.22,.14,.92,.15)
-   box('#ce3349',i,.87,-4.22,.6,.16,.56,true)
+   walls.push([i,-4.22,.56,.56])
  }
  for(const z of [-3,0,3])for(const x of [-2,2]){
    box('#332131',x,3.72,z,.03,.88,.03)
    box('#e25239',x,3.22,z,.63,.23,.63)
    box('!#ffe092',x,3.08,z,.59,.06,.59)
+ }
+ // Curved stools, shaded pools beneath the tables and a lit front on the counter.
+ const cylinder=new T.CylinderGeometry(.31,.31,.14,24)
+ const vinyl=new T.MeshStandardMaterial({color:'#c84a3a',roughness:.32})
+ const stools=new T.InstancedMesh(cylinder,vinyl,7)
+ for(let n=0;n<7;n++)stools.setMatrixAt(n,new T.Matrix4().makeTranslation(n-3,.88,-4.22))
+ scene.add(stools)
+ box('!#ffb35d',0,1,-4.83,10,.04,.03)
+ for(let n=-18;n<=18;n++)box('#813040',n*.27,.55,-4.84,.024,.8,.04)
+ for(const s of [-1,1]){
+   for(let j=-4;j<=4;j+=2){
+     box('#54283c',s*5.86,1.96,j,.09,1.65,1.66)
+     box('#151631',s*5.79,1.96,j,.06,1.49,1.5)
+     for(let y=0;y<6;y++)box(y%2?'!#fc6e76':'!#f6b362',s*5.74,1.5+y*.17,j,.018,.12,1.21-.17*y)
+   }
+   box('!#ffc177',s*5.85,1,0,.05,.04,11.9)
+   for(const z of [-3,2]){
+     box('#391d2b',s*4,.02,z,1.9,.02,1.23)
+     box('#e8d8a7',s*3.53,1.18,z-.25,.48,.02,.31)
+     for(let j=0;j<4;j++)box('#633e3a',s*3.54,1.197,z-.35+.06*j,.33,.006,.021)
+   }
+ }
+ // Place the jukebox by the booth, facing the aisle.
+ box('#5a2935',3.26,1.1,-.45,.82,2.2,1.17,true)
+ box('#281b32',2.83,1.15,-.45,.08,1.97,.98)
+ for(const dz of [-.46,.46])box('!#7dffdf',2.76,1.15,-.45+dz,.07,1.98,.06)
+ for(let i=0;i<11;i++)box(i<7?'#bc683c':'!#ffbc66',2.75,.34+i*.15,-.45,.07,.065,.76)
+ box('!#ff587e',2.76,2.12,-.45,.07,.06,.98)
+ // Kitchen pass with a row of china and a small illuminated till.
+ box('#391f2b',-1.66,1.22,-5.1,.88,.2,.4)
+ box('#423942',-1.66,1.41,-5.19,.75,.23,.24)
+ box('!#59f6cf',-1.6,1.43,-5.05,.45,.09,.02)
+ for(let n=0;n<6;n++)box('#ebccb3',.7,1.21+.05*n,-5.03,.54,.038,.4)
+ for(const z of [-3,0,3])for(const x of [-2,2]){
+   const shade=new T.Mesh(new T.CylinderGeometry(.14,.48,.32,24),vinyl)
+   shade.position.set(x,3.25,z);scene.add(shade)
  }
  const labels:T.Mesh[]=[]
  function sign(title:string,x:number,y:number,z:number,size:number){
@@ -159,6 +195,7 @@ export function diner(){
    let closest=2.8;near=-1
    labels.forEach((label,i)=>{
      label.lookAt(p)
+     label.visible=p.distanceTo(label.position)>.64
      const distance=label.position.distanceTo(p)
      if(distance<closest){closest=distance;near=i}
    })

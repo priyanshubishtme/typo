@@ -132,3 +132,4 @@ Add five Hindi folk recordings and a licensed pop video and follow global graphi
 Offer guest progress transfer and document the beta storage and media workflow. Next — See outstanding items in BETA-JOURNEY.md including server accounts and additional scenes
 Open a walkable Night Owl diner and three playable After Hours mysteries. Next — Integrate server accounts and licensed timed vocals
 Serve optional encrypted cloud profiles with server-owned sessions and revision checks. Next — Import timed recordings with per-track attribution
+Model diner fixtures seating and a jukebox beside the walkable aisle. Next — Package verified vocal tracks separately

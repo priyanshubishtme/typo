@@ -159,3 +159,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] Offer guest progress transfer and document the beta storage and media workflow
 - [x] Open a walkable Night Owl diner and three playable After Hours mysteries
 - [x] Serve optional encrypted cloud profiles with server-owned sessions and revision checks
+- [x] Model diner fixtures seating and a jukebox beside the walkable aisle

@@ -125,9 +125,9 @@ function route(){
  silence();clear()
  const [page='home']=location.hash.slice(1).split('/')
  const path=location.hash.slice(1)
- if(path==='routine'){document.body.dataset.page='welcome';pageView();header('welcome');home(true);$('#routine').scrollIntoView();return}
- if(/^#daily\/([1-9]|[12]\d|30)$/.test(location.hash)){document.body.dataset.page='course';header('course');dailyRun(Number(path.split('/')[1])-1);return}
- const name=path.includes('/')&&!/^(story\/[1-8]|course\/(?:[1-7]|place|library(?:\/[1-7])?|practice)|map\/(?:hunt|inbox)|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-5]|insights\/(?:[0-9]|10|11)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
+ if(path==='routine'){document.title='Typo • Daily practice';document.body.dataset.page='welcome';pageView();header('welcome');home(true);$('#routine').scrollIntoView();return}
+ if(/^#daily\/([1-9]|[12]\d|30)$/.test(location.hash)){document.title='Typo • Daily drill';document.body.dataset.page='course';header('course');dailyRun(Number(path.split('/')[1])-1);return}
+ const name=path.includes('/')&&!/^(story\/[1-8]|course\/(?:[1-7]|place|library(?:\/[1-7])?|practice)|map\/(?:hunt|inbox)|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-5]|insights\/(?:[0-9]|10|11|12)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
  document.body.dataset.page=name
  document.title='Typo • '+({music:'Type to the beat',insights:'Insights',titan:'Titan Hunt',home:'The Last Signal',course:'Course',test:'Typing test',story:'Story',progress:'Flight log',games:'Arcade',map:'Island map',systems:'Station tour',settings:'Settings',credits:'Credits'}[name]||'The Last Signal')
  document.body.classList.toggle('still',!data.motion)

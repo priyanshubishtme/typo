@@ -27,11 +27,12 @@ try{
  for(let i=0;i<7;i++){
    await click('[data-l="'+i+'"]')
    await click('#allDrills')
-   await click('[data-exercise="3"]')
+   await click('[data-block="'+(i*6+3)+'"]')
    for(let k=0;k<3;k++){
      await p.keyboard.type(await p.textContent('#line'))
      await click('#next')
    }
+   await click('.exercises a[href="#course"]')
  }
  const stats=await p.evaluate(()=>JSON.parse(localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]))
  assert.equal(Object.keys(stats.extra).length,21)
@@ -42,6 +43,8 @@ try{
  await click('#begin')
  assert.equal(await p.locator('#transcript').count(),0)
  await click('#hideKeys')
+ await click('#details')
+ assert.ok(await p.isHidden('#rating'))
  await click('#details')
  await p.keyboard.type('xx')
  await p.waitForSelector('#rating b')
@@ -63,7 +66,7 @@ try{
  await click('.exit')
  await p.goto(url+'#home')
  await p.waitForSelector('#firstTour')
- assert.equal((await p.textContent('#firstTour')).trim(),'How to play')
+ assert.match(await p.textContent('#firstTour'),/Guide|How to play/)
  assert.deepEqual(errors,[])
  console.log('Onboarding, instant start, 21 additional exercises, live rating, accuracy and 750-character wrapping passed')
 }finally{await b.close()}

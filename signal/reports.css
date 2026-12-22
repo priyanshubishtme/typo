@@ -13,4 +13,7 @@
 #keyboardLog .pairGrid button.sampled{border-bottom:4px solid var(--tint)}
 #keyboardLog .pairGrid button:not(.sampled){opacity:.74}
 #keyboardLog .pairGrid button:hover{opacity:1}
+.routeProgress{display:block;margin:12px 0;height:8px;width:100%;accent-color:#78dcc0}
+.singleJourney .sessionLink{flex-wrap:wrap}
+.singleJourney .sessionLink span{overflow-wrap:anywhere}
 

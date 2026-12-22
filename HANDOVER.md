@@ -117,3 +117,4 @@ No known failing release checks remain. If development continues, use this check
 24d - Chart activity history, explain key transitions and extend Flight log to daily and seven-year views. Next — Check the course, test and cabinet controls
 24e - Teach finger transitions, preview practice passages and print branded certificates with both accuracies. Next — Make desk manipulation and race timing consistent across views
 24f - Add 3D display zoom, draggable desk props and full-length races with moving checkpoints. Next — Verify landing, daily guide and release documentation against the production build
+24g - Separate daily drills from courses in reports and support keyboard navigation across the rooftop. Next — Publish the verified build and check the rooftop guide, both players and case persistence on the hosted path

@@ -57,7 +57,21 @@ export function rooftops(host:HTMLElement,select:(n:number)=>void){
    screens.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))
    if(!data.motion)paint(0)
  }
- screens.forEach((b,i)=>b.onclick=()=>pick(i))
+ screens.forEach((b,i)=>{
+   b.onclick=()=>pick(i)
+   b.onkeydown=e=>{
+     if(e.key==='Enter'&&i===goal){
+       e.preventDefault()
+       host.parentElement?.querySelector<HTMLAnchorElement>('.featureCopy a')?.click()
+       return
+     }
+     if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+     e.preventDefault()
+     const next=(i+(e.key==='ArrowLeft'?-1:1)+screens.length)%screens.length
+     screens[next].focus({preventScroll:true})
+     pick(next)
+   }
+ })
  function paint(t:number){
    g.drawImage(still,0,0)
    const tx=(t*38)%1050-300

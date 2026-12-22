@@ -43,7 +43,7 @@ export function routine(){
  const root=$('#routine')
  function show(){
    const set=weeks[Math.floor(pos/5)]
-   const routes=['course','course/library','course/library','course/library','test/library','course/library','course/library','course/library','course/library','test','course/library','course/library','test','course/library','course/library','test','games/2','course','test','test/library','test','music','games/4','titan','test','progress','map','test/library','games/0','test']
+   const routes=['course','course/library','course/library','course/library','test/library','course/library','course/library','course/library','course/library','test','course/library','course/library','test','course/library','course/library','test','games/2','course','test','test/library','test','music','games/2','titan','test','progress','map','test/library','games/0','test']
    root.innerHTML=`<div><small>30 DAYS OF PRACTICE</small><h2>Make it a daily habit.</h2>
    <p>Type the daily drill or finish a lesson, test or game to mark a day. Miss a day? Pick up where you left off.</p>
    <div class="calendar">${Array.from({length:30},(_,i)=>`<button aria-label="Day ${i+1}${i<n?', complete':''}" aria-pressed="${i===pos}" class="${i<n?'cleared':''}">${i<n?'✓':pad(i+1)}</button>`).join('')}</div>
@@ -58,7 +58,7 @@ export function routine(){
 }
 export function arrival(){
  main.insertAdjacentHTML('beforeend',`<div class="cityGuide">
- <section id="explore"><small>EXPLORE TYPO</small><h2>Pick a screen. Follow Dot.</h2>
+ <section id="explore"><small>EXPLORE TYPO</small><h2>Pick a screen. Follow Dot.</h2><p>Click a TV or use the arrow keys to move Dot. Press Enter to open the selected mode.</p>
  <div class="roofGame"><div class="tubeRow">${districts.map(([name,,,,shape])=>`<button>${icon(shape)}${name}</button>`).join('')}</div></div>
  <div class="featureCopy" aria-live="polite"></div></section>
  <section id="routine"></section>

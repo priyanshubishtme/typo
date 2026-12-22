@@ -1,3 +1,4 @@
+import {groups,activity} from './activity'
 import {keymap} from './keymap'
 import {coach,summary} from './session'
 import {$,main,link,esc,data} from './state'
@@ -18,22 +19,22 @@ export function progress(){
  ${tests.length>1?`<small>LAST ${Math.min(20,tests.length)} TESTS · WPM</small>
  <div class="trend">${tests.slice(0,20).reverse().map(t=>`<div title="${esc(t.name)} · ${t.wpm.toFixed(1)} WPM" style="height:${Math.max(2,t.wpm*100/Math.max(best,1))}%"></div>`).join('')}</div>`:''}
  <p id="noResults" hidden>No sessions in this category.</p>
- ${data.history.map((h,i)=>`<details><summary><span>${new Date(h.date).toLocaleDateString()} · ${esc(h.name)}</span>
+ ${data.history.map((h,i)=>`<details><summary><span>${new Date(h.date).toLocaleString()} · ${esc(h.name)}</span>
  <span>${h.passed===undefined?'Earlier':h.passed?'Passed':'Failed'} · ${duration(h.ms)} · ${h.wpm.toFixed(1)} WPM · ${h.accuracy.toFixed(1)}%</span></summary><div id="record${i}"></div></details>`).join('')||link('test','Take your first test','btn hot')}</section></div>`
  coach($('#coachSpot'))
  timeCharts()
  keymap()
  const filter=document.createElement('select')
  filter.ariaLabel='Filter results'
- for(const label of ['All sessions','Earth transmissions','Training','Emergencies','Story'])filter.add(new Option(label))
+ for(const label of groups)filter.add(new Option(label))
  if(data.history.length)$('#history .logRow').append(filter)
  filter.onchange=()=>{
-  main.querySelectorAll('details').forEach((d,i)=>{
+  main.querySelectorAll<HTMLDetailsElement>('#history details').forEach((d,i)=>{
    const n=data.history[i].name
-   const group=n.startsWith('Test')?1:n.startsWith('Chapter')?4:n.includes('Lv ')?3:2
+   const group=activity(n)
    d.hidden=!!filter.selectedIndex&&filter.selectedIndex!==group
   })
-  $('#noResults').hidden=!!main.querySelector('details:not([hidden])')
+  $('#noResults').hidden=!!main.querySelector('#history details:not([hidden])')
  }
- main.querySelectorAll('details').forEach((d,i)=>d.ontoggle=()=>{$('#record'+i).innerHTML=d.open?summary(data.history[i])+link("results/"+data.history[i].date,"Full report ↗"):''})
+ main.querySelectorAll<HTMLDetailsElement>('#history details').forEach((d,i)=>d.ontoggle=()=>{$('#record'+i).innerHTML=d.open?summary(data.history[i])+link("results/"+data.history[i].date,"Full report ↗"):''})
 }

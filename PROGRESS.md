@@ -40,3 +40,4 @@ Station → guided course or story → emergency arcade → transmission test �
 - [x] 07f - namespace profile saves by deployment and label active pages
 - [x] 07g - persist earned clues at victory and update only the active keycaps
 - [x] 07h - document the controls and add an isolated frame probe
+- [x] 07i - preserve hosted playthrough screenshots and arcade evidence

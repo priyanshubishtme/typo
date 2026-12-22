@@ -23,3 +23,4 @@ Work in the independent Documents checkout. Never change main, the other model�
 07f - namespace profile saves by deployment and label active pages. Next — Ten unit tests, no-WebGL flow and pair drill retested. Publish only to nightshift within the preview branch and check storage isolation.
 07g - persist earned clues at victory and update only the active keycaps. Next — Regression reproduced the lost victory, then passed across retry, reload and replay. Retest release on the preview path.
 07h - document the controls and add an isolated frame probe. Next — All hosted regression scripts passed. Complete the second full 3D playthrough and remaining real-clock sessions before recording release counts.
+07i - preserve hosted playthrough screenshots and arcade evidence. Next — The 45-level run and four 3D test durations passed. Confirm remaining five-minute coverage and record any issues.

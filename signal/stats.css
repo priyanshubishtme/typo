@@ -57,3 +57,58 @@ summary:hover{color:var(--mint)}
 .bests td button:hover{background:#23414a;color:#fff}
 .bests td button.on{background:var(--mint);color:#10201f;border-color:var(--mint)}
 @media(max-width:600px){.metric-help{grid-template-columns:1fr}.metric-help dd{margin-bottom:8px}.labrow small{width:100%}}
+
+/* Progress dashboard: stat tiles, charts, heatmaps, keyboard and pairs. */
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 16px}
+.stat{padding:16px 18px;background:#101a2b;border:1px solid #ffffff1a;border-radius:12px}
+.stat small{display:block;color:#8fb0b8;font:10px var(--mono);letter-spacing:1px}
+.stat b{display:block;font:600 34px/1.2 var(--mono);color:var(--cream);margin-top:4px}
+.stat span{font:12px var(--mono);color:#93aab3}
+.dashgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.chartcard h3,.heatcard h3,.kbcore h3{margin:0}
+.phead small{color:#8fb0b8;font:10px var(--mono);letter-spacing:.8px}
+.chart{width:100%;height:auto;display:block;margin-top:10px;overflow:visible}
+.chart .ax{font:10px var(--mono);fill:#7e949e}
+.chart .lastval{font:600 13px var(--mono)}
+.muted{color:#8fa4ae;font-size:14px}
+.heatcard{margin:16px 0}
+.heatmap{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:4px;margin:14px 0 8px;overflow-x:auto;padding-bottom:2px}
+.heatmap i{width:11px;height:11px;border-radius:3px;display:block;background:#1c2434}
+.heatmap i.l1,.heatlegend i.l1{background:#1f5a54}.heatmap i.l2,.heatlegend i.l2{background:#2f8f7c}.heatmap i.l3,.heatlegend i.l3{background:#72f8ca}.heatmap i.l4,.heatlegend i.l4{background:#ffd166}
+.heatlegend{display:flex;align-items:center;gap:5px;font:11px var(--mono);color:#8fa4ae}
+.heatlegend i{width:10px;height:10px;border-radius:2px;display:inline-block;background:#2a3547}
+.kbcore{margin:16px 0}
+.kbcore header{margin-bottom:8px}
+.heatopts{display:flex;gap:4px;background:#0d1524;border-radius:8px;padding:3px}
+.heatopts button{padding:5px 12px;border-radius:6px;font:12px var(--mono);color:#9fb5be}
+.heatopts button.on{background:var(--mint);color:#10201f}
+.kbheat{display:flex;flex-direction:column;align-items:center;gap:5px;margin:16px 0 10px;overflow-x:auto;padding-bottom:2px}
+.kbrow{display:flex;gap:5px}
+.kbrow:last-child{margin-top:2px}
+.kbheat button{width:46px;height:44px;justify-content:center;border-radius:8px;border:1px solid #ffffff22;font:600 14px var(--mono);color:#f2f6f8;text-shadow:0 1px 2px #0008;transition:transform .1s ease}
+.kbheat button:hover{transform:translateY(-2px);border-color:var(--mint)}
+.kbheat button.selected{outline:2px solid var(--mint);outline-offset:2px}
+.kbheat button[data-k="␣"]{width:250px}
+.kbcore .inspector{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;font:13px var(--mono);background:#0d1626;border:1px solid #ffffff16;border-radius:8px;padding:10px 14px;margin:10px 0}
+.kbcore .inspector b{color:var(--mint)}
+.kbcore .inspector span{color:#a9bcc5}
+.meter{display:grid;grid-template-columns:120px 1fr 72px;align-items:center;gap:10px;font:13px/2.4 var(--mono);color:#cbd7e0}
+.meter>span{height:auto}
+.meter i{display:block;width:100%;height:9px;background:#ffffff12;border-radius:6px;overflow:hidden}
+.meter i b{display:block;height:100%;border-radius:6px}
+.meter em{font-style:normal;text-align:right;color:#9fb5be}
+.keychips{display:flex;flex-wrap:wrap;gap:6px}
+.keychips span{font:12px var(--mono);padding:5px 10px;border-radius:6px;background:#1c2438;border:1px solid #ffffff18;color:#ffcf8f}
+.pairlist{display:grid;gap:8px}
+.pairlist div{display:grid;grid-template-columns:56px 1fr 44px;align-items:center;gap:8px;position:relative;font:12px var(--mono);color:#cbd7e0;padding-bottom:8px}
+.pairlist b{color:var(--orange);font-size:15px}
+.pairlist span{text-align:right}
+.pairlist i{position:absolute;left:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#72f8ca,#ff9761);max-width:100%}
+.pairlist em{font-style:normal;color:#8fa4ae;text-align:right}
+.historyhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.historyhead select{font-size:13px}
+[data-page=progress] details summary{display:flex;gap:6px;flex-wrap:wrap;font:13px var(--mono);color:#cbd7e0}
+[data-page=progress] details summary b{color:var(--mint)}
+@media(max-width:900px){.statgrid{grid-template-columns:1fr 1fr}.dashgrid{grid-template-columns:1fr}}
+@media(max-width:700px){.kbheat button{width:30px;height:32px;font-size:11px;border-radius:6px}.kbheat button[data-k="␣"]{width:160px}.kbrow{gap:3px}.meter{grid-template-columns:96px 1fr 64px}}

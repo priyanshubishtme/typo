@@ -32,9 +32,9 @@ export function course(){
    const passed=list.filter(l=>done(l.index)).length
    const open=unitOpen(i)
    return `<section class="panel unit${open?'':' locked'}" data-unit="${i}">
-    <header class="unithead"><div><small>UNIT ${pad(i+1)} · ${esc(u.short.toUpperCase())}</small><h3>${esc(u.name)}</h3>
+    <div class="unithead"><div><small>UNIT ${pad(i+1)} · ${esc(u.short.toUpperCase())}</small><h3>${esc(u.name)}</h3>
     <span class="system" style="color:${SYSTEMS[i].color}">${SYSTEMS[i].name} · ${i<data.lesson?'ONLINE':'OFFLINE'}</span></div>
-    <div class="unitprog"><b>${passed}/${LESSONS_PER_UNIT}</b><div class="ubar"><span style="width:${Math.floor(100*passed/LESSONS_PER_UNIT)}%"></span></div></div></header>
+    <div class="unitprog"><b>${passed}/${LESSONS_PER_UNIT}</b><div class="ubar"><span style="width:${Math.floor(100*passed/LESSONS_PER_UNIT)}%"></span></div></div></div>
     <p class="unitkeys"><code>${esc(u.keys)}</code></p>
     <div class="lessons">${list.map(l=>{
       const ok=done(l.index),can=lessonOpen(l),cur=next===l

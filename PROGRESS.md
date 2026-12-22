@@ -90,3 +90,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 14 - Add captioned onboarding, twilight styling and private Linux server configuration
 - [x] 15a - Boot an isolated Alpine VM with a browser terminal and Python HTTP lab
 - [x] 15d - Run a real gRPC client with a loopback Greeter and three transport checks
+- [x] 15e - Run a RESP socket lab and pipeline interpreter inside Alpine

@@ -174,14 +174,16 @@ export function play(o:Round){
    record(data.log,new Date(date),passed?'passed':'failed',ms,r,run.stats)
    data.history.unshift({...r,name:o.name,date,score,passed})
    data.history.length=Math.min(100,data.history.length)
-   const best=Math.max(data.best[o.name]||0,r.wpm)
-   data.best[o.name]=best
+   const short=o.name.startsWith('Test')&&(ms<1000||run.hits<5)
+   const previous=data.best[o.name]||0
+   const best=short?previous:Math.max(previous,r.wpm)
+   if(!short)data.best[o.name]=best
    if(o.name.startsWith('Test')&&r.correct>=10&&!data.mail.includes(Math.min(data.chapter,6)))data.mail.push(Math.min(data.chapter,6))
    save()
    clear()
    fx(passed?'win':'retry')
    const {weak,pairs}=analyze(run.stats)
-   main.innerHTML=`<section class="panel report"><small>${esc(o.name)} · BEST ${best.toFixed(1)} WPM</small>
+   main.innerHTML=`<section class="panel report"><small>${esc(o.name)} · ${short?'SHORT SAMPLE':'BEST '+best.toFixed(1)+' WPM'}</small>
    <h2>${passed?'Transmission sent':'Almost there'}</h2>
    <h3>${msg}</h3>${summary(r)}
    <p>Weak keys · ${esc(weak.slice(0,6).join(' · ').replaceAll(' ','␣')||'No misses')} &nbsp; Slow pairs · ${esc(pairs.slice(0,4).map(p=>p.key.replaceAll(' ','␣')+' '+p.time+'ms').join(' / ')||'—')}</p>
@@ -196,7 +198,7 @@ export function play(o:Round){
      stationView('window')
      station?.transmit()
      $('h2').textContent='Transmission sent'
-     $('h3').textContent=`Earth received ${r.correct} correct characters. ${r.wpm===best?'Personal best for this mode.':''}`
+     $('h3').textContent=`Earth received ${r.correct} correct characters. ${short?'Too short for a personal best. Try a longer passage.':r.wpm>previous?'Personal best for this mode.':''}`
    }
    if(o.name.startsWith('Test')&&r.correct>=10)$('h3').insertAdjacentHTML('afterend','<a class="mailLink" href="#map">Earth replied · Open the island chart ↗</a>')
    if(o.repair!==undefined&&passed){

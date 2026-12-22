@@ -95,3 +95,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 16b - Require authenticated package requests on managed Veyra servers
 - [x] 16e - Support private deep links for desktop apps
 - [x] 17a - Add programming typing modes and retain timed test choices
+- [x] 17b - Separate short samples from ranked typing records

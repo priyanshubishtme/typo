@@ -67,3 +67,4 @@ No known failing release checks remain. If development continues, use this check
 16b - Require authenticated package requests on managed Veyra servers. Next — Start the private desktop with the new gate
 16e - Support private deep links for desktop apps. Next — Verify the course route on the preview
 17a - Add programming typing modes and retain timed test choices. Next — Confirm the new preset list in production
+17b - Separate short samples from ranked typing records. Next — Review historical scores before any migration

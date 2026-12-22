@@ -8,7 +8,7 @@ export function progress(){
  main.innerHTML=`<div class="flight">
  <div class="logRow logHead"><div><small>OPERATOR RECORD &nbsp; / &nbsp; ${permanent?'LOCAL SAVE':'SESSION ONLY'}</small><h2>Flight log</h2></div>
  <div class="logStrip">
- <div><b>${tests.length||best?best.toFixed(1):'—'}</b>Best test WPM</div><div><b>${tests[0]?tests[0].accuracy.toFixed(1)+'%':'—'}</b>Last test</div>
+ <div><b>${best?best.toFixed(1):'—'}</b>Best test WPM</div><div><b>${tests[0]?tests[0].accuracy.toFixed(1)+'%':'—'}</b>Last test</div>
  <div><b>${data.lesson}/7</b>Lessons</div><div><b>${data.chapter}/7</b>Chapters</div></div></div>
  <div id="coachSpot"></div><div id="timePanels"></div>
  <section class="panel" id="keyboardLog"></section>

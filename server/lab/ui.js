@@ -10,9 +10,38 @@ fetch('/limits').then(r=>r.json()).then(options=>{
  }
  el('form button').disabled=false
 }).catch(()=>el('#note').textContent='Unable to load host limits. Reload to retry.')
+const presets={
+ notebook:['notebook.py',`from pathlib import Path
+notes = Path("Drive/notes.txt") if Path("Drive").is_mount() else Path("notes.txt")
+print("Field notebook |", notes)
+if notes.exists():
+    print(notes.read_text()[-2048:])
+line = input("New note (Enter to close): ")
+if line:
+    with notes.open("a") as f:
+        f.write(line + chr(10))
+    print("Saved to", notes)
+`],
+ inventory:['inventory.py',`from pathlib import Path
+base = Path("Drive") if Path("Drive").is_mount() else Path(".")
+print("Drive explorer |", base.absolute())
+for item in sorted(base.iterdir()):
+    print("folder" if item.is_dir() else str(item.lstat().st_size)+" B", item.name)
+`],
+ monitor:['monitor.sh',`echo "System monitor"
+uname -sr
+uptime
+free -m
+df -h
+`]
+}
+const tool=el('#tool')
+app.onchange=()=>{if(app.files.length)tool.value=''}
+tool.onchange=()=>{if(tool.value)app.value=''}
 form.onsubmit=async e=>{
  e.preventDefault()
- const file=app.files[0]
+ const preset=presets[tool.value]
+ const file=app.files[0]||(preset?new File([preset[1]],preset[0]):undefined)
  const size=file?.size||0
  if(file&&(!size||size>8388608||/\.(exe|msi|bat|com)$/i.test(file.name))){
    el('#note').textContent='Choose a compatible Linux program between 1 byte and 8 MiB.'
@@ -52,7 +81,7 @@ form.onsubmit=async e=>{
        const prefix=/\.py$/i.test(file.name)?'python3 ': /\.sh$/i.test(file.name)?'sh ':'./'
        const send=cmd=>{socket.send(cmd+'\r');term.focus()}
        el('#filename').textContent=file.name
-       const target='Drive/app-'+file.name.replace(/[^a-zA-Z0-9_.-]/g,'_').slice(0,60)
+       const target='Drive/app-'+file.name.replace(/[^a-zA-Z0-9_.-]/g,'_').slice(-60)
        el('#instructions').textContent='Wait for the $ prompt. Run only trusted code. '+(spec.disk?'To open an installed copy later, type '+prefix+target:'Select a persistent disk to keep your app.')
        el('#keep').hidden=!spec.disk
        el('#keep').onclick=()=>send("grep -q ' /home/student/Drive ' /proc/mounts && cp -i imported "+target+" && sync")

@@ -1,0 +1,28 @@
+# Private host only. Supply your own permitted installer. No remote desktop port.
+services:
+  windows:
+    image: ${WINDOWS_IMAGE:-dockurr/windows}
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    environment:
+      CPU_CORES: "${WINDOWS_CPU:-2}"
+      RAM_SIZE: "${WINDOWS_RAM:-4G}"
+      DISK_SIZE: "${WINDOWS_DISK:-64G}"
+      USERNAME: student
+      PASSWORD: "${WINDOWS_PASSWORD:?Provide a unique guest password}"
+    ports:
+      - "127.0.0.1:8006:8006"
+    volumes:
+      - windows-data:/storage
+      - type: bind
+        source: "${WINDOWS_ISO:?Provide the absolute path to your ISO}"
+        target: /custom.iso
+        read_only: true
+        bind:
+          create_host_path: false
+    stop_grace_period: 2m
+volumes:
+  windows-data: {}

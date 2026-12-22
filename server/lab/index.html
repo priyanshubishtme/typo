@@ -10,8 +10,11 @@
 <form><label>Linux lab password<input type="password" required autocomplete="current-password"></label>
 <div class="choices"><label>Memory<select id="ram"></select></label>
 <label>Project drive<select id="disk"></select></label></div>
-<label class="import">Import one trusted app · optional<input type="file" id="app"></label>
-<small>Python, shell or compatible x86-64 Linux command-line files up to 8 MiB. No Windows or graphical installers. Imports go to the lab server for this boot only.</small>
+<label class="import">Start with an app<select id="tool">
+<option value="">No app or import my own</option><option value="notebook">Field notebook · Python</option>
+<option value="inventory">Drive explorer · Python</option><option value="monitor">System monitor · Shell</option></select></label>
+<label class="import">Or import a trusted file<input type="file" id="app"></label>
+<small>Your file replaces the preset. Python, shell or compatible x86-64 Linux command-line files up to 8 MiB. No Windows or graphical installers. Imports go to the lab server for this boot only.</small>
 <button disabled>Boot Linux →</button></form>
 <p id="note" role="status">Use the server password from the host. Veyra invitations are separate.</p></section>
 <section id="desk" hidden><div id="console"></div>

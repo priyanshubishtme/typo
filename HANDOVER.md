@@ -99,3 +99,4 @@ No known failing release checks remain. If development continues, use this check
 22e - Enlarge the station CRT and separate rescue, treasure and Titan routes. Next — Build a repeatable test library and printable personal results
 22f - Add 100 skill tests and personal star certificates for print or PDF. Next — Recheck timed results and pair charts after packaging
 22h - Keep the number row and two caption lines clear on shorter screens. Next — Publish the tested widescreen bundle with the encrypted Academy
+22i - Provide installable Linux tools and an optional private Windows VM template. Next — Validate the Windows ISO workflow on a dedicated KVM host before release

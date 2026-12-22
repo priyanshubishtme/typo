@@ -37,3 +37,11 @@ docker run --rm --memory 512m --cpus 1 -e LAB_PASSWORD -p 127.0.0.1:4389:10000 v
 Only the first authenticated connection gets a VM. Do not share the password with untrusted people or operate this as a public shell service. The server limits connection attempts, frame sizes and buffered output. Guest memory is lost on disconnect, service restart or 20 minutes without input. The service does not save terminal history. It stores the password in process memory. The local launcher also contains a copy. The Linux account is independent of Veyra profile storage. No Windows VM or proprietary system image is included.
 
 The local Windows-hosted VM passed an actual browser login, Python execution and HTTP exercise. The Docker build path uses Alpine packages at build time and needs deployment verification. [QEMU documentation](https://www.qemu.org/docs/master/system/introduction.html) explains software emulation. [Linux initramfs](https://docs.kernel.org/filesystems/ramfs-rootfs-initramfs.html) describes booting the guest filesystem. xterm.js and ws license notices are served at /license and /ws-license. Guest and emulator binaries are built or fetched locally and excluded from Git.
+
+## Starter apps
+
+Select a preset or import one file before boot. After the shell shows its $ prompt, choose Run import. Field notebook saves a line per run, Drive explorer lists files and System monitor prints memory, uptime and disk usage. For a persistent copy, pick a nonzero drive before boot and use Install on drive. Save the launch command shown in the terminal panel. Reuse that same drive size on the same host. The notebook stores its data in Drive only when mounted.
+
+In Academy, select a Python project and export your draft as a .py file. Review the code, import it here and run it to print the example outputs in a real Linux process. The browser project runner and guest are independent. Importing sends the selected program to this private host. Never import secrets or untrusted executables.
+
+For licensed Windows software, see the [separate host setup](../windows/README.md).

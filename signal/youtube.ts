@@ -56,6 +56,7 @@ export function youtube(container:HTMLElement,id:string,title:string,events:Even
  container.replaceChildren(frame)
  let api:Host|undefined,closed=false,ready=false,paused=true
  const failed=()=>{
+   clearTimeout(timer)
    if(!closed){
      paused=true;events.state(false,false)
      events.notice('Playback unavailable here. Try another pick, open YouTube or import a local copy.')

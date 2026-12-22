@@ -7,6 +7,10 @@
 .shelves{gap:3px;background:#15131e;padding:4px;margin:10px 0;border-radius:11px}
 .shelves button,.airplay .pickRow button{border:0;background:none;padding:8px}
 .shelves button{flex:1;justify-content:center;color:var(--type)}
+.airplay .shelves button{padding:8px 3px;font-size:13px}
+.airplay .airSource label{font-size:13px}
+.airplay .airSource [hidden]{display:none}
+#recordCredit{font-size:14px;color:#e2d7ee}#recordCredit a{display:inline;color:var(--mint)}
 .shelves button[aria-pressed=true]{background:#493746}
 .libSearch input,.libSearch select{border-radius:9px;padding:9px 10px;border:1px solid var(--line);font:inherit;min-width:0;color:var(--cream);background:#171620}
 .libSearch input{flex:1;color-scheme:dark}.libSearch select{max-width:42%}
@@ -27,6 +31,9 @@
 .airplay #ytBox iframe{border:0;display:block;width:100%;aspect-ratio:16/9;min-height:210px;max-height:36svh}
 .airTV:has(iframe){border-radius:10px}
 .airplay #ytHint{color:var(--mint);line-height:1.4;font-size:14px;margin:8px 0}
+.airplay #findPicks{display:none}
+.airplay #library,.airplay .airTV{scroll-margin-top:15px}
+@media(max-width:830px){.airplay #findPicks{display:flex;font-size:14px}.airHead>div{width:100%}}
 .airDeck:has(iframe) .airTransport{margin:10px 0}
 .airplay .airDeck:has(iframe) #typingStage{padding:14px}
 .airDeck:has(iframe) #nowLine{padding:8px 0}

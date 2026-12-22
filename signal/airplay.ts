@@ -19,12 +19,13 @@ export function airplay(){
  let tuning=0
  let remote:ReturnType<typeof youtube>|undefined
  main.innerHTML=`<section class="airplay">
- <div class="airHead"><div><small>KESTREL FM &nbsp; / &nbsp; 09</small><h2>Type to the beat</h2></div>${link('test','Typing test ↗')}</div>
+ <div class="airHead"><div><small>KESTREL FM &nbsp; / &nbsp; 09</small><h2>Type to the beat</h2></div><button id="findPicks">Browse library ↓</button>${link('test','Typing test ↗')}</div>
  <div class="airGrid"><div class="airDeck">
  <div class="airTV"><div id="ytBox" hidden></div><video id="movie" playsinline preload="metadata" controls></video>
  <div id="turntable" aria-hidden="true"><div class="record"></div><div class="toneArm"></div></div>
  <span id="onAir">STANDBY</span></div>
- <div class="airSource" hidden><strong id="airTitle"></strong><a id="watch" target="_blank" rel="noopener">Open YouTube ↗</a></div>
+ <div class="airSource" hidden><strong id="airTitle"></strong><label class="airPick" id="pair">Use my file<input id="copy" type="file" accept="audio/*,video/*"></label><a id="watch" target="_blank" rel="noopener">Open YouTube ↗</a></div>
+ <div id="recordCredit" hidden>Unmodified recording by <a id="artistPage" target="_blank" rel="noopener">Kevin MacLeod · Incompetech</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
  <div id="ytHint" role="status" hidden></div>
  <div class="airTransport"><button id="playMusic" class="btn hot">Play</button>
  <button id="repeatLine">↺ Line</button><label>Speed <select id="speed">${[.25,.5,.75,1,1.25,1.5].map(r=>`<option ${r===1?'selected':''}>${r}×</option>`).join('')}</select></label>
@@ -73,6 +74,10 @@ export function airplay(){
    if(i!==index)open(i)
    if(innerWidth<=830)$('.airTV').scrollIntoView({block:'start'})
  })
+ $('#findPicks').onclick=()=>{
+   $('#library').scrollIntoView({block:'start'})
+   $<HTMLInputElement>('#library input').focus({preventScroll:true})
+ }
  const next=()=>active<0?cues.find(c=>c.start>pos()):cues[active+1]
  let waiting=false,dirty=false
  function render(){
@@ -145,17 +150,21 @@ export function airplay(){
    const song=track()
    const pick=song.pick
    highlight(pick?.id)
-   video.hidden=$('#onAir').hidden=Boolean(pick)
-   $('#ytBox').hidden=$('.airSource').hidden=$('#ytHint').hidden=!pick
+   const embed=!!pick&&!pick.record&&!song.file
+   video.hidden=$('#onAir').hidden=embed
+   $('#ytBox').hidden=$('#ytHint').hidden=$('#watch').hidden=$('#pair').hidden=!embed
+   $('.airSource').hidden=!pick
+   $('#recordCredit').hidden=!pick?.record
+   if(pick?.record)$<HTMLAnchorElement>('#artistPage').href='https://incompetech.com/music/royalty-free/index.html?isrc='+pick.id
+   $('#airTitle').textContent=song.name
    $('#playMusic').textContent='Play'
    $('#onAir').textContent='STANDBY'
    $('.airTV').classList.remove('spinning')
    field.value=song.lines
    url=song.file?URL.createObjectURL(song.file):''
    const stream=song.url&&/\.m3u8$/i.test(new URL(song.url).pathname)&&!video.canPlayType('application/vnd.apple.mpegurl')
-   if(pick){
+   if(embed&&pick){
      video.removeAttribute('src');video.load()
-     $('#airTitle').textContent=song.name
      $<HTMLAnchorElement>('#watch').href='https://www.youtube.com/watch?v='+pick.id
      const notice=(msg:string)=>$('#ytHint').textContent=msg
      notice('Connecting to YouTube…')
@@ -182,12 +191,12 @@ export function airplay(){
    }else if(stream){
      video.removeAttribute('src');video.load()
      void connect(song.url!,tuning)
-   }else video.src=url||song.url!
+   }else video.src=url||pick?.record||song.url!
    rate()
-   $('#turntable').hidden=!song.file?.type.startsWith('audio/')
+   $('#turntable').hidden=!pick?.record&&!song.file?.type.startsWith('audio/')
    $('#tracklist').innerHTML=list.map((s,k)=>`<button aria-pressed="${k===i}"><span>${String(k+1).padStart(2,'0')}</span>${esc(s.name)}</button>`).join('')
    main.querySelectorAll<HTMLButtonElement>('#tracklist button').forEach((b,k)=>b.onclick=()=>open(k))
-   note(pick?'YouTube plays inside the TV. Automatic transcription is available for local files only.':song.lines?'Press Play, then type the line. Escape pauses.':'Add lyrics or a caption file. Transcribe runs locally for short English clips.')
+   note(embed?'YouTube plays inside the TV. Automatic transcription is available for local files only.':pick||song.lines?'Press Play, then type the line. Escape pauses.':'Add lyrics or a caption file. Transcribe runs locally for short English clips.')
    button('listen').disabled=!song.file
    parse()
    return stream
@@ -205,10 +214,23 @@ export function airplay(){
    $('#playMusic').textContent=live?'Pause':'Play'
    $('#onAir').textContent=live?'● ON AIR':'STANDBY'
    $('.airTV').classList.toggle('spinning',live)
-   if(live){waiting=false;stage.focus({preventScroll:true})}
+   if(live){
+     waiting=false
+     stage.focus({preventScroll:true})
+     if(remote&&stage.getBoundingClientRect().bottom>innerHeight&&innerWidth>830){
+       $('.airTV').scrollIntoView({block:'start'})
+     }
+   }
    tick()
  }
- video.onloadedmetadata=()=>{if(!remote){rate();if(!dirty)parse()}}
+ video.onloadedmetadata=()=>{
+   if(remote)return
+   rate()
+   if(dirty)return
+   const item=track().pick
+   if(item&&!field.value&&duration())field.value=practice(item,duration())
+   parse()
+ }
  video.onplay=video.onpause=()=>{if(!remote)playback()}
  video.onseeked=()=>{if(!remote)seek()}
  video.onerror=()=>note('Cannot open this media. Try a browser-supported file or direct URL.')
@@ -256,6 +278,15 @@ export function airplay(){
  document.addEventListener('keydown',key)
  field.oninput=()=>{pause();dirty=true;track().lines=field.value;note('Apply edits to reset the score and update the timing.')}
  $('#apply').onclick=()=>{pause();parse();note(cues.length+' timed lines · Play to practise')}
+ $<HTMLInputElement>('#copy').onchange=e=>{
+   const input=e.target as HTMLInputElement,file=input.files?.[0]
+   input.value=''
+   const song=track()
+   if(!file||!song.pick)return
+   list.push({file,name:song.pick.title+' · local file',lines:song.lines,pick:song.pick})
+   open(list.length-1)
+   note('Playing your file. Check timing or transcribe your local audio. The YouTube version stays in the playlist.')
+ }
  $<HTMLInputElement>('#tracks').onchange=e=>{
    const files=e.target as HTMLInputElement,first=list.length
    for(const file of Array.from(files.files||[]))list.push({file,name:file.name,lines:''})

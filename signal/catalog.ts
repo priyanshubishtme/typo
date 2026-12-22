@@ -1,5 +1,5 @@
 // Editorial selections. Only IDs and display labels are stored, never the recordings.
-export type PickItem={genre:string,id:string,title:string,artist:string}
+export type PickItem={genre:string,id:string,title:string,artist:string,record?:string}
 const entries=[
  ["Pop","JGwWNGJdvx8","Shape of You","Ed Sheeran"],
  ["Pop","nfWlot6h_JM","Shake It Off","Taylor Swift"],
@@ -134,6 +134,14 @@ const entries=[
  ["Explore","6ZfuNTqbHE8","Avengers: Infinity War trailer","Marvel Entertainment"],
 ]
 export const catalog:PickItem[]=entries.map(([genre,id,title,artist])=>({genre,id,title,artist}))
+export const records:PickItem[]=[
+ ['Monkeys Spinning Monkeys','USUAN1400011'],
+ ['Sneaky Snitch','USUAN1100772'],
+ ['Carefree','USUAN1400037'],
+ ['Fluffing a Duck','USUAN1100768'],
+ ['Investigations','USUAN1100646']
+].map(([title,id])=>({title,id,artist:'Kevin MacLeod',genre:'Instrumentals',
+ record:'./records/'+title.toLowerCase().replaceAll(' ','-')+'.mp3'}))
 export function isVideo(item:PickItem){
  return ['Comedy','Talks','Explore'].includes(item.genre)
 }

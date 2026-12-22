@@ -111,3 +111,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 20d - Play the records shelf and pair a private local file with any listing
 - [x] 21a - Add attributed English recordings with aligned words
 - [x] 21b - Add three licensed international recordings and cue sheets
+- [x] 21c - Complete the multilingual set with four more licensed recordings

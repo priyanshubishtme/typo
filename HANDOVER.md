@@ -83,3 +83,4 @@ No known failing release checks remain. If development continues, use this check
 20d - Play the records shelf and pair a private local file with any listing. Next — Verify preview assets and revisit publisher availability before adding titles
 21a - Add attributed English recordings with aligned words. Next — Retain attribution and load only the selected recording
 21b - Add three licensed international recordings and cue sheets. Next — Retain attribution and load only the selected recording
+21c - Complete the multilingual set with four more licensed recordings. Next — Retain attribution and load only the selected recording

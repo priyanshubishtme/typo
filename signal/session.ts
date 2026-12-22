@@ -207,6 +207,22 @@ export function play(o:Round){
      review.className='transmission'
      review.innerHTML='<summary>Review typed text</summary><p>'+[...run.input].map((c,i)=>c===o.text[i]?esc(c):`<mark>${esc(c)} → ${esc(o.text[i])}</mark>`).join('')+'</p>'
      $('.report').append(review)
+     if(!short){
+       const stars=1+[80,90,95,98].filter(v=>r.accuracy>=v).length
+       $('h3').insertAdjacentHTML('afterend',`<section class="award">
+         <small>TYPO &nbsp; / &nbsp; ${new Date().toLocaleDateString()}</small>
+         <h4>Certificate of typing practice</h4>
+         <strong aria-label="${stars} of 5 stars">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</strong>
+         <div class="recipient"></div>
+         <div>${esc(o.name)} · ${(ms/1000).toFixed(1)} seconds</div>
+         <b>${r.wpm.toFixed(1)} WPM &nbsp; · &nbsp; ${r.accuracy.toFixed(1)}% accuracy</b>
+         <p>One star for completion. Extra stars at 80%, 90%, 95% and 98% accuracy.</p>
+         <div class="actions"><input aria-label="Name for certificate" maxlength="60" placeholder="Your name (optional)" autocomplete="off"><button id="certificate" class="btn">Print or save PDF</button></div>
+       </section>`)
+       const field=$<HTMLInputElement>('.award input')
+       field.oninput=()=>$('.recipient').textContent=field.value.trim()
+       $('#certificate').onclick=()=>window.print()
+     }
      stationView('window')
      station?.transmit()
      $('h2').textContent='Transmission sent'

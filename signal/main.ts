@@ -99,7 +99,7 @@ function route(){
  const [page='home']=location.hash.slice(1).split('/')
  const name=page||'home'
  document.body.dataset.page=name
- document.title='Typo • '+({titan:'Titan Hunt',home:'The Last Signal',course:'Course',test:'Typing test',story:'Story',progress:'Flight log',games:'Arcade',map:'Island map',systems:'Station tour',settings:'Settings',credits:'Credits'}[name]||'The Last Signal')
+ document.title='Typo • '+({music:'Type to the beat',insights:'Insights',titan:'Titan Hunt',home:'The Last Signal',course:'Course',test:'Typing test',story:'Story',progress:'Flight log',games:'Arcade',map:'Island map',systems:'Station tour',settings:'Settings',credits:'Credits'}[name]||'The Last Signal')
  document.body.classList.toggle('still',!data.motion)
  pageView()
  header(name==='map'?'story':name==='titan'?'home':name==='systems'?'home':name)

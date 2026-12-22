@@ -124,3 +124,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 22c - Build a playable WebGL tape deck and television with caption narration
 - [x] 22d - Widen the 3D television and add a cinema view with physical transport keys
 - [x] 22e - Enlarge the station CRT and separate rescue, treasure and Titan routes
+- [x] 22f - Add 100 skill tests and personal star certificates for print or PDF

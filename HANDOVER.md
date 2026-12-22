@@ -97,3 +97,4 @@ No known failing release checks remain. If development continues, use this check
 22c - Build a playable WebGL tape deck and television with caption narration. Next — Review the new player alongside the home and test updates
 22d - Widen the 3D television and add a cinema view with physical transport keys. Next — Verify widescreen playback and caption placement in the production bundle
 22e - Enlarge the station CRT and separate rescue, treasure and Titan routes. Next — Build a repeatable test library and printable personal results
+22f - Add 100 skill tests and personal star certificates for print or PDF. Next — Recheck timed results and pair charts after packaging

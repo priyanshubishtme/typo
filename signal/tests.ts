@@ -1,3 +1,4 @@
+import {library} from './assessments'
 import {passages,vocabulary,snippets} from './passages'
 import {programming} from './programming'
 import {operator} from './operator'
@@ -45,9 +46,10 @@ const select=(id:string,label:string,items:string[])=>`<label>${label}<select id
 // Remember the selection only while this tab is open. Never store pasted text.
 let selection:{mode:number,time:number,level:number,flags:boolean[]}|undefined
 export function tests(){
+ if(location.hash==='#test/library')return library()
  let text='',name=''
  main.innerHTML=`<section class="launch">
- <small>KESTREL 09 &nbsp; / &nbsp; EARTH UPLINK</small>
+ <div class="testTabs"><a href="#course/place">Placement test ↗</a><a href="#test/library">Browse 100 tests →</a></div>
  <h2>Typing test</h2><p>Send a message to Earth. The clock starts on your first key.</p>
  <a href="#music" class="musicEntry">♫ &nbsp; Type to the beat · Songs, video &amp; live TV →</a>
  <div class="booth">
@@ -62,7 +64,7 @@ export function tests(){
  <small id="best"></small></div>
  ${link('course',operator(true)+'Typing lessons ↗','wing')}
  </div>
- <div class="excerpt"><button id="shuffle">↻ Shuffle</button><span id="sample"></span></div>
+ <div class="excerpt"><button id="shuffle">↻ New sample</button><span id="sample"></span></div>
  <div class="quickTests"><strong>Quick start</strong>${[60,120,180,300,600].map(t=>`<button data-time="${t}">${t/60} min</button>`).join('')}</div>
  </section>`
  const area=$<HTMLTextAreaElement>('textarea')

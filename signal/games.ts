@@ -40,7 +40,7 @@ function difficulty(i:number){
 }
 export function gamesPage(){
  let selected=0
- main.innerHTML=`<small>KESTREL 09 / EMERGENCY SIMULATOR</small><h2>Typo Arcade</h2>
+ main.innerHTML=`<small>EMERGENCY SIMULATOR</small><h2>Typo Arcade</h2>
  <section class="machine">
  <div class="slots">${games.map(([title,skill],i)=>`<button class="cartridge" data-game="${i}" style="--rail:${colors[i]}">
  <canvas class="cover" aria-hidden="true"></canvas>${createElement(icons[i]).outerHTML}<span>${title}<small>${skill}</small></span>

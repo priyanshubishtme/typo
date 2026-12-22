@@ -1,0 +1,10 @@
+syntax = "proto3";
+package lab;
+
+service Greeter {
+  rpc Hello (Request) returns (Greeting);
+  rpc Welcome (Group) returns (stream Greeting);
+}
+message Request { string name = 1; }
+message Group { repeated string names = 1; }
+message Greeting { string message = 1; }

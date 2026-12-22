@@ -89,3 +89,4 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] 13e - Document invitations, data handling, project-based study and Windows delivery
 - [x] 14 - Add captioned onboarding, twilight styling and private Linux server configuration
 - [x] 15a - Boot an isolated Alpine VM with a browser terminal and Python HTTP lab
+- [x] 15d - Run a real gRPC client with a loopback Greeter and three transport checks

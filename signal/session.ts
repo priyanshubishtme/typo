@@ -125,7 +125,13 @@ export function play(o:Round){
    control('#details','Toggle live WPM and accuracy',ChartColumn)
    control('#hideKeys','Hide keyboard',Keyboard)
  }
- $('.exit').onclick=()=>{if(!o.back)window.dispatchEvent(new Event('hashchange'))}
+ $('.exit').append(' Exit')
+ $('.exit').onclick=e=>{
+   e.preventDefault()
+   const target=o.back?'#'+o.back:origin
+   if(target===location.hash)window.dispatchEvent(new Event('hashchange'))
+   else location.hash=target
+ }
  const guide=keyboard($('#desk'))
  displayZoom()
  $('#guideHands').ariaPressed=String(data.hands)
@@ -200,6 +206,9 @@ export function play(o:Round){
    }
    const finger=guide(k,o.guide?ch:'',ok)
    hint.textContent=finger
+   if(o.strict&&!o.visual&&o.guide&&ch&&ok){
+     $('#cue').textContent='Key '+(pos+1)+' of '+o.text.length+'  ·  '+(ch===' '?'Tap Space with a thumb':finger+'  ·  Return to home position')
+   }
    if(o.visual){
      $('#keyCue').textContent=ok?finger:'Retry · '+finger
      $('#keyCue').classList.toggle('warning',!ok)
@@ -303,7 +312,7 @@ export function play(o:Round){
  $('#pause').onclick=pause
  $('#restart').onclick=()=>play(o)
  function key(e:KeyboardEvent){
-   if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return
+   if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||(e.target as HTMLElement)?.closest?.('#dialPopup'))return
    if(e.repeat&&e.key!=='Backspace'){e.preventDefault();return}
    if(e.key==='Escape'){e.preventDefault();return pause()}
    if(e.key===' '&&paused&&(e.target as HTMLElement)?.closest?.('button,a'))return

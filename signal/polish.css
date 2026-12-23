@@ -59,3 +59,75 @@ body .flight #routine h2{font:600 clamp(22px,3vw,35px) 'Space Grotesk'}
  .airplay .airTools #findPicks{background:#ffbd84;color:#241c22}
 }
 
+
+
+.dialSteps{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+.dialSteps output{font:18px var(--mono);color:#ffc686}
+.receiverBox select{min-width:0;max-width:75%}
+.deskPlay{padding:22px;background:#151629ed;border:1px solid #66617e;border-radius:16px;box-shadow:0 18px 70px #09081f44;max-width:100%}
+#deskPrompt{display:block;font:clamp(22px,2vw,32px) var(--mono);white-space:pre;margin:13px 0}
+#deskPrompt span{color:#75e0c8}
+#deskPrompt mark,#tapRow .lit{background:#ffc775;color:#1d1221}
+#tapRow{display:flex;gap:4px;margin-bottom:12px}
+#tapRow button{background:#393954;border-radius:6px;justify-content:center;flex:1;min-width:0;padding:10px 0;box-shadow:0 3px #080a19;font:14px var(--mono)}
+#tapRow button:nth-child(5){flex:2.2}
+#tapRow button:active{transform:translateY(3px)}
+#warmHint{color:#cecbe3;font-size:14px}
+body:not(.immersive) .cockpit{padding-inline:6vw;justify-content:space-between;gap:22px}
+body:not(.immersive) .deskPlay{width:min(46vw,520px)}
+body.immersive .deskPlay{position:absolute;bottom:11vh;left:6.8vw;padding:10px 14px;pointer-events:none}
+.immersive #tapRow,.immersive .deskPlay small{display:none}
+.immersive #deskPrompt{font-size:18px;margin:0}
+body.immersive .cockpit{touch-action:none}
+@media(max-height:710px){.immersive .deskPlay #warmHint{display:none}body.immersive .deskPlay{bottom:13vh}}
+@media(max-width:960px){
+ body:not(.immersive) .cockpit{flex-direction:column;align-items:start;justify-content:center;padding:23vh 6vw 110px}
+ body:not(.immersive) .deskPlay,body:not(.immersive) .introText{width:100%}
+ body:not(.immersive) .introText p{max-width:100%;margin-bottom:15px}
+ body:not(.immersive) .introText h1{margin:12px 0}
+ .deskTools{gap:13px;flex-wrap:wrap;right:4vw;bottom:20px}
+}
+@media(max-width:760px){.deskTools .viewChoice{display:none}.cockpit .deskPlay{padding:14px}}
+
+
+
+.guideGames{display:grid;gap:8px;margin-bottom:14px}
+.guideGames a,.choosePassage{display:grid;text-align:left;gap:5px;color:#d7d3eb;padding:12px;background:#15162a;border-radius:10px;font-size:14px;line-height:1.45}
+.guideGames b,.choosePassage b{color:#ffca85;font-size:16px}
+.guideGames a:hover,.choosePassage:hover{background:#34324c}
+dialog.welcome{max-height:88dvh;overflow:auto}
+.practiceLinks{margin:16px auto;flex-wrap:wrap}
+#reach{font:15px/1.45 var(--mono);color:#8debd3;margin-top:10px}
+body .demoCopy{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:9px auto}
+body .demoCopy span{margin:0}
+body .console>.row,body.immersive main .console[data-cabinet]>.row,body.immersive main .console>.row{gap:5px;padding:6px 9px;align-items:center;flex-wrap:wrap;background:#191a2e}
+body main .console>.row :is(button,a){min-height:30px;height:30px;width:30px;font-size:12px;border-radius:7px}
+body main .console>.row :is(#cabinetMode,#expandGame,#guideHands,.exit){width:auto;padding:4px 8px;font-size:12px;min-height:30px}
+body main .console>.row .exit{background:#502d41;color:#ffe8eb;gap:3px}
+body.immersive main .console,body.immersive main .console[data-cabinet]{width:min(85vw,142vh);top:5vh}
+body.immersive main .console:not(:has(.viewport)) .crt,body:not(.immersive) main .console:not(:has(.viewport)) .crt{background:radial-gradient(ellipse at center,#202339,#131528);border:1px solid #41415c;box-shadow:inset 0 3px 24px #07081966;border-radius:0 0 15px 15px;padding:1.6vh 3%}
+body[data-page] main .console:not(:has(.viewport)) #rating{gap:12px;color:#d6d7ff}
+body[data-page] main .console:not(:has(.viewport)) #rating b{font-size:18px;color:#94e8d1}
+body:not(.immersive) main .console #desk kbd:not(.lit){background:linear-gradient(#393854,#2f2f48);box-shadow:0 3px #090a18}
+body .console .viewport .field{aspect-ratio:auto;height:clamp(170px,min(26vw,35dvh),490px)}
+body main .console .viewport .field canvas#playfield{display:block;height:100%;width:100%;object-fit:fill;max-height:none}
+body .console .viewport :is(.game1,.game2) #target,body .console .viewport:not(.game0,.game3,.game5) #target{font-size:clamp(15px,2.7cqw,36px)}
+@media(max-width:960px){
+ body.immersive main .console[data-cabinet],body.immersive main .console{width:89vw}
+ body .console>.row small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+ body .console .viewport .field{height:clamp(153px,31vw,32dvh)}
+ body .machine .cabinet{scroll-margin:12px}
+}
+@media(max-width:760px){
+ body:has(main .console) main{width:96vw;padding-top:7px}
+ body main .console>.row small{flex:1 1 65%;order:-2}
+ body main .console>.row .exit{order:-1;margin-left:auto}
+ body main .console>.row{justify-content:center;padding:6px;gap:5px}
+ body main .console>.row :is(#cabinetMode,#expandGame){padding-inline:6px}
+ body:not(.immersive) main .console #desk{--unit:min(5.8vw,6.5vh);padding:10px 2px}
+ body:not(.immersive) main .console #desk kbd{margin:2px 1px}
+ .console .directive{flex-wrap:wrap;gap:3px;font-size:12px}
+ .console .instruments{font-size:12px;flex-wrap:wrap}
+ body .console .viewport #target{max-width:96%;overflow:hidden}
+}
+

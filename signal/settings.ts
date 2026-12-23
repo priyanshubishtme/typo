@@ -16,7 +16,7 @@ export function settings(){
  <p>Drag to zero to turn a channel off. Voice availability depends on your browser.</p>
  <div class="row"><button class="btn" id="preview">Preview voice</button><button class="btn" id="stop">Stop</button></div>
  <section class="receiverBox"><h3>Radio tuner</h3><label>Station <select id="dial"><option>108.4 · Night shift</option><option>96.2 · Late bus</option><option>88.5 · First light</option></select></label>
- <button class="btn hot" id="music"></button></section><small id="voiceState" role="status"></small></div></div>
+ <div class="dialSteps"><button class="btn" id="prevStation" aria-label="Previous station">−</button><output id="frequency"></output><button class="btn" id="nextStation" aria-label="Next station">+</button></div><button class="btn hot" id="music"></button></section><small id="voiceState" role="status"></small></div></div>
  <small>${permanent?'Saved automatically in this browser':'Storage unavailable. Progress lasts for this session.'}</small>`
  $('#showRate').onchange=()=>{data.liveRating=$<HTMLInputElement>('#showRate').checked;save()}
  $('#bigText').onchange=()=>{data.largeText=$<HTMLInputElement>('#bigText').checked;save()}
@@ -44,7 +44,18 @@ export function settings(){
    tune()
    music()
  }
- dial.onchange=()=>{data.radio=dial.selectedIndex;change()}
+ function readDial(){$('#frequency').textContent=['108.4','96.2','88.5'][data.radio]+' MHz'}
+ readDial()
+ dial.onchange=()=>{data.radio=dial.selectedIndex;readDial();change()}
+ function step(by:number){dial.selectedIndex=(data.radio+by+3)%3;dial.dispatchEvent(new Event('change'))}
+ $('#prevStation').onclick=()=>step(-1)
+ $('#nextStation').onclick=()=>step(1)
+ let last=-Infinity
+ $('.receiverBox').onwheel=e=>{
+   if(e.ctrlKey||!e.deltaY)return
+   e.preventDefault()
+   if(e.timeStamp-last>120){last=e.timeStamp;step(Math.sign(e.deltaY))}
+ }
  music()
  $('#stop').onclick=silence
  $('#music').onclick=()=>{

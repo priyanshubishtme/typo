@@ -39,6 +39,7 @@ import './palette.css'
 import './arcade/lounge.css'
 import './polish.css'
 import {tourCamera} from './tour-camera'
+import {warmup} from './warmup'
 import {silence,mix} from './sound'
 import {createElement,Settings,Menu,Compass,HelpCircle,User,Volume2,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
 import {$,main,data,clear,link,save,pad} from './state'
@@ -74,15 +75,20 @@ function home(){
  <p>${data.chapter===7?'Mira is home. Replay the story or choose another mission.':'Type the messages that guide Mira home.'}</p>
  <div class="actions">${link('story',icon(Play)+(data.chapter?'Continue story':'Story map'),'btn hot')}${link('titan',icon(Compass)+'Titan Hunt')}</div>
  </section>
+ <section class="deskPlay"><small>KEYBOARD WARM-UP</small><output id="deskPrompt"></output><div id="tapRow"></div><span id="warmHint">Type the message or tap a key.</span></section>
  <div class="deskTools"><div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D</button><button id="roomMode">3D</button></div>
- <a href="#diner">Night Owl ↗</a><button id="firstTour">${icon(HelpCircle)} Guide</button></div></div>
+ <a href="#diner">Night Owl diner ↗</a><button id="openRadio">Radio</button><button id="firstTour">${icon(HelpCircle)} Guide</button></div></div>
  `
+ warmup()
+ $('#openRadio').onclick=()=>{if(document.body.classList.contains('immersive'))window.dispatchEvent(new Event('opentuner'));else location.hash='settings'}
  tourCamera(false)
  welcome()
  const display=()=>{
-   $('#flatMode').ariaPressed=String(data.graphics==='2D')
-   $('#roomMode').ariaPressed=String(data.graphics!=='2D')
+   $('#flatMode').ariaPressed=String(data.graphics==='2D'||innerWidth<=760)
+   $('#roomMode').ariaPressed=String(data.graphics!=='2D'&&innerWidth>760)
  }
+ window.addEventListener('resize',display)
+ cleanups.add(()=>window.removeEventListener('resize',display))
  $('#flatMode').onclick=()=>{data.graphics='2D';save();adjust();display()}
  $('#roomMode').onclick=()=>{if(data.graphics==='2D')data.graphics='High';save();adjust();display()}
  display()

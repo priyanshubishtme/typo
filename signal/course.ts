@@ -8,7 +8,7 @@ import {play} from './session'
 import {analyze} from './engine'
 import {$,main,data,save,pad,clear,cleanups,esc} from './state'
 import {keyboard} from './keyboard'
-import {speak} from './sound'
+import {finger,fingers,base} from './engine'
 const lessons=[
  ['Home row','asdf jkl; fg jh','ask lad sad fall; flag glass flash glad dash flask salad;','Feel the bumps on F and J. Keep both index fingers there between reaches.'],
  ['Top row','fr ju de ki sw lo aq ;p ft jy','quiet water pretty tower power light flight radio jet sky','Reach up with one finger, then return it to the home row.'],
@@ -34,7 +34,7 @@ export function course(){
  ]
  const icon=(i:typeof Check)=>createElement(i).outerHTML
  main.innerHTML=`<div class="repairTitle"><div><small>${data.lesson} / 7 LESSONS COMPLETE</small><h2>Typing course</h2></div>
- <div class="actions"><a class="btn" href="#course/place" id="place">Placement test</a><a class="btn" id="browse" href="#course/library">100 exercises →</a></div></div>
+ </div>
  <div class="syllabus"><div class="sequence">${lessons.map(([name],i)=>`<button class="tile ${i===current?'focus':''}" data-l="${i}" ${i>data.lesson?'disabled':''}>
  <span class="unit" style="--lamp:${SYSTEMS[i].color}">${pad(i+1)}</span>
  <span class="unitTitle">${name}<small>${SYSTEMS[i].name}</small></span>
@@ -46,7 +46,7 @@ export function course(){
  <p>${technique[current]} <a href="#systems/${current+1}">View system ↗</a></p>
  <div class="lessonSteps"><b>1 &nbsp; Watch the keys</b><b>2 &nbsp; Type with guidance</b><b>3 &nbsp; Pass at 95% accuracy</b></div>
  <button class="btn hot" id="continue">${current>data.lesson?'Go to '+lessons[data.lesson][0]:current<data.lesson?'Repeat lesson':'Start lesson'} →</button></section>
- <div class="placementNote">${esc(data.placement)||'New here? The placement test recommends a starting pace.'}</div>
+ <div class="actions practiceLinks"><a class="btn" href="#course/library" id="browse">Practice library ↗</a><a href="#course/place" id="place">Check my level</a></div><div class="placementNote">${esc(data.placement)||'New here? The placement test recommends a starting pace.'}</div>
  ${weak.length?`<button class="btn" id="review">Review missed keys · ${esc(weak.join(' '))}</button>`:''}</aside></div>`
  $('#continue').onclick=()=>lesson(Math.min(data.lesson,current))
  main.querySelectorAll<HTMLButtonElement>('[data-drill]').forEach(b=>b.onclick=()=>drill(current,Number(b.dataset.drill)))
@@ -73,15 +73,15 @@ function drill(i:number,j:number){
 function lesson(i:number){
  clear()
  const [name,demo,target,tip]=lessons[i]
- main.innerHTML=`<small>LESSON ${pad(i+1)} · ${SYSTEMS[i].name} · FOLLOW THE HIGHLIGHT</small><h2>${name}</h2><p>${tip}</p>
+ main.innerHTML=`<small>LESSON ${pad(i+1)} · ${SYSTEMS[i].name} · STEP 1 / 3 · WATCH</small><h2>${name}</h2><p>${tip}</p>
  <div class="row"><button class="btn hot" id="guide">Guided practice →</button><button id="watch" class="btn">Pause demo</button><label>Speed <select id="tempo" aria-label="Demo speed"><option value="950">Slow</option><option value="520">Normal</option><option value="270">Fast</option></select></label><code></code></div>
- <div class="demoCopy"><b></b><span>Watch the finger guide or press ${demo[0]} to start</span></div><div class="actions prep"><button id="allDrills">All ${i===6?16:14} exercises →</button>${drills[i].map(([title],j)=>`<button data-practice="${j}">${title} ↗</button>`).join('')}</div><div id="desk"></div>`
+ <div id="reach"></div><div class="demoCopy"><b></b><span>Watch the finger guide or press ${demo[0]} to start</span></div><div class="actions prep"><button id="allDrills">All ${i===6?16:14} exercises →</button>${drills[i].map(([title],j)=>`<button data-practice="${j}">${title} ↗</button>`).join('')}</div><div id="desk"></div>`
  $('#allDrills').onclick=()=>{
    const route='#course/library/'+(i+1)
    if(location.hash===route)window.dispatchEvent(new Event('hashchange'))
    else location.hash=route
  }
- speak('Vela',tip)
+
  const update=keyboard($('#desk'))
  let index=0,hold=false
  $('#watch').onclick=()=>{hold=!hold;track();$('#watch').textContent=hold?'Play demo':'Pause demo'}
@@ -89,6 +89,9 @@ function lesson(i:number){
  function show(){
    if(hold||document.hidden)return
    const step=index++%demo.length,k=demo[step]
+   const home='asdf jkl;'[finger(k)]
+   const move=k===' '?'Tap Space with a thumb':base(k)===home?'Tap '+home.toUpperCase()+' from rest':'Reach from '+home.toUpperCase()+' to '+base(k).toUpperCase()+' and return'
+   $('#reach').textContent=fingers[finger(k)]+'  ·  '+move
    const visible=(v:string)=>esc(v.replaceAll(' ','␣'))
    $('.demoCopy b').innerHTML=visible(demo.slice(0,step))+'<mark>'+visible(k)+'</mark>'+visible(demo.slice(step+1))
    $('code').textContent=(step+1)+' / '+demo.length+'  ·  '+update('',k)
@@ -96,7 +99,7 @@ function lesson(i:number){
  show()
  if(!data.motion){hold=true;$('#watch').textContent='Play demo'}
  const tempo=$<HTMLSelectElement>('#tempo')
- tempo.value=data.placement.startsWith('Fluent')?'270':'520'
+ tempo.value=data.placement.startsWith('Fluent')?'520':'950'
  let timer=setInterval(show,+tempo.value)
  tempo.onchange=()=>{
    clearInterval(timer)
@@ -130,10 +133,16 @@ function lesson(i:number){
  }
  window.addEventListener('keydown',ready)
  cleanups.add(()=>window.removeEventListener('keydown',ready))
+ const tap=(event:Event)=>{
+   const k=(event as CustomEvent<string>).detail
+   if(k===base(demo[0]))ready(new KeyboardEvent('keydown',{key:demo[0]}))
+ }
+ window.addEventListener('deskkey',tap)
+ cleanups.add(()=>window.removeEventListener('deskkey',tap))
  $('#guide').onclick=()=>play({name:name+' · Guided',text:[demo,...(data.placement.startsWith('Accuracy')?[demo]:[]),[
    'fad sad ask; hall dash flag', 'pet jet queue write power', 'cab van mix zinc box', 'Go, Jo! May I?', '10 20 35 48 69 71 82', '5% $8 #1 (abc) @home', 'look ahead and keep a steady pace'
  ][i]].join(' '),guide:true,strict:true,
- stage:'Follow the highlighted key. Mistakes wait for you.',button:'Take challenge',
+ stage:'Step 2 / 3 · '+tip,button:'Take challenge',
  next:()=>play({name:name+' · Challenge',text:target,repair:i,stage:'Reach 95% accuracy to restore '+SYSTEMS[i].name+'.',
  pass:r=>r.accuracy>=95,after:(_,pass)=>{
    if(pass)data.lesson=Math.max(i+1,data.lesson)

@@ -44,7 +44,7 @@ function difficulty(i:number){
 }
 export function gamesPage(){
  let selected=0
- main.innerHTML=`<div class="arcadeHeading"><h2>Typo Arcade</h2><span>Pick a cartridge for quick play or set up a round.</span><a href="#insights">Scores ↗</a></div>
+ main.innerHTML=`<div class="arcadeHeading"><h2>Typo Arcade</h2><span>Select a cartridge, set the round and press Play.</span><a href="#insights">Scores ↗</a></div>
  <section class="machine">
  <div class="slots">${games.map(([title,skill],i)=>`<button class="cartridge" data-game="${i}" style="--rail:${colors[i]}">
  <canvas class="cover" aria-hidden="true"></canvas>${createElement(icons[i]).outerHTML}<span>${title}<small>${skill}</small></span>
@@ -107,7 +107,7 @@ export function gamesPage(){
    stages[i](painter(b.querySelector('canvas')!),{energy:.8,text:samples[i],at:0,misses:0,progress:.5,clock:.5,time:0,t:0,hurt:1,burst:1,showcase:true,level:difficulty(i)})
    b.onfocus=()=>{if(i!==selected)select(i)}
    b.title='Select '+games[i][0]
-   b.onclick=()=>select(i)
+   b.onclick=()=>{if(i!==selected)select(i);if(innerWidth<=960)$('.cabinet').scrollIntoView({block:'nearest'})}
    b.onkeydown=e=>{
      if(!['ArrowUp','ArrowDown'].includes(e.key))return
      e.preventDefault()

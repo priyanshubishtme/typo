@@ -66,7 +66,7 @@ let selection:{mode:number,time:number,level:number,flags:boolean[]}|undefined
 export function tests(){
  if(location.hash==='#test/library')return library()
  let text='',name=''
- main.innerHTML=`<section class="testing"><div class="row"><h2>Typing test</h2><a href="#test/library" class="btn">150 passages + 100 drills →</a></div>
+ main.innerHTML=`<section class="testing"><div class="row"><h2>Typing test</h2></div>
  <div class="quickTests"><strong>Quick start</strong>${[60,120,180,300,600].map(t=>`<button data-time="${t}">${t/60} min</button>`).join('')}</div>
  <div class="testGrid">
  <div class="setup">
@@ -78,7 +78,7 @@ export function tests(){
  <button class="btn hot" id="begin">Start test →</button>
  <small id="best"></small></div>
  <div class="previewBox"><div class="row"><small>TEXT PREVIEW</small><button id="shuffle">↻ New sample</button></div><p id="sample"></p>
- <p>Time starts with your first key. Press Esc to pause.</p>
+ <p>Time starts with your first key. Press Esc to pause.</p><a class="choosePassage" href="#test/library"><b>Choose a fixed text ↗</b><span>Repeat one of 150 passages or 100 drills to compare runs.</span></a>
  </div>
  </div></section>`
  const area=$<HTMLTextAreaElement>('textarea')

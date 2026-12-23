@@ -1,4 +1,4 @@
-import {Box3,Vector3,Vector2,Raycaster,type Group} from 'threepipe'
+import {Vector3,Vector2,Raycaster,type Group} from 'threepipe'
 import type {StationScene} from '../legacy/src/three/station'
 import {data,save} from './state'
 import {mix,tune} from './sound'
@@ -6,11 +6,7 @@ import {mix,tune} from './sound'
 type Prop={page:string,label:string,body:Group}
 export function instrumentDesk(scene:StationScene,props:Prop[]){
  // Intersect world-space props. Screen position follows resizing and camera drift.
- const ray=new Raycaster(),cursor=new Vector2(),contact=new Vector3()
- const targets=props.map(({body,...info})=>{
-   body.updateWorldMatrix(true,true)
-   return {...info,body,box:new Box3().setFromObject(body)}
- })
+ const ray=new Raycaster(),cursor=new Vector2()
  const tip=document.createElement('div')
  tip.className='hotspot'
  tip.ariaHidden='true'
@@ -23,23 +19,16 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
    if(!active()||(e.target as Element).closest('#dialPopup,button,a,header,.introText,.cityGuide,footer,.console>.row,.viewport,.crt,dialog'))return
    cursor.set(2*e.clientX/innerWidth-1,1-2*e.clientY/innerHeight)
    ray.setFromCamera(cursor,scene.viewer.scene.mainCamera)
-   if(document.querySelector('.console')){
-     const hit=ray.intersectObjects(props.filter(p=>p.body.parent?.visible).map(p=>p.body),true).find(h=>h.object.visible)
-     if(!hit)return
-     let obj=hit.object
-     while(obj.parent&&!props.some(p=>p.body===obj)&&!obj.name.startsWith('key-')&&!['Volume up','Volume down','Tune station','Speaker','Pause or resume'].includes(obj.name))obj=obj.parent
-     const prop=props.find(p=>p.body===obj)
-     const label=prop?({settings:'Tune station',games:'Lift cup',progress:'Lift books'} as Record<string,string>)[prop.page]:obj.name
-     if(!label)return
-     return {page:'',label,body:prop?.body}
-   }
-   let closest=Infinity,hit
-   for(const item of targets){
-     if(!ray.ray.intersectBox(item.box,contact))continue
-     const d=ray.ray.origin.distanceTo(contact)
-     if(d<closest){hit=item;closest=d}
-   }
-   return hit
+   const round=!!document.querySelector('.console')
+   const hit=ray.intersectObjects(props.filter(p=>p.body.visible&&p.body.parent?.visible).map(p=>p.body),true).find(h=>h.object.visible)
+   if(!hit)return
+   let obj=hit.object
+   while(obj.parent&&!props.some(p=>p.body===obj)&&!obj.name.startsWith('key-')&&!['Volume up','Volume down','Tune station','Speaker','Pause or resume'].includes(obj.name))obj=obj.parent
+   const prop=props.find(p=>p.body===obj)
+   if(!round&&prop)return prop
+   const label=prop?({settings:'Tune station',games:'Lift cup',progress:'Lift books'} as Record<string,string>)[prop.page]:obj.name
+   if(!label)return
+   return {page:'',label,body:prop?.body}
  }
  let drag:{body:Group,origin:Vector3,x:number,y:number}|undefined
  let moved=false
@@ -136,6 +125,7 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
    presets.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===data.radio)))
    panel.hidden=false
  }
+ window.addEventListener('opentuner',()=>{if(active())adjust(data.radio)})
  slider.oninput=()=>adjust(undefined,+slider.value)
  presets.forEach((b,i)=>b.onclick=()=>adjust(i))
  let tick=-Infinity
@@ -162,12 +152,9 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
      const action=hit.label
      const click=(q:string)=>document.querySelector<HTMLButtonElement>(q)?.click()
      if(action.startsWith('key-'))window.dispatchEvent(new CustomEvent('deskkey',{detail:action.slice(4)}))
-     if(action==='Pause or resume')click('#pause')
-     if(action==='Speaker')click('#soundRound')
+     if(action==='Pause or resume'){if(document.querySelector('#pause'))click('#pause');else location.hash='titan'}
+     if(action==='Speaker')click(document.querySelector('#soundRound')?'#soundRound':'#mute')
      if(action.startsWith('Volume'))adjust(undefined,data.volume[2]+(action==='Volume up'?10:-10))
    }
- })
- window.addEventListener('keydown',e=>{
-   if(active()&&!document.querySelector(".console")&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&e.key.length===1)scene.onKey(e.key,true)
  })
 }

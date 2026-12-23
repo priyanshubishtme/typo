@@ -14,7 +14,7 @@ function timeline(title:string,_route:string,list:Sample[],note:string,id:number
  const first=scored[0],last=scored.at(-1)
  const delta=last&&first?last.wpm!-first.wpm!:0
  const dailyCount=Object.values(data.log).filter(d=>d.runs>0).length
- const completion=({1:[data.lesson,7],2:[data.chapter,7],3:[data.titan,totalCases],4:[data.treasure,7],14:[data.afterHours,3],12:[Math.min(30,dailyCount),30]} as Record<number,number[]>)[id]
+ const completion=({1:[data.lesson,7],2:[data.chapter,7],3:[data.titan,totalCases],14:[data.afterHours,3],12:[Math.min(30,dailyCount),30]} as Record<number,number[]>)[id]
  const track=completion?`<progress class="routeProgress" value="${completion[0]}" max="${completion[1]}" aria-label="${title} completion"></progress>`:''
  const best=Math.max(0,...runs.map(r=>r.score??0))
  if(!detail)return `<a class="summaryLink" href="#insights/${id}"><article><div class="logRow"><h3>${title}</h3>↗</div><p>${note}</p>${track}
@@ -42,12 +42,12 @@ function timeline(title:string,_route:string,list:Sample[],note:string,id:number
  <h3>Session history</h3>${runs.slice().reverse().map(r=>`<a class="sessionLink" href="#${id===5?'music/history':'results'}/${r.date}"><span>${esc(r.name)} · ${new Date(r.date).toLocaleDateString()}</span><b>${duration(r.ms)} · ${r.wpm?.toFixed(1)??'—'} WPM · ${r.accuracy==null?'Dictation':r.accuracy.toFixed(1)+'%'} ↗</b></a>`).join('')}`:'<p>Finish a session here to start your timeline.</p>'}${ledger}</article>`
 }
 export function insights(){
- const [test,story,titan,treasure,course,daily]=[1,4,5,6,2,7].map(group=>data.history.filter(h=>activity(h.name)===group&&!h.name.startsWith('After hours ·')))
+ const [test,story,titan,course,daily]=[1,4,5,2,7].map(group=>data.history.filter(h=>activity(h.name)===group&&!h.name.startsWith('After hours ·')))
  const index=Number(location.hash.split('/')[1])
  let n=0
  const detail=Number.isInteger(index)
  const stops=Math.min(3,Math.floor(data.extra.nightLine||0))
- const railProgress=`<h3>Night Line</h3><p>${stops} / 3 train journeys complete</p><progress class="routeProgress" aria-label="Night Line chapters" value="${stops}" max="3"></progress>`
+ const railProgress=`<h3>Night Line</h3><p>${stops} / 3 train journeys complete</p><p>Night Sky · ${data.extra.beacons||0}/3 beacons lit</p><progress class="routeProgress" aria-label="Night Line chapters" value="${stops}" max="3"></progress>`
  const railReport=detail?index===15?`<article>${railProgress}<h4>Fewest turns per chapter</h4>
    ${['The empty train','The river underneath','Two cups at dawn'].map((title,i)=>`<p>${title} · ${data.extra['railTurns'+i]??(i===stops?'Ready':'Locked')}</p>`).join('')}
    <a class="btn" href="#nightline">Open the laptop ↗</a></article>`:''
@@ -58,6 +58,7 @@ export function insights(){
    return card(title,'games/'+i,data.history.filter(h=>h.name.startsWith(title+' · Lv ')),skill+' · Next level '+(data.arcade[title]?.next||1))
  }
  function card(t:string,r:string,s:Sample[],note:string){
+   if(n===4)n++ // Retired activity ID. Keep existing report links stable.
    const id=n++
    return !detail||id===index?timeline(t,r,s,note,id,detail):''
  }
@@ -68,7 +69,6 @@ export function insights(){
  ${card('Course & practice','course',course,data.lesson+' / 7 systems restored')}
  ${card('The Last Signal','story',story,data.chapter+' / 7 chapters')}
  ${card('Titan Hunt','titan',titan,data.titan+' / '+totalCases+' cases')}
- ${card('Treasure hunt','map/hunt',treasure,data.treasure+' / 7 caches')}
  ${card('Media','music',recent(),'Songs, video and dictation')}
  ${games.slice(0,6).map((_,i)=>gameCard(i)).join('')}
  ${card('Daily practice','routine',daily,Math.min(30,Object.values(data.log).filter(d=>d.runs>0).length)+' / 30 active days · Daily drill reports')}

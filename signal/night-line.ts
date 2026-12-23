@@ -26,9 +26,9 @@ export function nightLine(){
    const {name,time,path,tint,from,message,end}=routes[index]
    const start=path[0],goal=path[path.length-1]
    main.innerHTML=`<section class="railCase" style="--light:${tint}">
-    <div class="railHeader"><a href="#diner">← Night Owl</a><small>NIGHT LINE · ${time}</small><a href="#map">Stories ↗</a></div>
+    <div class="railHeader"><a href="#diner">← Night Owl</a><small>NIGHT LINE · ${time}</small><a href="#sky">Night Sky ↗</a></div>
     <div class="crossing" aria-hidden="true">${Array.from({length:25},(_,j)=>'<i style="height:'+(19+(j*37)%75)+'%"></i>').join('')}<b><span></span><span></span><span></span></b></div>
-    <div class="dispatch"><div><small>DINER LAPTOP &nbsp; / &nbsp; ${index+1} OF 3</small><h2>${name}</h2>
+    <div class="dispatch"><div><small>POWER BEACON ${index+1} &nbsp; / &nbsp; ${index+1} OF 3</small><h2>${name}</h2>
     <b>${from}</b><p>${message}</p>
     <p>Turn the rails to connect the left entrance to the right exit. The lit rails show where the train can travel.</p>
     <div class="actions"><button class="btn hot" id="sendTrain">Send train</button><button class="btn" id="railReset">Reset</button></div>
@@ -98,7 +98,10 @@ export function nightLine(){
        const key='railTurns'+index
        data.extra[key]=Math.min(data.extra[key]||Infinity,turns)
        save();fx('win')
-       status.textContent=end
+       status.textContent=end+' Beacon '+(index+1)+' powered. '
+       const sky=document.createElement('a')
+       sky.href='#sky';sky.textContent='Send the star signal ↗'
+       status.append(sky)
        main.querySelectorAll<HTMLButtonElement>('.lineStops button').forEach((button,i)=>button.disabled=i>data.extra.nightLine)
        send.disabled=false;send.textContent=index===2?'Return to diner':'Next chapter →'
        send.onclick=()=>{if(index===2)location.hash='diner';else{index++;chapter()}}

@@ -10,7 +10,7 @@ Use the beta build for this checklist. The [play guide](PLAY.md) covers the cont
 | 2 | Landing page | The public page omits the seven-day activity chart. |
 | 3 | Dashboard → Today’s practice | Open the 30-day calendar, choose a day and start its drill. |
 | 4 | Footer | Use the grouped practice, account and information links or return to the top. |
-| 5 | More to discover | Choose the desk, treasure hunt, Night Owl or Titan Hunt. |
+| 5 | More to discover | Choose the desk, Night Line, Night Owl or Titan Hunt. |
 | 6 | Public navigation | Find Dashboard and account access directly. The full app drawer appears only inside the app. |
 | 7 | Station header | Check the planet logo, current section and menu. Narrow views move additional routes into the menu. |
 | 25 | Story header | Compare the planet wordmark with the landing page. |
@@ -22,7 +22,7 @@ Use the beta build for this checklist. The [play guide](PLAY.md) covers the cont
 | 8 | Flight log → Time spent | Resize to a tablet or phone. The summary centers the total and chart above the breakdown. |
 | 9 | 30-day challenge | Find personal practice beside the calendar. Complete a scored session to record an active day. |
 | 10 | Flight log shortcuts | Jump to slow pairs, finger speeds or history. Pick a key and compare Before and After. Open a finished session for its full report. Finger speed uses clean transitions and needs three samples. |
-| 11 | 2D station | Tap F, L, A, S, H in the warm-up. Space sits below the home row. |
+| 11 | 2D station | Open Night Line or Night Sky. Warm-up and camera reset are 3D only. |
 | 12 | Guide | Select a topic or use Next. Try the F and J drill. Open a game from the seven descriptions. |
 | 18 | 3D keyboard | Click individual keycaps to type the gold letter. Try the same on the lesson demonstration. |
 | 28 | Station room | Drag the view, use the wheel to zoom and reset the camera. Use Night Owl to leave the desk. The station is a seated view. The diner has walking controls. |
@@ -51,7 +51,7 @@ Use the beta build for this checklist. The [play guide](PLAY.md) covers the cont
 
 | Pin | Where to look | What to try |
 | --- | --- | --- |
-| 23 | Stories → Island map | Choose Rescue or Treasure. The brief appears above the map on small screens. Side links open Night Owl, Night Line and Titan Hunt. |
+| 23 | Stories → Rescue route | Seven chapters unlock in order. Old hunt bookmarks open Rescue. |
 | 26 | Night Line | Play The empty train, The river underneath and Two cups at dawn. Each chapter unlocks after a connected dispatch. The seven rescue chapters remain a separate campaign. |
 | 33 | Night Owl | Walk to the counter or click the laptop. Select Rafi and Noor’s signs for dialogue. Rotate switches and send the train across town. Revisit the diner after a chapter and find the best turn counts in Insights. The city journey takes place on the dispatch board. |
 

@@ -39,6 +39,7 @@ import './palette.css'
 import './arcade/lounge.css'
 import './polish.css'
 import {tourCamera} from './tour-camera'
+import {nightSky} from './sky'
 import {nightLine} from './night-line'
 import {warmup} from './warmup'
 import {silence,mix} from './sound'
@@ -56,7 +57,6 @@ function header(page:string){
  <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`}
  <details class="drawer"><summary title="Menu" aria-label="Menu">${icon(Menu)}</summary>
  <div>${nav.map(([id,name,i])=>link(id,icon(i)+name,'shortcut mainLink')).join('')}
- ${page!=='welcome'?link('',icon(House)+'Welcome page','shortcut'):''}
  ${link('account',icon(User)+(user?.name||'Account'),'shortcut')}
  ${link('credits','Credits','shortcut')}
  </div></details>`
@@ -65,7 +65,7 @@ function header(page:string){
 }
 function missions(){
  main.innerHTML=`<div class="missionList"><small>THE LAST SIGNAL</small><h2>Choose a mission</h2>
- ${[['map','Rescue route','Help Mira reach Earth through seven story chapters.',data.chapter,7],['map/hunt','Treasure hunt','Trace the missing lighthouse keeper through seven hidden caches.',data.treasure,7],['titan','Titan Hunt','Search the desktop and run recovery commands to solve eight cases.',data.titan,totalCases]].map(([route,name,desc,count,total])=>`<a href="#${route}"><span><b>${name}</b>${desc}</span><strong>${count} / ${total} ↗</strong></a>`).join('')}
+ ${[['map','Rescue route','Help Mira reach Earth through seven story chapters.',data.chapter,7],['nightline','Night Line','Connect the tracks to power three beacons.',data.extra.nightLine||0,3],['sky','Night Sky','Light the way home for the night train.',data.extra.beacons||0,3],['titan','Titan Hunt','Search the desktop and run recovery commands to solve eight cases.',data.titan,totalCases]].map(([route,name,desc,count,total])=>`<a href="#${route}"><span><b>${name}</b>${desc}</span><strong>${count} / ${total} ↗</strong></a>`).join('')}
  ${link('home','← Back to station','btn')}</div>`
 }
 function home(){
@@ -76,9 +76,12 @@ function home(){
  <p>${data.chapter===7?'Mira is home. Replay the story or choose another mission.':'Type the messages that guide Mira home.'}</p>
  <div class="actions">${link(data.chapter||data.storyLine?'story/'+(data.chapter+1):'map',icon(Play)+(data.chapter===7?'See ending':data.chapter||data.storyLine?'Continue story':'Story map'),'btn hot')}${link('titan',icon(Compass)+'Titan Hunt')}</div>
  </section>
- <section class="deskPlay"><small>KEYBOARD WARM-UP</small><output id="deskPrompt"></output><div id="tapRow"></div><span id="warmHint">Type the message or tap a key.</span></section>
+ <section class="deskPlay"><small>KEYBOARD WARM-UP</small><output id="deskPrompt"></output><span id="warmHint">Type the message or tap a key.</span></section>
+ <section class="flatDispatch"><small>NIGHT SHIFT · PUZZLES</small><h3>Guide the night trains</h3>
+ <a href="#nightline"><strong>01 · Night Line</strong>Connect the tracks · ${data.extra.nightLine||0}/3 ↗</a>
+ <a href="#sky"><strong>02 · Night Sky</strong>Light the beacons · ${data.extra.beacons||0}/3 ↗</a></section>
  <div class="deskTools"><div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D</button><button id="roomMode">3D</button></div>
- <a href="#diner">Night Owl diner ↗</a><button id="openRadio">Radio</button><button id="firstTour">${icon(HelpCircle)} Guide</button></div></div>
+ <a href="#diner">Night Owl diner ↗</a><a class="observatory" href="#sky">Night Sky · ${data.extra.beacons||0}/3 ↗</a><button id="openRadio">Radio</button><button id="firstTour">${icon(HelpCircle)} Guide</button></div></div>
  `
  warmup()
  $('#openRadio').onclick=()=>{if(document.body.classList.contains('immersive'))window.dispatchEvent(new Event('opentuner'));else location.hash='settings'}
@@ -126,6 +129,8 @@ function route(){
  }
 }
 function renderPage(){
+ if(location.hash==='#map/hunt')history.replaceState(null,'','#map')
+ if(location.hash==='#insights/4')history.replaceState(null,'','#insights')
  const sub=location.hash.match(/^#music\/history(?:\/(\d+))?$/)
  const player=document.querySelector<HTMLElement>('.airplay')
  if(player&&(sub||location.hash==='#music')){
@@ -141,7 +146,7 @@ function renderPage(){
  const path=location.hash.slice(1)
  if(path==='routine'){document.title='Typo • Daily practice';document.body.dataset.page='welcome';pageView();header('routine');main.innerHTML='<div class="arrival"><section id="routine"></section></div>';routine();return}
  if(/^#daily\/([1-9]|[12]\d|30)$/.test(location.hash)){document.title='Typo • Daily drill';document.body.dataset.page='course';header('course');dailyRun(Number(path.split('/')[1])-1);return}
- const name=path.includes('/')&&!/^(after\/[1-3]|story\/[1-8]|course\/(?:[1-7]|place|library(?:\/[1-7])?|practice)|map\/(?:hunt|inbox)|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-6]|insights\/(?:[0-9]|10|11|12|13|14|15)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
+ const name=path.includes('/')&&!/^(after\/[1-3]|story\/[1-8]|course\/(?:[1-7]|place|library(?:\/[1-7])?|practice)|map\/inbox|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-6]|insights\/(?:[0-9]|10|11|12|13|14|15)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
  document.body.dataset.page=name
  document.title='Typo • '+({music:'Type to the beat',insights:'Insights',titan:'Titan Hunt',home:'The Last Signal',course:'Course',test:'Typing test',story:'Story',progress:'Flight log',games:'Arcade',map:'Island map',systems:'Station tour',settings:'Settings',credits:'Credits'}[name]||'The Last Signal')
  document.body.classList.toggle('still',!data.motion)
@@ -149,6 +154,7 @@ function renderPage(){
  header(name==='map'?'story':name==='titan'?'home':name==='systems'?'home':name)
  document.querySelector('nav .active')?.setAttribute('aria-current','page')
  if(name==='results'&&resultPage(Number(path.split('/')[1]))){document.title='Typo • Session report';return}
+ if(name==='sky')return nightSky()
  if(name==='nightline')return nightLine()
  if(name==='diner'){
    document.title='Typo • Night Owl diner'

@@ -163,3 +163,5 @@ Beta release review. Keep the seven game links in their own grid. A custom test 
 Playlist audit. Restored both language-specific synced filters and added four curated mixes, ordered favorites, previous and next track controls, and native video controls for flat playback. The catalog contains the same recordings. See spec/playlist.mjs and MEDIA.md.
 
 Browser audit. Updated landing, course, arcade and standard media tests to follow current navigation. Added real pointer checks in spec/review-navigation.mjs. See docs/BROWSER-REVIEW.md for scope and limitations. Both builds and 30 unit tests passed.
+
+Rescue is the sole island campaign. Retired bookmarks redirect and historical sessions remain archived. Night Line powers Night Sky in order. Check spec/expedition.mjs and spec/annotations.mjs for route and persistence coverage.

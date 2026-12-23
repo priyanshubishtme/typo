@@ -32,10 +32,10 @@ For Comet courier, a corrected spelling can advance the plane while the missed p
 
 ## Stories and media
 
-- **Stories** leads to seven rescue chapters. Choose **Treasure hunt** on the island for a separate journal mystery.
+- **Stories** opens the seven rescue chapters on the island.
 - **Titan Hunt** opens a desktop with eight investigations. Read Inbox and Files, listen to the radio and submit answers in Terminal.
 - **Night Owl diner** has three After Hours mysteries. Use WASD and drag to look around. At Booth 9 press Enter. You can also click a sign or open **Destinations**. On a touch screen hold the direction arrows to walk or turn.
-- **Night Line** is a separate three-chapter puzzle. Select Rafi or Noor’s name in the diner to hear their side of the story. Click the laptop on the counter, or choose Night Line on the island. Turn each track clockwise until the illuminated line connects both arrows, then select **Send train**. A failed dispatch gives a clue. Completed routes unlock the next chapter. Insights keeps your fewest turns for each trip.
+- **Night Line** is a separate three-chapter puzzle. Select Rafi or Noor’s name in the diner to hear their side of the story. Click the laptop on the counter, or open Night Line from the 2D station. Turn each track clockwise until the illuminated line connects both arrows, then select **Send train**. A failed dispatch gives a clue. Completed routes unlock the next chapter. Insights keeps your fewest turns for each trip.
 - **Type to the beat** follows a song or film. Choose a synced collection, press Play and follow the highlighted words. For a recording of your own, see [Tap to sync](../MEDIA.md#time-lyrics-by-ear).
 
 ## Design and performance
@@ -43,3 +43,5 @@ For Comet courier, a corrected spelling can advance the plane while the missed p
 The landing illustration is drawn at 768 × 324 with a cached skyline and an animated foreground. A visibility observer stops animation offscreen. The landscape respects reduced motion and has its own pause control. The station renderer loads on demand. Jersey 10 is served locally under the SIL Open Font License. The navigation and typing controls remain HTML elements.
 
 The arcade uses a shared 480 × 108 pixel stage with HTML prompts. Game targets and setup information use the same calculations in signal/arcade/rounds.ts. The delivery counter tracks each position so Backspace cannot duplicate a package. Existing daily reports retain their previous address.
+
+**Night Sky** opens from the station or the Night Line laptop. Dispatch a train to power its beacon. Play the signal and tap the numbered stars in the same order. Replay after a miss. Light all three to guide the morning crew across the river. Insights shows the count under Night Line.

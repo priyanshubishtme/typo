@@ -70,7 +70,7 @@ export function arrival(){
  <section id="directory"><small>INSIDE THE STATION</small><h2>More to discover</h2>
  <div class="directoryLinks">${([
   [MonitorDot,'home','Interactive desk','Turn the radio dial, try the 3D keyboard or switch to a quiet 2D view.'],
-  [Compass,'map/hunt','Treasure hunt','Read the lighthouse keeper’s journal and track down seven hidden caches.'],
+  [Compass,'nightline','Night Line','Rotate tracks on the diner laptop. Each train powers a new Night Sky puzzle.'],
   [Coffee,'diner','Night Owl diner','Walk to Booth 9. A receipt from tomorrow starts three After Hours mysteries.'],
   [MapPinned,'titan','Titan Hunt','Search a desktop for evidence and solve eight cases with typed commands.'],
  ] as const).map(([shape,url,name,desc])=>`<a href="#${url}">${icon(shape)}<span><b>${name}</b>${desc}</span>${icon(ChevronRight)}</a>`).join('')}</div></section>

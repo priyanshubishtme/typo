@@ -85,6 +85,8 @@ export function cabin(scene:StationScene){
  for(const s of [-1,1])decal(surveyor,s*.24,0,.012,.26,.121,panels.canvas)
  cylinder(surveyor,0,.104,0,.008,.109,cream)
  const beacon=solid(surveyor,new SphereGeometry(.017,8,6),0,.166,0,amber,true)
+ // The three lamps on the satellite mirror the relay puzzles.
+ const relays=[-1,0,1].map(x=>solid(surveyor,new SphereGeometry(.022,8,6),x*.052,0,.07,'#141528',true))
  const halo=surface(96,96)
  const haze=halo.createRadialGradient(48,48,0,48,48,48)
  haze.addColorStop(0,'#ffbe766b');haze.addColorStop(.38,'#ff9c3b25');haze.addColorStop(1,'#ff904300')
@@ -257,6 +259,7 @@ export function cabin(scene:StationScene){
  for(let i=0;i<32;i++)solid(motes,mote,Math.sin(i*61)*2,1.45+.7*Math.cos(i*34),Math.sin(i)*.21,'#ffdfa1',true)
  instrumentDesk(scene,[
    ...signs,
+   {page:'sky',label:'Night Sky · relay beacons',body:surveyor},
    {page:'titan',label:'Titan Hunt',body:crt},
    {page:'settings',label:'Radio tuner',body:radio},
    {page:'test',label:'Typing test',body:scene.keyboard.group},
@@ -312,6 +315,9 @@ export function cabin(scene:StationScene){
    }
    steam.visible=scene.getView()!=='story'&&scene.getGraphics()!=='low'
    if(Math.floor(t*12)===tick&&lastTune===data.radio+data.volume[2]*10+Number(data.mute)*2000&&lastPower===power&&feed===broadcast&&lastArea===document.body.dataset.page)return
+   relays.forEach((light,i)=>{
+     light.material.color.set(i<data.extra.beacons?'#7affed':i<data.extra.nightLine?'#ffbf65':'#403549')
+   })
    lastTune=data.radio+data.volume[2]*10+Number(data.mute)*2000
    lastArea=document.body.dataset.page??''
    feed=broadcast
@@ -325,6 +331,11 @@ export function cabin(scene:StationScene){
      screen.fillStyle='#21161cdb'
      screen.fillRect(62,168,196,26)
      screen.font='bold 13px monospace'
+     screen.fillStyle='#ffda96'
+     for(let i=0;i<3;i++){
+       screen.fillStyle=i<data.extra.beacons?'#7affed':i<data.extra.nightLine?'#ffbf65':'#464055'
+       screen.fillRect(255+i*16,12,11,5)
+     }
      screen.fillStyle='#ffda96'
      screen.fillText('> TITAN HUNT  /  '+data.titan+' OF '+totalCases,79,186)
    }

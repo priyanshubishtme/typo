@@ -11,7 +11,7 @@ import {fx,keySound,silence} from './sound'
 import {$,main,data,cleanups,clear,save,clock,esc,link} from './state'
 import './session.css'
 type Round={
- blind?:boolean,repair?:number,name:string,text:string,seconds?:number,strict?:boolean,guide?:boolean,stage?:string,
+ ghost?:number,blind?:boolean,repair?:number,name:string,text:string,seconds?:number,strict?:boolean,guide?:boolean,stage?:string,
  pass?:(r:Result)=>boolean,after?:(r:Result,pass:boolean)=>string,next?:()=>void,
  stop?:(run:Run,seconds:number)=>boolean,button?:string,visual?:string,animate?:(run:Run,seconds:number)=>void,back?:string
 }
@@ -288,6 +288,11 @@ export function play(o:Round){
      return
    }
    const pace=run.live(ms)
+   if(o.ghost){
+     const delta=Math.round(pace.wpm-o.ghost)
+     const message='Ghost '+o.ghost.toFixed(1)+' WPM · '+(ms<1000?'Start typing':!delta?'Level':Math.abs(delta)+' WPM '+(delta>0?'ahead':'behind'))+' · Esc to pause'
+     if($('#cue').textContent!==message)$('#cue').textContent=message
+   }
    live.textContent=clock(limit?Math.ceil((limit-ms)/1000):Math.floor(ms/1000))
    const value=`<b>${ms<1000?'—':Math.round(pace.wpm)}</b> WPM <b>${pace.accuracy.toFixed(1)}%</b> Accuracy`
    if(rating.dataset.last!==value){rating.innerHTML=value;rating.dataset.last=value}

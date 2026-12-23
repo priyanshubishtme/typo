@@ -78,8 +78,8 @@ function home(){
  </section>
  <section class="deskPlay"><small>KEYBOARD WARM-UP</small><output id="deskPrompt"></output><span id="warmHint">Type the message or tap a key.</span></section>
  <section class="flatDispatch"><small>NIGHT SHIFT · PUZZLES</small><h3>Guide the night trains</h3>
- <a href="#nightline"><strong>01 · Night Line</strong>Connect the tracks · ${data.extra.nightLine||0}/3 ↗</a>
- <a href="#sky"><strong>02 · Night Sky</strong>Light the beacons · ${data.extra.beacons||0}/3 ↗</a></section>
+ <a href="#nightline"><strong>Night Line ↗</strong>Tracks · ${data.extra.nightLine||0}/3</a>
+ <a href="#sky"><strong>Night Sky ↗</strong>Beacons · ${data.extra.beacons||0}/3</a></section>
  <div class="deskTools"><div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D</button><button id="roomMode">3D</button></div>
  <a href="#diner">Night Owl diner ↗</a><a class="observatory" href="#sky">Night Sky · ${data.extra.beacons||0}/3 ↗</a><button id="openRadio">Radio</button><button id="firstTour">${icon(HelpCircle)} Guide</button></div></div>
  `

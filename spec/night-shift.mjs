@@ -1,0 +1,42 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+
+const browser=await chromium.launch({executablePath:process.env.BROWSER_EXE||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'})
+try{
+ const p=await browser.newPage({viewport:{width:390,height:740},reducedMotion:'reduce'})
+ p.setDefaultTimeout(7000)
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ await p.addInitScript(()=>localStorage['typo.radio.1']=JSON.stringify({graphics:'2D',mute:true}))
+ const base=process.env.TYPO_URL||'http://127.0.0.1:4495/'
+ const go=path=>p.goto(base+'#'+path)
+ await go('home')
+ await p.waitForSelector('.flatDispatch')
+ assert.equal(await p.isVisible('.deskPlay'),false)
+ assert.equal(await p.locator('header .drawer').innerText().then(t=>t.includes('Welcome page')),false)
+ await p.screenshot({path:'.tmp/station-small.png'})
+ await go('course')
+ await p.click('.focusDrill')
+ await p.waitForURL('**/#course/library/1')
+ await go('test')
+ await p.check('#race')
+ await p.click('#begin')
+ await p.keyboard.type('a')
+ await p.waitForFunction(()=>document.querySelector('#cue')?.textContent.includes('Ghost 25.0'))
+ await p.keyboard.press('Escape')
+ await go('music')
+ await p.click('#findPicks')
+ const query=p.locator('.libSearch input')
+ await query.fill('zzzznothing')
+ await p.waitForSelector('#clearShelf')
+ await p.getByRole('button',{name:'Videos',exact:true}).click()
+ assert.equal(await query.inputValue(),'')
+ await query.fill('steel tears')
+ assert.equal(await p.locator('.libPick').count(),1)
+ await p.getByRole('button',{name:'Songs',exact:true}).click()
+ assert.equal(await query.inputValue(),'zzzznothing')
+ await p.click('#clearShelf')
+ assert.ok(await p.locator('.libPick').count()>0)
+ assert.deepEqual(errors,[])
+ console.log('Station, lesson shortcut, pace ghost and library search passed')
+}finally{await browser.close()}

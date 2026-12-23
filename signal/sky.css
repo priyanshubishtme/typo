@@ -17,6 +17,7 @@
 @media(max-width:960px){
  .flatDispatch{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
  .flatDispatch :is(h3,small){display:none}
- .flatDispatch a{border:0;padding:2px;font-size:13px}
+ .flatDispatch a{border:0;padding:4px;font-size:14px}
+ .flatDispatch a+a{border-left:1px solid #494362;padding-left:14px}
  .cockpit .deskTools{gap:10px;font-size:13px}
 }

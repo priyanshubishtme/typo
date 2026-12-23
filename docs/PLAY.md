@@ -45,3 +45,11 @@ The landing illustration is drawn at 768 × 324 with a cached skyline and an ani
 The arcade uses a shared 480 × 108 pixel stage with HTML prompts. Game targets and setup information use the same calculations in signal/arcade/rounds.ts. The delivery counter tracks each position so Backspace cannot duplicate a package. Existing daily reports retain their previous address.
 
 **Night Sky** opens from the station or the Night Line laptop. Dispatch a train to power its beacon. Play the signal and tap the numbered stars in the same order. Replay after a miss. Light all three to guide the morning crew across the river. Insights shows the count under Night Line.
+
+### Pace and playlists
+
+In Typing test, tick **Race a ghost** before starting. The comparison uses your best WPM for the selected test settings, or 25 WPM for a first run. It compares average speeds rather than replaying keystrokes. The course links straight to exercises for the selected lesson.
+
+In Media, search by artist, title or genre in any word order. Each shelf remembers its search while the player stays open. Choose **Clear filters** to recover from an empty search.
+
+In the 3D station, select the passing satellite or use **Night Sky**. The three lights on the monitor show relay status. Grey means no power, amber means ready and mint means complete.

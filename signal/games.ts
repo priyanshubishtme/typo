@@ -69,7 +69,7 @@ export function gamesPage(){
  function targets(){
    const {pace,quota,accuracy,required}=goalFor(selected,+level.value,+length.value)
    const extra=selected===1?' · '+Math.ceil(+length.value/40)+' sprints':required?' · '+required+' deliveries':''
-   $('#roundTargets').textContent=pace+' WPM pace · '+quota+' keys · '+accuracy+'% accuracy'+extra
+   $('#roundTargets').innerHTML=`<span>${pace} WPM pace</span> <span>${quota} keys</span> <span>${accuracy}% accuracy</span>${extra}`
  }
  length.onchange=()=>{data.roundLength=Number(length.value);save();targets()}
  level.onchange=()=>{targets();render()}
@@ -96,7 +96,9 @@ export function gamesPage(){
    $('.screenTitle').textContent='0'+(i+1)+'  /  '+alarms[i][0].toUpperCase()
    $('.cabinet h3').textContent=title
    $('#rules').textContent=goal
-   $('#record').textContent='BEST  '+high+' PTS'
+   $('#record').textContent=previous.length||high?'BEST  '+high+' PTS':'FIRST RUN'
+   $('#launch').title='Play '+title
+   $('#launch').setAttribute('aria-label','Play '+title)
    $<HTMLAnchorElement>('#myGame').href='#insights/'+(i===6?13:i+6)
    level.value=String(difficulty(i))
    targets()

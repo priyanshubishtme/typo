@@ -39,7 +39,7 @@ export function nightSky(){
      link('No power yet. Connect route '+(i+1)+' on the diner laptop.','nightline','Route train')
      return
    }
-   note.textContent='Watch '+path.length+' stars. Then select them in order.'
+   note.textContent=i<lit?'Beacon lit. Replay to practise.':'Watch '+path.length+' stars. Then select them in order.'
    function lock(value:boolean){lamps.forEach(b=>b.disabled=value)}
    start.onclick=()=>{
      clearTimeout(timer)

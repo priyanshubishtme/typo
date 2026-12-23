@@ -13,7 +13,7 @@ export const planet='<img width="46" height="40" src="./beacon.svg" alt="">'
 
 const modes=[
  ['course','Typing course','100 exercises','#93e2cd','keyboard'],
- ['test','Speed test','15 sec to 5 min','#ffbf70','clock'],
+ ['test','Speed test','15 sec to 10 min','#ffbf70','clock'],
  ['games','Arcade','7 games','#c29bff','controller'],
  ['music','Type to the beat','Songs & videos','#ff91b3','cassette']
 ]
@@ -61,8 +61,8 @@ export function launch(){
  <canvas aria-label="Mira and Dot overlooking the mountain lake beneath a ringed planet" role="img"></canvas>
  <div class="skyCopy">
  <h1>Level up your<br><em>typing skills.</em><span aria-hidden="true"></span></h1>
- <p>Build speed and accuracy with guided lessons, arcade games and songs you can type along to.</p>
- <div class="actions">${link('home',icon(Play)+(user?'Enter station':'Start typing'),'btn hot')}<button class="btn" id="firstTour">${icon(CircleHelp)}How to play</button></div>
+ <p>Learn the keys, race your best pace or type along to a song. Explore the station to help Mira find her way home.</p>
+ <div class="actions">${link('home',icon(Play)+(user?'Enter station':'Explore station'),'btn hot')}<button class="btn" id="firstTour">${icon(CircleHelp)}How to play</button></div>
  </div>
  <button id="skyMotion"></button></section>
  <section id="modes"><div class="modeHeading"><h2>Choose your mode</h2>

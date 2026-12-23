@@ -74,6 +74,10 @@ export function library(sample:Track,select:(t:Track)=>void){
      if(next)choose(next,queue)
    }
  }
+ // Keep each shelf's search when switching between music, film and uploads.
+ const queries=['','','','']
+ let lastFilter=songbook.length?'vocals':''
+ const normalize=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
  function matches(t:Track){
    if(shelf!==0||!filter.value)return true
    if(filter.value==='vocals')return aligned.has(t.id)
@@ -87,14 +91,20 @@ export function library(sample:Track,select:(t:Track)=>void){
    const mix=shelf===0&&filter.value.startsWith('mix-')?mixes[Number(filter.value.slice(4))]:undefined
    const savedOrder=stars.flatMap(id=>[...music,...videos].filter(t=>t.id===id))
    const group=mix?.tracks??[music,videos,files,savedOrder][shelf]
-   const query=search.value.toLowerCase().trim()
-   const picks=group.filter(p=>matches(p)&&(p.title+' '+p.artist).toLowerCase().includes(query))
+   const query=normalize(search.value).split(/\s+/)
+   const picks=group.filter(p=>{
+     const label=normalize(p.title+' '+p.artist+' '+p.genre)
+     return matches(p)&&query.every(token=>label.includes(token))
+   })
    $('#libCount').textContent=String(picks.length).padStart(2,'0')
-   rows.innerHTML=picks.map(t=>`<div class="pickRow"><button class="libPick" aria-pressed="${t===current}">
+   rows.innerHTML=picks.length?picks.map(t=>`<div class="pickRow"><button class="libPick" aria-pressed="${t===current}">
     <span class="miniDisc" style="--hue:${t.id.charCodeAt(2)*41}">${t.video?glyph.video:glyph.disc}</span>
     <span>${esc(t.title)}${t.id==='1556580'?' · E':''}<em>${esc(t.artist)} · ${t.kind|| (t.source?'Synced':t.genre)}</em></span></button>
-    ${files.includes(t)?t.file?'<button class="keepFile" '+(pending.has(t.id)?'disabled':'')+'>'+(pending.has(t.id)?'Saving…':saved.has(t.id)?'Remove':'Keep')+'</button>':'':'<button class="libStar" aria-label="Favorite '+esc(t.title).replaceAll('"','&quot;')+'" aria-pressed="'+stars.includes(t.id)+'">'+glyph.star+'</button>'}</div>`).join('')||
+    ${files.includes(t)?t.file?'<button class="keepFile" '+(pending.has(t.id)?'disabled':'')+'>'+(pending.has(t.id)?'Saving…':saved.has(t.id)?'Remove':'Keep')+'</button>':'':'<button class="libStar" aria-label="Favorite '+esc(t.title).replaceAll('"','&quot;')+'" aria-pressed="'+stars.includes(t.id)+'">'+glyph.star+'</button>'}</div>`).join(''):
+   (search.value.trim()||shelf===0&&filter.value)?'<button class="btn" id="clearShelf">No matches · Clear filters</button>':
    '<p>'+(shelf===2?'Drop audio or video here. Add matching captions at the same time.':shelf===3?'Star a track to keep it here.':'No matches.')+'</p>'
+   const clear=rows.querySelector<HTMLButtonElement>('#clearShelf')
+   if(clear)clear.onclick=()=>{search.value='';filter.value='';render();search.focus()}
    rows.querySelectorAll<HTMLElement>('.pickRow').forEach((row,i)=>{
      row.querySelector<HTMLButtonElement>('.libPick')!.onclick=()=>choose(picks[i],picks)
      const keep=row.querySelector<HTMLButtonElement>('.keepFile')
@@ -117,14 +127,16 @@ export function library(sample:Track,select:(t:Track)=>void){
    tipBox.innerHTML=shelf===2?'<p>'+esc(warning||tip)+'</p><label class="addLocal" for="tracks">'+glyph.upload+' Upload audio or video</label>':tip
  }
  function change(i:number){
-   shelf=i;search.value='';rows.scrollTop=0
+   queries[shelf]=search.value
+   if(shelf===0&&filter.options.length)lastFilter=filter.value
+   shelf=i;search.value=queries[i];rows.scrollTop=0
    tabs.forEach((b,k)=>b.ariaPressed=String(i===k))
    filter.replaceChildren(new Option('All',''),new Option('Synced','vocals'),
      new Option('English · synced','english-synced'),new Option('Hindi + folk · synced','hindi-synced'),
      ...mixes.map((m,i)=>new Option(m.name+' · '+m.tracks.length,'mix-'+i)),
      ...Array.from(new Set(music.map(t=>t.genre))).sort().map(t=>new Option(t,t)))
    filter.hidden=i!==0
-   if(i===0&&songbook.length)filter.value='vocals'
+   if(i===0)filter.value=lastFilter
    if(i===0&&!queue.length&&current===music[0])queue=music.filter(matches)
    render()
  }
@@ -136,5 +148,5 @@ export function library(sample:Track,select:(t:Track)=>void){
    for(const t of list){if(!saved.has(t.id)){files.push(t);saved.add(t.id)}}
    if(shelf===2)render()
  }).catch(()=>{warning='Device storage unavailable. Files will stay in this tab only.';if(tipBox.isConnected&&shelf===2)render()})
- return {initial:current,render,update(t:Track){if(saved.has(t.id))void storeTrack(t)},add(items:Track[]){files.unshift(...items);queue=items.filter(t=>!t.live);current=items[0];change(2);select(current)}}
+ return {initial:current,render,update(t:Track){if(saved.has(t.id))void storeTrack(t)},add(items:Track[]){files.unshift(...items);queue=items.filter(t=>!t.live);current=items[0];queries[2]="";if(shelf===2)search.value="";change(2);select(current)}}
 }

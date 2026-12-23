@@ -76,7 +76,7 @@ export function tests(){
  <div id="mix">${['Punctuation','Numbers','Capitals'].map((m,i)=>`<label><input type="checkbox" id="mix${i}">${m}</label>`).join('')}</div>
  <textarea hidden maxlength="12000" aria-label="Custom text" placeholder="Type or paste a passage"></textarea>
  <button class="btn hot" id="begin">Start test →</button>
- <small id="best"></small></div>
+ <label class="ghostChoice"><input type="checkbox" id="race"> Race a ghost <small id="best"></small></label></div>
  <div class="previewBox"><div class="row"><small>TEXT PREVIEW</small><button id="shuffle">↻ New sample</button></div><p id="sample"></p>
  <p>Time starts with your first key. Press Esc to pause.</p><a class="choosePassage" href="#test/library"><b>Choose a fixed text ↗</b><span>Repeat one of 150 passages or 100 drills to compare runs.</span></a>
  </div>
@@ -123,7 +123,7 @@ export function tests(){
    const tags=!mixable||punctuation===standard&&capitals===standard&&!numbers?'':flags.map((f,i)=>f.checked?['Punctuation','Numbers','Capitals'][i]:'').filter(Boolean).join(' + ')||'Plain'
    name=`Test · ${modes[mode]} · ${seconds}s${level===1||!graded?'':' · '+(level?'Hard':'Easy')}${tags?' · '+tags:''}`
    $('#sample').textContent=custom?(/[^ -~]/.test(text)?'Please replace non-US keyboard characters.':text.length+' characters · Whitespace is combined. Stops at the end of the text or the time limit.'):text.slice(0,100)+'…'
-   $('#best').textContent='BEST · '+(data.best[name]?.toFixed(1)??'—')+' WPM'
+   $('#best').textContent=data.best[name]?'Your best · '+data.best[name].toFixed(1)+' WPM':'Starter · 25 WPM'
    $<HTMLButtonElement>('#begin').disabled=!text||/[^ -~]/.test(text)
    main.querySelectorAll('.difficulty').forEach((b,i)=>b.setAttribute('aria-pressed',String(level===i)))
  }
@@ -142,7 +142,7 @@ export function tests(){
  $('#begin').onclick=()=>{
    if(!text||/[^ -~]/.test(text))return
    selection=type.selectedIndex===9||type.selectedIndex===8?undefined:{mode:type.selectedIndex,time:timer.selectedIndex,level,flags:flags.map(f=>f.checked)}
-   play({name,text,seconds:times[timer.selectedIndex],guide:type.selectedIndex!==7,blind:type.selectedIndex===7,stage:type.selectedIndex===7?'Blind typing · Review mistakes at the end':'Backspace to correct · Esc to pause'})
+   play({name,text,ghost:$<HTMLInputElement>("#race").checked?(data.best[name]||25):undefined,seconds:times[timer.selectedIndex],guide:type.selectedIndex!==7,blind:type.selectedIndex===7,stage:type.selectedIndex===7?'Blind typing · Review mistakes at the end':'Backspace to correct · Esc to pause'})
  }
  main.querySelectorAll<HTMLButtonElement>('[data-time]').forEach(b=>b.onclick=()=>{
    if(timer.disabled||type.selectedIndex===8&&!area.value.trim()){

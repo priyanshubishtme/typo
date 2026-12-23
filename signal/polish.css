@@ -168,3 +168,10 @@ body .manifest .board button{text-align:left;white-space:normal}
  body.immersive main .console[data-cabinet],body.immersive main .console{top:2vh;width:min(94vw,180dvh)}
  body main .console .viewport .field{height:clamp(120px,44dvh,205px)}
 }
+
+.testing .ghostChoice,.focusDrill{display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:#ffcf94;font-size:15px}
+.testing .ghostChoice{padding:10px 0;cursor:pointer}
+.testing .ghostChoice input{accent-color:#ffbd72;width:18px;height:18px}
+.testing .ghostChoice #best{margin:0;font-size:12px;letter-spacing:0}
+.machine #roundTargets span{display:inline-block;border:1px solid currentColor;padding:1px 7px;border-radius:6px;margin:2px 0}
+#clearShelf{margin:14px auto}

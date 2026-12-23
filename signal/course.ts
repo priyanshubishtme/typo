@@ -44,6 +44,7 @@ export function course(){
  <h3>${lessons[current][0]}</h3>
  <p>${current>data.lesson?'Pass '+lessons[current-1][0]+' with 95% accuracy to unlock these exercises.':lessons[current][3]}</p>
  <p>${technique[current]} <a href="#systems/${current+1}">View system ↗</a></p>
+ ${current<=data.lesson?`<a class="focusDrill" href="#course/library/${current+1}">Practise ${lessons[current][0]} exercises ↗</a>`:''}
  <div class="lessonSteps"><b>1 &nbsp; Watch the keys</b><b>2 &nbsp; Type with guidance</b><b>3 &nbsp; Pass at 95% accuracy</b></div>
  <button class="btn hot" id="continue">${current>data.lesson?'Go to '+lessons[data.lesson][0]:current<data.lesson?'Repeat lesson':'Start lesson'} →</button></section>
  <div class="actions practiceLinks"><a class="btn" href="#course/library" id="browse">Practice library ↗</a><a href="#course/place" id="place">Check my level</a></div><div class="placementNote">${esc(data.placement)||'New here? The placement test recommends a starting pace.'}</div>

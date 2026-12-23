@@ -25,3 +25,12 @@
 @media(max-width:839px){#library{height:535px;scroll-margin-top:75px;padding:12px}.receiver{scroll-margin-top:75px}}
 #library button.keepFile{padding:7px 8px;font-size:13px;border:1px solid #725e58;color:#ffcd90;border-radius:7px}
 #library .libTip p{font-size:13px;margin:5px 0;line-height:1.35}
+
+#queueBar:not([hidden]){display:flex;align-items:center;background:#141323;border-radius:10px;gap:3px;color:#ffcb9c;white-space:nowrap}
+#queuePosition{font:12px var(--mono)}
+.airplay .display #queueBar button{font:24px/1 sans-serif;padding:3px 8px;min-width:30px;min-height:32px;color:#ffd298}
+.airplay .display #queueBar button:disabled{opacity:.36}
+.airplay .display:has(#queueBar:not([hidden])){display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.airplay .display .trackID{flex:1;min-width:0}
+@media(max-width:560px){.airplay .display:has(#queueBar:not([hidden])) .trackID{flex-basis:100%}.airplay .display #timing{margin-left:auto}}
+@media(max-height:520px){.airplay dialog#pickSheet #library{height:90dvh;gap:5px;padding:8px}#pickSheet .libTip:not(:has(.addLocal)),#pickSheet .libTip p{display:none}}

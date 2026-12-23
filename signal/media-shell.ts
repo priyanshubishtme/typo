@@ -26,6 +26,8 @@ export function shell(){
  <div class="maker"><span>TYPO &nbsp; <b>HI-FI</b></span><button id="wideTV" type="button" hidden>Expand TV</button><button id="angle" hidden>Reset angle</button><span id="rigTip"></span><span id="onAir">STANDBY</span></div>
  <div class="airTV"><div id="stereo" hidden></div>${deck}<video id="movie" playsinline preload="metadata" controls hidden></video></div>
  <div class="display"><div class="trackID"><b id="airTitle"></b><span id="artist"></span></div>
+ <div id="queueBar" hidden role="group" aria-label="Playlist">
+ <button id="previousSong" aria-label="Previous track">‹</button><span id="queuePosition"></span><button id="nextSong" aria-label="Next track">›</button></div>
  <button id="credit" hidden>Credits</button><span id="timing"></span></div>
  <input type="range" aria-label="Seek" min="0" max="1" step=".05" id="seek" value="0">
  <div class="transport"><button id="playMusic">${glyph.play} Play</button>

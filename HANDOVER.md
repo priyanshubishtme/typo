@@ -159,3 +159,5 @@ Reviews 23, 26 and 33. Open Night Line via the island or the diner laptop. Rotat
 Input follow-up. The 2D warm-up includes every home-row letter. The first 3D key can start guided practice without a DOM keyboard event target. Use Next key for manual stepping. The mobile player scrolls its cue into view during playback. The island brief and rescue controls precede the map in compact layouts. See spec/annotations.mjs for repeatable checks.
 
 Beta release review. Keep the seven game links in their own grid. A custom test with one corrected miss should record both the initial accuracy and 100% after edits. Use the browser regression script and docs/PLAY.md. The two production builds and 30 unit tests passed. Vite warns about large chunks and eval in Threepipe. Use physical phones for final touch, keyboard and audio review.
+
+Playlist audit. Restored both language-specific synced filters and added four curated mixes, ordered favorites, previous and next track controls, and native video controls for flat playback. The catalog contains the same recordings. See spec/playlist.mjs and MEDIA.md.

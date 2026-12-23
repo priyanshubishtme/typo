@@ -87,7 +87,7 @@ export function airplay(){
    $('#angle').onclick=()=>rig?.reset()
 
    tape.hidden=!!song.video||active
-   video.controls=false
+   video.controls=!!song.video&&!active
    video.hidden=!song.video||active
    host.hidden=!active
    rig?.show(song.title,!!song.video,active)
@@ -234,6 +234,7 @@ export function airplay(){
    if(url)URL.revokeObjectURL(url)
    url=item.file?URL.createObjectURL(item.file):''
    $('#airTitle').textContent=item.title
+   $('#airTitle').title=item.title
    $('#tapeName').textContent=item.title
    $('#artist').textContent=item.artist
    silence();present()

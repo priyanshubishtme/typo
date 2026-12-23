@@ -2,6 +2,14 @@
 
 Open Media from the navigation or use #music on your build. The public Pages preview is separate from beta and does not automatically include the noncommercial collection.
 
+## Playlists
+
+Choose **Library → Songs** and open the filter beside Search. Choose **First songs**, **Hindi & folk**, **Indie night** or **World tour**. These four selections use existing vocal recordings. Availability follows the build. **English · synced** and **Hindi + folk · synced** exclude typing drills. The general language filters also include drills.
+
+Select a recording, then press **Play**. The arrows beside the track counter load the previous or next recording in the selected list. Press Play when ready. The arrow buttons beside the playback speed change lines within a recording.
+
+For a personal playlist, star songs or videos in the order you want, open **Saved**, then select a track. Your saved order survives a reload in the same profile. The current queue follows the list you selected from. Choose another result to replace it.
+
 ## Browse the built-in library
 
 On a phone or a window narrower than 840 pixels, press **Library**. The collection opens over the player and closes when you choose a track. On wider screens it sits beside the player. Search within Songs, Videos, My files or Saved. The **Synced** filter limits Songs to tracks with timed vocals.
@@ -63,7 +71,7 @@ To use your own recording choose My files → Upload audio or video. Add a match
 
 ## Noncommercial songbook edition
 
-Use npm run songbook for development or npm run build:songbook for the optional noncommercial distribution. See [credits and conditions](noncommercial/README.md). Choose Media → Songs → Synced lyrics only for all languages or English · synced to exclude the English drills. This build starts on the synced filter and adds 67 English vocal recordings with timed lyric lines. There are 72 English tracks with synced lyrics including three Jamendo recordings from the standard collection and two hand-timed performances. Six additional recordings are available in Hindi + folk · synced. They include one Hindi pop song and five regional folk performances in Roman script. The total of 78 excludes the duplicate music video and seven recordings in other languages. No generated words or instrumentals count toward the synced total.
+Use npm run songbook for development or npm run build:songbook for the optional noncommercial distribution. See [credits and conditions](noncommercial/README.md). Choose Media → Songs → Synced for all languages or English · synced to exclude the English drills. This build starts on the synced filter and adds 67 English vocal recordings with timed lyric lines. There are 72 English tracks with synced lyrics including three Jamendo recordings from the standard collection and two hand-timed performances. Six additional recordings are available in Hindi + folk · synced. They include one Hindi pop song and five regional folk performances in Roman script. The total of 78 excludes the duplicate music video and seven recordings in other languages. No generated words or instrumentals count toward the synced total.
 
 To check a production build use the account server on port 4391, then run node spec/songbook.mjs. The script checks every optional recording, cue bounds, first line and first-key score. Run node spec/folk.mjs for all eight hand-timed recordings and the matching video, and node spec/timing.mjs to check the line editor. Use node spec/library.mjs on the standard build. Browser tests run with isolated profiles.
 

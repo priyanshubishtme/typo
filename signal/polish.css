@@ -1,0 +1,34 @@
+.firstRun{background:linear-gradient(125deg,#211e39,#12162e);padding:clamp(16px,4vw,52px);border:1px solid #45415f;border-radius:22px;min-width:0}
+#radar .firstRun h2{margin:12px 0;font-size:clamp(32px,5vw,60px)}
+.railway{height:54px;margin-top:20px;position:relative;border-bottom:4px double #9488c8;background:repeating-linear-gradient(90deg,#a994db47 0 2px,transparent 2px 5%) bottom/100% 7px no-repeat}
+.railway i{position:absolute;bottom:6px;left:calc((100% - 78px)*var(--journey));width:78px;height:22px;background:repeating-linear-gradient(90deg,#ffd596 0 9px,#462441 9px 12px);border:4px solid #f46c61;border-radius:3px 14px 2px 2px;box-shadow:0 4px #090a1a,5px 0 14px #ffb86677;transition:left .18s}
+.demoLive{flex-wrap:wrap}.demoLive button{border:1px solid #605575;padding:8px 14px;border-radius:9px}
+body .cityGuide footer{display:grid;grid-template-columns:2fr repeat(3,1fr);align-items:start;letter-spacing:normal;text-transform:none}
+.cityGuide footer>div{display:grid;gap:11px;justify-items:start}
+.cityGuide footer p{margin:0;font-size:14px}
+body header .brand img{width:36px;height:auto}
+body header nav a.active{color:#ffca85}
+body .flight #routine h2{font:600 clamp(22px,3vw,35px) 'Space Grotesk'}
+#dailyPanel{margin:20px 0}#dailyPanel summary{font-size:18px;color:#ffcf9c}
+.flight .shortcuts{justify-content:flex-start;gap:7px}
+.flight .shortcuts button{font-size:14px;padding:8px 12px}
+.flight .fingerReport,#slowPairs:not(:empty),#history details{padding:16px;border-radius:13px;background:#9795dc0e;border:1px solid #aaa4dd38;margin:10px 0}
+.flight .pairGrid button{font-size:12px}
+@media(max-width:960px){
+ body #timeSummary{grid-template-columns:1fr 1fr;justify-items:center;gap:18px;padding-inline:0}
+ #timeSummary .timeParts{grid-column:1/-1;grid-row:2;width:100%;justify-items:center}
+ .timeParts>div{width:min(100%,155px)}
+ #timeSummary .timeTotal{text-align:center;border:0;padding:0}
+ .flight #routine{gap:16px;padding:14px}
+ body .flight .calendar{grid-template-columns:repeat(6,1fr)}
+}
+@media(max-width:700px){
+ body .cityGuide footer{grid-template-columns:1fr 1fr;gap:26px}
+ body .flight #routine{grid-template-columns:1fr}
+ body:has(.horizon) .signActions{gap:10px;font-size:13px}
+ body:has(.horizon) header .brand img{display:block;width:29px}
+ body:has(.horizon) header{gap:6px}
+ .flight #periodStats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:420px){body:has(.horizon) header .brand{font-size:14px}body:has(.horizon) .signActions{gap:6px;font-size:12px}body:has(.horizon) .signActions .hot{padding:7px}}
+@media(prefers-reduced-motion:reduce){.railway i{transition:none}}

@@ -37,18 +37,19 @@ import {dailyRun,routine} from './arrival'
 import './finish.css'
 import './palette.css'
 import './arcade/lounge.css'
+import './polish.css'
 import {tourCamera} from './tour-camera'
 import {silence,mix} from './sound'
-import {createElement,Settings,Menu,Compass,HelpCircle,User,Volume2,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,MonitorDot,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
+import {createElement,Settings,Menu,Compass,HelpCircle,User,Volume2,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
 import {$,main,data,clear,link,save,pad} from './state'
 const icon=(i:typeof Settings)=>createElement(i).outerHTML
 const nav=[
- ['home','Station',House],['story','Story',BookOpen],['course','Course',GraduationCap],
+ ['home','Station',House],['map','Stories',BookOpen],['course','Course',GraduationCap],
  ['test','Typing test',Keyboard],['games','Arcade',Gamepad2],['music','Media',Radio],['progress','Flight log',ChartNoAxesColumn],['insights','Insights',ChartNoAxesColumn]
 ] as const
 function header(page:string){
- $('header').innerHTML=`<a class="brand" href="#${page==='welcome'?'':'home'}">${page==='welcome'?planet:icon(MonitorDot)}typo</a>
- ${page==='welcome'?`<div role="navigation" aria-label="Explore Typo" class="welcomeNav"><button data-jump="modes">Explore</button><a href="#progress">Daily practice</a><button data-jump="crew">Story</button><a href="#insights">Insights</a></div><div class="signActions">${user?link("account",user.name):link("account/login","Sign in","")+link("account/signup","Sign up","btn hot")}</div>`:`<nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,page===id?'active':'')).join('')}</nav>
+ $('header').innerHTML=`<a class="brand" href="#${page==='welcome'?'':'home'}">${planet}typo</a>
+ ${page==='welcome'?`<div role="navigation" aria-label="Explore Typo" class="welcomeNav"><button data-jump="modes">Explore</button><button data-jump="crew">Story</button><a href="#insights">Insights</a></div><div class="signActions"><a class="dashLink" href="#progress">Dashboard</a>${user?link("account",user.name):link("account/login","Sign in","")+link("account/signup","Sign up","btn hot")}</div>`:`<nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,page===(id==='map'?'story':id)?'active':'')).join('')}</nav>
  <div class="tools"><button aria-label="Toggle sound" aria-pressed="${data.mute}" title="Toggle sound" id="mute">${icon(data.mute?VolumeX:Volume2)}</button>
  <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`}
  <details class="drawer"><summary title="Menu" aria-label="Menu">${icon(Menu)}</summary>
@@ -57,7 +58,7 @@ function header(page:string){
  ${link('account',icon(User)+(user?.name||'Account'),'shortcut')}
  ${link('credits','Credits','shortcut')}
  </div></details>`
- if(page==='welcome')return
+ if(page==='welcome'){$('header .drawer').remove();return}
  $('#mute').onclick=()=>{data.mute=!data.mute;silence();mix();save();header(page);if($('#music'))$('#music').textContent=data.mute?'Unmute & play music':!data.volume[2]?'Play music':'Stop music'}
 }
 function missions(){

@@ -12,7 +12,8 @@ export function progress(){
  <div class="logStrip">
  <div><b>${best?best.toFixed(1):'—'}</b>Best test WPM</div><div><b>${tests[0]?tests[0].accuracy.toFixed(1)+'%':'—'}</b>Last test</div>
  <div><b>${data.lesson}/7</b>Lessons</div><div><b>${data.chapter}/7</b>Chapters</div></div></div>
- <div id="coachSpot"></div><section id="routine"></section><div id="timePanels"></div>
+ <div class="logRow shortcuts"><button class="btn hot" id="dailyPlan">30-day challenge</button><button class="btn" data-find="keyboardLog">Key map</button><button class="btn" data-find="slowPairs">Slow pairs</button><button class="btn" data-find="fingerStats">Finger speeds</button><button class="btn" data-find="history">Session history</button></div>
+ <details id="dailyPanel"><summary>Today’s practice</summary><div id="coachSpot"></div><section id="routine"></section></details><div id="timePanels"></div>
  <section class="panel" id="keyboardLog"></section>
  <section class="panel" id="history">
  <div class="logRow"><h3>Session history</h3></div>
@@ -24,6 +25,10 @@ export function progress(){
  <span>${h.passed===undefined?'Earlier':h.passed?'Passed':'Failed'} · ${duration(h.ms)} · ${h.wpm.toFixed(1)} WPM · ${h.accuracy.toFixed(1)}%</span></summary><div id="record${i}"></div></details>`).join('')||link('test','Take your first test','btn hot')}</section></div>`
  coach($('#coachSpot'))
  routine()
+ const plan=$<HTMLDetailsElement>('#dailyPanel')
+ plan.open=true
+ $('#dailyPlan').onclick=()=>{plan.open=true;plan.scrollIntoView()}
+ main.querySelectorAll<HTMLButtonElement>('[data-find]').forEach(b=>b.onclick=()=>$('#'+b.dataset.find).scrollIntoView({block:'center'}))
  timeCharts()
  keymap()
  const filter=document.createElement('select')

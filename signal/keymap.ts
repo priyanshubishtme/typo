@@ -7,7 +7,7 @@ import {$,main,esc,data,cleanups} from './state'
 
 const label=(k:string)=>k===' '?'Space':k.toUpperCase()
 const cap=(k:string)=>esc(label(k))
-const pairLabel=(s:string)=>esc(s.replaceAll(' ','␣'))
+const pairLabel=(s:string)=>esc([...s.replaceAll(' ','␣')].join(' → '))
 const ms=(n:number|null)=>n===null?'—':Math.max(1,Math.round(n))+' ms'
 const pct=(n:number|null)=>n===null?'—':+n.toFixed(1)+'%'
 const fingerName=(k:string)=>fingers[finger(k)]
@@ -55,11 +55,11 @@ export function keymap(){
  <div class="logRow pairHeading"><h4>Slow pairs</h4>${weak.length?'<button class="btn" id="weak">Practise missed keys →</button>':''}</div>
  <section id="slowPairs"></section>
  <p class="logNote">Pairs show average time and sample count, slowest first. Select one to practise it.</p>
- <div class="fingerReport">
+ <div class="fingerReport" id="fingerStats">
  <div><h3>Fastest finger · ${top?.name??'Keep typing'}</h3>
  <p class="logNote">Finger assignments follow US QWERTY. Speed is the average time from the previous correct key. Lower is faster.</p>
  <p class="logNote">Rankings require three clean transitions. Mistakes, corrections and gaps over two seconds break a sequence.</p></div>
- <div>${fingerOrder.map(f=>`<div class="meter" title="${f.count} samples">${f.name}<span style="background:${colors[fingers.indexOf(f.name)]};width:${100*Math.max(1,top.time)/Math.max(1,f.time)}%"></span>${ms(f.time)}</div>`).join('')||'<p class="logNote">Finish a few words to compare fingers.</p>'}</div>
+ <div>${fingerOrder.map(f=>`<div class="meter" title="${f.count} samples">${f.name}<span style="background:${colors[fingers.indexOf(f.name)]};width:${100*Math.max(1,top.time)/Math.max(1,f.time)}%"></span>${ms(f.time)}</div>`).join('')||'<p class="logNote">Finish a few words to compare fingers. <a href="#test">Start a test ↗</a></p>'}</div>
  </div>`
  const buttons=[...main.querySelectorAll<HTMLButtonElement>('.matrix button')]
  const maxHits=Math.max(1,...profile.map(p=>p.hits))

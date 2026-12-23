@@ -7,10 +7,10 @@ export function radar(host:HTMLElement){
  const target='the last train leaves at nine'
  let run=new Run(target),elapsed=0
  host.innerHTML=`<div class="firstRun">
- <small>TRY A LINE</small><h2>See every keystroke.</h2>
- <p>Type the line below. Backspace fixes the text. Each missed key still counts toward your accuracy.</p>
- <label class="testDrive"><span class="miniLine"></span><input aria-label="Type the sample line" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="${target.length}"></label>
- <div class="demoLive"><b></b><b></b><button>Reset</button></div>
+ <small>QUICK PLAY &nbsp; / &nbsp; 01</small><h2>Catch the last train</h2>
+ <p>Type the message to send the train across the bridge. Backspace repairs a miss.</p>
+ <div class="railway" aria-hidden="true"><i></i></div><label class="testDrive"><span class="miniLine"></span><input aria-label="Type the sample line" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="${target.length}"></label>
+ <div class="demoLive"><b></b><b></b><output></output><button>Replay</button></div>
  <p class="demoHelp" role="status"></p></div>
  `
  const input=host.querySelector('input')!,line=host.querySelector<HTMLElement>('.miniLine')!
@@ -18,6 +18,9 @@ export function radar(host:HTMLElement){
  const help=host.querySelector('.demoHelp')!
  function draw(){
    const pos=run.input.length
+   const correct=Array.from(run.input).filter((c,i)=>c===target[i]).length
+   host.querySelector('output')!.textContent=correct+' / '+target.length
+   host.style.setProperty('--journey',String(correct/target.length))
    line.replaceChildren(...Array.from(target,(letter,i)=>{
      const s=document.createElement('span')
      s.className=i<pos?letter===run.input[i]?'hit':'miss':i===pos?'aim':''
@@ -28,7 +31,7 @@ export function radar(host:HTMLElement){
    speed.textContent=(elapsed>=1000?Math.round(metrics.wpm):'—')+' WPM'
    accuracy.textContent=(run.hits?+metrics.accuracy.toFixed(1)+'%':'—')+' accuracy'
    help.textContent=pos===target.length?run.input===target?'Line complete. Try a timed test next.':'Use Backspace to correct the highlighted letters.':
-     pos?'Speed counts complete, correct words.':'Click the line to begin. This demo stays out of your history.'
+     pos?'Speed counts complete, correct words.':'Tap the message to start. This warm-up stays out of your history.'
  }
  input.onpaste=e=>e.preventDefault()
  input.ondrop=e=>e.preventDefault()

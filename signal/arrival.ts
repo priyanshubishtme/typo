@@ -74,7 +74,10 @@ export function arrival(){
   [Coffee,'diner','Night Owl diner','Walk to Booth 9. A receipt from tomorrow starts three After Hours mysteries.'],
   [MapPinned,'titan','Titan Hunt','Search a desktop for evidence and solve eight cases with typed commands.'],
  ] as const).map(([shape,url,name,desc])=>`<a href="#${url}">${icon(shape)}<span><b>${name}</b>${desc}</span>${icon(ChevronRight)}</a>`).join('')}</div></section>
- <footer><a href="#home" class="brand">${icon(MonitorDot)}typo</a>${link('test','Typing test','')}${link('settings','Settings','')}${link('account','Account','')}${link('credits','Credits','')}<button data-jump="top">Back to top ↑</button></footer></div>`)
+ <footer><div><a href="#home" class="brand"><img src="./beacon.svg" alt="" width="42">typo</a><p>Touch typing through play.</p></div>
+ <div><small>PRACTISE</small>${link('course','Course','')}${link('test','Typing test','')}${link('games','Arcade','')}</div>
+ <div><small>YOUR SPACE</small>${link('progress','Dashboard','')}${link('account','Account','')}${link('settings','Settings','')}</div>
+ <div><small>ABOUT</small>${link('credits','Credits','')}<button data-jump="top">Back to top ↑</button></div></footer></div>`)
  document.querySelectorAll<HTMLElement>('.lineup figure').forEach(f=>portrait(f.querySelector('div')!)(f.querySelector('figcaption')!.textContent!))
  $('#guideHere').onclick=()=>$('#firstTour').click()
  rooftops($('.roofGame'),n=>{

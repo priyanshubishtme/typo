@@ -149,3 +149,5 @@ The remaining browser annotations still need work. In particular, improve the la
 
 Verified with production build, 30 automated tests, and a 778px browser smoke test of the homepage, flight-log plan, and arcade selection. Production build still warns about large chunks and eval inside the Threepipe dependency. The full songbook build and other annotated flows have not been verified in this pass.
 
+
+Review 1–10 and 25. Use Dashboard for the calendar, personal drill and keyboard report shortcuts. Check phone widths with the songbook build before release.

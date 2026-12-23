@@ -106,8 +106,8 @@ export function gamesPage(){
  controls.forEach((b,i)=>{
    stages[i](painter(b.querySelector('canvas')!),{energy:.8,text:samples[i],at:0,misses:0,progress:.5,clock:.5,time:0,t:0,hurt:1,burst:1,showcase:true,level:difficulty(i)})
    b.onfocus=()=>{if(i!==selected)select(i)}
-   b.title='Quick play · '+games[i][0]
-   b.onclick=()=>game(i,undefined,i===selected?+level.value:difficulty(i),+length.value)
+   b.title='Select '+games[i][0]
+   b.onclick=()=>select(i)
    b.onkeydown=e=>{
      if(!['ArrowUp','ArrowDown'].includes(e.key))return
      e.preventDefault()

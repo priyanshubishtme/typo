@@ -48,7 +48,7 @@ const nav=[
 ] as const
 function header(page:string){
  $('header').innerHTML=`<a class="brand" href="#${page==='welcome'?'':'home'}">${page==='welcome'?planet:icon(MonitorDot)}typo</a>
- ${page==='welcome'?`<div role="navigation" aria-label="Explore Typo" class="welcomeNav"><button data-jump="modes">Explore</button><button data-jump="routine">Daily practice</button><button data-jump="crew">Story</button><a href="#insights">Insights</a></div><div class="signActions">${user?link("account",user.name):link("account/login","Sign in","")+link("account/signup","Sign up","btn hot")}</div>`:`<nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,page===id?'active':'')).join('')}</nav>
+ ${page==='welcome'?`<div role="navigation" aria-label="Explore Typo" class="welcomeNav"><button data-jump="modes">Explore</button><a href="#progress">Daily practice</a><button data-jump="crew">Story</button><a href="#insights">Insights</a></div><div class="signActions">${user?link("account",user.name):link("account/login","Sign in","")+link("account/signup","Sign up","btn hot")}</div>`:`<nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,page===id?'active':'')).join('')}</nav>
  <div class="tools"><button aria-label="Toggle sound" aria-pressed="${data.mute}" title="Toggle sound" id="mute">${icon(data.mute?VolumeX:Volume2)}</button>
  <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`}
  <details class="drawer"><summary title="Menu" aria-label="Menu">${icon(Menu)}</summary>

@@ -62,3 +62,7 @@ body[data-page=account] .signForm{padding:clamp(22px,4vw,44px);border:1px solid 
 @media(min-width:761px) and (max-width:970px){body:not([data-page=welcome]) .drawer .mainLink:nth-child(-n+6){display:none}}
 @media(max-width:760px){.welcomeNav{display:none}}
 
+.cityGuide #radar{grid-template-columns:1fr}
+.flight #routine{margin:24px 0;padding:24px;border:1px solid var(--rim);border-radius:16px}
+.cityGuide footer{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+

@@ -1,6 +1,4 @@
 import {Run} from './engine'
-import {data,link} from './state'
-import {day,offset} from './analytics'
 import './radar.css'
 
 // No synthetic history. The visitor can rehearse the actual scoring rule
@@ -8,25 +6,13 @@ import './radar.css'
 export function radar(host:HTMLElement){
  const target='the last train leaves at nine'
  let run=new Run(target),elapsed=0
- const recent=Array.from({length:7},(_,i)=>{
-   const date=offset(new Date(),i-6)
-   const d=data.log[day(date)]
-   return {name:date.toLocaleDateString('en',{weekday:'short'}),runs:d?.runs||0}
- })
- const peak=Math.max(1,...recent.map(r=>r.runs))
- const days=recent.reduce((n,r)=>n+Number(r.runs>0),0)
- const sessions=recent.reduce((n,r)=>n+r.runs,0)
  host.innerHTML=`<div class="firstRun">
  <small>TRY A LINE</small><h2>See every keystroke.</h2>
  <p>Type the line below. Backspace fixes the text. Each missed key still counts toward your accuracy.</p>
  <label class="testDrive"><span class="miniLine"></span><input aria-label="Type the sample line" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="${target.length}"></label>
  <div class="demoLive"><b></b><b></b><button>Reset</button></div>
  <p class="demoHelp" role="status"></p></div>
- <aside><small>YOUR LAST 7 DAYS</small>
- <h3>${sessions} session${sessions===1?'':'s'} · ${days} active day${days===1?'':'s'}</h3>
- <div class="tinyBars">${recent.map(r=>`<div><b>${r.runs}</b><i style="height:${Math.max(2,78*r.runs/peak)}px"></i>${r.name}</div>`).join('')}</div>
- <p>${sessions?'Open a chart to see how your speed and accuracy changed.':'Finish a test, lesson or game to start your chart.'}</p>
- <div class="actions">${link('insights','Insights ↗','')}${link('progress','Flight log ↗','')}</div></aside>`
+ `
  const input=host.querySelector('input')!,line=host.querySelector<HTMLElement>('.miniLine')!
  const [speed,accuracy]=host.querySelectorAll('.demoLive b')
  const help=host.querySelector('.demoHelp')!

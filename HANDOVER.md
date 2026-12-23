@@ -141,3 +141,11 @@ Let listeners mark real lyric starts by ear with replay and undo. Next — Conti
 Sync eight sung recordings by ear and share Hindi timing with the music video. Next — Find another 22 cleared vocal performances and provision the public profile server
 Give Typo a lightweight animated landing page and direct routes into practice and story. Next — Expand arcade and review hand-timed song cues
 Seven timed rounds and 30 unit tests passed. Both builds passed. Review 3D Courier rendering when workspace credits permit. The HD landing preview predates the seventh cartridge. See docs/PLAY.md.
+# Feedback follow-up
+
+The landing page no longer includes the seven-day chart. The 30-day practice plan is available in Flight log, and the landing page directory is limited to four destinations. Arcade cartridge buttons now select a game and leave its settings visible until Play is pressed. The landing navigation links to the plan in Flight log.
+
+The remaining browser annotations still need work. In particular, improve the landing demo and footer, mobile navigation and exit controls, synced lyrics and mobile media library, flight-log visualizations, 2D and 3D station interactions, guided lessons, radio, arcade screens, story selection and additional playable diner and story content. Review annotations 1, 4, 6–8, 9–20 and 22–33 individually before marking them complete. Annotation 5 is addressed by limiting the directory to four links, while its visual design can still improve. Annotation 9 is partially addressed by placing the plan next to personal practice.
+
+Verified with production build, 30 automated tests, and a 778px browser smoke test of the homepage, flight-log plan, and arcade selection. Production build still warns about large chunks and eval inside the Threepipe dependency. The full songbook build and other annotated flows have not been verified in this pass.
+

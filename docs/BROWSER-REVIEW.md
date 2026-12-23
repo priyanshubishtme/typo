@@ -58,3 +58,18 @@ Use the beta build for this checklist. The [play guide](PLAY.md) covers the cont
 ## Verification limits
 
 The [browser regression script](../spec/annotations.mjs) checks selected flows in an isolated Chromium profile. See [verification instructions](../VERIFY.md). Use real phones to evaluate keyboard overlays, touch comfort and speaker output. The standard and songbook builds have different media catalogs. A working cue on one track does not verify every lyric or timestamp.
+
+## Follow-up audit
+
+The original checklist was a set of review instructions. These are the checks run against the updated beta in isolated Edge profiles.
+
+| Area | Evidence | Coverage |
+| --- | --- | --- |
+| Landing and guide | `landing.mjs` and `guide.mjs` | Six landing widths from 320 to 1920 pixels, sample input, Dashboard calendar, onboarding, 21 exercises and a 750-character wrapping check |
+| Station, reports and diner | `review-navigation.mjs` and `diner.mjs` | Footer, matching logo, time chart alignment at 390 and 778 pixels, key pair direction, mouse clicks on 3D keys, radio frequency, fixed text link, Rafi, laptop, walking and three After Hours cases |
+| Games and scoring | `annotations.mjs` and `arcade.mjs` | All seven games selected, launched, paused and exited in both graphics modes. Seven timed rounds completed in 2D with a simulated clock. Resolved three rail puzzles and reopened a typing result with corrected accuracy. |
+| Audio and captions | `audio.mjs`, `local-media.mjs` and `timing.mjs` | Narration events, mixer, key sounds, mute, imported audio, edits, reload, removal and manual line timing |
+| Library | `library.mjs`, `songbook.mjs` and `folk.mjs` | Standard playback of 34 audio choices and six videos. Checked cue bounds and first-key scoring for the 67 optional songs and eight hand-timed recordings plus the matching video. |
+| Playlist | `playlist.mjs` | Four curated lists, forward and back, score after changing tracks and favorite order after reload at 390 pixels |
+
+The optional build has 85 synchronized vocal tracks across languages, including 72 English and six Hindi or regional folk recordings. No recordings were added in this update. Source timing and hand transcription still require listening review. Phone checks used browser viewports. The tests do not establish real-device frame rates or speaker quality. Night Line uses a dispatch puzzle for travel. The free-walking area is the diner.

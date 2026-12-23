@@ -6,6 +6,18 @@ The browser scripts use Playwright Core and a disposable Edge profile. They do n
 
 Run `npm run build:songbook` and start the local profile server with `PORT=4492`. Restart the server after rebuilding so the static file index includes the latest hashed assets. Run `node spec/annotations.mjs`. Override `TYPO_URL` with a URL ending in a slash to use a different local server. The check uses a fresh browser context, WebGL and the first synced song. See the [browser checklist](docs/BROWSER-REVIEW.md) for manual review.
 
+For the follow-up audit, set `TYPO_URL` to the running songbook server and run these browser checks from the repository root.
+
+```powershell
+$env:TYPO_URL = 'http://127.0.0.1:4492/'
+foreach ($check in 'annotations','review-navigation','playlist','songbook','folk','timing','local-media','audio','diner','arcade','landing','guide') {
+    node "spec/$check.mjs"
+    if ($LASTEXITCODE) { throw "$check failed" }
+}
+```
+
+Run `node spec/library.mjs` separately with `TYPO_URL` pointing to the standard production build. Its count assertions cover the 34 standard audio choices and six videos. The songbook build adds optional recordings. The navigation check uses the 778 × 782 review viewport with reduced motion for reproducible 3D mouse positions.
+
 ## Release checks
 
 Run the production server from [README](README.md) before starting these tests.

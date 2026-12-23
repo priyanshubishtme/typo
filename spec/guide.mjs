@@ -30,7 +30,7 @@ try{
    await click('[data-block="'+(i*6+3)+'"]')
    for(let k=0;k<3;k++){
      await p.keyboard.type(await p.textContent('#line'))
-     await click('#next')
+     await click(k===2?'#back':'#next')
    }
    await click('.exercises a[href="#course"]')
  }

@@ -161,3 +161,5 @@ Input follow-up. The 2D warm-up includes every home-row letter. The first 3D key
 Beta release review. Keep the seven game links in their own grid. A custom test with one corrected miss should record both the initial accuracy and 100% after edits. Use the browser regression script and docs/PLAY.md. The two production builds and 30 unit tests passed. Vite warns about large chunks and eval in Threepipe. Use physical phones for final touch, keyboard and audio review.
 
 Playlist audit. Restored both language-specific synced filters and added four curated mixes, ordered favorites, previous and next track controls, and native video controls for flat playback. The catalog contains the same recordings. See spec/playlist.mjs and MEDIA.md.
+
+Browser audit. Updated landing, course, arcade and standard media tests to follow current navigation. Added real pointer checks in spec/review-navigation.mjs. See docs/BROWSER-REVIEW.md for scope and limitations. Both builds and 30 unit tests passed.

@@ -16,6 +16,8 @@ try{
    const seconds=[120,180,300][i%3]
    await p.selectOption('#length',String(seconds))
    await p.click('[data-game="'+i+'"]')
+   assert.equal(await p.inputValue('#gameSelect'),String(i))
+   await p.click('#launch')
    await p.keyboard.type('~')
    await p.click('#pause')
    await p.clock.fastForward(65000)

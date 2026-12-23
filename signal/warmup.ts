@@ -6,11 +6,11 @@ export function warmup(){
  const phrases=['flash','a sad lad','ask dad','fall','shall']
  let row=0,at=0
  const out=$('#deskPrompt'),hint=$('#warmHint')
- const keys=[...'asdf jkl;']
+ const keys=[...'asdfghjkl; ']
  const buttons=keys.map(k=>{
    const b=document.createElement('button')
    b.textContent=k===' '?'Space':k.toUpperCase()
-   b.onclick=()=>press(k)
+   b.onclick=()=>{press(k);b.blur()}
    $('#tapRow').append(b)
    return b
  })

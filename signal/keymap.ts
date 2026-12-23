@@ -93,7 +93,7 @@ export function keymap(){
    const host=$(q)
    const max=Math.max(1,...list.map(p=>p.time))
    host.innerHTML=list.map(p=>`<button style="--ratio:${100*p.time/max}%" class="${q==='#nextPairs'?'transition':'slowPair'}">${pairLabel(p.key)} <b>${ms(p.time)}</b> ×${p.n} ↗</button>`).join('')||
-     '<span class="logNote">No clean pairs recorded yet.</span>'
+     '<span class="logNote">No clean pairs recorded yet. <a href="#test">Take a typing test ↗</a></span>'
    host.querySelectorAll('button').forEach((button,j)=>{
      const pair=list[j].key
      button.title='Practise '+pair.replaceAll(' ',' Space ')

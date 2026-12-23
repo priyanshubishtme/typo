@@ -13,13 +13,13 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
  tip.hidden=true
  document.body.append(tip)
  function active(){
-   return (['home','welcome'].includes(document.body.dataset.page||'')||!!document.querySelector('.console'))&&document.body.classList.contains('immersive')
+   return (['home','welcome'].includes(document.body.dataset.page||'')||!!document.querySelector('.console,.demoCopy'))&&document.body.classList.contains('immersive')
  }
  function find(e:MouseEvent){
-   if(!active()||(e.target as Element).closest('#dialPopup,button,a,header,.introText,.cityGuide,footer,.console>.row,.viewport,.crt,dialog'))return
+   if(!active()||(e.target as Element).closest('#dialPopup,button,a,header,.introText,.demoCopy,.prep,#reach,.cityGuide,footer,.console>.row,.viewport,.crt,dialog'))return
    cursor.set(2*e.clientX/innerWidth-1,1-2*e.clientY/innerHeight)
    ray.setFromCamera(cursor,scene.viewer.scene.mainCamera)
-   const round=!!document.querySelector('.console')
+   const round=!!document.querySelector('.console,.demoCopy')
    const hit=ray.intersectObjects(props.filter(p=>p.body.visible&&p.body.parent?.visible).map(p=>p.body),true).find(h=>h.object.visible)
    if(!hit)return
    let obj=hit.object

@@ -26,6 +26,13 @@ export function airplay(){
  narrow.addEventListener('change',dock)
  cleanups.add(()=>narrow.removeEventListener('change',dock))
  $('#dismissLibrary').onclick=()=>sheet.close()
+ shelf.addEventListener('click',e=>{
+   if(sheet.open&&(e.target as Element).closest('.addLocal')){
+     e.preventDefault()
+     sheet.close()
+     $('#tracks').click()
+   }
+ })
  const hold=$<HTMLInputElement>('#hold'),speed=$<HTMLSelectElement>('#speed'),slider=$<HTMLInputElement>('#seek')
  const dialog=(s:string)=>$<HTMLDialogElement>('#'+s)
  const btn=(s:string)=>$<HTMLButtonElement>('#'+s)
@@ -294,6 +301,10 @@ export function airplay(){
    $('#onAir').textContent=live?'ON AIR':waiting?'WAIT':'STANDBY'
    $('.receiver').classList.toggle('playing',live)
    tick();render()
+   if(live&&!main.querySelector('dialog[open]')&&document.activeElement!==input){
+     const panel=$('.lyricPanel')
+     if(panel.getBoundingClientRect().bottom>innerHeight)panel.scrollIntoView({block:'nearest',behavior:'instant'})
+   }
  }
  video.onplaying=video.onpause=playback
  video.onwaiting=()=>session.pause()
@@ -325,7 +336,10 @@ export function airplay(){
    if(!e.repeat)submit(e.key)
  }
  document.addEventListener('keydown',key)
- stage.onclick=()=>input.focus({preventScroll:true})
+ stage.onclick=()=>{
+   input.focus()
+   if(video.paused&&!waiting&&!done&&!btn('playMusic').disabled)void play()
+ }
  input.onpaste=e=>e.preventDefault()
  input.ondrop=e=>e.preventDefault()
  input.onbeforeinput=e=>{
@@ -335,7 +349,6 @@ export function airplay(){
    else if(e.inputType==='insertText'&&e.data)for(const c of e.data)submit(c)
  }
  input.oninput=()=>render()
- input.onfocus=()=>{if(video.paused&&!waiting&&!done&&!btn('playMusic').disabled)void play()}
  function submit(k:string){
    if(video.paused&&!waiting||done)return
    tick()

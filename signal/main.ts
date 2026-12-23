@@ -74,7 +74,7 @@ function home(){
  <small><i></i> ${data.chapter===7?'RESCUE COMPLETE':'STORY MODE'}</small>
  <h1>The Last<br><em>Signal</em></h1>
  <p>${data.chapter===7?'Mira is home. Replay the story or choose another mission.':'Type the messages that guide Mira home.'}</p>
- <div class="actions">${link('story',icon(Play)+(data.chapter?'Continue story':'Story map'),'btn hot')}${link('titan',icon(Compass)+'Titan Hunt')}</div>
+ <div class="actions">${link(data.chapter||data.storyLine?'story/'+(data.chapter+1):'map',icon(Play)+(data.chapter===7?'See ending':data.chapter||data.storyLine?'Continue story':'Story map'),'btn hot')}${link('titan',icon(Compass)+'Titan Hunt')}</div>
  </section>
  <section class="deskPlay"><small>KEYBOARD WARM-UP</small><output id="deskPrompt"></output><div id="tapRow"></div><span id="warmHint">Type the message or tap a key.</span></section>
  <div class="deskTools"><div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D</button><button id="roomMode">3D</button></div>

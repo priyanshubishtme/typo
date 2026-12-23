@@ -73,9 +73,13 @@ function drill(i:number,j:number){
 function lesson(i:number){
  clear()
  const [name,demo,target,tip]=lessons[i]
- main.innerHTML=`<small>LESSON ${pad(i+1)} · ${SYSTEMS[i].name} · STEP 1 / 3 · WATCH</small><h2>${name}</h2><p>${tip}</p>
- <div class="row"><button class="btn hot" id="guide">Guided practice →</button><button id="watch" class="btn">Pause demo</button><label>Speed <select id="tempo" aria-label="Demo speed"><option value="950">Slow</option><option value="520">Normal</option><option value="270">Fast</option></select></label><code></code></div>
+ main.innerHTML=`<button id="lessonList">← Course</button> <small>LESSON ${pad(i+1)} · ${SYSTEMS[i].name} · STEP 1 / 3 · WATCH</small><h2>${name}</h2><p>${tip}</p>
+ <div class="row"><button class="btn hot" id="guide">Guided practice →</button><button id="watch" class="btn">Pause demo</button><button id="nextKey" class="btn">Next key</button><label>Speed <select id="tempo" aria-label="Demo speed"><option value="950">Slow</option><option value="520">Normal</option><option value="270">Fast</option></select></label><code></code></div>
  <div id="reach"></div><div class="demoCopy"><b></b><span>Watch the finger guide or press ${demo[0]} to start</span></div><div class="actions prep"><button id="allDrills">All ${i===6?16:14} exercises →</button>${drills[i].map(([title],j)=>`<button data-practice="${j}">${title} ↗</button>`).join('')}</div><div id="desk"></div>`
+ $('#lessonList').onclick=()=>{
+   if(location.hash==='#course')window.dispatchEvent(new Event('hashchange'))
+   else location.hash='course'
+ }
  $('#allDrills').onclick=()=>{
    const route='#course/library/'+(i+1)
    if(location.hash===route)window.dispatchEvent(new Event('hashchange'))
@@ -86,8 +90,12 @@ function lesson(i:number){
  let index=0,hold=false
  $('#watch').onclick=()=>{hold=!hold;track();$('#watch').textContent=hold?'Play demo':'Pause demo'}
  main.querySelectorAll<HTMLButtonElement>('[data-practice]').forEach(b=>b.onclick=()=>drill(i,Number(b.dataset.practice)))
- function show(){
-   if(hold||document.hidden)return
+ $('#nextKey').onclick=()=>{
+   if(!hold)$('#watch').click()
+   show(true)
+ }
+ function show(manual=false){
+   if((hold&&!manual)||document.hidden)return
    const step=index++%demo.length,k=demo[step]
    const home='asdf jkl;'[finger(k)]
    const move=k===' '?'Tap Space with a thumb':base(k)===home?'Tap '+home.toUpperCase()+' from rest':'Reach from '+home.toUpperCase()+' to '+base(k).toUpperCase()+' and return'
@@ -125,7 +133,7 @@ function lesson(i:number){
    clearInterval(timer)
  })
  const ready=(e:KeyboardEvent)=>{
-   if(e.key===demo[0]&&!e.ctrlKey&&!e.metaKey&&!e.repeat&&!(e.target as HTMLElement).closest?.('select')){
+   if(e.key===demo[0]&&!e.ctrlKey&&!e.metaKey&&!e.repeat&&!(e.target as HTMLElement|null)?.closest?.('select,#dialPopup')){
      e.preventDefault()
      $('#guide').click()
      window.dispatchEvent(new KeyboardEvent('keydown',{key:e.key}))

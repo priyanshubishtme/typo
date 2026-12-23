@@ -68,9 +68,9 @@ body .flight #routine h2{font:600 clamp(22px,3vw,35px) 'Space Grotesk'}
 #deskPrompt{display:block;font:clamp(22px,2vw,32px) var(--mono);white-space:pre;margin:13px 0}
 #deskPrompt span{color:#75e0c8}
 #deskPrompt mark,#tapRow .lit{background:#ffc775;color:#1d1221}
-#tapRow{display:flex;gap:4px;margin-bottom:12px}
+#tapRow{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px 4px;margin-bottom:12px}
 #tapRow button{background:#393954;border-radius:6px;justify-content:center;flex:1;min-width:0;padding:10px 0;box-shadow:0 3px #080a19;font:14px var(--mono)}
-#tapRow button:nth-child(5){flex:2.2}
+#tapRow button:last-child{grid-column:3/9}
 #tapRow button:active{transform:translateY(3px)}
 #warmHint{color:#cecbe3;font-size:14px}
 body:not(.immersive) .cockpit{padding-inline:6vw;justify-content:space-between;gap:22px}
@@ -145,5 +145,26 @@ body .manifest .board button{text-align:left;white-space:normal}
  body[data-page=map] .case .manifest{display:contents}
  body[data-page=map] .case .letters{order:-1;margin:0}
  body[data-page=map] .case .letters .actions{justify-content:center}
- body[data-page=map] .case{gap:10px}
+ body[data-page=map] .case{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ body .mapTools.paperMap #chartType{display:block;margin:auto;text-align:center}
+ body[data-page=map] .case .manifest #missionGoal{order:-1}
+ body[data-page=map] .case .manifest #missionLabel,body[data-page=map] .case .manifest #missionName{order:-1;margin:0}
+ body[data-page=map] .case .manifest .letters{order:-2}
+}
+
+#lessonList{font-size:14px;color:#ffcb8c;padding:4px 10px 4px 0}
+@media(max-width:839px){
+ body .airplay:not(.cinema) .faceplate{padding:10px;gap:6px}
+ body .airplay:not(.cinema):not(.watching) .airTV :is(#stereo,#tape){height:clamp(120px,18dvh,180px)}
+ body .airplay:not(.cinema) .lyricPanel{padding:10px 12px}
+ body .airplay:not(.cinema) #typingStage{margin-block:6px;padding:8px 12px}
+ body .airplay:not(.cinema) #typingStage #nowLine{font-size:21px;min-height:1.4em}
+ body .airplay:not(.cinema) .airMetrics{grid-template-columns:repeat(5,1fr);gap:4px}
+ body .airplay:not(.cinema) .airMetrics span{font-size:11px}
+ body .airplay:not(.cinema) .airMetrics span b{font-size:15px}
+ body .airplay:not(.cinema) #airNote{margin-top:6px}
+}
+@media(max-height:510px){
+ body.immersive main .console[data-cabinet],body.immersive main .console{top:2vh;width:min(94vw,180dvh)}
+ body main .console .viewport .field{height:clamp(120px,44dvh,205px)}
 }

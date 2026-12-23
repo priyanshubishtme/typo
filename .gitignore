@@ -9,5 +9,4 @@ playwright-report
 *.log
 .tmp
 
-/studio/
 /beta-access/

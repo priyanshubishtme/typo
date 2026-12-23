@@ -550,4 +550,4 @@ Full film including credits transcoded to H.264/AAC. English subtitles provided 
 https://mango.blender.org/about/
 https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov
 https://download.blender.org/demo/movies/ToS/subtitles/TOS-en.srt
-First flight, First build and Night orbit — original productions for this project.
+First flight and Night orbit — original productions for this project.

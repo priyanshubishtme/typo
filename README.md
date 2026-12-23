@@ -2,15 +2,13 @@
 
 [Beta setup](BETA-JOURNEY.md) · [Play guide](docs/PLAY.md) · [HD preview](docs/Typo-HD.png) · [Music licences](MEDIA.md)
 
-[Type to the beat](https://priyanshubishtme.github.io/typo/nightshift/#music) · [Song and video guide](MEDIA.md) · [Veyra courses](COURSES.md) · [Managed desktop](server/desktop/README.md) · [Linux VM](server/lab/README.md)
-
-[Veyra beta and invitation guide](SYSTEM.md) · [Windows installer](https://priyanshubishtme.github.io/typo/nightshift/VeyraSetup.exe) · [Architecture, privacy and deployment](RELEASE.md)
+[Type to the beat](https://priyanshubishtme.github.io/typo/nightshift/#music) · [Song and video guide](MEDIA.md)
 
 [Titan Hunt](https://priyanshubishtme.github.io/typo/nightshift/#titan) · [Treasure hunt](https://priyanshubishtme.github.io/typo/nightshift/#map/hunt) · [Play Night Shift](https://priyanshubishtme.github.io/typo/nightshift/) · [Training](https://priyanshubishtme.github.io/typo/nightshift/#course) · [Arcade](https://priyanshubishtme.github.io/typo/nightshift/#games)
 
 You’re Kabir on the night desk aboard Kestrel 09. Mira’s capsule is drifting. Repair the station, follow memories from Earth and decide which signal will bring her home.
 
-[Typo video guide](https://priyanshubishtme.github.io/typo/nightshift/first-flight.webm) · [Veyra video guide](https://priyanshubishtme.github.io/typo/nightshift/studio/first-build.webm) · [Server-side Linux setup](server/README.md)
+[Typo video guide](https://priyanshubishtme.github.io/typo/nightshift/first-flight.webm)
 
 ## Getting started
 

@@ -4,19 +4,19 @@
 
 ![Mira and Dot above the lake on the landing page](Typo-HD.png)
 
-This 1920 × 1080 preview shows the landing layout before the seventh cartridge was added.
+The 1920 × 1080 preview shows the beta landing page. Try **Catch the last train** below the mode selector. The train moves with correct characters, and Replay clears the sample without adding a session.
 
 ## First session
 
-1. Select **How to play** to try the F and J keys. **Start typing** takes you to the station, where you can select a quiet 2D keyboard or a 3D desk.
-2. Open **Typing course** for placement and guided practice. Follow the finger cues. Pass each challenge at 95% accuracy to unlock the next lesson.
+1. Select **How to play** to try the F and J keys. **Start typing** takes you to the station, where you can tap the 2D home row or click individual keys in the 3D room. Start with **flash**. At 760 pixels wide or less the station uses 2D.
+2. Open **Typing course** for placement and guided practice. Choose a lesson, then watch the highlighted keys or use **Next key** to step through each reach. Tap the first key or choose **Guided practice**. The Practice library lets you repeat a drill. Pass each challenge at 95% accuracy to unlock the next lesson.
 3. Select **Speed test** for a baseline. Corrected mistakes count toward keypress accuracy. Your final text shows what you fixed. Print a named certificate from the result page.
-4. Try **Daily practice** for a 30-day routine. A completed lesson, test or game counts toward your active days. The sample on the landing page stays out of your history.
+4. Open **Dashboard** or **Flight log** and choose **30-day challenge** for a personal drill and calendar. A completed lesson, test or game counts toward your active days. The sample on the landing page stays out of your history.
 5. In **Flight log**, choose a key and inspect the transitions after it. In **Insights**, choose a game or activity to compare saved sessions.
 
 ## Playing the arcade
 
-Click a cartridge to launch quickly. To customize first, select a title from the preview menu, choose a level and a two-, three- or five-minute round. The target panel gives the equivalent pace, required keys and minimum accuracy. A missed character must be retried. Escape pauses and resumes.
+Click a cartridge or select a title from the preview menu. Choose a level and a two-, three- or five-minute round. Press **Play** to launch. Use **Exit** to get back to the cartridge selector. The target panel gives the equivalent pace, required keys and minimum accuracy. A missed character must be retried. Escape pauses and resumes.
 
 | Game | Task | What to watch |
 | --- | --- | --- |
@@ -32,9 +32,10 @@ For Comet courier, a corrected spelling can advance the plane while the missed p
 
 ## Stories and media
 
-- **Story** leads to seven rescue chapters. Choose **Treasure hunt** on the island for a separate journal mystery.
+- **Stories** leads to seven rescue chapters. Choose **Treasure hunt** on the island for a separate journal mystery.
 - **Titan Hunt** opens a desktop with eight investigations. Read Inbox and Files, listen to the radio and submit answers in Terminal.
-- **Night Owl diner** has three After Hours mysteries. Use WASD and drag to look around. At Booth 9 press Enter. The clickable sign is also available.
+- **Night Owl diner** has three After Hours mysteries. Use WASD and drag to look around. At Booth 9 press Enter. You can also click a sign or open **Destinations**. On a touch screen hold the direction arrows to walk or turn.
+- **Night Line** is a separate three-chapter puzzle. Select Rafi or Noor’s name in the diner to hear their side of the story. Click the laptop on the counter, or choose Night Line on the island. Turn each track clockwise until the illuminated line connects both arrows, then select **Send train**. A failed dispatch gives a clue. Completed routes unlock the next chapter. Insights keeps your fewest turns for each trip.
 - **Type to the beat** follows a song or film. Choose a synced collection, press Play and follow the highlighted words. For a recording of your own, see [Tap to sync](../MEDIA.md#time-lyrics-by-ear).
 
 ## Design and performance

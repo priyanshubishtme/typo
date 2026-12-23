@@ -33,7 +33,7 @@ export function welcome(){
    const [title,body]=steps[step]
    dialog.innerHTML=`<div class="walkRow"><small>${icon([Radio,Keyboard,GraduationCap,Keyboard,Map,Gamepad2,Radio,BookOpen,ChartSpline][step])} GUIDE · 0${step+1} / 09</small><button id="skip">Close ×</button></div>
    <h2>${title}</h2><p>${body}</p>
-   ${step===5?'<div class="guideGames">'+games.map(([title,,goal],i)=>'<a href="#games/'+i+'"><b>'+title+' ↗</b>'+goal+'</a>').join('') : ''}
+   ${step===5?'<div class="guideGames">'+games.map(([title,,goal],i)=>'<a href="#games/'+i+'"><b>'+title+' ↗</b>'+goal+'</a>').join('')+'</div>' : ''}
    ${step===4?'<div class="guideGames"><a href="#map">Rescue route ↗</a><a href="#map/hunt">Treasure hunt ↗</a><a href="#diner">Night Owl diner ↗</a><a href="#nightline">Night Line ↗</a></div>':''}
    ${step===1?
     '<div id="tourKeys"></div><p id="tourHint" role="status"></p>':

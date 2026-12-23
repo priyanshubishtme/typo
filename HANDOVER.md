@@ -145,9 +145,7 @@ Seven timed rounds and 30 unit tests passed. Both builds passed. Review 3D Couri
 
 The landing page no longer includes the seven-day chart. The 30-day practice plan is available in Flight log, and the landing page directory is limited to four destinations. Arcade cartridge buttons now select a game and leave its settings visible until Play is pressed. The landing navigation links to the plan in Flight log.
 
-The remaining browser annotations still need work. In particular, improve the landing demo and footer, mobile navigation and exit controls, synced lyrics and mobile media library, flight-log visualizations, 2D and 3D station interactions, guided lessons, radio, arcade screens, story selection and additional playable diner and story content. Review annotations 1, 4, 6–8, 9–20 and 22–33 individually before marking them complete. Annotation 5 is addressed by limiting the directory to four links, while its visual design can still improve. Annotation 9 is partially addressed by placing the plan next to personal practice.
-
-Verified with production build, 30 automated tests, and a 778px browser smoke test of the homepage, flight-log plan, and arcade selection. Production build still warns about large chunks and eval inside the Threepipe dependency. The full songbook build and other annotated flows have not been verified in this pass.
+See [the browser checklist](docs/BROWSER-REVIEW.md) for controls, limitations and the mapping for pins 1–33. The current beta includes a new Full HD screenshot in docs/Typo-HD.png. Run the local server against the full songbook build for the media check. Rebuild before starting the server, since sirv indexes the static assets at startup.
 
 
 Review 1–10 and 25. Use Dashboard for the calendar, personal drill and keyboard report shortcuts. Check phone widths with the songbook build before release.
@@ -159,3 +157,5 @@ Reviews 11–12, 17–22, 24 and 27–32. Follow the gold key in the station, us
 Reviews 23, 26 and 33. Open Night Line via the island or the diner laptop. Rotate tracks, send the train and check best turns in Insights. Rescue and treasure keep independent progress.
 
 Input follow-up. The 2D warm-up includes every home-row letter. The first 3D key can start guided practice without a DOM keyboard event target. Use Next key for manual stepping. The mobile player scrolls its cue into view during playback. The island brief and rescue controls precede the map in compact layouts. See spec/annotations.mjs for repeatable checks.
+
+Beta release review. Keep the seven game links in their own grid. A custom test with one corrected miss should record both the initial accuracy and 100% after edits. Use the browser regression script and docs/PLAY.md. The two production builds and 30 unit tests passed. Vite warns about large chunks and eval in Threepipe. Use physical phones for final touch, keyboard and audio review.

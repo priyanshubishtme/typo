@@ -168,3 +168,7 @@ The measured browser was Edge on Windows. Other browser engines, subjective narr
 - [x] Sync eight sung recordings by ear and share Hindi timing with the music video
 - [x] Give Typo a lightweight animated landing page and direct routes into practice and story
 - [x] Add Comet courier, goals, game and After Hours reports, lyric corrections and Full HD play guide.
+
+- [x] Move the practice calendar to Flight log and give the station an interactive warm-up.
+- [x] Add a narrow-screen media library, typed cue input, lesson stepping and small-window game controls.
+- [x] Connect Night Owl to Night Line, three rail puzzles with a separate record of best turns.

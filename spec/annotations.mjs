@@ -26,6 +26,10 @@ try{
  await p.keyboard.press('Escape')
  await p.keyboard.type('flash')
  assert.equal(await p.innerText('#warmHint'),'Sent! Next message')
+ await click('#firstTour')
+ await p.selectOption('#tourJump',{label:'Seven arcade games'})
+ assert.equal(await p.locator('.guideGames a').count(),7)
+ await p.keyboard.press('Escape')
  await go('course')
  await click('#continue')
  const reach=await p.innerText('#reach')
@@ -58,6 +62,20 @@ try{
      console.log(mode,'arcade',i+1)
    }
  }
+ await go('test')
+ await p.selectOption('#mode',{label:'Custom'})
+ await p.fill('.testing textarea','the last train')
+ await click('#begin')
+ await p.keyboard.type('tx')
+ await p.keyboard.press('Backspace')
+ await p.keyboard.type('he last train',{delay:120})
+ await p.waitForSelector('.award')
+ assert.match(await p.innerText('.award'),/93.3%/)
+ assert.match(await p.innerText('.award'),/100.0%/)
+ await go('progress')
+ await click('#history details summary')
+ await click('#history a[href^="#results/"]')
+ await p.waitForSelector('.award')
  await go('nightline')
  const paths=[[10,11,6,7,8,13,14],[5,6,11,16,17,18,13,8,9],[15,16,11,6,1,2,3,8,7,12,13,14]]
  for(const [chapter,path] of paths.entries()){

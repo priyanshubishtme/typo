@@ -4,7 +4,11 @@ Open Media from the navigation or use #music on your build. The public Pages pre
 
 ## Browse the built-in library
 
-- Songs includes vocal tracks with synchronized text and instrumental practice drills. Videos includes four Blender films and a U.S. Navy Band performance. The text lane sits under the picture in both modes. These files play through the Typo player. Use Credits for individual source information.
+On a phone or a window narrower than 840 pixels, press **Library**. The collection opens over the player and closes when you choose a track. On wider screens it sits beside the player. Search within Songs, Videos, My files or Saved. The **Synced** filter limits Songs to tracks with timed vocals.
+
+Press **Play**. The current cue, your input and the following line appear below the transport controls. On a phone, tap the input to open the keyboard. Type the highlighted words and use Backspace to correct errors. Watch WPM, raw WPM, accuracy, errors and completed lines below the cue. Escape pauses playback. Use **Lyrics & sync** for caption changes.
+
+- Songs includes vocal tracks with synchronized text and instrumental practice drills. Videos includes Blender films, a U.S. Navy Band performance and a Hindi music video in the full collection. The text lane sits under the picture in both modes. These files play through the Typo player. Use Credits for individual source information.
 - My files accepts drag and drop or the upload button. You can select a song or video and matching caption file together. Choose Keep on an imported track to persist its media and captions in IndexedDB. The copy is unencrypted on this device and scoped to the current guest or profile. Anyone with browser storage access can read it. Remove deletes the stored copy. Unsaved imports last only until you leave the player. Clearing site data can delete saved copies. Keep your originals.
 - In 3D, drag the case or TV to turn it. Reset angle returns the front view. Drag across the tape to seek. Click the tape controls or the TV screen to start and pause. The two speaker boxes lower and raise song volume. The TV has its own volume controls. Expand TV hides the library and moves the prompt under the picture. Choose Show library to return.
 - Use the 2D player button for native video controls. Live TV uses native video because some remote providers allow playback but block texture access. Use a trusted direct HTTPS media link. Watch pages are unsupported.

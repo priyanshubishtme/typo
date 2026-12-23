@@ -2,6 +2,10 @@
 
 The browser scripts use Playwright Core and a disposable Edge profile. They do not open the player’s profile. The default executable is the standard Windows Edge installation. Set `BROWSER_EXE` to choose another compatible Chromium executable. The screenshots and run logs go to `.tmp`.
 
+## Browser annotation checks
+
+Run `npm run build:songbook` and start the local profile server with `PORT=4492`. Restart the server after rebuilding so the static file index includes the latest hashed assets. Run `node spec/annotations.mjs`. Override `TYPO_URL` with a URL ending in a slash to use a different local server. The check uses a fresh browser context, WebGL and the first synced song. See the [browser checklist](docs/BROWSER-REVIEW.md) for manual review.
+
 ## Release checks
 
 Run the production server from [README](README.md) before starting these tests.

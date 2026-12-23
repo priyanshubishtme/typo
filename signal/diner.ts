@@ -2,16 +2,17 @@ import * as T from 'three'
 import {main,data,cleanups,$} from './state'
 import './diner.css'
 
-const spots=[
+function destinations(){return [
  ['Booth 9','after/'+Math.min(3,data.afterHours+1),-4,-3],['Jukebox','music',3.15,-.45],['Orders','course',-4,2],
- ['Pinball','games',4,2],['Radio','titan',3,-5],['Exit','home',0,5]
-] as const
+ ['Pinball','games',4,2],['Radio','titan',3,-5],['Exit','home',0,5],['Laptop','nightline',0,-5]
+] as const}
 
 export function diner(){
+ const spots=destinations()
  main.innerHTML=`<section id="diner">
  <canvas tabindex="0" aria-label="Walk with WASD or arrows. Drag to look. Enter opens the nearest station."></canvas>
  <div class="dinerBar"><b>Night Owl</b><a href="#${spots[0][1]}">After hours · ${data.afterHours}/3</a>
- <details><summary>Destinations</summary>${spots.map(([name,path])=>`<a href="#${path}">${name}</a>`).join('')}</details></div>
+ <a href="#nightline">Night Line ↗</a><details><summary>Destinations</summary>${spots.map(([name,path])=>`<a href="#${path}">${name}</a>`).join('')}</details></div>
  <div class="dinerHelp"><span>WASD to walk · Drag to look · ← → turn</span><button id="visit" class="btn hot">Walk up to a sign</button>
  <div>${['↶','↑','↓','↷'].map((s,i)=>`<button class="btn" data-walk="${['arrowleft','w','s','arrowright'][i]}">${s}</button>`).join('')}</div></div></section>`
  const canvas=$<HTMLCanvasElement>('#diner canvas')
@@ -112,6 +113,23 @@ export function diner(){
    const shade=new T.Mesh(new T.CylinderGeometry(.14,.48,.32,24),vinyl)
    shade.position.set(x,3.25,z);scene.add(shade)
  }
+ // Dispatch laptop and two voxel figures behind the night counter.
+ box('#191931',0,1.2,-5.1,.86,.05,.5)
+ box('#1e2237',0,1.47,-5.31,.86,.55,.055)
+ box('!#3cc9c4',0,1.47,-5.27,.78,.45,.02)
+ for(let i=0;i<4;i++)box('#294877',-.12+i*.05,1.62-.092*i,-5.25,.44,.036,.015)
+ for(const x of [-2.4,1.8]){
+   const skin=x<0?'#e99965':'#93523c'
+   box(x<0?'#ffc04e':'#30a7b9',x,1.41,-5.55,.61,.7,.28)
+   box(skin,x,1.96,-5.51,.48,.5,.36)
+   box('#261c33',x,2.21,-5.5,.56,.15,.43)
+   for(const side of [-1,1]){
+     box('#221932',x+.115*side,1.99,-5.32,.056,.08,.035)
+     box(skin,x+.33*side,1.34,-5.39,.12,.35,.19)
+   }
+   box('#522839',x,1.83,-5.32,.14,.028,.04)
+   if(x<0)box('#fff1ef',x,2.36,-5.51,.55,.21,.44)
+ }
  const labels:T.Mesh[]=[]
  function sign(title:string,x:number,y:number,z:number,size:number){
    const c=document.createElement('canvas');c.width=512;c.height=128
@@ -126,6 +144,20 @@ export function diner(){
    mesh.position.set(x,y,z);scene.add(mesh);return mesh
  }
  sign('NIGHT OWL',0,2.94,-5.56,3.7)
+ const crew=[sign('Rafi',-2.4,2.65,-5.43,1.1),sign('Noor',1.8,2.55,-5.43,1.1)]
+ const laptop=new T.Box3(new T.Vector3(-.46,1.16,-5.35),new T.Vector3(.46,1.76,-4.84))
+ const talk=document.createElement('dialog')
+ talk.className='welcome'
+ main.append(talk)
+ function greet(i:number){
+   keys.clear()
+   const lines=i===0?['I keep seeing the same train. Could you check the dispatch laptop?', 'Noor drew that bridge when she was six. Try the line below it.', 'I left a coffee on the counter. Tell her it’s still hot.', 'She made it home. Two coffees today, on the house.']
+     :['This is a recording. If the train goes past twice, send it to the market.', 'The water is rising. There’s a dry platform beneath the bridge.', 'The upper loop passes my switch. Bring the train close and I can jump.', 'Dad kept the lights on all night. That’s how I found the station.']
+   talk.innerHTML=`<small>NIGHT OWL · ${i?'NOOR':'RAFI'}</small><h3>${lines[Math.min(3,Math.floor(data.extra.nightLine||0))]}</h3>
+     <div class="actions"><a class="btn hot" href="#nightline">Open laptop</a><button class="btn">Back to diner</button></div>`
+   talk.querySelector('button')!.onclick=()=>talk.close()
+   talk.showModal()
+ }
  spots.forEach(([name,,x,z])=>labels.push(sign(name,x,1.97,z,1.75)))
  for(const [key,matrices] of batches){
    const mat=key.startsWith('!')?new T.MeshBasicMaterial({color:key.slice(1)}):new T.MeshStandardMaterial({color:key})
@@ -146,7 +178,7 @@ export function diner(){
  function enter(i:number){if(i>=0)location.hash=spots[i][1]}
  visit.onclick=()=>enter(near)
  window.addEventListener('keydown',e=>{
-   if(e.ctrlKey||e.altKey||e.metaKey||e.target instanceof HTMLInputElement)return
+   if(talk.open||e.ctrlKey||e.altKey||e.metaKey||e.target instanceof HTMLInputElement)return
    if(e.key==='Escape')location.hash='home'
    if(e.key==='Enter'&&e.target===canvas)enter(near)
    if(e.key.startsWith('Arrow'))e.preventDefault()
@@ -170,8 +202,12 @@ export function diner(){
    if(travel>5)return
    const r=canvas.getBoundingClientRect(),ray=new T.Raycaster()
    ray.setFromCamera(new T.Vector2((e.clientX-r.left)*2/r.width-1,1-(e.clientY-r.top)*2/r.height),camera)
-   const hit=ray.intersectObjects(labels)[0]
-   if(hit)enter(labels.indexOf(hit.object as T.Mesh))
+   const hit=ray.intersectObjects([...labels,...crew])[0]
+   if(hit){
+     const person=crew.indexOf(hit.object as typeof crew[number])
+     if(person>=0)greet(person)
+     else enter(labels.indexOf(hit.object as T.Mesh))
+   }else if(ray.ray.intersectsBox(laptop))location.hash='nightline'
  }
  const observer=new ResizeObserver(()=>{
    const {clientWidth:w,clientHeight:h}=canvas

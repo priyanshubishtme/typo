@@ -33,7 +33,7 @@ export function story(index=data.chapter,episode=-1){
  let timer=0,awaiting=false,wide=false
  main.innerHTML=`<div class="sceneTitle"><div><small>${special?'AFTER HOURS · '+(episode+1)+' / 03':finale?'07 / 07 · SIGNAL RESTORED':'CHAPTER '+pad(index+1)+' / 07'}</small><h2>${chapter.name}</h2></div>
  <p class="missionBrief">${chapter.objective}</p>
- <button id="map" class="btn">Rescue route ↗</button></div>
+ <button id="map" class="btn">${special?'Night Owl':'Rescue route'} ↗</button></div>
  <div class="monitor"></div>
  <section class="dialogue"><div class="portrait"></div><div class="row"><small id="who"></small>
  <span class="soundbars" aria-hidden="true">${Array.from({length:11},(_,i)=>`<i style="--bar:${i}"></i>`).join('')}</span>
@@ -44,7 +44,7 @@ export function story(index=data.chapter,episode=-1){
  <dialog class="paper"><form method="dialog"><button class="btn">Close ×</button></form><small>RADIO LOG / ${pad(index+1)}</small><article></article></dialog>`
  const display=portrait($('.portrait'))
  const log=$<HTMLDialogElement>('dialog')
- $('#map').onclick=()=>{if(location.hash==='#map')world();else location.hash='map'}
+ $('#map').onclick=()=>{if(special){location.hash='diner';return}if(location.hash==='#map')world();else location.hash='map'}
  function logbook(){
    const heard=chapter.lines.slice(0,line+1)
    $('article').innerHTML=heard.map(s=>`<p><b>${s.split('|')[0]}</b> ${s.split('|')[1]}</p>`).join('')+

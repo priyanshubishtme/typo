@@ -31,10 +31,14 @@ export function expedition(){
  const chapter=Math.min(data.chapter,6)
  main.innerHTML=`<div class="chartHeader"><div><small>THE LAST SIGNAL · ${data.chapter}/7 CLUES</small><h2>Island map</h2></div>
  <div class="mapTabs"><button id="routeTab" aria-pressed="true">Rescue route</button><button id="huntTab" aria-pressed="false">Treasure hunt · ${step}/7</button></div></div>
+ <nav class="storyShelf" aria-label="Side stories">
+ <a href="#diner"><b>Night Owl ↗</b>Walk the diner · ${data.afterHours}/3</a>
+ <a href="#nightline"><b>Night Line ↗</b>Route the train · ${data.extra.nightLine||0}/3</a>
+ <a href="#titan"><b>Titan Hunt ↗</b>Investigate the files · ${data.titan}/8</a></nav>
  <div class="case"><div><div class="island">${locations.map((name,i)=>`<button title="${name}" aria-label="${i+1} · ${name}" data-id="${i}">${i+1}</button>`).join('')}</div>
  <div class="mapTools"><span id="chartType">Island chart</span><button id="leftTurn" aria-label="Rotate left">↶</button><button id="resetView">Reset</button><button id="rightTurn" aria-label="Rotate right">↷</button><button id="zoomMap">Zoom</button><button id="zoomOut" aria-label="Zoom out" title="Zoom out">${glyph(ZoomOut)}</button></div></div>
  <aside class="manifest"><small id="missionLabel"></small><h3 id="missionName"></h3><p id="missionGoal" aria-live="polite"></p><div class="board"></div></aside></div>
- <div class="letters"><div class="actions">${link('map/inbox',glyph(Mail)+'Inbox ('+data.mail.length+')')}<button id="resumeStory" class="btn hot">${data.chapter===7?'See ending':'Continue rescue'}</button></div></div>`
+ <div class="letters"><div class="actions">${link('map/inbox',glyph(Mail)+'Inbox ('+data.mail.length+')')}<button id="resumeStory" class="btn hot">${data.chapter===7?'See ending':data.chapter||data.storyLine?'Continue rescue':'Start rescue'}</button></div></div>`
  $('.manifest').prepend($('.letters'))
  for(const [id,label,icon] of [['leftTurn','Rotate left',RotateCcw],['rightTurn','Rotate right',RotateCw],['resetView','Reset view',Focus],['zoomMap','Zoom in',ZoomIn]] as const){
    const b=$('#'+id)
@@ -116,7 +120,7 @@ export function expedition(){
    else silence()
    $('.board').innerHTML=locations.map((name,i)=>{
      const found=hunt.slice(0,step).find(h=>h[0]===i)
-     const label=search?found?found[3]:name:i<data.chapter?chapters[i].clue:name
+     const label=search?found?found[3]:name:(i<data.chapter?'✓ ':i>data.chapter?'Locked · ':'')+chapters[i].name+' · '+name
      const disabled=search?!!found:i>data.chapter
      const pin=markers[i]
      pin.disabled=disabled

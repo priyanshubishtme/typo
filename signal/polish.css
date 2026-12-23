@@ -131,3 +131,19 @@ body .console .viewport :is(.game1,.game2) #target,body .console .viewport:not(.
  body .console .viewport #target{max-width:96%;overflow:hidden}
 }
 
+
+
+body main .storyShelf{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:10px;margin:12px 0 18px}
+body main .storyShelf a{display:grid;gap:4px;padding:13px;background:#23233c;border:1px solid #514961;border-radius:12px;font:14px 'Space Grotesk';color:#cdc7e5;white-space:normal}
+.storyShelf b{font-size:17px;color:#ffce87}
+body .storyShelf a:hover{border-color:#ffce87}
+body .manifest .board button{text-align:left;white-space:normal}
+@media(max-width:640px){body main .storyShelf{grid-template-columns:1fr}body main .storyShelf a{display:flex;justify-content:space-between;font-size:12px;padding:9px}.storyShelf b{font-size:14px}.dinerBar{flex-wrap:wrap;justify-content:center;gap:9px;font-size:13px}}
+
+
+@media(max-width:800px){
+ body[data-page=map] .case .manifest{display:contents}
+ body[data-page=map] .case .letters{order:-1;margin:0}
+ body[data-page=map] .case .letters .actions{justify-content:center}
+ body[data-page=map] .case{gap:10px}
+}

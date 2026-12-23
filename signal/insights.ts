@@ -46,6 +46,12 @@ export function insights(){
  const index=Number(location.hash.split('/')[1])
  let n=0
  const detail=Number.isInteger(index)
+ const stops=Math.min(3,Math.floor(data.extra.nightLine||0))
+ const railProgress=`<h3>Night Line</h3><p>${stops} / 3 train journeys complete</p><progress class="routeProgress" aria-label="Night Line chapters" value="${stops}" max="3"></progress>`
+ const railReport=detail?index===15?`<article>${railProgress}<h4>Fewest turns per chapter</h4>
+   ${['The empty train','The river underneath','Two cups at dawn'].map((title,i)=>`<p>${title} · ${data.extra['railTurns'+i]??(i===stops?'Ready':'Locked')}</p>`).join('')}
+   <a class="btn" href="#nightline">Open the laptop ↗</a></article>`:''
+   :`<a class="summaryLink" href="#insights/15"><article>${railProgress}<small>View best moves ↗</small></article></a>`
  // Preserve the existing daily-practice link at index 12.
  function gameCard(i:number){
    const [title,skill]=games[i]
@@ -56,7 +62,7 @@ export function insights(){
    return !detail||id===index?timeline(t,r,s,note,id,detail):''
  }
  main.innerHTML=`<section class="flight"><div class="logRow"><h2>Insights</h2>${detail?link('insights','← All activities'):''}</div>
- <p>${detail?'Last 24 runs per chart, oldest first.':'Choose an activity to see your progress and session history.'}</p>
+ <p>${index===15?'Connect the rails in fewer moves to improve your record.':detail?'Last 24 runs per chart, oldest first.':'Choose an activity to see your progress and session history.'}</p>
  <div class="${detail?'singleJourney':'journeys'}">
  ${card('Typing tests','test',test,new Set(test.map(r=>r.name)).size+' different tests')}
  ${card('Course & practice','course',course,data.lesson+' / 7 systems restored')}
@@ -68,5 +74,5 @@ export function insights(){
  ${card('Daily practice','routine',daily,Math.min(30,Object.values(data.log).filter(d=>d.runs>0).length)+' / 30 active days · Daily drill reports')}
  ${gameCard(6)}
  ${card('After Hours','diner',data.history.filter(h=>h.name.startsWith('After hours ·')),data.afterHours+' / 3 mysteries solved')}
- </div></section>`
+ ${railReport}</div></section>`
 }

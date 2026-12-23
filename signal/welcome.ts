@@ -9,7 +9,7 @@ const steps=[
  ['Find your home keys','Feel the bumps on F and J. Rest an index finger on each. Type the glowing keys, using either thumb for Space.','course'],
  ['Learn one row at a time','Choose Home row in Course. Watch the hand demonstration, follow the highlighted keys, then score 95% in the challenge to advance. Use the 100 exercises to repeat tricky reaches.','course'],
  ['Measure your speed','Choose a time and text style. Your first character starts the clock. Backspace repairs the text. The original miss stays in keypress accuracy. Finish for a printable certificate.','test'],
- ['Rescue or investigate','Story opens the island. Follow Rescue to help Mira or Treasure to find the missing keeper. For Titan Hunt, open the station computer. Read Inbox, check Files or Radio, then type your answer in Terminal.','titan'],
+ ['Rescue or investigate','Story opens the island. Follow Rescue to help Mira or Treasure to find the missing keeper. At Night Owl, click Rafi or Noor, then rotate the tracks on the laptop to guide a train home. For Titan Hunt, open the station computer. Read Inbox, check Files or Radio, then type your answer in Terminal.','titan'],
  ['Seven arcade games','Choose a cartridge, level and time, then Play. Type the gold key. Red means retry. Escape pauses. Select a game below to see its setup.','games'],
  ['Type to the beat','Choose a song, film or file. Press Play and type the highlighted line. Wait for me pauses between lines. My files accepts matching subtitles. Drag the 3D tape to seek.','music'],
  ['Find the difficult keys','Flight log shows your practice time and typing patterns. Pick a key and choose After to see what happens when you type the next letter. Click a pair for a drill.','progress'],
@@ -34,7 +34,7 @@ export function welcome(){
    dialog.innerHTML=`<div class="walkRow"><small>${icon([Radio,Keyboard,GraduationCap,Keyboard,Map,Gamepad2,Radio,BookOpen,ChartSpline][step])} GUIDE · 0${step+1} / 09</small><button id="skip">Close ×</button></div>
    <h2>${title}</h2><p>${body}</p>
    ${step===5?'<div class="guideGames">'+games.map(([title,,goal],i)=>'<a href="#games/'+i+'"><b>'+title+' ↗</b>'+goal+'</a>').join('') : ''}
-   ${step===4?'<div class="guideGames"><a href="#map">Rescue route ↗</a><a href="#map/hunt">Treasure hunt ↗</a><a href="#diner">Night Owl diner ↗</a></div>':''}
+   ${step===4?'<div class="guideGames"><a href="#map">Rescue route ↗</a><a href="#map/hunt">Treasure hunt ↗</a><a href="#diner">Night Owl diner ↗</a><a href="#nightline">Night Line ↗</a></div>':''}
    ${step===1?
     '<div id="tourKeys"></div><p id="tourHint" role="status"></p>':
     `<div class="startChoices">${step?link(steps[step][2],'Open '+['','Course','Course','Typing test','Titan Hunt','Arcade','Media','Flight log','Insights'][step]+' ↗'):''}<select id="tourJump" aria-label="Guide topic">${steps.map(([name],i)=>'<option '+(i===step?'selected':'')+'>'+name+'</option>').join('')}</select></div>`}

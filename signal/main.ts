@@ -39,6 +39,7 @@ import './palette.css'
 import './arcade/lounge.css'
 import './polish.css'
 import {tourCamera} from './tour-camera'
+import {nightLine} from './night-line'
 import {warmup} from './warmup'
 import {silence,mix} from './sound'
 import {createElement,Settings,Menu,Compass,HelpCircle,User,Volume2,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
@@ -140,7 +141,7 @@ function renderPage(){
  const path=location.hash.slice(1)
  if(path==='routine'){document.title='Typo • Daily practice';document.body.dataset.page='welcome';pageView();header('routine');main.innerHTML='<div class="arrival"><section id="routine"></section></div>';routine();return}
  if(/^#daily\/([1-9]|[12]\d|30)$/.test(location.hash)){document.title='Typo • Daily drill';document.body.dataset.page='course';header('course');dailyRun(Number(path.split('/')[1])-1);return}
- const name=path.includes('/')&&!/^(after\/[1-3]|story\/[1-8]|course\/(?:[1-7]|place|library(?:\/[1-7])?|practice)|map\/(?:hunt|inbox)|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-6]|insights\/(?:[0-9]|10|11|12|13|14)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
+ const name=path.includes('/')&&!/^(after\/[1-3]|story\/[1-8]|course\/(?:[1-7]|place|library(?:\/[1-7])?|practice)|map\/(?:hunt|inbox)|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-6]|insights\/(?:[0-9]|10|11|12|13|14|15)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
  document.body.dataset.page=name
  document.title='Typo • '+({music:'Type to the beat',insights:'Insights',titan:'Titan Hunt',home:'The Last Signal',course:'Course',test:'Typing test',story:'Story',progress:'Flight log',games:'Arcade',map:'Island map',systems:'Station tour',settings:'Settings',credits:'Credits'}[name]||'The Last Signal')
  document.body.classList.toggle('still',!data.motion)
@@ -148,6 +149,7 @@ function renderPage(){
  header(name==='map'?'story':name==='titan'?'home':name==='systems'?'home':name)
  document.querySelector('nav .active')?.setAttribute('aria-current','page')
  if(name==='results'&&resultPage(Number(path.split('/')[1]))){document.title='Typo • Session report';return}
+ if(name==='nightline')return nightLine()
  if(name==='diner'){
    document.title='Typo • Night Owl diner'
    main.innerHTML='<section class="panel" role="status">Opening the Night Owl…</section>'

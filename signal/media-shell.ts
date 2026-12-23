@@ -40,12 +40,13 @@ export function shell(){
  <button id="listen" hidden>${icon(Mic)} Transcribe</button>
  <button id="readLine" title="Pause and read this line aloud">Hear line</button><button id="editText">${icon(FileText)} Lyrics</button></div></div>
  <div id="typingStage" tabindex="0" role="region" aria-label="Typing area. Escape pauses playback.">
- <div id="nowLine"></div><div id="upNext"></div><progress id="pace" max="1" value="0"></progress></div>
+ <div class="cueIndex"></div><div id="nowLine"></div>
+ <input id="singInput" aria-label="Type the current line" placeholder="Press Play to start" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"><div id="upNext"></div><progress id="pace" max="1" value="0"></progress></div>
  <div class="airMetrics" hidden><span><b id="wpm">—</b>WPM</span><span><b id="raw">—</b>Raw WPM</span>
  <span><b id="score">—</b>Accuracy</span><span><b id="errors">—</b>Errors</span><span><b id="linesDone">—</b>Lines</span></div>
  <div id="airNote" role="status"></div><div id="airResult" role="status"></div>
  </section></div>
- <aside id="library"><div class="libHead"><h3>Library</h3><span id="libCount"></span></div>
+ <dialog id="pickSheet" aria-label="Media library"></dialog><aside id="library"><div class="libHead"><h3>Library</h3><span id="libCount"></span><button id="dismissLibrary" aria-label="Close library">${icon(X)}</button></div>
  <div class="shelves"></div>
  <div class="libSearch"><label>${icon(Search)}<input type="search" placeholder="Find a track" aria-label="Search library"></label>
  <select aria-label="Filter collection"></select></div>

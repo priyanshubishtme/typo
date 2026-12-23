@@ -151,3 +151,5 @@ Verified with production build, 30 automated tests, and a 778px browser smoke te
 
 
 Review 1–10 and 25. Use Dashboard for the calendar, personal drill and keyboard report shortcuts. Check phone widths with the songbook build before release.
+
+Review 13–16. Below 840 px the library opens as a dialog for songs, videos and files. Test cue entry, waiting and the saved shelf in the full songbook build.

@@ -53,8 +53,6 @@ export function library(sample:Track,select:(t:Track)=>void){
  function matches(t:Track){
    if(shelf!==0||!filter.value)return true
    if(filter.value==='vocals')return aligned.has(t.id)
-   if(filter.value==='english-synced')return aligned.has(t.id)&&t.genre==='English'
-   if(filter.value==='hindi-synced')return aligned.has(t.id)&&t.genre==='Hindi'
    return filter.value===t.genre
  }
  function render(){
@@ -68,7 +66,7 @@ export function library(sample:Track,select:(t:Track)=>void){
     ${files.includes(t)?t.file?'<button class="keepFile" '+(pending.has(t.id)?'disabled':'')+'>'+(pending.has(t.id)?'Saving…':saved.has(t.id)?'Remove':'Keep')+'</button>':'':'<button class="libStar" aria-label="Favorite '+esc(t.title).replaceAll('"','&quot;')+'" aria-pressed="'+stars.includes(t.id)+'">'+glyph.star+'</button>'}</div>`).join('')||
    '<p>'+(shelf===2?'Drop audio or video here. Add matching captions at the same time.':shelf===3?'Star a track to keep it here.':'No matches.')+'</p>'
    rows.querySelectorAll<HTMLElement>('.pickRow').forEach((row,i)=>{
-     row.querySelector<HTMLButtonElement>('.libPick')!.onclick=()=>{current=picks[i];render();select(current);if(innerWidth<840)$('.receiver').scrollIntoView()}
+     row.querySelector<HTMLButtonElement>('.libPick')!.onclick=()=>{current=picks[i];render();select(current);}
      const keep=row.querySelector<HTMLButtonElement>('.keepFile')
      if(keep)keep.onclick=()=>{
        const t=picks[i],remove=saved.has(t.id)
@@ -90,7 +88,7 @@ export function library(sample:Track,select:(t:Track)=>void){
  function change(i:number){
    shelf=i;search.value='';rows.scrollTop=0
    tabs.forEach((b,k)=>b.ariaPressed=String(i===k))
-   filter.replaceChildren(new Option('All',''),new Option('Synced lyrics only','vocals'),new Option('English · synced','english-synced'),new Option('Hindi + folk · synced','hindi-synced'),...Array.from(new Set(music.map(t=>t.genre)),t=>new Option(t,t)))
+   filter.replaceChildren(new Option('All',''),new Option('Synced','vocals'),...Array.from(new Set(music.map(t=>t.genre))).sort().map(t=>new Option(t,t)))
    filter.hidden=i!==0
    if(i===0&&songbook.length)filter.value='vocals'
    render()

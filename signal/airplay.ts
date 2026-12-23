@@ -14,6 +14,18 @@ import './airplay.css'
 export function airplay(){
  main.innerHTML=shell()
  const video=$<HTMLVideoElement>('#movie'),stage=$('#typingStage'),field=$<HTMLTextAreaElement>('#lines')
+ const input=$<HTMLInputElement>('#singInput')
+ const sheet=$<HTMLDialogElement>('#pickSheet'),shelf=$('#library')
+ const narrow=matchMedia('(max-width:839px)')
+ function dock(){
+   sheet.close()
+   if(narrow.matches)sheet.append(shelf)
+   else sheet.after(shelf)
+ }
+ dock()
+ narrow.addEventListener('change',dock)
+ cleanups.add(()=>narrow.removeEventListener('change',dock))
+ $('#dismissLibrary').onclick=()=>sheet.close()
  const hold=$<HTMLInputElement>('#hold'),speed=$<HTMLSelectElement>('#speed'),slider=$<HTMLInputElement>('#seek')
  const dialog=(s:string)=>$<HTMLDialogElement>('#'+s)
  const btn=(s:string)=>$<HTMLButtonElement>('#'+s)
@@ -83,7 +95,7 @@ export function airplay(){
  }
  function setCinema(wide:boolean){
    $('.airplay').classList.toggle('cinema',wide)
-   $('#wideTV').textContent=wide?'Show library':'Expand TV'
+   $('#wideTV').textContent=wide?'Exit cinema':'Expand TV'
    $('#wideTV').setAttribute('aria-pressed',String(wide))
  }
  $('#wideTV').onclick=()=>{setCinema(!$('.airplay').classList.contains('cinema'));stage.focus({preventScroll:true})}
@@ -103,7 +115,7 @@ export function airplay(){
    if(song&&run!==erased&&!saveRound(session,song.file||song.live?'My media':song.title,run))note('History unavailable. This session is temporary.')
  }
  function metrics(){
-   $('.airMetrics').hidden=!session.hits
+   $('.airMetrics').hidden=false
    const m=session.report()
    const set=(s:string,v:string)=>{const e=$(s);if(e.textContent!==v)e.textContent=v}
    set('#wpm',String(m.wpm??'—'));set('#raw',String(m.raw))
@@ -116,6 +128,10 @@ export function airplay(){
    const next=session.cues[active+1]&&active>=0?session.cues[active+1]:session.cues.find(c=>c.start>video.currentTime)
    const line=$('#nowLine'),preview=!cue&&next&&video.currentTime===0
    painting=-1
+   $('.cueIndex').textContent=session.graded?'Line '+Math.min(session.cues.length,Math.max(1,active+1))+' of '+session.cues.length+(cue?'  ·  '+typed.length+' / '+cue.text.length:''):'Dictation'
+   const answer=session.graded?typed:session.draft
+   if(input.value!==answer)input.value=answer
+   input.placeholder=done?'Finished':waiting?'Finish this line to continue':video.paused?'Press Play to start':cue?'Type the highlighted words…':session.graded?'Listen for the next line…':'Type what you hear…'
    if(done)line.textContent='Track complete'
    else if(!session.graded)line.textContent=session.draft||'Type what you hear'
    else if(!cue)line.textContent=preview?next.text:next?'Get ready…':'Instrumental outro'
@@ -203,6 +219,7 @@ export function airplay(){
    }catch{if(id===tuning)note('HLS unavailable in this browser. Try a direct video file.')}
  }
  async function open(item:Track){
+   sheet.close()
    if(song){session.pause();save();session=new MediaSession([])}
    song=item
    const id=++tuning
@@ -263,20 +280,20 @@ export function airplay(){
      if(disposed||id!==tuning)return
      jump(Math.max(0,(session.cues[0]?.start||0)))
    }
-   waiting=false;stage.focus({preventScroll:true})
+   waiting=false;if(document.activeElement!==input)stage.focus({preventScroll:true})
    try{await video.play()}catch(e){if(!disposed&&(e as Error).name!=='AbortError')note('Press Play again after the recording loads.')}
  }
  function playback(){
    const live=!video.paused
    if(live){
      waiting=false;if(!session.graded||active>=0)session.resume()
-     stage.focus({preventScroll:true})
+     if(document.activeElement!==input)stage.focus({preventScroll:true})
      if(!work)note('Escape pauses · Backspace corrects')
    }else if(!waiting||main.querySelector('dialog[open]')){session.pause();save()}
    $('#playMusic').innerHTML=live?glyph.pause+' Pause':glyph.play+' Play'
    $('#onAir').textContent=live?'ON AIR':waiting?'WAIT':'STANDBY'
    $('.receiver').classList.toggle('playing',live)
-   tick()
+   tick();render()
  }
  video.onplaying=video.onpause=playback
  video.onwaiting=()=>session.pause()
@@ -303,18 +320,32 @@ export function airplay(){
    if($('.airplay').hidden)return
    if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||main.querySelector('dialog[open]'))return
    if(e.key==='Escape'){waiting=false;video.pause();playback();render();return}
-   if(e.target!==stage||e.key.length!==1&&!['Backspace','Enter'].includes(e.key))return
+   if((e.target!==stage&&e.target!==input)||e.key.length!==1&&!['Backspace','Enter'].includes(e.key))return
    e.preventDefault()
-   if(video.paused&&!waiting||done||e.repeat)return
-   tick()
-   session.key(active,e.key,video.currentTime);render()
-   if(waiting&&session.answers[active]===session.cues[active]?.text)void play(false)
+   if(!e.repeat)submit(e.key)
  }
  document.addEventListener('keydown',key)
- stage.onclick=()=>stage.focus()
+ stage.onclick=()=>input.focus({preventScroll:true})
+ input.onpaste=e=>e.preventDefault()
+ input.ondrop=e=>e.preventDefault()
+ input.onbeforeinput=e=>{
+   if(e.isComposing)return
+   e.preventDefault()
+   if(e.inputType==='deleteContentBackward')submit('Backspace')
+   else if(e.inputType==='insertText'&&e.data)for(const c of e.data)submit(c)
+ }
+ input.oninput=()=>render()
+ input.onfocus=()=>{if(video.paused&&!waiting&&!done&&!btn('playMusic').disabled)void play()}
+ function submit(k:string){
+   if(video.paused&&!waiting||done)return
+   tick()
+   session.key(active,k,video.currentTime)
+   render()
+   if(waiting&&session.answers[active]===session.cues[active]?.text)void play(false)
+ }
  const modal=(s:string)=>{session.pause();video.pause();dialog(s).showModal()}
  main.querySelectorAll<HTMLButtonElement>('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog')!.close())
- $('#findPicks').onclick=()=>{video.pause();$('#library').scrollIntoView()}
+ $('#findPicks').onclick=()=>{video.pause();session.pause();if(narrow.matches)sheet.showModal();else shelf.scrollIntoView()}
  $('.libSearch input').onfocus=()=>video.pause()
  $('#liveTV').onclick=()=>modal('live')
  $('#tune').onclick=()=>{

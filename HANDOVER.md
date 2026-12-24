@@ -50,33 +50,16 @@ No known failing release checks remain. If development continues, use this check
 10f - Record hosted graphics timing and desktop, map and arcade verification. Next — Preview a62d138 contains c9fcb09. Retain branch isolation and use VERIFY.md for future hardware comparisons.
 11a - Direct story close-ups and animate the cast with dialogue cues, articulated arms and facial expressions. Next — Check production framing, timing and frozen poses after the hand and cabin changes. TypeScript and 16 unit tests passed.
 11b - Anchor touch typing to the wrists and animate the cabin and key travel. Next — Continue on beta only. Check production speech, positions and input timing before publishing.
-11c - Specify the invitation beta and isolate its private workspace. Next — Use BETA.md for the study plan and release boundaries. The studio is a separate local Git repository.
-11d - Stage a four-line diner reunion and carry Norman through reaction shots. Next — Validate both Titan outcomes, stage Luma invitations and publish only the isolated preview
-11e - Ship the Luma private desktop gate, controlled packaging and separate tester guide. Next — Open private invitations in LOCALAPPDATA Typo-Luma and confirm the hosted day one workspace. Studio beta 5558cf4 passed the full 90-day simulation locally.
-12a - Launch Veyra Creator and learner editions with encrypted app downloads and a shell lab. Next — Private source is at studio 51d5a43. Keep keys and the creator link outside Git. Verify the published Veyra beta and downloads.
-12b - Package the standalone Veyra desktop, encrypted offline tools and install icons. Next — Studio 2fd4063. Verify both editions on Pages and the private local Creator launcher before closing.
-12c - Record hosted desktop, offline, app catalog and 90-day beta verification. Next — Use the local Typo-Veyra launcher. Keep studio private. For the next iteration, collect tester feedback across devices and check the native install prompt.
+11d - Stage a four-line diner reunion and carry Norman through reaction shots. Next — Validate both Titan outcomes and publish only the isolated preview
 13a - Coach the next drill from missed keys and repeated slow transitions. Next — Verify drill in the integrated desktop walkthrough
-13d - Install Veyra and Typo in a per-user Windows WebView2 host with explicit native app launch. Next — Ship installer beside the invitation gate and document Windows limits
-13e - Document invitations, data handling, project-based study and Windows delivery. Next — Verify live beta, installer checksum and hosted round trip
-14 - Add captioned onboarding, twilight styling and private Linux server configuration. Next — Use the owner guide to deploy the optional private Linux desktop and verify streaming
-15a - Boot an isolated Alpine VM with a browser terminal and Python HTTP lab. Next — Connect Render to deploy the single-learner Docker blueprint and verify it remotely
-15d - Run a real gRPC client with a loopback Greeter and three transport checks. Next — Verify Docker deployment when Render connects
-15e - Run a RESP socket lab and pipeline interpreter inside Alpine. Next — Retest the live image on Render
-16a - Control desktop downloads with per-seat server checks and a UTC calendar. Next — Connect managed desktop client and exercise live permissions
-16b - Require authenticated package requests on managed Veyra servers. Next — Start the private desktop with the new gate
-16e - Support private deep links for desktop apps. Next — Verify the course route on the preview
 17a - Add programming typing modes and retain timed test choices. Next — Confirm the new preset list in production
 17b - Separate short samples from ranked typing records. Next — Review historical scores before any migration
 17c - Add a missing page route with clear return links. Next — Verify cabinet routing and upload the preview
 17d - Make the arcade screen switchable and remember the round length. Next — Run the cabinet and full screen checks on the production assets
-17e - Document the managed desktop and add local restart shortcuts. Next — Use private enrollment before inviting learners to a protected deployment
-18a - Boot a resource-limited Linux VM with selectable private disks and program import. Next — Check host storage and a private enrollment policy before cloud use
-18b - Explain VM resources, installation and recovery across days. Next — Back up Drive while the VM is stopped
 19a - Parse timed lyrics and captions and add optional local speech recognition. Next — Integrate playlist, editable lyric timings and scoring
 19b - Type to a song playlist or video and rehearse lines in sync. Next — Keep media local and recheck on the published HTTPS origin
 19c - Play HLS streams on demand from the arcade and media console. Next — Recheck playback and media permissions on HTTPS
-19d - Publish player instructions, project syllabus and server data flows. Next — Check the public preview against the release files and keep server enrollment private
+19d - Publish player instructions. Next — Check the public preview against the release files and keep server enrollment private
 20a - Curate 100 English songs, 11 Hindi songs and 20 videos with original drills. Next — Connect the shelf to the official embedded player and local caption editor
 20b - Connect searchable music and video shelves to the retro screen. Next — Check the production origin for publisher-specific playback restrictions
 20c - Include five attributed Kevin MacLeod recordings for the turntable. Next — Keep the credit links with any redistribution
@@ -98,9 +81,8 @@ No known failing release checks remain. If development continues, use this check
 22d - Widen the 3D television and add a cinema view with physical transport keys. Next — Verify widescreen playback and caption placement in the production bundle
 22e - Enlarge the station CRT and separate rescue, treasure and Titan routes. Next — Build a repeatable test library and printable personal results
 22f - Add 100 skill tests and personal star certificates for print or PDF. Next — Recheck timed results and pair charts after packaging
-22h - Keep the number row and two caption lines clear on shorter screens. Next — Publish the tested widescreen bundle with the encrypted Academy
-22i - Provide installable Linux tools and an optional private Windows VM template. Next — Validate the Windows ISO workflow on a dedicated KVM host before release
-22j - Document screen controls, scoring, local history and server requirements. Next — Verify the public preview and check the Windows guest on licensed hardware
+22h - Keep the number row and two caption lines clear on shorter screens. Next — Publish the tested widescreen bundle
+22j - Document screen controls, scoring and local history. Next — Verify the public preview
 23a - Separate the landing tour, station and mission hub and surface rescue actions. Next — Add isolated account storage and the lesson and result routes
 23b - Add browser sign-up with separate encrypted profiles and guest saves. Next — Split guided practice and timed trials into focused pages
 23c - Separate guided lessons and free exercises and paginate the fixed test library. Next — Review results, history navigation and in-room controls

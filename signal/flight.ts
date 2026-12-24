@@ -12,7 +12,7 @@ export function progress(){
  <div class="logStrip">
  <div><b>${best?best.toFixed(1):'—'}</b>Best test WPM</div><div><b>${tests[0]?tests[0].accuracy.toFixed(1)+'%':'—'}</b>Last test</div>
  <div><b>${data.lesson}/7</b>Lessons</div><div><b>${data.chapter}/7</b>Chapters</div></div></div>
- <div class="logRow shortcuts"><button class="btn hot" id="dailyPlan">30-day challenge</button><button class="btn" data-find="keyboardLog">Key map</button><button class="btn" data-find="slowPairs">Slow pairs</button><button class="btn" data-find="fingerStats">Finger speeds</button><button class="btn" data-find="history">Session history</button></div>
+ <div class="logRow shortcuts"><button class="btn hot" id="dailyPlan">30-day challenge</button><details class="logJump"><summary>Jump to statistics</summary><button class="btn" data-find="keyboardLog">Key map</button><button class="btn" data-find="slowPairs">Slow pairs</button><button class="btn" data-find="fingerStats">Finger speeds</button><button class="btn" data-find="history">Session history</button></details></div>
  <details id="dailyPanel"><summary>Today’s practice</summary><div id="coachSpot"></div><section id="routine"></section></details><div id="timePanels"></div>
  <section class="panel" id="keyboardLog"></section>
  <section class="panel" id="history">

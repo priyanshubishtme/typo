@@ -12,7 +12,7 @@ try{
  const url=process.env.TYPO_URL||'http://127.0.0.1:5297/'
  const click=s=>p.locator(s).first().click()
  p.setDefaultTimeout(12000)
- await p.goto(url+'#home')
+ await p.goto(url)
  await click('#firstTour')
  await click('#nextTour')
  await p.keyboard.type('xfj jf')
@@ -64,7 +64,7 @@ try{
  assert.equal(await p.getAttribute('#line','data-cursor'),'750')
  await p.screenshot({path:'.tmp/wrap.png'})
  await click('.exit')
- await p.goto(url+'#home')
+ await p.goto(url)
  await p.waitForSelector('#firstTour')
  assert.match(await p.textContent('#firstTour'),/Guide|How to play/)
  assert.deepEqual(errors,[])

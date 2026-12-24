@@ -1,5 +1,6 @@
+import {dispatchLog} from './dispatch-log'
 import {cases,totalCases} from './cases'
-import {createElement,Mail,FolderOpen,Radio,Terminal,Notebook,Film,Minus,X,Monitor} from 'lucide'
+import {createElement,Mail,FolderOpen,Radio,Terminal,Notebook,Film,Database,Minus,X,Monitor} from 'lucide'
 import {main,$,data,save,clear,link,pad,cleanups} from './state'
 import {play} from './session'
 import {speak,fx,silence} from './sound'
@@ -12,8 +13,8 @@ const channels=[
  ['96.2','Norman','Stop the engine. [Knock]'],
  ['108.4','Norman','Mira, hold your course. [Knock] [Knock]']
 ]
-const apps=['Inbox','Files','Radio','Terminal','Notes','Cinema']
-const icons=[Mail,FolderOpen,Radio,Terminal,Notebook,Film]
+const apps=['Inbox','Files','Radio','Terminal','Notes','Cinema','Records']
+const icons=[Mail,FolderOpen,Radio,Terminal,Notebook,Film,Database]
 const glyph=(icon:typeof Mail)=>createElement(icon).outerHTML
 function dusk(){
  const c=surface(600,330)
@@ -102,7 +103,8 @@ export function desktop(){
    })
    task.onclick=$('[data-app="'+i+'"]').onclick=()=>open(i)
  }
- const [inbox,files,radio,consoleApp,notes,cinema]=windows.map(w=>w.querySelector<HTMLElement>('.appBody')!)
+ const [inbox,files,radio,consoleApp,notes,cinema,records]=windows.map(w=>w.querySelector<HTMLElement>('.appBody')!)
+ dispatchLog(records)
  const caseId=Math.min(n,totalCases-1)
  notes.innerHTML='<label>Case notes <select></select></label><textarea rows="7" maxlength="1600" placeholder="Record clues, frequencies or a theory…"></textarea><small>Saved with this profile</small>'
  const picker=notes.querySelector('select')!, memo=notes.querySelector('textarea')!

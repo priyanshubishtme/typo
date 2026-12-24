@@ -29,8 +29,8 @@ const daily=[
  'ui iu er re quiet wire poetry','frf juj ded kik sws lol','aza sxs dcd fvf jnj kmk','wave cloud wind breeze sky','five boxing wizards jump quickly at dawn',
  'Aa Ss Dd Ff Jj Kk Ll','Mira and Kabir left for East Pier.','"Wait," I said. "Is that our bus?"','Meet us on 13 May at 07:45.','1! 2@ 3# 4$ 5% 6^ 7& 8* 9( 0)',
  'watch the next word while you finish this one','Rain on the roof, feet on the floor, boots by the door.','Mira traced a loose wire to a small red switch.','The crew waited at the pier. Far away, a bell rang twice.','The route was familiar. Every morning the driver waved at the lighthouse. Today, for the first time, the light waved back.',
- 'A steady hand takes the signal home.','I hear the distant voice, and then the echo.','Keep the fire burning until the ferry comes.','READ 04:12 | EAST | transmit #9','Faster hands come from fewer stops.',
- 'tr rt er re th ht an na ing gin','The live pilot will wait three seconds.','A steady hand takes the signal home.','Quiet hands, clear eyes, one word at a time.','A steady hand takes the signal home.'
+ 'The morning train arrived early. We crossed the bridge before the first ferry left the shore.','I hear the distant voice, and then the echo.','Keep the fire burning until the ferry comes.','READ 04:12 | EAST | transmit #9','Faster hands come from fewer stops.',
+ 'tr rt er re th ht an na ing gin','The live pilot will wait three seconds.','Noor unlocked the signal box and found a map beneath the clock. Three dots marked the line home.','Quiet hands, clear eyes, one word at a time.','A steady hand takes the signal home.'
 ]
 export function dailyRun(n:number){
  play({name:'Daily · '+pad(n+1)+' · '+weeks[Math.floor(n/5)][n%5+1],text:daily[n],guide:true,strict:n<10,

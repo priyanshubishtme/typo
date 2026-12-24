@@ -136,6 +136,7 @@ export function airplay(){
    const line=$('#nowLine'),preview=!cue&&next&&video.currentTime===0
    painting=-1
    $('.cueIndex').textContent=session.graded?'Line '+Math.min(session.cues.length,Math.max(1,active+1))+' of '+session.cues.length+(cue?'  ·  '+typed.length+' / '+cue.text.length:''):'Dictation'
+   stage.classList.toggle('inlineCue',session.graded)
    const answer=session.graded?typed:session.draft
    if(input.value!==answer)input.value=answer
    input.placeholder=done?'Finished':waiting?'Finish this line to continue':video.paused?'Press Play to start':cue?'Type the highlighted words…':session.graded?'Listen for the next line…':'Type what you hear…'

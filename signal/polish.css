@@ -229,3 +229,23 @@ body .access .signForm .actions>*{padding-inline:10px;justify-content:center}
 body .machine #gameSelect{display:none}
 body .machine .selection{justify-content:space-between}
 body .machine .selection::after{content:attr(data-slide);color:#ddd4f9;font:13px var(--mono)}
+
+.logJump summary{cursor:pointer;padding:10px;color:#ffcd90}
+.logJump .btn{margin:4px;font-size:14px}
+body .cockpit .deskTools{flex-wrap:wrap;right:3vw;gap:clamp(10px,1.4vw,21px)}
+@media(max-width:860px){body.immersive .deskPlay{bottom:max(13vh,100px)}}
+
+body .airplay #typingStage.inlineCue{position:relative;cursor:text}
+body .airplay .inlineCue #singInput{position:absolute;left:8px;bottom:8px;opacity:0;width:1px;height:1px;padding:0;border:0}
+body .airplay .inlineCue:focus-within #nowLine{color:#fff7ed}
+body .airplay .inlineCue #nowLine .hit{color:#73edcf}
+body .airplay .inlineCue #nowLine .miss{color:white;background:#972947}
+.repairTitle .practiceLinks{margin:0;align-items:center;gap:16px}
+.repairTitle .practiceLinks a{white-space:nowrap}
+body .dialogue #stopVoice{min-width:36px;min-height:36px;justify-content:center}
+body .dialogue #advance{min-width:100px;justify-content:center}
+@media(max-width:740px){
+ body .repairTitle{flex-wrap:wrap;gap:10px}
+ body .repairTitle .practiceLinks{flex-wrap:wrap;margin:4px 0 12px}
+ body .repairTitle .practiceLinks a{font-size:14px}
+}

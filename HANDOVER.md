@@ -167,3 +167,9 @@ Browser audit. Updated landing, course, arcade and standard media tests to follo
 Rescue is the sole island campaign. Retired bookmarks redirect and historical sessions remain archived. Night Line powers Night Sky in order. Check spec/expedition.mjs and spec/annotations.mjs for route and persistence coverage.
 
 The station satellite opens Night Sky. Ghost pace is optional and uses the existing test best. Search state is local to the open player. Run spec/night-shift.mjs against TYPO_URL to check the phone layout, practice link, ghost and shelf filters.
+
+### Solar survey release
+
+Use Node 24+ and the account server in server/profiles/README.md for registration and cross-browser saves. The static build only supports guest and device profiles. Run npm test, npm run build, or npm run build:songbook for the optional catalog. Restart the profile server after each build because it indexes assets on startup.
+
+The station links to #orbit, a lazy-loaded WebGL scene with compressed scale and schematic planets. Profiles store scans and Titan evidence in extra. The new arcade reports use IDs 16 and 17 to preserve old links. Studio originals use Sound-generated instrumentals and silent-frame pixel animations with the matching audio muxed at export. Timed practice text is original and does not represent sung lyrics. Run spec/survey.mjs with TYPO_URL to exercise the survey, back navigation, studio media, Titan Records and all seven rescue missions. Use a disposable database for spec/cloud.mjs.

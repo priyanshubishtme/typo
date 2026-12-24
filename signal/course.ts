@@ -33,7 +33,7 @@ export function course(){
    'Practise a short phrase in even bursts. Read one word ahead. If accuracy falls under 95%, slow down and repeat the missed pair.'
  ]
  const icon=(i:typeof Check)=>createElement(i).outerHTML
- main.innerHTML=`<div class="repairTitle"><div><small>${data.lesson} / 7 LESSONS COMPLETE</small><h2>Typing course</h2></div>
+ main.innerHTML=`<div class="repairTitle"><div><small>${data.lesson} / 7 LESSONS COMPLETE</small><h2>Typing course</h2></div><div class="actions practiceLinks"><a class="btn" href="#course/library" id="browse">Practice library ↗</a><a href="#course/place" id="place">Check my level</a></div>
  </div>
  <div class="syllabus"><div class="sequence">${lessons.map(([name],i)=>`<button class="tile ${i===current?'focus':''}" data-l="${i}" ${i>data.lesson?'disabled':''}>
  <span class="unit" style="--lamp:${SYSTEMS[i].color}">${pad(i+1)}</span>
@@ -47,7 +47,7 @@ export function course(){
  ${current<=data.lesson?`<a class="focusDrill" href="#course/library/${current+1}">Practise ${lessons[current][0]} exercises ↗</a>`:''}
  <div class="lessonSteps"><b>1 &nbsp; Watch the keys</b><b>2 &nbsp; Type with guidance</b><b>3 &nbsp; Pass at 95% accuracy</b></div>
  <button class="btn hot" id="continue">${current>data.lesson?'Go to '+lessons[data.lesson][0]:current<data.lesson?'Repeat lesson':'Start lesson'} →</button></section>
- <div class="actions practiceLinks"><a class="btn" href="#course/library" id="browse">Practice library ↗</a><a href="#course/place" id="place">Check my level</a></div><div class="placementNote">${esc(data.placement)||'New here? The placement test recommends a starting pace.'}</div>
+ <div class="placementNote">${esc(data.placement)||'New here? The placement test recommends a starting pace.'}</div>
  ${weak.length?`<button class="btn" id="review">Review missed keys · ${esc(weak.join(' '))}</button>`:''}</aside></div>`
  $('#continue').onclick=()=>lesson(Math.min(data.lesson,current))
  main.querySelectorAll<HTMLButtonElement>('[data-drill]').forEach(b=>b.onclick=()=>drill(current,Number(b.dataset.drill)))
@@ -74,7 +74,7 @@ function drill(i:number,j:number){
 function lesson(i:number){
  clear()
  const [name,demo,target,tip]=lessons[i]
- main.innerHTML=`<button id="lessonList">← Course</button> <small>LESSON ${pad(i+1)} · ${SYSTEMS[i].name} · STEP 1 / 3 · WATCH</small><h2>${name}</h2><p>${tip}</p>
+ main.innerHTML=`<button id="lessonList">← Course</button> <small>LESSON ${pad(i+1)} · ${SYSTEMS[i].name} · STEP 1 / 3 · WATCH</small><h2>${name}</h2><p>${tip} Follow the gold key, then start guided practice. A missed key waits for you to retry.</p>
  <div class="row"><button class="btn hot" id="guide">Guided practice →</button><button id="watch" class="btn">Pause demo</button><button id="nextKey" class="btn">Next key</button><label>Speed <select id="tempo" aria-label="Demo speed"><option value="950">Slow</option><option value="520">Normal</option><option value="270">Fast</option></select></label><code></code></div>
  <div id="reach"></div><div class="demoCopy"><b></b><span>Watch the finger guide or press ${demo[0]} to start</span></div><div class="actions prep"><button id="allDrills">All ${i===6?16:14} exercises →</button>${drills[i].map(([title],j)=>`<button data-practice="${j}">${title} ↗</button>`).join('')}</div><div id="desk"></div>`
  $('#lessonList').onclick=()=>{

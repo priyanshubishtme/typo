@@ -68,7 +68,7 @@ export function insights(){
  ${card('Typing tests','test',test,new Set(test.map(r=>r.name)).size+' different tests')}
  ${card('Course & practice','course',course,data.lesson+' / 7 systems restored')}
  ${card('The Last Signal','story',story,data.chapter+' / 7 chapters')}
- ${card('Titan Hunt','titan',titan,data.titan+' / '+totalCases+' cases')}
+ ${card('Titan Hunt','titan',titan,data.titan+' / '+totalCases+' cases · '+(data.extra.manifest||0)+'/3 records')}
  ${card('Media','music',recent(),'Songs, video and dictation')}
  ${games.slice(0,6).map((_,i)=>gameCard(i)).join('')}
  ${card('Daily practice','routine',daily,Math.min(30,Object.values(data.log).filter(d=>d.runs>0).length)+' / 30 active days · Daily drill reports')}

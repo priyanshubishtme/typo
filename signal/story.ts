@@ -39,7 +39,7 @@ export function story(index=data.chapter,episode=-1){
  <span class="soundbars" aria-hidden="true">${Array.from({length:11},(_,i)=>`<i style="--bar:${i}"></i>`).join('')}</span>
  <small id="position"></small></div>
  <p id="words"></p><div class="actions">
- <button id="rewind" class="btn">← Previous</button><button id="advance" class="btn hot"></button><button id="repeat">Replay voice</button><button id="stopVoice">Stop voice</button>
+ <button id="rewind" class="btn">← Previous</button><button id="advance" aria-keyshortcuts="Enter ArrowRight" title="Enter or right arrow" class="btn hot"></button><button id="repeat">Replay voice</button><button id="stopVoice" aria-label="Stop narration" title="Stop narration">■</button>
  <button id="shot" aria-pressed="false">Wide shot</button><button id="log">Transcript</button><span class="online">${restored?SYSTEMS[index].name+' online · +5% assist':chapter.place}</span></div></section>
  <dialog class="paper"><form method="dialog"><button class="btn">Close ×</button></form><small>RADIO LOG / ${pad(index+1)}</small><article></article></dialog>`
  const display=portrait($('.portrait'))
@@ -110,7 +110,7 @@ export function story(index=data.chapter,episode=-1){
      $('#advance').onclick=()=>{location.hash='diner'}
      return
    }
-   $('#advance').textContent=line+1<chapter.lines.length?'Next →':chapters[index].puzzle?'Solve clue →':'Transmit →'
+   $('#advance').textContent=line+1<chapter.lines.length?'Next ↵':chapters[index].puzzle?'Solve clue →':'Transmit →'
    $('#advance').onclick=()=>{
      if(line+1<chapter.lines.length){line++;show()}
      else if(chapters[index].puzzle)puzzle()

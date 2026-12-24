@@ -8,10 +8,10 @@ The 1920 × 1080 preview shows the beta landing page. Try **Catch the last train
 
 ## First session
 
-1. Select **How to play** to try the F and J keys. **Start typing** takes you to the station, where you can tap the 2D home row or click individual keys in the 3D room. Start with **flash**. At 760 pixels wide or less the station uses 2D.
+1. Select **How to play** to try the F and J keys. **Explore station** opens the desk. Click individual keys in the 3D room to type **flash**. The 2D station offers Night Line and Night Sky instead. At 760 pixels wide or less the station uses 2D.
 2. Open **Typing course** for placement and guided practice. Choose a lesson, then watch the highlighted keys or use **Next key** to step through each reach. Tap the first key or choose **Guided practice**. The Practice library lets you repeat a drill. Pass each challenge at 95% accuracy to unlock the next lesson.
 3. Select **Speed test** for a baseline. Corrected mistakes count toward keypress accuracy. Your final text shows what you fixed. Print a named certificate from the result page.
-4. Open **Dashboard** or **Flight log** and choose **30-day challenge** for a personal drill and calendar. A completed lesson, test or game counts toward your active days. The sample on the landing page stays out of your history.
+4. Open **Flight log** and choose **30-day challenge** for a personal drill and calendar. A completed lesson, test or game counts toward your active days. The sample on the landing page stays out of your history.
 5. In **Flight log**, choose a key and inspect the transitions after it. In **Insights**, choose a game or activity to compare saved sessions.
 
 ## Playing the arcade
@@ -65,3 +65,7 @@ The arrow next to Typo returns to the previous in-app entry. The logo opens the 
 Reef pilot trains doubled letters and Moon garden trains word endings. Select a cartridge, then choose a level and a round length. Arrow keys move through the cartridges. The indicator reports your position in the list.
 
 Choose Songs → Studio originals for Blue Meridian, Apricot Line and Paper Moons. Two matching animated shorts appear under Videos. These original instrumentals have timed practice text, not vocal lyrics. Use the ±15s buttons or left and right in the typing area. Escape exits cinema first, then pauses. For your own recordings, choose Import files. Transcribe handles English clips. For existing lyrics, paste one line per row and use Tap to sync to timestamp each line as you hear it.
+
+### Titan Records
+
+Open Titan Hunt → Records. Filter the packet table by relay, caller and feed. File the packet ID that matches each dispatch. A wrong ID gives a hint. The three evidence checks save independently from the eight original cases. The packet table is fictional and contains no account data.

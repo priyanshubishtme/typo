@@ -44,3 +44,17 @@ body[data-page=titan] main:not(:has(.console,.report)){width:min(96%,1480px);pad
 .workspace .osWindow:nth-last-of-type(-n+2){left:22%;top:10%}
 .workspace textarea{width:100%;display:block;color:var(--cream);background:var(--ink);padding:12px;margin-block:12px}
 @media(max-width:700px){.workspace .osWindow:nth-last-of-type(-n+2){left:2%;width:96%}}
+
+.manifestFilters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.manifestFilters select{padding:6px;font-size:14px}
+.recordScroll{overflow:auto}
+.recordScroll table{width:100%;font:13px var(--mono);text-align:left}
+.recordScroll :is(th,td){padding:6px 4px;border-bottom:1px solid #ffffff26}
+.recordScroll th{color:#ffca83}
+@media(min-width:981px){.workspace .osWindow[aria-label="Notes"]{left:33%;top:12%}}
+@media(max-width:980px){.workspace .osWindow:nth-last-of-type(-n+2){left:100px;top:5%}}
+@media(max-width:600px){
+ .workspace .launchpad>*{width:14.28%;font-size:10px}
+ .workspace .launchpad svg{width:24px}
+ .workspace .osWindow:nth-last-of-type(-n+2){left:3%;width:94%;top:74px}
+}

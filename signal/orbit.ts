@@ -46,8 +46,8 @@ export function orbit(){
  let renderer:WebGLRenderer|undefined
  try{renderer=new WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))}
  catch{canvas.hidden=true}
- function draw(time=0){
-   camera.position.z=zoom
+ function draw(time=last){
+   camera.position.z=zoom/Math.min(1,camera.aspect)
    turn(time/1000)
    renderer?.render(scene,camera)
  }

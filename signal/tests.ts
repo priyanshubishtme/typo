@@ -78,7 +78,7 @@ export function tests(){
  <button class="btn hot" id="begin">Start test →</button>
  <label class="ghostChoice"><input type="checkbox" id="race"> Race a ghost <small id="best"></small></label></div>
  <div class="previewBox"><div class="row"><small>TEXT PREVIEW</small><button id="shuffle">↻ New sample</button></div><p id="sample"></p>
- <p>Time starts with your first key. Press Esc to pause.</p><a class="choosePassage" href="#test/library"><b>Choose a fixed text ↗</b><span>Repeat one of 150 passages or 100 drills to compare runs.</span></a>
+ <p>Start typing to run the clock. Esc pauses. Race a ghost compares your live WPM with your best for these settings, or 25 WPM on your first run.</p><a class="choosePassage" href="#test/library"><b>Choose a fixed text ↗</b><span>Repeat one of 150 passages or 100 drills to compare runs.</span></a>
  </div>
  </div></section>`
  const area=$<HTMLTextAreaElement>('textarea')

@@ -5,7 +5,6 @@ import {account} from './account'
 import {user} from './vault'
 import {insights} from './insights'
 import {desktop} from './titan'
-import {welcome} from './welcome'
 import './welcome.css'
 import {vista} from './landscape'
 import {cleanups} from './state'
@@ -43,7 +42,7 @@ import {nightSky} from './sky'
 import {nightLine} from './night-line'
 import {warmup} from './warmup'
 import {silence,mix} from './sound'
-import {createElement,Settings,Menu,Compass,HelpCircle,User,Volume2,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
+import {createElement,Settings,Menu,Compass,User,Volume2,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
 import {$,main,data,clear,link,save,pad} from './state'
 const icon=(i:typeof Settings)=>createElement(i).outerHTML
 const nav=[
@@ -61,7 +60,7 @@ function header(page:string){
  ${link('insights','Insights','shortcut')}
  </div></details>`
  if(page==='welcome'){$('header .drawer').remove();return}
- $('#goBack').onclick=()=>{if(history.state?.typoPrevious)history.back();else location.hash=page==='home'?'':'home'}
+ $('#goBack').onclick=()=>{if(main.querySelector('.console .exit')){$('.console .exit').click();return}if(history.state?.typoPrevious)history.back();else location.hash=page==='home'?'':'home'}
  $('#mute').onclick=()=>{data.mute=!data.mute;silence();mix();save();header(page);if($('#music'))$('#music').textContent=data.mute?'Unmute & play music':!data.volume[2]?'Play music':'Stop music'}
 }
 function missions(){
@@ -82,11 +81,10 @@ function home(){
  <a href="#nightline"><strong>Night Line ↗</strong>Tracks · ${data.extra.nightLine||0}/3</a>
  <a href="#sky"><strong>Night Sky ↗</strong>Beacons · ${data.extra.beacons||0}/3</a></section>
  <div class="deskTools"><div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D</button><button id="roomMode">3D</button></div>
- <a href="#diner">Night Owl diner ↗</a><a class="observatory" href="#sky">Night Sky · ${data.extra.beacons||0}/3 ↗</a><a href="#orbit">Explore space ↗</a><a href="#systems/1">Systems</a><button id="firstTour">${icon(HelpCircle)} Guide</button></div></div>
+ <a href="#diner">Night Owl diner ↗</a><a class="observatory" href="#sky">Night Sky · ${data.extra.beacons||0}/3 ↗</a><a href="#orbit">Explore space ↗</a><a href="#systems/1">Systems</a></div></div>
  `
  warmup()
  tourCamera(false)
- welcome()
  const display=()=>{
    $('#flatMode').ariaPressed=String(data.graphics==='2D'||innerWidth<=760)
    $('#roomMode').ariaPressed=String(data.graphics!=='2D'&&innerWidth>760)

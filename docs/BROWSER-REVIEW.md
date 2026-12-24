@@ -11,7 +11,7 @@ Use the beta build for this checklist. The [play guide](PLAY.md) covers the cont
 | 3 | Dashboard → Today’s practice | Open the 30-day calendar, choose a day and start its drill. |
 | 4 | Footer | Use the grouped practice, account and information links or return to the top. |
 | 5 | More to discover | Choose the desk, Night Line, Night Owl or Titan Hunt. |
-| 6 | Public navigation | Find Dashboard and account access directly. The full app drawer appears only inside the app. |
+| 6 | Public navigation | Open Sign in or Sign up. Flight log is available in the footer. The full app drawer appears only inside the app. |
 | 7 | Station header | Check the planet logo, current section and menu. Narrow views move additional routes into the menu. |
 | 25 | Story header | Compare the planet wordmark with the landing page. |
 
@@ -23,7 +23,7 @@ Use the beta build for this checklist. The [play guide](PLAY.md) covers the cont
 | 9 | 30-day challenge | Find personal practice beside the calendar. Complete a scored session to record an active day. |
 | 10 | Flight log shortcuts | Jump to slow pairs, finger speeds or history. Pick a key and compare Before and After. Open a finished session for its full report. Finger speed uses clean transitions and needs three samples. |
 | 11 | 2D station | Open Night Line or Night Sky. Warm-up and camera reset are 3D only. |
-| 12 | Guide | Select a topic or use Next. Try the F and J drill. Open a game from the seven descriptions. |
+| 12 | Guide | Select a topic or use Next. Try the F and J drill. Open a game from the nine descriptions. |
 | 18 | 3D keyboard | Click individual keycaps to type the gold letter. Try the same on the lesson demonstration. |
 | 28 | Station room | Drag the view, use the wheel to zoom and reset the camera. Use Night Owl to leave the desk. The station is a seated view. The diner has walking controls. |
 | 31 | Radio | Use presets and volume at the desk. In Settings use the selector, wheel or plus and minus. These are synthesized stations. |

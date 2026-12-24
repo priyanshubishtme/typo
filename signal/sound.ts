@@ -90,7 +90,7 @@ export function keySound(ok:boolean,key='f'){
  }
 }
 export function cue(game:number){
- const pitches=[740,392,220,988,584,880,523]
+ const pitches=[740,392,220,988,584,880,523,659,784]
  const f=pitches[game]
  texture(1,[2200,980,1300,4800,2100,3600,1500][game],.16,.17)
  note(f,.12,1,0,'sine',f*(game===0?1.65:1.05))

@@ -59,3 +59,9 @@ In the 3D station, select the passing satellite or use **Night Sky**. The three 
 Select Explore space at the station to leave the desk. Drag to rotate Earth and use the wheel or +/- to zoom. Select a planet, then scan it. Eight saved scans complete the survey. The map compresses distances and sizes. The display falls back to a flat card without WebGL.
 
 The arrow next to Typo returns to the previous in-app entry. The logo opens the landing page. Insights lives in the menu and Credits in Account. Use the radio on the desk or Settings. Drag the books and cup without leaving the room. During a story use left and right arrows to review dialogue or advance, and open Transcript to review clues.
+
+### Arcade and media additions
+
+Reef pilot trains doubled letters and Moon garden trains word endings. Select a cartridge, then choose a level and a round length. Arrow keys move through the cartridges. The indicator reports your position in the list.
+
+Choose Songs → Studio originals for Blue Meridian, Apricot Line and Paper Moons. Two matching animated shorts appear under Videos. These original instrumentals have timed practice text, not vocal lyrics. Use the ±15s buttons or left and right in the typing area. Escape exits cinema first, then pauses. For your own recordings, choose Import files. Transcribe handles English clips. For existing lyrics, paste one line per row and use Tap to sync to timestamp each line as you hear it.

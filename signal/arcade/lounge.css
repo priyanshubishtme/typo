@@ -49,3 +49,13 @@ body .console .viewport{--glass:#201c34}
  body .machine .cabinet #record{font-size:11px}
  #goal{white-space:normal}
 }
+
+@media(min-width:961px){.machine .slots{grid-template-rows:repeat(9,1fr)}.machine #gameSelect{display:none}}
+.machine :is(.game7,.game8) #target,.viewport:is(.game7,.game8) #target{left:50%;top:5%;transform:translateX(-50%);background:#091325e6;padding:3px 9px;border-radius:6px}
+.machine .cabinet #rules{min-height:3em}
+@media(max-width:960px){
+ body .machine{flex-direction:column}
+ body .machine .slots{display:flex;overflow-x:auto;scroll-snap-type:x proximity;max-width:100%;width:100%;padding-bottom:6px}
+ body .machine .slots .cartridge{flex:0 0 215px;scroll-snap-align:start}
+ .machine .cabinet{width:100%;box-sizing:border-box}
+}

@@ -255,3 +255,17 @@ body .airplay .airMetrics[hidden]{display:none!important}
 #timingLine,#timingNext{overflow-wrap:anywhere}
 #editor #markLine:enabled,#editor #finishTiming:enabled{background:#ffcd8b;color:#201925}
 #editor #markLine:focus-visible{outline:2px solid white;outline-offset:3px}
+
+body .airplay.cinema .airTV :is(#stereo,video){height:clamp(130px,calc(100dvh - 485px),58dvh);max-height:58dvh;object-fit:contain}
+body .airplay .transport{gap:6px}
+body .airplay .transport button{padding-inline:9px}
+body .airplay.cinema .faceplate{padding:9px;gap:6px}
+body .airplay.cinema .lyricPanel{padding:10px}
+body .airplay #typingStage{background:#111224;border:1px solid #575778;border-radius:12px;padding:14px;line-height:1.55}
+body .airplay #typingStage:focus-within{border-color:#ffbf80}
+@media(max-width:660px){
+ body .airplay.cinema .airTV :is(#stereo,video){height:clamp(130px,calc(100dvh - 545px),35dvh)}
+ body .airplay .transport{justify-content:center}
+ body .airplay .transport button{font-size:13px;padding:6px}
+ body .airplay.cinema .maker #rigTip{display:none}
+}

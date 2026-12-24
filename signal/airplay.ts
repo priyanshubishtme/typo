@@ -87,7 +87,7 @@ export function airplay(){
    $('#angle').onclick=()=>rig?.reset()
 
    tape.hidden=!!song.video||active
-   video.controls=!!song.video&&!active
+   video.controls=false
    video.hidden=!song.video||active
    host.hidden=!active
    rig?.show(song.title,!!song.video,active)
@@ -117,7 +117,7 @@ export function airplay(){
    note('Press Play to stop the voice and continue.')
  }
  const sample=demo()
- const lib=library({file:sample.file,title:'Night orbit',artist:'Kestrel',id:'demo',genre:'Instrumentals',kind:'Beat drill',lines:sample.lines},open)
+ const lib=library({file:sample.file,title:'Night orbit',artist:'Typo Studio',id:'demo',genre:'Instrumentals',kind:'Beat drill',lines:sample.lines},open)
  function save(){
    if(song&&run!==erased&&!saveRound(session,song.file||song.live?'My media':song.title,run))note('History unavailable. This session is temporary.')
  }
@@ -187,6 +187,7 @@ export function airplay(){
      if(painting!==at){painting=at;stage.querySelectorAll('.phrase').forEach((e,k)=>e.classList.toggle('sung',at===k))}
    }
    $<HTMLProgressElement>('#pace').value=cue?(t-cue.start)/(cue.end-cue.start):0
+   btn('seekBack').disabled=btn('seekNext').disabled=!duration()||!!song.live
    slider.max=String(duration()||1);slider.value=String(t);slider.disabled=!duration()||!!song.live
    const timing=clock(Math.floor(t))+' / '+(duration()?clock(Math.floor(duration())):song.live?'LIVE':'--:--')
    if($('#timing').textContent!==timing){$('#timing').textContent=timing;metrics()}
@@ -324,6 +325,12 @@ export function airplay(){
    session.update(active,'');jump(cue.start);void play(false)
  }
  $('#nextLine').onclick=()=>{const next=session.cues.find(c=>c.start>video.currentTime+.01);if(next){jump(next.start);void play(false)}}
+ const skip=(seconds:number)=>{
+   if(!song.live&&duration())jump(Math.max(0,Math.min(duration(),video.currentTime+seconds)))
+   stage.focus({preventScroll:true})
+ }
+ $('#seekBack').onclick=()=>skip(-15)
+ $('#seekNext').onclick=()=>skip(15)
  slider.oninput=()=>jump(Number(slider.value))
  slider.onchange=()=>stage.focus()
  speed.onchange=()=>{video.playbackRate=Number(speed.value);stage.focus()}
@@ -331,6 +338,10 @@ export function airplay(){
  function key(e:KeyboardEvent){
    if($('.airplay').hidden)return
    if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||main.querySelector('dialog[open]'))return
+   if(e.key==='Escape'&&$('.airplay').classList.contains('cinema')){setCinema(false);return}
+   if((e.target===stage||e.target===input)&&['ArrowLeft','ArrowRight'].includes(e.key)){
+     e.preventDefault();skip(e.key==='ArrowLeft'?-15:15);return
+   }
    if(e.key==='Escape'){waiting=false;video.pause();playback();render();return}
    if((e.target!==stage&&e.target!==input)||e.key.length!==1&&!['Backspace','Enter'].includes(e.key))return
    e.preventDefault()
@@ -372,7 +383,7 @@ export function airplay(){
    }catch{$('#live .warning').textContent='Enter a direct HTTPS media address without credentials.'}
  }
  $('#credit').onclick=()=>{
-   const original=!song.source&&(song.video||song.id==='demo')
+   const original=!song.source&&(song.video||song.id==='demo'||song.id.startsWith('studio-'))
    $('#creditText').innerHTML=original?'<p>'+esc(song.title)+' · Original Typo production</p>':'<p>'+esc(song.title+' · '+song.artist)+'</p><a href="'+(song.source||'https://incompetech.com/music/royalty-free/index.html?isrc='+song.id)+'" target="_blank" rel="noopener">Recording source ↗</a><a href="'+(song.license||'https://creativecommons.org/licenses/by/4.0/')+'" target="_blank" rel="noopener">Rights & license ↗</a>'+(notices.has(song.id)?'<p>'+esc(notices.get(song.id)!)+'</p>':song.subtitles?'<p>'+(song.id==='dream'?'© 2006 Blender Foundation / Netherlands Media Art Institute / www.elephantsdream.org · CC BY 2.5 · Selected dialogue timed by Typo using local speech recognition. Approximate cues.':'© Blender Foundation | '+(song.id==='sintel'?'www.sintel.org':'www.tearsofsteel.org')+' · CC BY 3.0 · English subtitles from Blender.')+' Full film transcoded for browser playback.</p>':song.source?'<p>Timing data from JamendoLyrics. The lyrics were grouped into short lines. Audio unchanged.</p>':'')
    modal('credits')
  }

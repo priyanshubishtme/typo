@@ -58,7 +58,7 @@ export function insights(){
    return card(title,'games/'+i,data.history.filter(h=>h.name.startsWith(title+' · Lv ')),skill+' · Next level '+(data.arcade[title]?.next||1))
  }
  function card(t:string,r:string,s:Sample[],note:string){
-   if(n===4)n++ // Retired activity ID. Keep existing report links stable.
+   if(n===4||n===15)n++ // Retired activity ID. Keep existing report links stable.
    const id=n++
    return !detail||id===index?timeline(t,r,s,note,id,detail):''
  }
@@ -74,5 +74,5 @@ export function insights(){
  ${card('Daily practice','routine',daily,Math.min(30,Object.values(data.log).filter(d=>d.runs>0).length)+' / 30 active days · Daily drill reports')}
  ${gameCard(6)}
  ${card('After Hours','diner',data.history.filter(h=>h.name.startsWith('After hours ·')),data.afterHours+' / 3 mysteries solved')}
- ${railReport}</div></section>`
+ ${railReport}${gameCard(7)}${gameCard(8)}</div></section>`
 }

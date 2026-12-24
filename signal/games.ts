@@ -1,3 +1,4 @@
+import {reef,garden} from './arcade/tides'
 import {targetView} from './arcade/target'
 import {courier} from './arcade/courier'
 import {deliveries} from './arcade/deliveries'
@@ -24,7 +25,9 @@ export const games=[
  ['Key keeper','Weak keys','Type the keys under Dot to unlock the drawers.'],
  ['Orbit lock','Numbers & punctuation','A miss costs a shield. Finish a coordinate to repair one. Dock with a shield.'],
  ['Sky mail','Shift & symbols','Pop the gold target. Use the opposite Shift key for upper symbols.'],
- ['Comet courier','Capital letters','Type a city and Space without a miss to deliver cargo. Three clean cities trigger a boost.']
+ ['Comet courier','Capital letters','Type a city and Space without a miss to deliver cargo. Three clean cities trigger a boost.'],
+ ['Reef pilot','Double letters','Type each double letter carefully. Reach the last light by the end of the dive.'],
+ ['Moon garden','Word endings','Type each word and Space to grow the garden. Fill twelve beds by sunrise.']
 ]
 const alarms=[
  ['Oxygen leak','Static has crossed the air sensors. Break each cluster with a clean word.','Air pressure steady.'],
@@ -33,18 +36,22 @@ const alarms=[
  ['Damaged circuits','Reconnect the keys that drop out most often.','Keyboard circuits restored.'],
  ['Docking alert','Enter the approach coordinates through the rings.','Docking clamps engaged.'],
  ['Weather window','Pop the highlighted balloon.','Air mail delivered.'],
- ['Night freight','Route the next shipment to its city.','All shipments delivered.']
+ ['Deep dive','Chart the reef.','Reef mapped.'],
+ ['Pollination','Help the night bees.','Garden restored.'],
+ ['Night freight','Route the next shipment to its city.','All shipments delivered.'],
+ ['Deep dive','Chart the reef.','Reef mapped.'],
+ ['Pollination','Help the night bees.','Garden restored.']
 ]
-const stages:PixelStage[]=[swarm,express,camp,keeper,lock,balloons,courier]
-const samples=['star glow wave moon home sky','run fly go zip','the wind over the camp','fdjklspa','42.5 67:8','~_+[{]}','Delhi Lima Oslo Pune']
-const colors=['#fa956b','#89ddce','#fcc774','#efa2da','#93b6f5','#83d8f1','#82e6d7']
-const icons=[Bug,Bus,Flame,KeyRound,Orbit,CloudSun,Plane]
+const stages:PixelStage[]=[swarm,express,camp,keeper,lock,balloons,courier,reef,garden]
+const samples=['star glow wave moon home sky','run fly go zip','the wind over the camp','fdjklspa','42.5 67:8','~_+[{]}','Delhi Lima Oslo Pune','reef deep shell','growing glowing blooming']
+const colors=['#fa956b','#89ddce','#fcc774','#efa2da','#93b6f5','#83d8f1','#82e6d7','#85e9d0','#ffabc9']
+const icons=[Bug,Bus,Flame,KeyRound,Orbit,CloudSun,Plane,Orbit,Flame]
 function difficulty(i:number){
  return data.arcade[games[i][0]]?.next??1
 }
 export function gamesPage(){
  let selected=0
- main.innerHTML=`<div class="arcadeHeading"><h2>Typo Arcade</h2><span>Select a cartridge, set the round and press Play.</span><a href="#insights">Scores ↗</a></div>
+ main.innerHTML=`<div class="arcadeHeading"><h2>Typo Arcade</h2><a href="#insights">Scores ↗</a></div>
  <section class="machine">
  <div class="slots">${games.map(([title,skill],i)=>`<button class="cartridge" data-game="${i}" style="--rail:${colors[i]}">
  <canvas class="cover" aria-hidden="true"></canvas>${createElement(icons[i]).outerHTML}<span>${title}<small>${skill}</small></span>
@@ -59,7 +66,7 @@ export function gamesPage(){
  <label>Round <select id="length"><option value="120">2 min</option><option value="180">3 min</option><option value="300">5 min</option></select></label>
  <label>Level <select id="level">${Array.from({length:9},(_,i)=>`<option value="${i+1}">${pad(i+1)}</option>`).join('')}</select></label></div>
  <div class="screenOptions"><a id="myGame">My runs ↗</a><label><input type="checkbox" id="bezel" ${data.arcadeFrame?'checked':''}> Retro frame</label>
- <label><input type="checkbox" id="scan" ${data.scanlines?'checked':''}> Scanlines</label></div>
+ <label><input type="checkbox" id="scan" ${data.scanlines?'checked':''}> Scanlines · horizontal stripes</label></div>
 
  </div></section>`
  const p=painter($<HTMLCanvasElement>('.inset canvas'))
@@ -89,6 +96,12 @@ export function gamesPage(){
  function select(i:number){
    selected=i
    picker.value=String(i)
+   $('.selection').dataset.slide=(i+1)+' / '+games.length
+   const strip=$('.slots')
+   if(strip.scrollWidth>strip.clientWidth){
+     const dx=controls[i].getBoundingClientRect().left-strip.getBoundingClientRect().left
+     strip.scrollLeft+=dx
+   }
    const [title,,goal]=games[i]
    const previous=data.history.filter(h=>h.name.startsWith(title))
    const high=Math.max(data.arcade[title]?.best||0,...previous.map(h=>h.score))
@@ -99,7 +112,7 @@ export function gamesPage(){
    $('#record').textContent=previous.length||high?'BEST  '+high+' PTS':'FIRST RUN'
    $('#launch').title='Play '+title
    $('#launch').setAttribute('aria-label','Play '+title)
-   $<HTMLAnchorElement>('#myGame').href='#insights/'+(i===6?13:i+6)
+   $<HTMLAnchorElement>('#myGame').href='#insights/'+(i>=7?i+9:i===6?13:i+6)
    level.value=String(difficulty(i))
    targets()
    controls.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
@@ -109,7 +122,7 @@ export function gamesPage(){
    stages[i](painter(b.querySelector('canvas')!),{energy:.8,text:samples[i],at:0,misses:0,progress:.5,clock:.5,time:0,t:0,hurt:1,burst:1,showcase:true,level:difficulty(i)})
    b.onfocus=()=>{if(i!==selected)select(i)}
    b.title='Select '+games[i][0]
-   b.onclick=()=>{if(i!==selected)select(i);if(innerWidth<=960)$('.cabinet').scrollIntoView({block:'nearest'})}
+   b.onclick=()=>{if(i!==selected)select(i);}
    b.onkeydown=e=>{
      if(!['ArrowUp','ArrowDown'].includes(e.key))return
      e.preventDefault()

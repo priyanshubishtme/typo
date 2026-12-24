@@ -10,7 +10,7 @@ const steps=[
  ['Learn one row at a time','Choose Home row in Course. Watch the hand demonstration, follow the highlighted keys, then score 95% in the challenge to advance. Use the 100 exercises to repeat tricky reaches.','course'],
  ['Measure your speed','Choose a time and text style. Your first character starts the clock. Backspace repairs the text. The original miss stays in keypress accuracy. Finish for a printable certificate.','test'],
  ['Rescue or investigate','Story opens the island. Follow the seven rescue chapters to help Mira. At Night Owl, click Rafi or Noor, then rotate the tracks on the laptop to power the Night Sky beacons. Echo the star patterns to guide the train home. For Titan Hunt, open the station computer. Read Inbox, check Files or Radio, then type your answer in Terminal.','titan'],
- ['Seven arcade games','Choose a cartridge, level and time, then Play. Type the gold key. Red means retry. Escape pauses. Select a game below to see its setup.','games'],
+ ['Nine arcade games','Choose a cartridge, level and time, then Play. Type the gold key. Red means retry. Escape pauses. Select a game below to see its setup.','games'],
  ['Type to the beat','Choose a song, film or file. Press Play and type the highlighted line. Wait for me pauses between lines. My files accepts matching subtitles. Drag the 3D tape to seek.','music'],
  ['Find the difficult keys','Flight log shows your practice time and typing patterns. Pick a key and choose After to see what happens when you type the next letter. Click a pair for a drill.','progress'],
  ['Compare your runs','Choose an activity in Insights. Compare speed and accuracy across sessions and open a report. Visit Daily practice to find tomorrow’s drill.','insights']

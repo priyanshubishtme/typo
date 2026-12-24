@@ -1,4 +1,4 @@
-import {createElement,Radio,AudioLines,Upload,History,Tv,Settings2,RotateCcw,Play,Pause,Repeat1,StepForward,FileText,Music2,Disc3,Star,X,Search,Mic,FolderOpen} from 'lucide'
+import {createElement,Radio,Upload,History,Tv,Settings2,RotateCcw,Play,Pause,Repeat1,StepForward,FileText,Music2,Disc3,Star,X,Search,Mic,FolderOpen} from 'lucide'
 const icon=(i:typeof Radio)=>createElement(i).outerHTML
 export const glyph={play:icon(Play),pause:icon(Pause),star:icon(Star),song:icon(Music2),video:icon(Tv),disc:icon(Disc3),folder:icon(FolderOpen),upload:icon(Upload)}
 const selectFile=(id:string,label:string,accept:string)=>`<label class="fileKey">${label}<input type="file" id="${id}" accept="${accept}" ${id==='tracks'?'multiple':''}></label>`
@@ -6,7 +6,7 @@ const reel='<div class="hub"><span></span></div>'
 const deck=`<div id="tape" aria-hidden="true">
  <div class="speaker"></div>
  <div class="cassette"><div class="tapePaper">
- <div class="paperTop"><b>A</b><span id="tapeName">Kestrel</span><b>90</b></div>
+ <div class="paperTop"><b>A</b><span id="tapeName">Typo Studio</span><b>90</b></div>
  <div class="stripe"></div>
  <div class="rollers">${reel}<div class="spool"><span></span></div>${reel}</div>
  <div class="tapeType">STEREO &nbsp; / &nbsp; NORMAL POSITION</div></div>
@@ -16,21 +16,22 @@ const dialog=(id:string,title:string,body:string)=>`<dialog id="${id}" aria-labe
 
 export function shell(){
  return `<section class="airplay">
- <div class="airHead"><h2>${icon(AudioLines)} Type to the beat</h2>
+ <div class="airHead"><h2>Type to the beat</h2>
  <div class="airTools"><button id="findPicks">Library</button><button id="liveTV">${icon(Radio)} Live TV</button>
  <button id="past">${icon(History)} History</button>
  ${selectFile('tracks',icon(Upload)+' Import files','audio/*,video/*,.lrc,.srt,.vtt,.txt')}</div></div>
  <div class="airGrid"><div class="airDeck">
  <section class="receiver">
  <div class="faceplate">
- <div class="maker"><span>TYPO &nbsp; <b>HI-FI</b></span><button id="wideTV" type="button" hidden>Expand TV</button><button id="angle" hidden>Reset angle</button><span id="rigTip"></span><span id="onAir">STANDBY</span></div>
- <div class="airTV"><div id="stereo" hidden></div>${deck}<video id="movie" playsinline preload="metadata" controls hidden></video></div>
+ <div class="maker"><button id="wideTV" type="button" hidden>Expand TV</button><button id="angle" hidden>Reset angle</button><span id="rigTip"></span><span id="onAir">STANDBY</span></div>
+ <div class="airTV"><div id="stereo" hidden></div>${deck}<video id="movie" playsinline preload="metadata" hidden></video></div>
  <div class="display"><div class="trackID"><b id="airTitle"></b><span id="artist"></span></div>
  <div id="queueBar" hidden role="group" aria-label="Playlist">
  <button id="previousSong" aria-label="Previous track">‹</button><span id="queuePosition"></span><button id="nextSong" aria-label="Next track">›</button></div>
  <button id="credit" hidden>Credits</button><span id="timing"></span></div>
  <input type="range" aria-label="Seek" min="0" max="1" step=".05" id="seek" value="0">
  <div class="transport"><button id="playMusic">${glyph.play} Play</button>
+ <button id="seekBack" aria-label="Back 15 seconds">−15s</button><button id="seekNext" aria-label="Forward 15 seconds">+15s</button>
  <button id="restartTrack" title="Restart track" aria-label="Restart track">${icon(RotateCcw)}</button>
  <button id="repeatLine" title="Retry current line" aria-label="Retry current line">${icon(Repeat1)}</button>
  <button id="nextLine" title="Jump to next line" aria-label="Jump to next line">${icon(StepForward)}</button>
@@ -41,7 +42,7 @@ export function shell(){
  <div class="lyricHead"><span id="source"></span><div>
  <button id="listen" hidden>${icon(Mic)} Transcribe</button>
  <button id="readLine" title="Pause and read this line aloud">Hear line</button><button id="editText">${icon(FileText)} Lyrics</button></div></div>
- <div id="typingStage" tabindex="0" role="region" aria-label="Typing area. Escape pauses playback.">
+ <div id="typingStage" tabindex="0" role="region" aria-label="Typing area. Left and right skip 15 seconds. Escape exits cinema or pauses.">
  <div class="cueIndex"></div><div id="nowLine"></div>
  <input id="singInput" aria-label="Type the current line" placeholder="Press Play to start" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"><div id="upNext"></div><progress id="pace" max="1" value="0"></progress></div>
  <div class="airMetrics" hidden><span><b id="wpm">—</b>WPM</span><span><b id="raw">—</b>Raw WPM</span>
@@ -74,7 +75,7 @@ export function shell(){
  <p>Mark each line as the singer starts it. Use Space while Mark line has focus. Undo rewinds for another try.</p>
  <div class="actions"><button id="markLine">Mark line</button><button id="undoLine">Undo</button>
  <button id="finishTiming">Use timings</button><button id="cancelTiming">Cancel</button></div></section>
- <div class="actions" id="applyRow"><button id="startTiming">Tap to sync</button><label>${icon(Settings2)} Shift lyrics <input type="number" step=".1" value="0" min="-300" max="300" id="offset"> s</label>
+ <div class="actions" id="applyRow"><button id="startTiming" title="Play the track and mark when each line begins">Tap to sync</button><label>${icon(Settings2)} Shift lyrics <input type="number" step=".1" value="0" min="-300" max="300" id="offset"> s</label>
  <button id="apply">Apply & return</button></div><p class="warning" role="alert"></p>`)}
  ${dialog('credits','Recording credits','<div id="creditText"></div>')}
  </section>`

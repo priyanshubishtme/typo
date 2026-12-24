@@ -198,3 +198,34 @@ body .receiverBox select{max-width:100%;min-width:0}
 body :focus-visible{outline:3px solid #84e1e8;outline-offset:3px}
 @media(max-width:900px){.planetList{grid-template-columns:repeat(4,1fr)}header:has(#goBack){gap:6px}}
 @media(max-width:520px){.planetList button{font-size:12px;padding:3px}.spaceView h2{font-size:22px}.spaceView p{font-size:14px}.airlock .actions{gap:4px}.access .signForm{padding:24px 16px}}
+
+.keyCount{margin-left:10px;font-size:.88em;color:#c8c8de}
+@media(max-width:500px){body #rating{font-size:12px}.keyCount{margin-left:3px}}
+
+body[data-page=account] dialog.access .signForm{padding:22px 24px}
+body .access .signForm label:not([hidden]):not(.carryProgress){display:grid;grid-template-columns:1fr;gap:5px;margin:12px 0;padding:0;border:none}
+body .access .signForm :is(input:not([type=checkbox]),select){width:100%;max-width:none;box-sizing:border-box}
+body .access .signForm p{font-size:14px;line-height:1.45}
+body .access .signForm h2{margin:10px 0 15px}
+body .access .signForm a.asGuest{margin:14px 0 0}
+body .access .signForm .actions{display:grid;grid-template-columns:1fr auto;gap:10px}
+body .access .signForm .actions>*{padding-inline:10px;justify-content:center}
+@media(max-width:420px){body .access .signForm .actions{grid-template-columns:1fr}body .access .signForm .actions>*{min-height:38px}}
+@media(max-width:650px){
+ body .airplay .airTools{display:flex;gap:4px;flex-wrap:wrap}
+ body .airplay .airTools>*{flex:1;padding:7px 4px;font-size:12px;white-space:nowrap}
+ body .airplay .airTools svg{display:none}
+ body .airplay .transport{gap:4px}
+ body .airplay .transport label{margin:0;height:32px;font-size:12px}
+ body .airplay .transport .volumeLabel input{width:60px}
+ body .airplay .airHead{gap:6px;margin-bottom:8px}
+ body .airplay .lyricHead{gap:5px}
+ body .airplay .lyricHead button{padding:6px;font-size:12px}
+ body .airplay .lyricHead #source{font-size:10px;letter-spacing:0}
+ body .airplay .receiver .faceplate{gap:5px;padding:9px}
+ body .airplay .display .trackID{flex-basis:100%}
+ body .airplay .display .trackID>*{display:inline;margin-right:6px}
+}
+body .machine #gameSelect{display:none}
+body .machine .selection{justify-content:space-between}
+body .machine .selection::after{content:attr(data-slide);color:#ddd4f9;font:13px var(--mono)}

@@ -27,8 +27,8 @@ try{
  await p.keyboard.type('flash')
  assert.equal(await p.innerText('#warmHint'),'Sent! Next message')
  await click('#firstTour')
- await p.selectOption('#tourJump',{label:'Seven arcade games'})
- assert.equal(await p.locator('.guideGames a').count(),7)
+ await p.selectOption('#tourJump',{label:'Nine arcade games'})
+ assert.equal(await p.locator('.guideGames a').count(),9)
  await p.keyboard.press('Escape')
  await go('course')
  await click('#continue')
@@ -45,7 +45,7 @@ try{
    await go('settings')
    await p.selectOption('#graphics',mode)
    await go('games')
-   for(let i=0;i<7;i++){
+   for(let i=0;i<9;i++){
      await click('[data-game="'+i+'"]')
      assert.equal(await p.inputValue('#gameSelect'),String(i))
      assert.equal(await p.locator('.console').count(),0)

@@ -238,7 +238,7 @@ export function play(o:Round){
    if(o.name.startsWith('Test')&&r.correct>=10&&!data.mail.includes(Math.min(data.chapter,6)))data.mail.push(Math.min(data.chapter,6))
    save()
    if(o.name.startsWith('Test')){
-     history.pushState(null,'','#results/'+date)
+     history.pushState({typoVisit:true,typoPrevious:true},'','#results/'+date)
      document.title='Typo • Test results'
    }
    clear()
@@ -294,7 +294,7 @@ export function play(o:Round){
      if($('#cue').textContent!==message)$('#cue').textContent=message
    }
    live.textContent=clock(limit?Math.ceil((limit-ms)/1000):Math.floor(ms/1000))
-   const value=`<b>${ms<1000?'—':Math.round(pace.wpm)}</b> WPM <b>${pace.accuracy.toFixed(1)}%</b> Accuracy`
+   const value=`<b>${ms<1000?'—':Math.round(pace.wpm)}</b> WPM <b>${pace.accuracy.toFixed(1)}%</b> Accuracy <span class="keyCount">${run.input.length} chars</span>`
    if(rating.dataset.last!==value){rating.innerHTML=value;rating.dataset.last=value}
    if(limit&&!o.strict)bar.value=ms/limit
  }

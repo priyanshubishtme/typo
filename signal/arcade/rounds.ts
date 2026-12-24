@@ -26,9 +26,9 @@ const campLines=[
 ]
 const pick=(s:string)=>s[Math.floor(Math.random()*s.length)]
 export function goalFor(i:number,level:number,seconds:number){
- const pace=[10,16,10,8,7,6,10][i]+(level-1)*[2,4,2,2,2,2,2][i]
+ const pace=[10,16,10,8,7,6,10,11,12][i]+(level-1)*[2,4,2,2,2,2,2,2,2][i]
  const quota=Math.ceil(pace*seconds/12)
- const accuracy=[95,88,90,90,88,88,90][i]+Math.floor((level-1)/3)*2
+ const accuracy=[95,88,90,90,88,88,90,91,90][i]+Math.floor((level-1)/3)*2
  return {pace,quota,accuracy,required:i===6?Math.ceil(quota/10):0}
 }
 export function challenge(i:number,level:number,seconds:number,stats:Stats){
@@ -45,7 +45,13 @@ export function challenge(i:number,level:number,seconds:number,stats:Stats){
    const n=chunks.length
    const tier=Math.min(2,Math.floor((level-1)/3)+Math.floor(size/500))
    let s=''
-   if(i<2){
+   if(i>=7){
+     const lists=i===7?['reef pool shell eel deep still','bubble current ripple lagoon coral','pressure ballast compass jellyfish']:
+       ['seed weed feed moon soon bloom','growing glowing sowing flowing','pollination rotation migration creation']
+     const choices=lists[tier].split(' ')
+     s=choices[Math.floor(Math.random()*choices.length)]
+     if(s===chunks.at(-1))continue
+   }else if(i<2){
      s=bank[Math.floor(Math.random()*bank.length)]
      if(n&&chunks.at(-1)===s)continue
      if(tier>0&&n%4===0)s=s[0].toUpperCase()+s.slice(1)

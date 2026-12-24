@@ -19,6 +19,19 @@ export function library(sample:Track,select:(t:Track)=>void){
     record:'./films/dream.mp4',subtitles:'./films/dream.lrc',source:'https://orange.blender.org/download/',license:'https://creativecommons.org/licenses/by/2.5/'}
  ]
  videos.push(...archive.filter(t=>t.video))
+ const scores=[
+   ['Blue Meridian','launch at dawn','watch the blue rim','count the clouds','cross the bay','keep the wings level','clear the hill','turn toward home','land by the lake'],
+   ['Apricot Line','lanterns glow','board the last train','take a window seat','sunset on the rails','past the old mill','listen for the bell','next stop river road','meet me at the gate'],
+   ['Paper Moons','fold a star','leave a note','draw a silver line','trace the moon','open the letter','read it twice','make a wish','send it home']
+ ]
+ function studio(index:number,video=false):Track{
+   const [name,...phrases]=scores[index]
+   return {id:'studio-'+(video?'view':'audio')+index,artist:'Typo Studio',title:name+(video?' · Film':''),video,
+     genre:video?'Video':'Instrumentals',kind:'Beat drill',
+     record:'./studio/'+(video?'view'+index+'.mp4':'signal'+index+'.mp3'),
+     cues:phrases.map((text,j)=>({text,start:4*j,end:4*j+4}))}
+ }
+ videos.push(studio(0,true),studio(1,true))
  const files:Track[]=[]
  const saved=new Set<string>(),pending=new Set<string>()
  let warning=''
@@ -44,7 +57,7 @@ export function library(sample:Track,select:(t:Track)=>void){
  let stars:string[]=[]
  try{const ids=JSON.parse(storage.getItem(key)||'[]');if(Array.isArray(ids))stars=ids}catch{}
  const groups=['Songs','Videos','My files','Saved']
- const music:Track[]=[...songs,...songbook,...archive.filter(t=>!t.video),sample,...records]
+ const music:Track[]=[...songs,...songbook,...archive.filter(t=>!t.video),sample,...scores.map((_,i)=>studio(i)),...records]
  const filter=$<HTMLSelectElement>('.libSearch select'),search=$<HTMLInputElement>('.libSearch input'),rows=$('.picks')
  let current=music[0],shelf=0
  $('.shelves').innerHTML=groups.map(g=>'<button>'+g+'</button>').join('')
@@ -80,6 +93,7 @@ export function library(sample:Track,select:(t:Track)=>void){
  const normalize=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
  function matches(t:Track){
    if(shelf!==0||!filter.value)return true
+   if(filter.value==='studio')return t.id.startsWith('studio-')
    if(filter.value==='vocals')return aligned.has(t.id)
    if(filter.value==='english-synced')return aligned.has(t.id)&&t.genre==='English'
    if(filter.value==='hindi-synced')return aligned.has(t.id)&&t.genre==='Hindi'
@@ -131,7 +145,7 @@ export function library(sample:Track,select:(t:Track)=>void){
    if(shelf===0&&filter.options.length)lastFilter=filter.value
    shelf=i;search.value=queries[i];rows.scrollTop=0
    tabs.forEach((b,k)=>b.ariaPressed=String(i===k))
-   filter.replaceChildren(new Option('All',''),new Option('Synced','vocals'),
+   filter.replaceChildren(new Option('All',''),new Option('Studio originals','studio'),new Option('Synced','vocals'),
      new Option('English · synced','english-synced'),new Option('Hindi + folk · synced','hindi-synced'),
      ...mixes.map((m,i)=>new Option(m.name+' · '+m.tracks.length,'mix-'+i)),
      ...Array.from(new Set(music.map(t=>t.genre))).sort().map(t=>new Option(t,t)))

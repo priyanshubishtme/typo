@@ -48,19 +48,20 @@ import {$,main,data,clear,link,save,pad} from './state'
 const icon=(i:typeof Settings)=>createElement(i).outerHTML
 const nav=[
  ['home','Station',House],['map','Stories',BookOpen],['course','Course',GraduationCap],
- ['test','Typing test',Keyboard],['games','Arcade',Gamepad2],['music','Media',Radio],['progress','Flight log',ChartNoAxesColumn],['insights','Insights',ChartNoAxesColumn]
+ ['test','Typing test',Keyboard],['games','Arcade',Gamepad2],['music','Media',Radio],['progress','Flight log',ChartNoAxesColumn]
 ] as const
 function header(page:string){
- $('header').innerHTML=`<a class="brand" href="#${page==='welcome'?'':'home'}">${planet}typo</a>
- ${page==='welcome'?`<div role="navigation" aria-label="Explore Typo" class="welcomeNav"><button data-jump="modes">Explore</button><button data-jump="crew">Story</button><a href="#insights">Insights</a></div><div class="signActions"><a class="dashLink" href="#progress">Dashboard</a>${user?link("account",user.name):link("account/login","Sign in","")+link("account/signup","Sign up","btn hot")}</div>`:`<nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,page===(id==='map'?'story':id)?'active':'')).join('')}</nav>
+ $('header').innerHTML=`${page==='welcome'?'':'<button id="goBack" title="Back" aria-label="Back">←</button>'}<a class="brand" href="#">${planet}typo</a>
+ ${page==='welcome'?`<div role="navigation" aria-label="Explore Typo" class="welcomeNav"><button data-jump="modes">Explore</button><button data-jump="crew">Story</button><button data-jump="radar">Try typing</button></div><div class="signActions">${user?link("account",user.name):link("account/login","Sign in","")+link("account/signup","Sign up","btn hot")}</div>`:`<nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,page===(id==='map'?'story':id)?'active':'')).join('')}</nav>
  <div class="tools"><button aria-label="Toggle sound" aria-pressed="${data.mute}" title="Toggle sound" id="mute">${icon(data.mute?VolumeX:Volume2)}</button>
  <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`}
  <details class="drawer"><summary title="Menu" aria-label="Menu">${icon(Menu)}</summary>
  <div>${nav.map(([id,name,i])=>link(id,icon(i)+name,'shortcut mainLink')).join('')}
  ${link('account',icon(User)+(user?.name||'Account'),'shortcut')}
- ${link('credits','Credits','shortcut')}
+ ${link('insights','Insights','shortcut')}
  </div></details>`
  if(page==='welcome'){$('header .drawer').remove();return}
+ $('#goBack').onclick=()=>{if(history.state?.typoPrevious)history.back();else location.hash=page==='home'?'':'home'}
  $('#mute').onclick=()=>{data.mute=!data.mute;silence();mix();save();header(page);if($('#music'))$('#music').textContent=data.mute?'Unmute & play music':!data.volume[2]?'Play music':'Stop music'}
 }
 function missions(){
@@ -81,10 +82,9 @@ function home(){
  <a href="#nightline"><strong>Night Line ↗</strong>Tracks · ${data.extra.nightLine||0}/3</a>
  <a href="#sky"><strong>Night Sky ↗</strong>Beacons · ${data.extra.beacons||0}/3</a></section>
  <div class="deskTools"><div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D</button><button id="roomMode">3D</button></div>
- <a href="#diner">Night Owl diner ↗</a><a class="observatory" href="#sky">Night Sky · ${data.extra.beacons||0}/3 ↗</a><button id="openRadio">Radio</button><button id="firstTour">${icon(HelpCircle)} Guide</button></div></div>
+ <a href="#diner">Night Owl diner ↗</a><a class="observatory" href="#sky">Night Sky · ${data.extra.beacons||0}/3 ↗</a><a href="#orbit">Explore space ↗</a><a href="#systems/1">Systems</a><button id="firstTour">${icon(HelpCircle)} Guide</button></div></div>
  `
  warmup()
- $('#openRadio').onclick=()=>{if(document.body.classList.contains('immersive'))window.dispatchEvent(new Event('opentuner'));else location.hash='settings'}
  tourCamera(false)
  welcome()
  const display=()=>{
@@ -154,6 +154,12 @@ function renderPage(){
  header(name==='map'?'story':name==='titan'?'home':name==='systems'?'home':name)
  document.querySelector('nav .active')?.setAttribute('aria-current','page')
  if(name==='results'&&resultPage(Number(path.split('/')[1]))){document.title='Typo • Session report';return}
+ if(name==='orbit'){
+   main.innerHTML='<div id="orbitLoading" role="status">Opening the airlock…</div>'
+   const loading=$('#orbitLoading')
+   void import('./orbit').then(m=>{if(loading.isConnected)m.orbit()}).catch(()=>{if(loading.isConnected)loading.innerHTML='View unavailable. <a href="#home">Return to station</a>'})
+   return
+ }
  if(name==='sky')return nightSky()
  if(name==='nightline')return nightLine()
  if(name==='diner'){
@@ -205,6 +211,11 @@ document.addEventListener('click',e=>{
  const a=(e.target as Element).closest<HTMLAnchorElement>('header a')
  if(a&&a.hash===location.hash){e.preventDefault();route()}
 })
-window.onhashchange=route
+// Tag only new in-app entries. Native back and forward retain their own state.
+history.replaceState({...history.state,typoVisit:true},'')
+window.onhashchange=()=>{
+ if(!history.state?.typoVisit)history.replaceState({typoVisit:true,typoPrevious:true},'')
+ route()
+}
 route()
 

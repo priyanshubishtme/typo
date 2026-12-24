@@ -42,7 +42,7 @@ try{
  assert.equal(await p.textContent('.hotspot'),'Press f')
  await p.mouse.click(492,492)
  assert.equal(await p.textContent('#warmHint'),'Keep going')
- await click('#openRadio')
+ await p.evaluate(()=>dispatchEvent(new Event('opentuner')))
  await click('[data-preset="1"]')
  await p.keyboard.press('Escape')
  await go('settings')

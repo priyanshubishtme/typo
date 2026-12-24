@@ -148,6 +148,7 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
    if(hit){
      leave()
      if(hit.page==='settings'||hit.label==='Tune station')return adjust(data.radio)
+     if(hit.page==='games'||hit.page==='progress')return
      if(hit.page){location.hash=hit.page;return}
      const action=hit.label
      const click=(q:string)=>document.querySelector<HTMLButtonElement>(q)?.click()

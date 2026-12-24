@@ -148,6 +148,6 @@ export const earthMessages=[
  'The cook has two clean cups waiting at the counter.',
  'The coast road is clear. Lighthouse crew are on the way.',
  'Search boats report first light on the water.',
- 'We hear her on channel two. Bring her in, Kestrel.',
+ 'We hear her on channel two. Bring her in, Control.',
  'Message from Mira. Next time it’s my turn to buy the coffee.'
 ]

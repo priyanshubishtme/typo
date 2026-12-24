@@ -69,7 +69,7 @@ export const SYSTEMS: SystemDef[] = [
     short: 'EN',
     color: '#ffd166',
     blurb: 'Drive coils for the burn home.',
-    onlineLine: 'The drive coils are singing. Kestrel is ready to go home.',
+    onlineLine: 'The drive coils are singing. The ship is ready to go home.',
   },
 ]
 

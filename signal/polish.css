@@ -175,3 +175,26 @@ body .manifest .board button{text-align:left;white-space:normal}
 .testing .ghostChoice #best{margin:0;font-size:12px;letter-spacing:0}
 .machine #roundTargets span{display:inline-block;border:1px solid currentColor;padding:1px 7px;border-radius:6px;margin:2px 0}
 #clearShelf{margin:14px auto}
+
+#goBack,.airlock button{min-width:38px;min-height:38px;justify-content:center;border:1px solid #504f69;border-radius:10px;background:#26263c;color:#fff0de}
+#goBack{font-size:22px}
+.airlock{width:min(1060px,96%);margin:18px auto;color:#f9efff}
+.airlock .row,.airlock .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.airlock .actions{justify-content:center}
+.airlock #scanWorld,.planetList button[aria-pressed=true]{background:#ffca87;color:#20162f}
+.spaceView{position:relative;height:clamp(285px,55dvh,680px);background:radial-gradient(ellipse at 42% 40%,#283260,#0c0c1b 72%);border-radius:20px;margin:16px 0;overflow:hidden}
+.spaceView canvas{width:100%;height:100%;touch-action:none;cursor:grab}
+.spaceView>div{pointer-events:none;position:absolute;bottom:0;left:0;width:100%;padding:16px;background:linear-gradient(transparent,#080916ee)}
+.spaceView h2,.spaceView p{margin:0;font-family:inherit}
+.planetList{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:18px 0}
+#reading{text-align:center}
+dialog.access{padding:0;width:min(94vw,490px);border:1px solid #585770;border-radius:20px;background:#1d1d32;color:#fff3e0;max-height:92dvh}
+.access::backdrop{background:#080816cc;backdrop-filter:blur(8px)}
+.access .signForm{margin:0;width:100%;padding:32px;box-sizing:border-box}
+#dismissAccount{position:absolute;right:14px;top:12px;font-size:26px;z-index:2}
+body :is(.panel,.training .warm,.tile,.testing .setup,.previewBox,.receiverBox,.lyricPanel,.manifest){background-color:#201f33;border-color:#49455e;color:#fff3e5}
+body .receiverBox label{display:flex;flex-wrap:wrap;gap:10px}
+body .receiverBox select{max-width:100%;min-width:0}
+body :focus-visible{outline:3px solid #84e1e8;outline-offset:3px}
+@media(max-width:900px){.planetList{grid-template-columns:repeat(4,1fr)}header:has(#goBack){gap:6px}}
+@media(max-width:520px){.planetList button{font-size:12px;padding:3px}.spaceView h2{font-size:22px}.spaceView p{font-size:14px}.airlock .actions{gap:4px}.access .signForm{padding:24px 16px}}

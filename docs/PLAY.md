@@ -53,3 +53,9 @@ In Typing test, tick **Race a ghost** before starting. The comparison uses your 
 In Media, search by artist, title or genre in any word order. Each shelf remembers its search while the player stays open. Choose **Clear filters** to recover from an empty search.
 
 In the 3D station, select the passing satellite or use **Night Sky**. The three lights on the monitor show relay status. Grey means no power, amber means ready and mint means complete.
+
+### Outside the studio
+
+Select Explore space at the station to leave the desk. Drag to rotate Earth and use the wheel or +/- to zoom. Select a planet, then scan it. Eight saved scans complete the survey. The map compresses distances and sizes. The display falls back to a flat card without WebGL.
+
+The arrow next to Typo returns to the previous in-app entry. The logo opens the landing page. Insights lives in the menu and Credits in Account. Use the radio on the desk or Settings. Drag the books and cup without leaving the room. During a story use left and right arrows to review dialogue or advance, and open Transcript to review clues.

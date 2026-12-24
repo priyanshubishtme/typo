@@ -17,7 +17,7 @@ export function settings(){
  <div class="row"><button class="btn" id="preview">Preview voice</button><button class="btn" id="stop">Stop</button></div>
  <section class="receiverBox"><h3>Radio tuner</h3><label>Station <select id="dial"><option>108.4 · Night shift</option><option>96.2 · Late bus</option><option>88.5 · First light</option></select></label>
  <div class="dialSteps"><button class="btn" id="prevStation" aria-label="Previous station">−</button><output id="frequency"></output><button class="btn" id="nextStation" aria-label="Next station">+</button></div><button class="btn hot" id="music"></button></section><small id="voiceState" role="status"></small></div></div>
- <small>${permanent?'Saved automatically in this browser':'Storage unavailable. Progress lasts for this session.'}</small>`
+ <small>${permanent?'':'Storage unavailable. Progress lasts for this session.'}</small>`
  $('#showRate').onchange=()=>{data.liveRating=$<HTMLInputElement>('#showRate').checked;save()}
  $('#bigText').onchange=()=>{data.largeText=$<HTMLInputElement>('#bigText').checked;save()}
  const select=$<HTMLSelectElement>('select')

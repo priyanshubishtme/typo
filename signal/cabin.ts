@@ -263,8 +263,8 @@ export function cabin(scene:StationScene){
    {page:'titan',label:'Titan Hunt',body:crt},
    {page:'settings',label:'Radio tuner',body:radio},
    {page:'test',label:'Typing test',body:scene.keyboard.group},
-   {page:'games',label:'Arcade break',body:mug},
-   {page:'progress',label:'Flight log',body:books}
+   {page:'games',label:'Drag to lift the cup',body:mug},
+   {page:'progress',label:'Drag to lift the books',body:books}
  ])
  // Match the physical glass to the live HTML layer, including during camera motion.
  const point=new Vector3(),offset=new Vector3()

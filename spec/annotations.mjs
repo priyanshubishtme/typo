@@ -21,7 +21,7 @@ try{
  for(const target of ['fingerStats','slowPairs','history'])await click('[data-find="'+target+'"]')
  await go('home')
  await p.waitForSelector('body.immersive',{timeout:20000})
- await click('#openRadio')
+ await p.evaluate(()=>dispatchEvent(new Event('opentuner')))
  await click('[data-preset="2"]')
  await p.keyboard.press('Escape')
  await p.keyboard.type('flash')

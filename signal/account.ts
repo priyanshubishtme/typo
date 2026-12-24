@@ -1,7 +1,7 @@
 import {main,$,data,fresh,repairCases,save,link} from './state'
 import {unlock,user,logout} from './vault'
 export function account(){
- const plan=link('routine','Daily practice →','asGuest')
+ const plan=link('credits','Credits','asGuest')
  const signup=location.hash.endsWith('/signup')
  if(user){
    main.innerHTML=`<section class="panel signForm">${plan}<small>${user.token?'CLOUD PROFILE':'LOCAL PROFILE'}</small><h2>${user.name}</h2><p>Your results and course progress are encrypted ${user.token?'and synced to the server':'in this browser'}. Kept media files use separate, unencrypted device storage. Reloading signs you out.</p>
@@ -9,7 +9,7 @@ export function account(){
    $('#logout').onclick=logout
    return
  }
- main.innerHTML=`<form class="panel signForm">${plan}<small>ACCOUNT</small><h2>${signup?'Sign up':'Sign in'}</h2>
+ main.innerHTML=`<dialog class="access"><button id="dismissAccount" aria-label="Close">×</button><form class="panel signForm">${plan}<small>ACCOUNT</small><h2>${signup?'Sign up':'Sign in'}</h2>
  <label hidden id="cloudChoice">Save to<select id="location"><option value="device">This device</option><option value="cloud">Cloud account</option></select></label>
  <p id="privacy">${signup?'Create a profile on this device.':'Return to your private practice history.'} Saved only in this browser. Reloading signs you out. Clearing site data removes profiles. There is no password reset.</p>
  <label>Username<input id="handle" autocomplete="username" required pattern="[a-zA-Z0-9_\\-]{3,24}" maxlength="24" placeholder="3–24 letters, numbers, _ or -"></label>
@@ -17,7 +17,11 @@ export function account(){
  ${signup?'<label class="carryProgress"><input id="carry" type="checkbox"> Copy guest results, settings, practice and mission progress. Guest data stays on this device. Media history and files are separate.</label>':''}
  <p role="status"  id="authStatus"></p>
  <div class="actions"><button class="btn hot">${signup?'Create profile':'Sign in'}</button>
- ${link(signup?'account/login':'account/signup',signup?'Sign in':'Sign up')}</div>${link('home','Continue as guest','asGuest')}</form>`
+ ${link(signup?'account/login':'account/signup',signup?'Sign in':'Sign up')}</div>${link('home','Continue as guest','asGuest')}</form></dialog>`
+ const modal=$<HTMLDialogElement>('.access')
+ modal.oncancel=e=>{e.preventDefault();$('#goBack').click()}
+ $('#dismissAccount').onclick=()=>$('#goBack').click()
+ modal.showModal()
  const form=$<HTMLFormElement>('.signForm'),status=$('#authStatus')
  const place=$<HTMLSelectElement>('#location'),info=$('#privacy'),local=info.textContent
  if(location.pathname==='/')void fetch('/api/ready').then(r=>r.ok?r.json():null).then(r=>{

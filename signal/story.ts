@@ -46,14 +46,18 @@ export function story(index=data.chapter,episode=-1){
  const log=$<HTMLDialogElement>('dialog')
  $('#map').onclick=()=>{if(special){location.hash='diner';return}if(location.hash==='#map')world();else location.hash='map'}
  function logbook(){
+   silence()
    const heard=chapter.lines.slice(0,line+1)
    $('article').innerHTML=heard.map(s=>`<p><b>${s.split('|')[0]}</b> ${s.split('|')[1]}</p>`).join('')+
-   '<small>RECOVERED CLUES</small>'+(special?[]:chapters.slice(0,index)).map(c=>`<p>${c.clue}</p>`).join('')
+   (special||!index?'':'<small>RECOVERED CLUES</small>'+chapters.slice(0,index).map(c=>`<p>${c.clue}</p>`).join(''))
    log.showModal()
  }
  $('#log').onclick=logbook
  function advanceKey(e:KeyboardEvent){
    if(e.repeat||log.open||awaiting||e.altKey||e.ctrlKey||e.metaKey)return
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+     e.preventDefault();$(e.key==='ArrowRight'?'#advance':'#rewind')?.click();return
+   }
    if((e.key==='Enter'||e.key===' ')&&!((e.target as HTMLElement)?.closest?.('button,a'))){
      e.preventDefault()
      $('#advance')?.click()
@@ -86,6 +90,8 @@ export function story(index=data.chapter,episode=-1){
    display(who,index,line)
    $('#who').textContent=who
    const words=$('#words')
+   if(data.motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+     words.animate([{opacity:.45,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:180})
    $('#stopVoice').onclick=()=>{silence();clearInterval(timer);words.textContent=text}
    words.setAttribute('aria-label',text)
    words.textContent=''

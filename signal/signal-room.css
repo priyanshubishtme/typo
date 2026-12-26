@@ -37,3 +37,35 @@ body .console.theatre .viewport .instruments{padding-block:10px}
 .flightDeck #finalCall[hidden]{display:none}
 body .console .viewport .field{isolation:isolate}
 body .console .viewport .field #target{z-index:2}
+
+/* Reading contrast on dark surfaces. Keep the original display and text faces. */
+@media screen{
+ body header .brand,body:has(.horizon) header .brand{color:#fff8e9;letter-spacing:-.045em;text-shadow:0 2px 0 #513753}
+ body header nav,body:has(.horizon) header .welcomeNav{color:#f2efff}
+ body .skyCopy p,body .introText p{font-size:clamp(18px,1.46vw,23px);color:#fff9f1;line-height:1.55;text-shadow:0 2px 5px #08091c,0 0 14px #08091c}
+ body .skyCopy h1{color:#fff7e4;text-shadow:0 .04em #432840,0 3px 16px #0b091e99}
+ body .skyCopy h1 em{color:#ffcb87}
+ body .skyCopy .firstKeys{font-size:17px;color:#fff5e2;text-shadow:0 2px 4px #08091c}
+ body .skyCopy .firstKeys b{font-size:16px}
+ body .cityGuide p,body .directoryLinks a span,body .keyPath p,body .warm p,body .flight .panel p{color:var(--quiet);font-size:var(--body-size)}
+ body .cityGuide small,body .modeGrid small{font-size:clamp(14px,1.05vw,17px);line-height:1.45}
+ body .cityGuide footer p{font-size:16px}
+ body .deskTools a,body .deskTools button{color:#f7f1ff}
+ body .deskTools .flyOut{color:#ffdb9f}
+ body .console:not(:has(.viewport)) .crt #line{color:#d6dcef}
+ body .console #hint,body .console #cue,body .keyPath code{color:#e1dfee}
+}
+@media screen and (min-width:1100px){
+ body header nav,body:has(.horizon) header .welcomeNav{font-size:clamp(16px,1.12vw,18px)}
+ body:has(.horizon) header .brand{font-size:27px}
+ body .horizon:after{background:linear-gradient(0deg,#0c0e20,transparent 16%),linear-gradient(90deg,#0c0d24f2,#0c0e28d6 30%,#10112f70 48%,transparent 68%)}
+}
+@media screen and (max-width:720px){
+ body .skyCopy .firstKeys{margin-inline:auto}
+ body .skyCopy p,body .introText p{font-size:17px}
+ body .modeGrid small{font-size:13px}
+}
+@media screen and (max-width:420px){
+ body:has(.horizon) header .brand{font-size:clamp(15px,4.45vw,18px)}
+ body .skyCopy .firstKeys{font-size:15px}
+}

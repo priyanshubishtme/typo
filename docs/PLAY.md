@@ -102,3 +102,6 @@ In the arcade, **Focus** enlarges the game and **Desk** returns to the normal vi
 From the desktop 3D station, choose **Fly through window**. Select each planet, approach, match a probe and type the requested report. Each transmission lights part of the kite. On the street, choose **Cloud walk** to ride up to the relay. Walk to Weather, Dispatch and Fujiyasu and type the reversed signs. The three connections unlock **Relay finale**. The dispatch needs 90% accuracy. With all four planetary reports, the courier brings a different message to Booth 9. Return to the street with **Street ↓**.
 
 Speech transcription now raises quiet audio before recognition and checks for silent tracks. English uses word timing, while Hindi and automatic detection use segment timing. Check the draft before applying it.
+
+### Quick Play
+On the landing page, choose **Try typing**. The passage menu offers four warm-ups and 15 paragraphs from the test library, grouped by difficulty. Choose Glow, Pop or Off to change keystroke feedback without restarting. Reduced motion suppresses the bounce. Replay clears the current run and Next cycles through the passages. Corrections move the train forward but earlier mistakes still count against accuracy. Quick Play does not write to your session history.

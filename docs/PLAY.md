@@ -30,9 +30,9 @@ The 1920 × 1080 preview shows the beta landing page. Try **Catch the last train
 | Course → All 100 exercises | Pick a drill freely, including between study days. |
 | Course → Guided practice | Thirty stages in order, from single keys to paragraphs. |
 | Systems | Inspect any system. Solve the current puzzle and type its command before the next puzzle opens. Lessons supply the system power. |
-| Flight log → 30-day challenge | Records active days across activities independently of the course. |
+| Course → 30-day challenge | Records active days across activities independently of the course. |
 
-**Night missions** links to Drone lab, Night Line, Night Sky and Night Owl. Choose **How to play** inside the diner for the receipt mystery. **Walk inside** in the desktop 3D station lets you explore with WASD and drag to look around. Use **Fly through window** for flight or **Use desk** to return.
+**Night missions** groups the Drone lab, Night Line and Night Sky. The first two are available independently. Dispatching a train powers the corresponding Night Sky beacon. See Stories for After Hours.
 
 ## Playing the arcade
 
@@ -55,10 +55,10 @@ For Comet courier, a corrected spelling can advance the plane while the missed p
 ## Stories and media
 
 - **Stories** opens Rescue Route. Act I follows Mira through seven island missions. Read the conversation, solve each clue and transmit the highlighted message. Completing a lesson gives a five-point accuracy allowance for its matching mission.
-- **Act II · Undertow** is available from the landing page or the expandable row above the map. Complete the seven island chapters first. Returning readers with saved Undertow progress keep their place. Read the voices in the transcript, choose the answer that fits the clue and type the dispatch at 95% accuracy. Each success opens the next chapter, through chapter 14. Read the prior dispatch in the transcript if you return later.
+- **Act II · Undertow** opens from the Harbour tab in Stories. Complete the seven island chapters first. Returning readers with saved Undertow progress keep their place. Read the voices in the transcript, choose the answer that fits the clue and type the dispatch at 95% accuracy. Each success opens the next chapter, through chapter 14. Read the prior dispatch in the transcript if you return later.
 - **Titan Hunt** opens a desktop with 64 cases across eight investigations. Read Inbox and Files, listen to the radio and submit answers in Terminal.
-- **Night Owl diner** has six After Hours mysteries. Use WASD and drag to look around. At Booth 9 press Enter. You can also click a sign or open **Destinations**. On a touch screen hold the direction arrows to walk or turn.
-- **Night Line** is a separate three-chapter puzzle. Select Rafi or Noor’s name in the diner to hear their side of the story. Click the laptop on the counter, or open Night Line from the 2D station. Turn each track clockwise until the illuminated line connects both arrows, then select **Send train**. A failed dispatch gives a clue. Completed routes unlock the next chapter. Insights keeps your fewest turns for each trip.
+- **Act III · After Hours** takes place in Old town. Finish Undertow to start chapter 15. Read the previous dispatch in Transcript, solve the clue and send a message. The six mysteries end at chapter 20. Existing After Hours saves keep access. Old diner bookmarks lead to the latest available map.
+- **Night Line** has three rail puzzles. Rotate the track clockwise to connect the arrows. Choose **Send train** and type the displayed departure order, including spaces. Correct a mistyped order before dispatch. Each success unlocks another beacon and saves the fewest turns in Insights.
 - **Type to the beat** follows a song or film. Choose a synced collection, press Play and follow the highlighted words. For a recording of your own, see [Tap to sync](../MEDIA.md#time-lyrics-by-ear).
 
 ## Design and performance
@@ -67,7 +67,7 @@ The landing illustration is drawn at 768 × 324 with a cached skyline and an ani
 
 The arcade uses a shared 480 × 108 pixel stage with HTML prompts. Game targets and setup information use the same calculations in signal/arcade/rounds.ts. The delivery counter tracks each position so Backspace cannot duplicate a package. Existing daily reports retain their previous address.
 
-**Night Sky** opens from the station or the Night Line laptop. Dispatch a train to power its beacon. Play the signal and tap the numbered stars in the same order. Replay after a miss. Light all three to guide the morning crew across the river. Insights shows the count under Night Line.
+**Night Sky** opens from the station or after a Night Line dispatch. Dispatch a train to power its beacon. Play the signal and type the numbers or tap the numbered stars in the same order. Replay after a miss. Light all three to guide the morning crew across the river. Insights shows the count under Night Line.
 
 ### Pace and playlists
 
@@ -75,13 +75,13 @@ In Typing test, tick **Race a ghost** before starting. The comparison uses your 
 
 In Media, search by artist, title or genre in any word order. Each shelf remembers its search while the player stays open. Choose **Clear filters** to recover from an empty search.
 
-In the 3D station, select the passing satellite or use **Night Sky**. The three lights on the monitor show relay status. Grey means no power, amber means ready and mint means complete.
+In the 3D station, select the passing satellite or use **Night Sky**. The three lights on the satellite show relay status. Grey means no power, amber means ready and mint means complete.
 
 ### Outside the studio
 
-Select Explore space at the station to leave the desk. Drag to rotate Earth and use the wheel or +/- to zoom. Select a planet, then scan it. Eight saved scans complete the survey. The map compresses distances and sizes. The display falls back to a flat card without WebGL.
+The desktop 3D station offers **Cabin patrol** for indoor checks and **Fly through window** for planetary surveys and the ring race. In 2D, open **Night missions** to programme deliveries, dispatch trains or light beacons.
 
-The arrow next to Typo returns to the previous in-app entry. The logo opens the station. The chart icon and the menu both open Insights. Credits is in the menu. Use the radio on the desk or Settings. Drag the books and cup without leaving the room. During a story use left and right arrows to review dialogue or advance, and open Transcript to review clues.
+Use Back on a detail page to return to your previous view. The Typo logo takes you to the station, where there is no Back arrow. **Flight log → Insights** opens activity comparisons. Credits is in the menu. Tune the radio on the desk or in Settings. Use the left and right arrows during dialogue to review lines and open Transcript to check clues.
 
 ### Arcade and media additions
 
@@ -94,11 +94,11 @@ Choose Songs → Studio originals for Blue Meridian, Apricot Line and Paper Moon
 Open Titan Hunt → Records. Filter the packet table by relay, caller and feed. File the packet ID that matches each dispatch. A wrong ID gives a hint. The evidence checks save independently from the 64 cases. The packet table is fictional and contains no account data.
 
 ### Beyond the studio
-In the desktop 3D studio, click the window or choose **Fly through window**. Drag to look, use WASD to fly and Q/E to descend or rise. Face Relay and move within two metres for the district downlink. Station turns the camera back towards the studio. Esc docks. In 2D, use the station shortcuts for Night Line, Night Sky or Drone lab instead.
+In the desktop 3D studio, select **Cabin patrol**. Check the air filter, battery bank and airlock in order. Drag to look and use WASD to walk, or choose **Face panel** and **Walk to panel**. When near, choose **Read panel**, type its message and submit. Three saved checks complete the patrol. Choose **Use desk** to return or **Fly through window** for a separate flight.
 
-**Night district** is also open directly from the studio. Walk with WASD or the touch arrows. Turn by dragging or pressing left/right. Approach each sign, read the short code between the dots, connect the power, then enter. All three connections light the street. Saved connections survive a return trip. Night Owl leads to Booth 9, Night Line to track switches and Night Sky to beacon alignment.
+**Night district** opens from the 3D station. Choose a destination in **Walk to** or steer with WASD and drag. Approach a sign, choose Power and type the letters between the dots. The Drone depot opens coding puzzles, Night Line opens track switches and Night Sky opens the beacons. All three connections light the street. They stay lit when you return.
 
-**After Hours** now has six episodes. Continue from the Rescue route header or Booth 9. After the ferry mystery, compare train departures, find a safe hatch and calculate a braking point. Each chapter needs an answer and a typed dispatch. Rescue progress is independent.
+The Night Owl diner still appears in the story. The separate walkable room has retired. Open **Stories → Old town** to follow the receipt mystery.
 
 **Titan Hunt → Records** has six evidence requests. The second set uses packet times and caller identities to investigate a false brake order. The first three records stay solved on existing profiles.
 
@@ -108,9 +108,9 @@ In the desktop 3D studio, click the window or choose **Fly through window**. Dra
 
 Arcade cabinets track the longest uninterrupted clean run for each game after finishing a round. The live counter shows the next multiple of ten.
 
-During flight, choose Earth, Mars, Saturn, Neptune, Mercury, Venus, Jupiter or Uranus, then **Approach**. When close enough, choose **Probe**. Drag a science instrument onto the slot or select it by touch or keyboard. Each correct deployment records a mission in the After Hours summary in Insights. These are compressed training distances. Dragging or steering cancels automatic approach.
+Choose one of eight planets. Select **Fly to** and wait for **Scan**. Read the task and select the instrument that measures it. Type the highlighted reading and transmit it. Use **Manual controls** for WASD movement and Q/E for altitude. The distances are compressed for play. Escape returns to the studio.
 
-The rescue finale leads into the mystery at Booth 9. Check **Transcript** in After Hours for the preceding dispatch. Restoring the orbital relay changes Norman’s final briefing.
+The rescue finale reveals a distress call beneath the harbour. The seven Undertow chapters lead to the six mysteries in Old town.
 
 For browser checks set TYPO_URL to the running beta root and run node spec/exterior.mjs, node spec/diner.mjs and node spec/local-media.mjs. The media check substitutes a timed Hindi worker response so it can run offline. It verifies decoding, draft review, playback and persistence, not model quality.
 
@@ -120,9 +120,9 @@ Use **Course → Guided practice** for 30 fixed stages across six groups. Comple
 
 In the arcade, **Focus** enlarges the game and **Desk** returns to the normal view. A clean run of 10, 25 or 50 consecutive correct keys lights one, two or three stars. A miss resets the chain. Finish the round to keep your best streak.
 
-### Fujiyasu and the sky kite
+### Fujiyasu and the sky courier
 
-From the desktop 3D station, choose **Fly through window**. Select each planet, approach, match a probe and type the requested report. Each transmission lights part of the kite. On the street, choose **Cloud walk** to ride up to the relay. Walk to Weather, Dispatch and Fujiyasu and type the reversed signs. The three connections unlock **Relay finale**. The dispatch needs 90% accuracy. With reports from Earth, Mars, Saturn and Neptune, the courier brings a different message to Booth 9. Return to the street with **Street ↓**.
+From Night district, choose **Cloud walk**. Walk to Weather, Dispatch and Fujiyasu and type the reversed signs. The three connections unlock **Relay finale**. The dispatch needs 90% accuracy. Complete reports from Earth, Mars, Saturn and Neptune to change the sky courier ending. Return with **Street ↓**.
 
 Speech transcription now raises quiet audio before recognition and checks for silent tracks. English uses word timing, while Hindi and automatic detection use segment timing. Check the draft before applying it.
 
@@ -134,10 +134,10 @@ On the landing page, choose **Try typing**. The passage menu offers four warm-up
 Choose **Continue as guest** to practise on this device. To create a profile, choose **Sign in → Sign up**. Choose **Learn keys** for home-row practice or **Typing test** for a timed run.
 
 - **Systems** opens seven short puzzles. Read the scenario, choose an answer and type the instruction. Insights counts solved puzzles separately from lessons. Only a passing lesson powers its system.
-- **3D → Fly through window → Fly plane** starts a three-ring rescue flight. Hold W or the on-screen forward arrow to fly. Drag to steer or use the arrow keys to turn and pitch. Use **Face ring** to realign or **Fly to ring** to steer automatically through the remaining gates. The counter and direction hints track your approach. Manual steering cancels assist. Each ring points the plane at the next one. Insights remembers your best ring count. A new flight starts at ring one.
+- **3D → Fly through window → Ring race** starts a three-ring rescue flight. Hold W or the on-screen forward arrow to fly. Drag to steer or use the arrow keys to turn and pitch. Use **Face ring** to realign or **Fly to ring** to steer automatically through the remaining gates. The counter and direction hints track your approach. Manual steering cancels assist. Each ring points the plane at the next one. Insights remembers your best ring count. A new flight starts at ring one.
 - **Night district** lets you walk with WASD, click a sign or choose a destination from **Walk to**. Enter the displayed code to power the sign, then choose **Enter**. Connect all three signs to unlock **Call the last bus**. Deliver the dispatch at 90% accuracy to meet the passengers at Booth 9.
 - **Cloud walk** has three reversed codes. Decode them to open the relay finale. Transmit reports from Earth, Mars, Saturn and Neptune for the sky courier ending. The complete survey covers eight planets.
-- **Night Owl** opens the diner. Choose **Start After hours** or **Continue After hours** for the next mystery. Use **Destinations** to visit the laptop and other stops without walking.
+- **Cabin patrol** saves the highest completed check. You can replay it after the third panel without erasing the record.
 
 ## Daily challenge and media controls
 

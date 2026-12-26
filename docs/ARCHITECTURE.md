@@ -14,11 +14,23 @@ flowchart TD
     Y --> E
     K[Physical keyboard and touch keys] --> E
     I[Mobile input and composition] --> E
-    R --> S[Rescue, Undertow and Titan Hunt]
+    R --> S[Island rescue]
+    S --> H[Harbour]
+    H --> O[Old town]
+    H --> E
+    O --> E
+    R --> TT[Titan Hunt]
+    TT --> E
     R --> F[Cabin walk, flight and Night district]
     R --> M[Media player]
     R --> L[2D Drone lab]
     F --> L
+    F --> CP[Panel checks and planet readings]
+    CP --> D
+    R --> NL[Night Line track and typed dispatch]
+    NL --> NS[Night Sky sequence]
+    NS --> D
+    NL --> D
     L --> P[Quiz and route interpreter]
     T --> E[Run and session]
     S --> E
@@ -37,7 +49,8 @@ flowchart TD
 
 - `signal/main.ts` validates route shapes and switches activities. The Back control exits a live console first. Unknown routes show a recovery page. The old hunt and orbit links return to the current map and station.
 - `signal/station.ts` imports the desk, cast and hardware on demand. The narrow station uses a flat layout. `signal/games.ts` passes the nine stages a common frame, target text and score state, so changing the display keeps the rules consistent.
-- `signal/story.ts` coordinates dialogue, puzzles and transmissions. `drift.ts` contains the seven Undertow chapters. Act II requires seven island completions or prior harbour progress. The route checks the same condition as the chapter list. `extra.undertow` records completed harbour chapters, and `underLineN` stores reading position.
+- `signal/story.ts` coordinates dialogue, puzzles and transmissions. `drift.ts` contains the seven Undertow chapters. Act II requires seven island completions or prior harbour progress. The route checks the same condition as the chapter list. `extra.undertow` records completed harbour chapters, and `underLineN` stores reading position. `town.ts` renders the Harbour and Old town routes. `canInvestigate` checks for seven Undertow completions or saved After Hours progress. The legacy `#diner` route redirects to an accessible map.
+- `patrol.ts` uses the walking camera and the same panel coordinates as the cabin meshes. A correct typed reading updates `extra.patrol`. Planet reports and rescue ring records are separate from story locks. Signing out and returning to a guest profile switches the active save.
 - `signal/parcel.ts` accepts only four named directions with integer steps from 1 to 4. It checks the line budget and every intermediate square. `lab.ts` draws the path. `night-district.ts` animates successful journeys in 3D. A failed route earns no delivery. Insights reads the lowest step count stored per `parcelN`.
 - `signal/airplay.ts` follows the media clock. Changes to the player layout keep the active media element. Imported recordings use local browser files. The optional transcription model downloads separately. Live streams and speech capabilities depend on the client and network.
 
@@ -123,7 +136,7 @@ Run the checks from another shell. Set `BROWSER_EXE` to a Chromium executable if
 
 ```powershell
 $env:TYPO_URL = "http://127.0.0.1:4391/"
-foreach ($check in "phone","key-path","audio","cabinet","diner","landing","profiles","cloud","quick-play","course","expedition","studio","exterior","pilot","display","desk","arcade","night-shift","playlist","local-media","library","tv") {
+foreach ($check in "phone","missions","key-path","audio","cabinet","diner","landing","profiles","cloud","quick-play","course","expedition","studio","exterior","pilot","display","desk","arcade","night-shift","playlist","local-media","library","tv") {
     node "spec/$check.mjs"
     if ($LASTEXITCODE -ne 0) { throw "Failed $check" }
 }
@@ -142,3 +155,5 @@ foreach ($check in "phone","key-path","audio","cabinet","diner","landing","profi
 3. Serve hashed assets with long caching and revalidate the HTML entry point. Verify byte-range seeking with the chosen host. Check account sync from two devices and restore a backup before opening registration.
 4. The build reports large on-demand Three.js and Threepipe chunks and direct eval inside the bundled Threepipe encoder and decoder. Verify the production content security policy against the 3D desk. Check frame rate on target hardware and use Medium or 2D on slower devices. Browser emulation cannot establish physical phone performance.
 5. For rollback, redeploy a previously verified beta artifact and retain a private snapshot of the database. A branch push alone gives no evidence of a live deployment.
+
+`spec/missions.mjs` checks the Course links, story locks, three typed rail dispatches and touch and keyboard beacons. `spec/diner.mjs` checks the retired URL, map sizing and all six Old town cases. `spec/pilot.mjs` covers the three cabin readings and ring flight. `spec/exterior.mjs` covers the eight surveys and district controls.

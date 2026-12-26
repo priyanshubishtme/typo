@@ -15,6 +15,8 @@ try{
  await p.click('.actTabs a[href="#map/midnight"]')
  for(const town of ['harbour','midnight']){
    await p.click('.actTabs a[href="#map/'+town+'"]')
+   await p.waitForSelector('.actTabs a[aria-current="page"][href="#map/'+town+'"]')
+   await p.waitForSelector('.waterfront svg')
    const map=await p.locator('.waterfront svg').boundingBox()
    assert.ok(map.height>300 && Math.abs(map.width/map.height-800/430)<.01)
  }

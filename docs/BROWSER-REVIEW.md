@@ -2,6 +2,12 @@
 
 Use the beta build for this checklist. The [play guide](PLAY.md) covers the controls and the [media guide](../MEDIA.md) explains available tracks, credits and local storage. The numbers below match the original browser pins.
 
+## Current navigation
+
+- **Course** shows both daily plans. **Flight log → Insights** is the in-app route to activity reports.
+- **Stories** connects Island, Harbour and Old town. The Night Owl references in the earlier review describe the retired room. The six After Hours cases now open in Old town.
+- **Night missions** groups Drone lab, Night Line and Night Sky. The desktop 3D station also offers Cabin patrol, the orbital survey and a three-ring flight.
+
 ## Release review
 
 The following checks ran against a local production build with Edge. The original annotation checklist below records the earlier design. Use [the current play guide](PLAY.md) and [the release commands](ARCHITECTURE.md#release-checks) for the current behavior.

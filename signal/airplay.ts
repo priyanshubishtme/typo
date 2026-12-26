@@ -276,7 +276,7 @@ export function airplay(){
        if(!item.lines){item.cues=cues;item.kind=item.id==='dream'?'Synced excerpts · approximate':item.video&&!item.cueFile?'Synced captions':'Synced lyrics'}
      }catch{if(id!==tuning||disposed)return;note('Lyrics unavailable. Drop a caption file to practise.')}
    }
-   if(item.genre==='Instrumentals'&&!item.lines){item.lines=practice(item,duration()||300);item.kind='Beat drill'}
+   if(item.genre==='Instrumentals'&&!item.cues&&!item.lines&&!item.source)item.kind='Beat drill'
    reset();btn('watchFilm').disabled=btn('editText').disabled=btn('playMusic').disabled=false
    note(item.kind==='Timed drill'?'Timed practice phrases · No lyric matching. Add your own text in Lyrics & sync.':item.kind==='Beat drill'?'Instrumental · Type the practice lines in time.':session.graded?'Type on the highlighted line. Wait for me pauses playback until you finish.':item.file?'Choose a language and Transcribe, or drop a caption file.':'Drop timed captions or type by ear. Press Enter after each line.')
    if(loading&&!session.graded)note('Timing unavailable. Retry the track or drop captions.')
@@ -284,6 +284,12 @@ export function airplay(){
  video.onloadedmetadata=()=>{
    $('#watchFilm').hidden=!song.video||!!song.live||!video.paused||video.currentTime>0
    video.playbackRate=Number(speed.value)
+   // Author-supplied cue sheets take precedence, including in the editor.
+   // Generate a backing-track drill only after the real duration is known.
+   if(song.kind==='Beat drill'&&!song.lines&&!song.cues&&duration()){
+     song.lines=practice(song,duration())
+     note('Instrumental · Type the practice lines in time.')
+   }
    if(!session.hits&&song.lines&&!song.cues)reset()
    tick()
  }

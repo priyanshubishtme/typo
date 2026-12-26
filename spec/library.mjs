@@ -31,7 +31,7 @@ try{
  await p.selectOption('.libSearch select','Hindi')
  assert.equal(await p.locator('.libPick').count(),8)
  await p.selectOption('.libSearch select','')
- for(const [group,count] of [['Songs',34],['Videos',6]]){
+ for(const [group,count] of [['Songs',37],['Videos',8]]){
    await shelf(group)
    const picks=p.locator('.libPick')
    assert.equal(await picks.count(),count)
@@ -40,14 +40,16 @@ try{
      await ready()
      const source=await video.evaluate(v=>v.currentSrc)
      assert.ok(source.startsWith(base)||source.startsWith('blob:'))
-     if((group==='Songs'&&i<28)||(group==='Videos')){
+     const studio=source.includes('/studio/')
+     {
        const aligned=/\/(binbataye|binfilm|bhagwan|beti|shaadi|vivah|haldi|ball|shenandoah)\./.test(source)
-       assert.match(await p.innerText('#source'),aligned||i<(group==='Songs'?10:3)?/synced/i:/Timed drill/i)
+       assert.match(await p.innerText('#source'),studio||group==='Songs'&&i>=28?/Beat drill/i:aligned||i<(group==='Songs'?10:3)?/synced/i:/Timed drill/i)
        await click('#editText')
        const lines=(await p.inputValue('#lines')).trim().split('\n')
        assert.ok(lines.length>5)
        const times=lines.map(l=>l.match(/^\[(\d+):([\d.]+)\]/)).map(m=>Number(m[1])*60+Number(m[2]))
        const seconds=await video.evaluate(v=>v.duration)
+       if(studio)assert.deepEqual(times,[0,4,8,12,16,20,24,28])
        assert.ok(times.every((t,k)=>t<seconds&&(!k||t>times[k-1])),source)
        await click('#editor [data-close]')
      }
@@ -75,5 +77,5 @@ try{
  await p.waitForSelector('#pickSheet[open]')
  assert.ok(await p.locator('.picks').evaluate(e=>e.scrollHeight>e.clientHeight))
  assert.deepEqual(errors,[])
- console.log('All 40 local sources, cue starts, 3D boot and global display mode, mobile width, favorites and credits passed')
+ console.log('All 45 local sources, cue starts, 3D boot and global display mode, mobile width, favorites and credits passed')
 }finally{await b.close()}

@@ -42,6 +42,17 @@ try{
  await p.waitForTimeout(500)
  await p.keyboard.up('w')
  await p.screenshot({path:'.tmp/walk-proof.png'})
+ for(const code of ['oxygen stable','charge ready','clear to launch']){
+   await click('#inspect')
+   await p.waitForFunction(()=>document.querySelector('#inspect').textContent==='Read panel')
+   await p.screenshot({path:'.tmp/check-'+code.split(' ')[0]+'.png'})
+   await click('#inspect')
+   await p.fill('.inspectionPanel input',code)
+   await click('.inspectionPanel .hot')
+   await p.waitForSelector('.inspectionPanel',{state:'hidden'})
+ }
+ await p.waitForFunction(()=>document.querySelector('#inspect').textContent==='Replay patrol')
+ assert.equal(await p.evaluate(()=>JSON.parse(localStorage['typo.radio.1']).extra.patrol),3)
  await click('.flightPad a[href="#eva"]')
  await click('#pilot')
  await p.waitForSelector('#cruise:visible')

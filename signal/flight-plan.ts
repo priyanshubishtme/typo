@@ -12,3 +12,9 @@ export const targets:{name:string,at:Point,r:number,task:string,probe:string,cha
 
 export const gates:Point[]=[[0,2.27,-10],[2,2.9,-14],[1,2,-18]]
 export const flight={active:false,gate:0,bank:0,thrust:false}
+
+export const patrol=[
+ {label:'Air filter',code:'oxygen stable',at:[-3.06,1.6,2.3] as Point,turn:Math.PI/2},
+ {label:'Battery bank',code:'charge ready',at:[3.06,1.6,2.3] as Point,turn:-Math.PI/2},
+ {label:'Airlock',code:'clear to launch',at:[0,1.6,4.86] as Point,turn:Math.PI}
+]

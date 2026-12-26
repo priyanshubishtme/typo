@@ -32,7 +32,7 @@ try{
    assert.match(await p.innerText('#slot'),/surveyed/)
    await p.fill('#sendReading input',await p.innerText('#sendReading b'))
    await click('#sendReading button')
-   assert.match(await p.innerText('#sendReading output'),/Delivered|Kite online/)
+   assert.match(await p.innerText('#sendReading output'),/Delivered|Sky courier ready/)
    await click('#closeLab')
    console.log(tool,'deployed')
  }

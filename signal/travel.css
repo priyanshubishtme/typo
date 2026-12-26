@@ -51,3 +51,14 @@ body .flightPad.airRace :is(#probe,#destination,#approach,[data-face]){display:n
 .flightDeck dialog{touch-action:pan-y}
 .flightDeck #instruments button{padding:9px}
 @media(max-height:560px){#flightTrack{top:62px;font-size:14px}.flightPad{bottom:5px}.flightHelp{font-size:12px}}
+
+body .flightDeck #instruments:not([hidden]){display:grid;grid-template-columns:1fr;gap:7px}
+body .flightDeck #instruments button{display:grid;text-align:left;justify-items:start;gap:4px;color:#ffe0aa}
+.flightDeck #instruments span{font-size:14px;color:#e0daee}
+.flightDeck #probe,.flightDeck #inspect,.flightDeck #cruise{background:#ffc57e;color:#22152d}
+.flightDeck .flightHelp{font:500 16px/1.45 'Segoe UI',sans-serif;max-width:760px;margin:0 auto 8px}
+.flightDeck .manualPad:not([hidden]){display:flex;width:fit-content;margin:auto}
+.inspectionPanel b{display:block;font:600 20px var(--mono);color:#ffda96;margin-top:10px}
+.inspectionPanel output{color:#ffc4c7}
+.flightDeck .flightButtons button:disabled{opacity:.6}
+.flightDeck .flightButtons button[hidden],.flightDeck #instruments[hidden]{display:none}

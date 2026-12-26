@@ -2,7 +2,7 @@ import {display} from './display'
 import {totalCases} from './cases'
 import {Group,Mesh,BoxGeometry,CylinderGeometry,SphereGeometry,TorusGeometry,MeshStandardMaterial,MeshBasicMaterial,
  TubeGeometry,CatmullRomCurve3,Vector3,CanvasTexture,PlaneGeometry,SRGBColorSpace,NearestFilter,PointLight,ExtrudeGeometry,Shape} from 'threepipe'
-import {targets,flight,gates} from './flight-plan'
+import {targets,flight,gates,patrol} from './flight-plan'
 import {earth} from './earth'
 import {data} from './state'
 import {instrumentDesk} from './interactions'
@@ -118,13 +118,17 @@ export function cabin(scene:StationScene){
    const planet=solid(planets,new SphereGeometry(r,40,24),x,y,z,'#ffffff')
    planet.material.map=tex;planet.material.emissiveMap=tex
    planet.material.emissive.set('#777777')
-   planet.rotation.z=.32
+   planet.rotation.z=i===7?1.7:.32
+   if(i===7){
+     const band=solid(planets,new TorusGeometry(r*1.49,.018,5,72),x,y,z,'#98e8e5',true)
+     band.rotation.set(.14,1.06,-.5)
+   }
    if(i===2)for(let j=0;j<5;j++){
      const ring=solid(planets,new TorusGeometry(r*1.25+j*.24,.095,6,80),x,y,z,j===3?'#875949':'#e2b684',true)
      ring.rotation.set(1.2,-.4,.18)
    }
  }
- // A survey kite follows a rolling path beyond the port. Transmissions light its spine.
+ // The trainer and rescue gates appear only during the pilot challenge.
  const plane=group(parent,0,0,0)
  const fuselage=solid(plane,new SphereGeometry(1,16,10),0,0,0,'#ecdeca',true)
  fuselage.scale.set(.082,.066,.34)
@@ -138,18 +142,32 @@ export function cabin(scene:StationScene){
    return box(plane,s*.127,0,.255,.062,.054,.05,'#72faff',0,true)
  })
  const hoops=gates.map(([x,y,z])=>solid(parent,new TorusGeometry(1.36,.055,6,48),x,y,z,'#ffcc76',true))
- const kite=group(parent,0,0,0)
- const spine=Array.from({length:16},(_,i)=>{
-   const size=.15*(1-i*.043)
-   const segment=solid(kite,new SphereGeometry(size,10,7),0,0,0,'#533550',true)
-   if(i===0){
-     const kiteHead=new Group();segment.add(kiteHead)
-     for(const side of [-1,1]){
-       solid(kiteHead,new SphereGeometry(.043,8,5),side*.09,.05,.11,'#fff5c9',true)
-       box(kiteHead,side*.145,.085,-.05,.05,.22,.055,'#ffbb69',0,true).rotation.z=-side*.67
-     }
+ // Interior shell and labelled inspection panels. Only draw them during a cabin walk.
+ const interior=group(parent,0,0,0)
+ box(interior,0,-.08,1.55,6.8,.15,7,'#383346')
+ box(interior,0,3.35,1.55,6.8,.16,7,'#454050')
+ box(interior,0,1.6,5,6.8,3.4,.18,'#484258')
+ for(let j=0;j<8;j++)box(interior,0,.004,j*.86-1.5,6.5,.006,.028,'#211e33')
+ for(const side of [-1,1]){
+   box(interior,side*3.24,1.6,1.55,.18,3.4,7,'#454357')
+   box(interior,side*2.3,3.23,1.55,.09,.03,6.8,'#ffe0ac',0,true)
+   box(interior,side*1.04,.005,2.8,.036,.01,3.8,'#eb9557',0,true)
+   for(let i=0;i<4;i++){
+     box(interior,side*3.1,1.6,i*1.65-1.75,.12,3.3,.075,'#282333')
+     box(interior,side*2.15,.47+i*.73,4.82,1.4,.65,.18,'#2a2c40',.045)
+     box(interior,side*2.15,.49+i*.73,4.71,1.28,.58,.08,'#54546c')
+     box(interior,side*2.15,.49+i*.73,4.65,.34,.06,.04,'#e4b78d')
    }
-   return segment
+ }
+ const indicators=patrol.map(({label,code,at,turn},i)=>{
+   const unit=group(interior,...at)
+   unit.rotation.y=turn
+   box(unit,0,-.25,0,1.73,i===2?2.65:1.7,.16,'#201f33',.08)
+   box(unit,0,.03,.1,1.56,.87,.08,'#121426',.04)
+   type(unit,0,.26,.16,1.2,.16,'0'+(i+1)+'   '+label.toUpperCase(),'#ffd697')
+   type(unit,0,-.05,.16,1.3,.19,code,'#adf6de')
+   for(let j=0;j<5;j++)box(unit,0,-.62-j*.083,.1,1.2,.035,.07,'#555168')
+   return box(unit,0,.55,.11,1.15,.036,.04,'#ff9a51',0,true)
  })
  const windowPane=group(parent,0,0,0)
  const glass=box(windowPane,0,1.65,-1.8,6,2.3,.01,'#ffffff')
@@ -401,15 +419,9 @@ export function cabin(scene:StationScene){
      plane.rotateZ(flight.bank)
      jets.forEach(j=>j.scale.z=flight.thrust?3:1)
    }
-   kite.visible=planets.visible=hull.visible=cosmos.visible=outside
-   if(outside){
-     const phase=data.motion?t*.36:1
-     for(let j=0;j<spine.length;j++){
-       const a=phase-j*.06,link=spine[j]
-       link.position.set(4.7*Math.sin(a),5.4+.45*Math.sin(a*4),-12.6+1.65*Math.cos(a))
-       link.material.emissive.set(data.extra['report'+Math.floor(j/4)]?'#4bfbe1':j%4===0?'#ffbd6e':'#804859')
-     }
-   }
+   planets.visible=hull.visible=cosmos.visible=outside
+   interior.visible=document.body.dataset.page==='walk'
+   if(interior.visible)indicators.forEach((light,i)=>light.material.emissive.set(i<(data.extra.patrol||0)?'#62f3b4':'#ff8040'))
    sky.visible=!outside
    windowPane.visible=document.body.dataset.page==='home'
    attachScreen(deskView)

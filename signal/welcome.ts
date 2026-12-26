@@ -5,11 +5,11 @@ import {speak,keySound,fx,silence} from './sound'
 
 const icon=(shape:typeof Map)=>createElement(shape).outerHTML
 const steps=[
- ['Your first five minutes','Tap a gold key or type it on a connected keyboard. Choose Course for step-by-step lessons, Arcade for a game or Media to type along. Insights shows your progress.','home'],
+ ['Your first five minutes','Tap a gold key or type it on a connected keyboard. Choose Course for step-by-step lessons, Arcade for a game or Media to type along. Open Flight log for Insights.','home'],
  ['Find your home keys','Feel the bumps on F and J. Rest an index finger on each. Tap or type the glowing keys, using either thumb for Space.','course'],
- ['Learn one row at a time','Choose Home row in Course. Watch the hand demonstration, follow the highlighted keys, then score 95% in the challenge to advance. Choose the 100-day course for one daily exercise, or use the library to practise freely.','course'],
+ ['Learn one row at a time','Choose Home row in Course. Watch the hand demonstration, follow the highlighted keys, then score 95% in the challenge to advance. Choose the 30-day challenge to build a habit or the 100-day course for graded drills.','course'],
  ['Measure your speed','Choose a time and text style. Your first character starts the clock. Backspace repairs the text. The original miss stays in keypress accuracy. Finish for a printable certificate.','test'],
- ['Rescue or investigate','Story opens the island. Read the clues and send seven messages to bring Mira home. Finish the rescue to unlock Act II beneath the harbour. In Drone Lab, answer a quiz and write one move per line, such as east(3). For Titan Hunt, open the station computer. Read Inbox, check Files or Radio, then type your answer in Terminal.','titan'],
+ ['Rescue or investigate','In Stories, solve a clue and send a message to unlock each chapter. Rescue Mira on the island, then explore the harbour and Old town. For Titan Hunt, read the Inbox, check Files or Radio and type your answer in Terminal.','titan'],
  ['Nine arcade games','Pick any cartridge and time, then Play. Clear the goal to open the next level. Type the gold key. Red means retry. Escape pauses. Select a game below to see its setup.','games'],
  ['Type to the beat','Choose a song, film or file. Press Play and type the highlighted line. Wait for me pauses between lines. My files accepts matching subtitles. Drag the 3D tape to seek.','music'],
  ['Find the difficult keys','Flight log shows your practice time and typing patterns. Pick a key and choose After to see what happens when you type the next letter. Click a pair for a drill.','progress'],

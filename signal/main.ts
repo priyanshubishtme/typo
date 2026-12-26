@@ -91,12 +91,15 @@ function missions(){
  main.innerHTML=`<section class="nightHub"><a href="#home">← Station</a><h2>Night missions</h2>
  <p>Choose a job. In Drone lab, write directions to deliver parcels. To bring the night train home, switch tracks in Night Line, type the dispatch, then repeat the numbered signal in Night Sky. Each train powers one beacon.</p>
  <div class="missionGrid">${nightLinks()}</div>
- <details class="districtHow" open><summary>Night district · Restore the power</summary>
+ ${data.graphics!=='2D'&&innerWidth>760?`<details class="districtHow" open><summary>Night district · Restore the power</summary>
  <ol><li>In 3D, select a street sign in <b>Walk to</b> or move with W and S. Drag to turn. Use Power to type the letters on the sign.</li>
  <li>Light all three signs and send the bus dispatch at 90% accuracy. The six passengers can now get home.</li>
  <li>Take Cloud walk, read each code backwards and transmit to Mira. Earth, Mars, Saturn and Neptune reports change the ending.</li></ol>
- <p>In 2D, the three jobs above open directly. Drone lab saves your shortest route in both modes.</p></details>
- ${data.graphics!=='2D'&&innerWidth>760?link('night','Power the 3D district →','btn hot'):''}</section>`
+ </details>
+ ${link('night','Power the 3D district →','btn hot')}`:`<details class="districtHow" open><summary>First route</summary>
+ <ol><li>Choose Drone lab. Answer the quiz, then use the grid to plan your delivery.</li>
+ <li>Type one direction per line. For example, <b>east(2)</b> moves two squares to the right. Use Run route to check your path.</li>
+ <li>For a different challenge, connect the tracks in Night Line. Type the order to start the train, then use the number keys or tap the stars in Night Sky.</li></ol></details>`}</section>`
 }
 function home(){
  main.innerHTML=`<div class="cockpit">

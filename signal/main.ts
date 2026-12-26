@@ -41,14 +41,15 @@ import './arcade/lounge.css'
 import './polish.css'
 import './signal-room.css'
 import './navigation.css'
+import './studio.css'
 import {tourCamera} from './tour-camera'
 import {spacewalk} from './spacewalk'
 import {nightSky} from './sky'
 import {nightLine} from './night-line'
 import {warmup} from './warmup'
 import {silence,mix} from './sound'
-import {createElement,Settings,Menu,Compass,User,Volume2,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
-import {$,main,data,clear,link,save,pad} from './state'
+import {createElement,Settings,Menu,Compass,User,Info,Volume2,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
+import {$,main,data,clear,link,save,pad,esc} from './state'
 const icon=(i:typeof Settings)=>createElement(i).outerHTML
 const nav=[
  ['home','Station',House],['map','Stories',BookOpen],['course','Course',GraduationCap],
@@ -56,12 +57,13 @@ const nav=[
 ] as const
 function header(page:string){
  $('header').innerHTML=`${page==='welcome'?'':'<button id="goBack" title="Back" aria-label="Back">←</button>'}<a class="brand" aria-label="Typo home" href="${page==='welcome'?'#':'#home'}">${planet}typo</a>
- ${page==='welcome'?`<div role="navigation" aria-label="Explore Typo" class="welcomeNav"><button data-jump="modes">Explore</button><button data-jump="crew">Story</button><button data-jump="radar">Try typing</button></div><div class="signActions">${user?link("account",user.name):link("account/login","Sign in","")+link("account/signup","Sign up","")+link("home","Continue as guest","btn hot")}</div>`:`<a class="mobileMedia" href="#music">${icon(Radio)}Media</a><nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,(page==='insights'?'progress':page)===(id==='map'?'story':id)?'active':'')).join('')}</nav>
+ ${page==='welcome'?`<div role="navigation" aria-label="Explore Typo" class="welcomeNav"><button data-jump="modes">Explore</button><button data-jump="crew">Story</button><button data-jump="radar">Try typing</button></div><div class="signActions">${user?link("account",esc(user.name)):link("account/login","Sign in","")+link("account/signup","Sign up","")+link("home","Continue as guest","btn hot")}</div>`:`<a class="mobileMedia" href="#music">${icon(Radio)}Media</a><nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,(page==='insights'?'progress':page)===(id==='map'?'story':id)?'active':'')).join('')}</nav>
  <div class="tools"><button aria-label="Toggle sound" aria-pressed="${data.mute}" title="Toggle sound" id="mute">${icon(data.mute?VolumeX:Volume2)}</button>
  <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`}
  <details class="drawer"><summary title="Menu" aria-label="Menu">${icon(Menu)}</summary>
  <div>${nav.map(([id,name,i])=>link(id,icon(i)+name,'shortcut mainLink')).join('')}
- ${link('account',icon(User)+(user?.name||'Account'),'shortcut')}
+ ${link('account',icon(User)+esc(user?.name||'Account'),'shortcut')}
+ ${link('credits',icon(Info)+'Credits','shortcut')}
 
  </div></details>`
  if(page==='welcome'){$('header .drawer').remove();return}
@@ -70,7 +72,7 @@ function header(page:string){
 }
 function missions(){
  main.innerHTML=`<div class="missionList"><small>THE LAST SIGNAL</small><h2>Choose a mission</h2>
- ${[['map','Rescue route','Help Mira reach Earth through seven story chapters.',data.chapter,7],['nightline','Night Line','Connect the tracks to power three beacons.',data.extra.nightLine||0,3],['sky','Night Sky','Light the way home for the night train.',data.extra.beacons||0,3],['titan','Titan Hunt','Search the desktop and run recovery commands to solve '+totalCases+' cases.',data.titan,totalCases]].map(([route,name,desc,count,total])=>`<a href="#${route}"><span><b>${name}</b>${desc}</span><strong>${count} / ${total} ↗</strong></a>`).join('')}
+ ${[['map','Rescue route','Bring Mira home, then trace a distress call beneath the harbour.',data.chapter+(data.extra.undertow||0),14],['nightline','Night Line','Connect the tracks to power three beacons.',data.extra.nightLine||0,3],['sky','Night Sky','Light the way home for the night train.',data.extra.beacons||0,3],['titan','Titan Hunt','Search the desktop and run recovery commands to solve '+totalCases+' cases.',data.titan,totalCases]].map(([route,name,desc,count,total])=>`<a href="#${route}"><span><b>${name}</b>${desc}</span><strong>${count} / ${total} ↗</strong></a>`).join('')}
  ${link('home','← Back to station','btn')}</div>`
 }
 function home(){
@@ -161,11 +163,15 @@ function renderPage(){
  header(['map','undertow','after'].includes(name)?'story':name==='titan'?'home':name==='systems'?'home':name)
  document.querySelector('nav .active')?.setAttribute('aria-current','page')
  if(name==='results'&&resultPage(Number(path.split('/')[1]))){document.title='Typo • Session report';return}
- if(name==='eva')return spacewalk()
  if(name==='orbit'){location.replace('#home');return}
  if(name==='lab')return labPage()
  if(name==='sky')return nightSky()
  if(name==='nightline')return nightLine()
+ if(['night','diner','eva'].includes(name)&&data.graphics==='2D'){
+   location.replace(name==='night'?'#lab':name==='diner'?'#after/'+Math.min(6,1+data.afterHours):'#home')
+   return
+ }
+ if(name==='eva')return spacewalk()
  if(name==='night'){
    document.title='Typo • Night district'
    main.innerHTML='<section class="panel">Lighting the district…</section>'
@@ -208,7 +214,7 @@ function renderPage(){
  if(name==='after'){
    const episode=Number(path.split('/')[1])-1
    if(Number.isInteger(episode)&&episode<=data.afterHours)return story(7,episode)
-   location.replace('#diner');return
+   location.replace(data.graphics==='2D'?'#map':'#diner');return
  }
  if(name==='story'){
    const chapter=Number(path.split('/')[1])-1

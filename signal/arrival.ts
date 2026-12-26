@@ -1,3 +1,4 @@
+import {totalCases} from './cases'
 import {radar} from './radar'
 import {createElement,AudioLines,Gamepad2,ChartSpline,Terminal,GraduationCap,Keyboard,MonitorDot,ChevronRight,Coffee,MapPinned,Compass} from 'lucide'
 import {data,$,main,link,pad,esc} from './state'
@@ -68,25 +69,32 @@ export function routine(){
  show()
 }
 export function arrival(){
+ const flat=data.graphics==='2D'||innerWidth<=760
+ const saved=Math.min(7,data.extra.undertow||0)
+ const cases=Math.min(data.titan,totalCases)
+ const destinations:readonly (readonly [typeof Keyboard,string,string,string])[]=[
+   [MapPinned,'titan','Titan Hunt',`Investigate a shutdown order in a desktop full of evidence. ${cases} of ${totalCases} cases solved.`],
+   [MonitorDot,'lab','Drone lab','Predict each move, then write a route to deliver six parcels across the city.'],
+   flat?[Coffee,'after/'+Math.min(data.afterHours+1,6),'After Hours','A receipt from tomorrow starts six mysteries at the Night Owl diner.']:[Coffee,'diner','Night Owl diner','Walk to Booth 9. A receipt from tomorrow starts six After Hours mysteries.'],
+   flat?[Compass,'nightline','Night Line','Rotate the tracks on a lost laptop to guide the last train across three crossings.']:[Compass,'night','Night district','Walk the neon streets, reconnect three signs and ride the lift above the clouds.']
+ ] as const
  main.insertAdjacentHTML('beforeend',`<div class="cityGuide">
  <section id="explore"><small>EXPLORE TYPO</small><h2>Catch the night train.</h2><p>Choose a stop to move Dot. Use the arrow keys to explore and Enter to jump in.</p>
  <div class="roofGame"><div class="tubeRow">${districts.map(([name,,,,shape])=>`<button>${icon(shape)}${name}</button>`).join('')}</div></div>
  <div class="featureCopy" aria-live="polite"></div></section>
  <section id="radar"></section>
- <section class="crew" id="crew"><div><small>STORY MODE &nbsp; / &nbsp; THE LAST SIGNAL</small>
+ <section class="crew" id="crew"><div><small>THE LAST SIGNAL · 14 CHAPTERS</small>
  <h2>One ship. Two voices.</h2><p>Kabir hears his sister Mira calling from orbit. A second signal repeats her words. Which one is real?</p>
- <div class="actions">${link('map','Explore the island','btn hot')}<button class="btn" id="guideHere">How to play</button></div></div>
+ <div class="storyDoors">
+  <a href="#map"><small>ACT I · ${data.chapter}/7</small><strong>Rescue route ↗</strong><span>Send the order that brings Mira home.</span></a>
+  <a href="#undertow/${Math.min(saved+1,7)}"><small>ACT II · ${saved}/7</small><strong>Undertow ↗</strong><span>Trace a diving bell beneath the harbour.</span></a>
+ </div><button id="guideHere">How to play →</button></div>
  <div class="lineup">${['Mira','Kabir','Norman'].map(n=>`<figure><div></div><figcaption>${n}</figcaption></figure>`).join('')}</div></section>
  <section id="directory"><small>INSIDE THE STATION</small><h2>More to discover</h2>
- <div class="directoryLinks">${([
-  [MonitorDot,'home','Interactive desk','Fly through the studio window. Choose a planet, approach it and deploy a scientific probe.'],
-  [Compass,'night','Night district','Walk the neon streets, reconnect three signs and ride the lift above the clouds.'],
-  [Coffee,'diner','Night Owl diner','Walk to Booth 9. A receipt from tomorrow starts six After Hours mysteries.'],
-  [MapPinned,'titan','Titan Hunt','Search a desktop for evidence and solve 64 cases with typed commands.'],
- ] as const).map(([shape,url,name,desc])=>`<a href="#${url}">${icon(shape)}<span><b>${name}</b>${desc}</span>${icon(ChevronRight)}</a>`).join('')}</div></section>
+ <div class="directoryLinks">${destinations.map(([shape,url,name,desc])=>`<a href="#${url}">${icon(shape)}<span><b>${name}</b>${desc}</span>${icon(ChevronRight)}</a>`).join('')}</div></section>
  <footer><div><a href="#home" class="brand"><img src="./beacon.svg" alt="" width="42">typo</a><p>Touch typing through play.</p></div>
- <div><small>PRACTISE</small>${link('course','Course','')}${link('test','Typing test','')}${link('games','Arcade','')}</div>
- <div><small>YOUR SPACE</small>${link('progress','Flight log','')}${link('account','Account','')}${link('settings','Settings','')}</div>
+ <div><small>PRACTISE</small>${link('course','Course','')}${link('test','Typing test','')}${link('games','Arcade','')}${link('music','Media','')}</div>
+ <div><small>YOUR SPACE</small>${link('progress','Flight log','')}${link('insights','Insights','')}${link('account','Account','')}${link('settings','Settings','')}</div>
  <div><small>ABOUT</small>${link('credits','Credits','')}<button data-jump="top">Back to top ↑</button></div></footer></div>`)
  document.querySelectorAll<HTMLElement>('.lineup figure').forEach(f=>portrait(f.querySelector('div')!)(f.querySelector('figcaption')!.textContent!))
  $('#guideHere').onclick=()=>$('#firstTour').click()

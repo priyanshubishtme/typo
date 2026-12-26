@@ -1,3 +1,8 @@
+import {songs,records} from './catalog'
+import {archive} from './night-records'
+import {songbook} from './songbook'
+import {films,type Track} from './library'
+import {esc} from './state'
 import {adjust} from './station'
 import {$,main,data,save,link,permanent} from './state'
 import {tune,speak,silence,mix,keySound,fx} from './sound'
@@ -71,10 +76,24 @@ export function settings(){
  $('#preview').onclick=()=>speak('Mira','Kabir, I can hear you. The signal is clear.')
 }
 export function credits(){
- main.innerHTML=`<small>TYPO / THE LAST SIGNAL</small><h2>Credits</h2>
- <section class="panel"><h3>Story & artwork</h3>
- <p>Based on the original Typo story brief. The walnut cabin, keyboard, hands and cast use 3D geometry. The broadcast, island chart and arcade scenes are drawn live in code.</p>
- <h3>Sound</h3><p>Procedural Web Audio effects and music. Narration uses your browser’s speech synthesizer.</p>
- <h3>Tools & type</h3><p>Threepipe and WebGi plugins (Apache 2.0) · Three.js (MIT) · Lucide (ISC) · Jersey 10, Press Start 2P, Space Grotesk and JetBrains Mono (SIL Open Font License).</p>
- <p><a href="./licenses.txt">Third-party license notices ↗</a></p>${link('home','Return home','btn hot')}</section>`
+ const list=(title:string,items:Track[])=>`<details>
+   <summary>${title} · ${items.length}</summary>
+   <ul>${[...items].sort((a,b)=>a.title.localeCompare(b.title)).map(t=>`<li>
+   <span><b>${esc(t.title)}</b>${esc(t.artist)}</span>
+   <a target="_blank" rel="noopener" href="${esc(t.source||'https://incompetech.com/music/royalty-free/index.html?isrc='+t.id)}">Source ↗</a>
+   <a target="_blank" rel="noopener" href="${esc(t.license||'https://creativecommons.org/licenses/by/4.0/')}">Rights ↗</a></li>`).join('')}</ul>
+ </details>`
+ main.innerHTML=`<div class="rollCredits">
+ <small>TYPO / THE LAST SIGNAL</small><h2>Credits</h2>
+ <section><div><h3>Created by Priyanshu Bisht</h3>
+ <p>Mira, Kabir and Norman come from the original Typo story. Code draws the landscapes and arcade scenes, builds the studio in 3D and plays the station radio through Web Audio.</p>
+ <h3>Tools &amp; type</h3><p>Three.js, Threepipe, WebGi, Lucide and hls.js. Set in Jersey 10, Press Start 2P, Space Grotesk and JetBrains Mono.</p>
+ <a href="./licenses.txt">Third-party notices ↗</a></div>
+ <div><h3>Music &amp; film</h3><p>Open a collection for individual credits. Select Credits in the player for adaptations and timing notes. Typo Studio created the original beat drills.</p>
+ ${list('Films and videos',[...films,...archive.filter(t=>t.video)])}
+ ${list('Recordings',[...songs,...songbook,...archive.filter(t=>!t.video)])}
+ ${list('Instrumentals',records)}
+ <p>Vocal alignment includes work by the JamendoLyrics team. Some timings and hand transcriptions are approximate.</p>
+ </div></section>
+ <div class="actions">${link('music','Open Media','btn hot')}${link('home','Back to station')}</div></div>`
 }

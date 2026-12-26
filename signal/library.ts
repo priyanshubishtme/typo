@@ -9,8 +9,7 @@ import {glyph} from './media-shell'
 import './library.css'
 
 export type Track=PickItem&{cueFile?:string,subtitles?:string,file?:File,video?:boolean,live?:boolean,lines?:string,cues?:Cue[],kind?:string,offset?:number}
-export function library(sample:Track,select:(t:Track)=>void){
- const videos:Track[]=[
+export const films:Track[]=[
    {title:'Tears of Steel',artist:'Blender Institute',genre:'Video',id:'steel',video:true,
     record:'./films/steel.mp4',subtitles:'./films/steel.srt',source:'https://mango.blender.org/about/',license:'https://creativecommons.org/licenses/by/3.0/'},
    {title:'Sintel',artist:'Blender Foundation',genre:'Video',id:'sintel',video:true,
@@ -18,7 +17,8 @@ export function library(sample:Track,select:(t:Track)=>void){
    {title:'Elephants Dream',artist:'Blender Foundation / NIMk',genre:'Video',id:'dream',video:true,
     record:'./films/dream.mp4',subtitles:'./films/dream.lrc',source:'https://orange.blender.org/download/',license:'https://creativecommons.org/licenses/by/2.5/'}
  ]
- videos.push(...archive.filter(t=>t.video))
+export function library(sample:Track,select:(t:Track)=>void){
+ const videos=[...films,...archive.filter(t=>t.video)]
  const scores=[
    ['Blue Meridian','launch at dawn','watch the blue rim','count the clouds','cross the bay','keep the wings level','clear the hill','turn toward home','land by the lake'],
    ['Apricot Line','lanterns glow','board the last train','take a window seat','sunset on the rails','past the old mill','listen for the bell','next stop river road','meet me at the gate'],

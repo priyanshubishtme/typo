@@ -1,0 +1,45 @@
+/* Station entry points and the public credits directory */
+.storyDoors,.rollCredits section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.storyDoors{max-width:570px;margin:24px 0 14px}
+.storyDoors a,.rollCredits section>div{background:linear-gradient(125deg,#24243c,#15162d);border:1px solid #484764;border-radius:14px;padding:clamp(14px,1.45vw,26px)}
+.storyDoors a{display:grid;gap:7px;align-content:start;font-size:15px;color:#d7d6eb;line-height:1.45}
+.storyDoors a:hover,.storyDoors a:focus-visible{border-color:#ffc082}
+.storyDoors a strong{font-size:19px;color:#fff3df}
+.storyDoors a:last-child small{color:#92e8df}
+.cityGuide #guideHere{font-size:16px;color:#ffcc96;min-height:42px}
+body .cityGuide footer{align-items:flex-start;display:grid;grid-template-columns:1.4fr repeat(3,1fr)}
+.cityGuide footer>div{display:grid;align-content:start;gap:8px;justify-items:start}
+.cityGuide footer>div a:not(.brand),.cityGuide footer button{min-height:32px;margin:0;font-size:16px}
+.cityGuide footer>div p{font-size:15px}
+body .rollCredits{max-width:1060px;margin:auto}
+.rollCredits h3{margin:0;color:#fff2df;font-size:22px}
+.rollCredits p{font-size:16px;line-height:1.65;color:#d1cee3}
+.rollCredits section>div{min-width:0;padding:clamp(18px,2.25vw,36px)}
+.rollCredits details{border-block-start:1px solid #484764}
+.rollCredits summary{padding:14px 0;cursor:pointer}
+.rollCredits section a,.rollCredits summary{color:#ffcb85}
+.rollCredits ul{padding:0;max-height:42vh;overflow:auto;scrollbar-width:thin}
+.rollCredits li{display:flex;align-items:center;gap:10px;padding:10px 4px;font-size:14px;color:#cac5df}
+.rollCredits li span{overflow-wrap:anywhere;margin-right:auto}
+.rollCredits li b{display:block;color:#fff;font-size:15px}
+.rollCredits li a{flex:none}
+.rollCredits .actions{margin-top:22px}
+.handTip{margin:12px 0;color:#dadbeb}
+.handTip summary{cursor:pointer;color:#9de4da;font-size:16px}
+.warm .lessonSteps{display:flex;gap:6px;counter-reset:phase;padding:0;list-style:none;margin:18px 0 0}
+.warm .lessonSteps li{flex:1;display:grid;gap:6px;border-top:2px solid #646581;padding-top:6px;color:#fff2df;font:600 15px 'Space Grotesk'}
+.warm .lessonSteps li:before{counter-increment:phase;content:'0' counter(phase);font:12px var(--mono);color:#ffcc8c}
+.warm .lessonSteps li:first-child{border-color:#ffcc8c}
+body .syllabus .warm #continue{background:#ffca83;color:#191629}
+body .syllabus .focusDrill{line-height:1.45}
+@media(max-width:840px){
+ body .cityGuide footer{grid-template-columns:repeat(2,1fr);gap:25px}
+ body .rollCredits section{grid-template-columns:1fr}
+ .training .warm.panel{padding:16px}
+ .storyDoors{max-width:none}
+}
+@media(max-width:500px){
+ .storyDoors{grid-template-columns:1fr}
+ body .cityGuide footer .brand{font-size:17px}
+ .warm .lessonSteps li{font-size:14px}
+}

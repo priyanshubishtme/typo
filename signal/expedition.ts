@@ -15,7 +15,7 @@ export function expedition(){
    return
  }
  const chapter=Math.min(data.chapter,6)
- main.innerHTML=`<div class="chartHeader"><div><small>THE LAST SIGNAL · ${data.chapter}/7 CHAPTERS</small><h2>Rescue route</h2></div></div>
+ main.innerHTML=`<div class="chartHeader"><div><small>THE LAST SIGNAL · ${data.chapter}/7 CHAPTERS</small><h2>Rescue route</h2></div><a class="btn" href="#after/${Math.min(data.afterHours+1,6)}">After Hours · ${data.afterHours}/6 ↗</a></div>
  <div class="case"><div><div class="island">${locations.map((name,i)=>`<button title="${name}" aria-label="${i+1} · ${name}" data-id="${i}">${i+1}</button>`).join('')}</div>
  <div class="mapTools"><span id="chartType">Island chart</span><button id="leftTurn" aria-label="Rotate left">↶</button><button id="resetView">Reset</button><button id="rightTurn" aria-label="Rotate right">↷</button><button id="zoomMap">Zoom</button><button id="zoomOut" aria-label="Zoom out" title="Zoom out">${glyph(ZoomOut)}</button></div></div>
  <aside class="manifest"><small id="missionLabel"></small><h3 id="missionName"></h3><p id="missionGoal" aria-live="polite"></p><div class="board"></div></aside></div>

@@ -74,3 +74,7 @@ Open Titan Hunt → Records. Filter the packet table by relay, caller and feed. 
 In the desktop 3D studio, click the window or choose **Fly through window**. Drag to look, use WASD to fly and Q/E to descend or rise. Face Relay and move within two metres for the district downlink. Station turns the camera back towards the studio. Esc docks. The 2D planet chart is still available.
 
 **Night district** is also open directly from the studio. Walk with WASD or the touch arrows. Turn by dragging or pressing left/right. Approach each sign, read the short code between the dots, connect the power, then enter. All three connections light the street. Saved connections survive a return trip. Night Owl leads to Booth 9, Night Line to track switches and Night Sky to beacon alignment.
+
+**After Hours** now has six episodes. Continue from the Rescue route header or Booth 9. After the ferry mystery, compare train departures, find a safe hatch and calculate a braking point. Each chapter needs an answer and a typed dispatch. Rescue progress is independent.
+
+**Titan Hunt → Records** has six evidence requests. The second set uses packet times and caller identities to investigate a false brake order. The first three records stay solved on existing profiles.

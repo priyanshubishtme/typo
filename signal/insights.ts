@@ -14,7 +14,7 @@ function timeline(title:string,_route:string,list:Sample[],note:string,id:number
  const first=scored[0],last=scored.at(-1)
  const delta=last&&first?last.wpm!-first.wpm!:0
  const dailyCount=Object.values(data.log).filter(d=>d.runs>0).length
- const completion=({1:[data.lesson,7],2:[data.chapter,7],3:[data.titan,totalCases],14:[data.afterHours,3],12:[Math.min(30,dailyCount),30]} as Record<number,number[]>)[id]
+ const completion=({1:[data.lesson,7],2:[data.chapter,7],3:[data.titan,totalCases],14:[data.afterHours,6],12:[Math.min(30,dailyCount),30]} as Record<number,number[]>)[id]
  const track=completion?`<progress class="routeProgress" value="${completion[0]}" max="${completion[1]}" aria-label="${title} completion"></progress>`:''
  const best=Math.max(0,...runs.map(r=>r.score??0))
  if(!detail)return `<a class="summaryLink" href="#insights/${id}"><article><div class="logRow"><h3>${title}</h3>↗</div><p>${note}</p>${track}
@@ -68,11 +68,11 @@ export function insights(){
  ${card('Typing tests','test',test,new Set(test.map(r=>r.name)).size+' different tests')}
  ${card('Course & practice','course',course,data.lesson+' / 7 systems restored')}
  ${card('The Last Signal','story',story,data.chapter+' / 7 chapters')}
- ${card('Titan Hunt','titan',titan,data.titan+' / '+totalCases+' cases · '+(data.extra.manifest||0)+'/3 records')}
+ ${card('Titan Hunt','titan',titan,data.titan+' / '+totalCases+' cases · '+(data.extra.manifest||0)+'/6 records')}
  ${card('Media','music',recent(),'Songs, video and dictation')}
  ${games.slice(0,6).map((_,i)=>gameCard(i)).join('')}
  ${card('Daily practice','routine',daily,Math.min(30,Object.values(data.log).filter(d=>d.runs>0).length)+' / 30 active days · Daily drill reports')}
  ${gameCard(6)}
- ${card('After Hours','diner',data.history.filter(h=>h.name.startsWith('After hours ·')),data.afterHours+' / 3 mysteries solved')}
+ ${card('After Hours','diner',data.history.filter(h=>h.name.startsWith('After hours ·')),data.afterHours+' / 6 mysteries solved')}
  ${railReport}${gameCard(7)}${gameCard(8)}</div></section>`
 }

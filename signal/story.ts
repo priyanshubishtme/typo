@@ -31,7 +31,7 @@ export function story(index=data.chapter,episode=-1){
  const restored=data.lesson>index
  let line=!finale&&index===data.chapter?Math.min(data.storyLine,chapter.lines.length-1):0
  let timer=0,awaiting=false,wide=false
- main.innerHTML=`<div class="sceneTitle"><div><small>${special?'AFTER HOURS · '+(episode+1)+' / 03':finale?'07 / 07 · SIGNAL RESTORED':'CHAPTER '+pad(index+1)+' / 07'}</small><h2>${chapter.name}</h2></div>
+ main.innerHTML=`<div class="sceneTitle"><div><small>${special?'AFTER HOURS · '+(episode+1)+' / '+pad(episodes.length):finale?'07 / 07 · SIGNAL RESTORED':'CHAPTER '+pad(index+1)+' / 07'}</small><h2>${chapter.name}</h2></div>
  <p class="missionBrief">${chapter.objective}</p>
  <button id="map" class="btn">${special?'Night Owl':'Rescue route'} ↗</button></div>
  <div class="monitor"></div>
@@ -142,7 +142,7 @@ export function story(index=data.chapter,episode=-1){
          if(!ok)return 'The line is still open. Try the message again at a steady pace.'
          data.afterHours=Math.max(episode+1,data.afterHours);save()
          return special.result
-       },button:episode===2?'Return to diner':'Next chapter',next:()=>{location.hash=episode===2?'diner':'after/'+(episode+2)}})
+       },button:episode===episodes.length-1?'Return to diner':'Next chapter',next:()=>{location.hash=episode===episodes.length-1?'diner':'after/'+(episode+2)}})
      return
    }
    const chapter=chapters[index]

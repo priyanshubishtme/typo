@@ -42,13 +42,13 @@ try{
  const log=p.locator('.osWindow[aria-label="Records"]')
  await log.locator('select').first().selectOption('North')
  assert.equal(await log.locator('tbody tr').count(),2)
- for(const id of ['R00','R17','R31','R36']){
+ for(const id of ['R00','R17','R31','R36','R40','R47','R49']){
    await log.locator('input').fill(id)
    await log.locator('form button').click()
  }
  await p.reload()
  await p.click('[data-app="6"]')
- assert.match(await log.innerText(),/3.3/)
+ assert.match(await log.innerText(),/6.6/)
  console.log('Survey, history, studio media and Titan Records passed')
  await p.goto(base+'#map')
  await p.click('#resumeStory')

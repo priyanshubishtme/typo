@@ -9,6 +9,7 @@ try{
  p.setDefaultTimeout(10000)
  await p.addInitScript(()=>localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]??=JSON.stringify({graphics:'2D',mute:true,motion:false}))
  await p.goto(base+'#home')
+ await p.click('a[href="#night"]')
  await p.click('a[href="#diner"]')
  await p.waitForSelector('#visit:enabled')
  await p.screenshot({path:'.tmp/restaurant.png'})
@@ -16,7 +17,7 @@ try{
  await p.waitForFunction(()=>document.querySelector('#visit').disabled)
  await p.keyboard.up('w')
  await p.click('.dinerBar>a')
- for(const answer of [1,0,2]){
+ for(const answer of [1,0,2,2,1,0]){
    await p.waitForSelector('#position')
    for(let i=0;i<6;i++)await p.click('#advance')
    await p.locator('[data-answer]').nth(answer).click()
@@ -26,7 +27,7 @@ try{
  }
  await p.waitForSelector('#diner')
  await p.reload()
- await p.getByText(/3\/3/).first().waitFor()
+ await p.getByText(/6\/6/).first().waitFor()
  assert.deepEqual(errors,[])
- console.log('Walk, exit proximity, three cases, dispatch typing and saved progress passed')
+ console.log('Walk, exit proximity, six cases, dispatch typing and saved progress passed')
 }finally{await browser.close()}

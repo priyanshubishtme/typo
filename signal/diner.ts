@@ -3,7 +3,7 @@ import {main,data,cleanups,$} from './state'
 import './diner.css'
 
 function destinations(){return [
- ['Booth 9','after/'+Math.min(3,data.afterHours+1),-4,-3],['Jukebox','music',3.15,-.45],['Orders','course',-4,2],
+ ['Booth 9','after/'+Math.min(6,data.afterHours+1),-4,-3],['Jukebox','music',3.15,-.45],['Orders','course',-4,2],
  ['Pinball','games',4,2],['Radio','titan',3,-5],['Exit','home',0,5],['Laptop','nightline',0,-5]
 ] as const}
 
@@ -11,7 +11,7 @@ export function diner(){
  const spots=destinations()
  main.innerHTML=`<section id="diner">
  <canvas tabindex="0" aria-label="Walk with WASD or arrows. Drag to look. Enter opens the nearest station."></canvas>
- <div class="dinerBar"><b>Night Owl</b><a href="#${spots[0][1]}">After hours · ${data.afterHours}/3</a>
+ <div class="dinerBar"><b>Night Owl</b><a href="#${spots[0][1]}">After hours · ${data.afterHours}/6</a>
  <a href="#nightline">Night Line ↗</a><details><summary>Destinations</summary><a href="#night">Walk outside ↗</a><a href="#sky">Night Sky ↗</a>${spots.map(([name,path])=>`<a href="#${path}">${name}</a>`).join('')}</details></div>
  <div class="dinerHelp"><span>WASD to walk · Drag to look · ← → turn</span><button id="visit" class="btn hot">Walk up to a sign</button>
  <div>${['↶','↑','↓','↷'].map((s,i)=>`<button class="btn" data-walk="${['arrowleft','w','s','arrowright'][i]}">${s}</button>`).join('')}</div></div></section>`

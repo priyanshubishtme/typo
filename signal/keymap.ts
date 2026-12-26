@@ -56,11 +56,23 @@ export function keymap(){
  <section id="slowPairs"></section>
  <p class="logNote">Pairs show average time and sample count, slowest first. Select one to practise it.</p>
  <div class="fingerReport" id="fingerStats">
- <div><h3>Fastest finger · ${top?.name??'Keep typing'}</h3>
- <p class="logNote">On a US keyboard, rest your left fingers on A S D F and your right fingers on J K L semicolon. Use a thumb for Space. Each bar measures the average delay before that finger’s next correct key. Fewer milliseconds means faster.</p>
+ <div><h3>Finger speed · ${top?top.name+' leads':'No ranking yet'}</h3>
+ <p class="logNote">Typo estimates finger use from the US keyboard layout. For example, F → J counts toward the right index finger. Time measures the gap between those two keypresses. A shorter time earns a longer bar.</p>
  <p class="logNote">Rankings require three clean transitions. Mistakes, corrections and gaps over two seconds break a sequence.</p></div>
  <div>${fingerOrder.map(f=>`<div class="meter" title="${f.count} samples">${f.name}<span style="background:${colors[fingers.indexOf(f.name)]};width:${100*Math.max(1,top.time)/Math.max(1,f.time)}%"></span>${ms(f.time)}</div>`).join('')||'<p class="logNote">Finish a few words to compare fingers.</p>'}</div>
- </div>`
+ <section class="fingerLessons"><h4>Train a finger</h4><p class="logNote">Choose a hand position for a short drill. Each card shows the keys to reach and your average time so far.</p>
+ ${fingers.map((name,i)=>{
+   const samples=speed.find(f=>f.name===name)
+   const assigned=profile.filter(p=>finger(p.key)===i)
+   const count=samples?.count||0
+   return `<button data-finger="${i}" style="--finger:${colors[i]}"><strong>${name}</strong><code>${assigned.map(p=>cap(p.key)).join(' ')}</code><span>${count>=3?ms(samples!.time)+' · '+count+' samples':count+' / 3 samples'}</span></button>`
+ }).join('')}</section></div>`
+ main.querySelectorAll<HTMLButtonElement>('[data-finger]').forEach((b,i)=>b.onclick=()=>{
+   const home='asdf jkl;'[i]
+   const drill=[...keys].filter(k=>finger(k)===i&&k!==home).map(k=>home+k+home).join(' ')
+   play({name:'Practice · '+fingers[i],text:drill||'a b c d e f g h i j',strict:true,guide:true,back:'progress',
+     stage:i===4?'Use your thumb for Space':'Return to '+home.toUpperCase()+' between reaches.'})
+ })
  const buttons=[...main.querySelectorAll<HTMLButtonElement>('.matrix button')]
  const maxHits=Math.max(1,...profile.map(p=>p.hits))
  function tint(i:number){

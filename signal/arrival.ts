@@ -1,6 +1,6 @@
 import {radar} from './radar'
 import {createElement,AudioLines,Gamepad2,ChartSpline,Terminal,GraduationCap,Keyboard,MonitorDot,ChevronRight,Coffee,MapPinned,Compass} from 'lucide'
-import {data,$,main,link,pad} from './state'
+import {data,$,main,link,pad,esc} from './state'
 import {play} from './session'
 import {day} from './analytics'
 import {portrait} from './portraits'
@@ -49,6 +49,7 @@ export function routine(){
  const root=$('#routine')
  function show(){
    const set=weeks[Math.floor(pos/5)]
+   const sessions=days[pos]?data.history.filter(h=>day(new Date(h.date))===days[pos]):[]
    const routes=['course','course/library','course/library','course/library','test/library','course/library','course/library','course/library','course/library','test','course/library','course/library','test','course/library','course/library','test','games/2','course','test','test/library','test','music','games/2','titan','test','progress','map','test/library','games/0','test']
    root.innerHTML=`<div><small>${n===30?'CHALLENGE COMPLETE':'CURRENT DAY · '+pad(current+1)}</small><h2>30-day challenge</h2>
    <p>Finish one drill, lesson, test or game. The next day opens tomorrow. Missed days never reset your progress.</p>
@@ -56,7 +57,10 @@ export function routine(){
    <p>${n} of 30 days complete · ${n===30?'Review any day':done?'Next day opens tomorrow':'Ready for today'}</p></div>
    <section><small>DAY ${pad(pos+1)} &nbsp; / &nbsp; ${set[0].toUpperCase()}</small>
    <h3>${set[pos%5+1]}</h3>
-   ${days[pos]?`<p>Completed ${days[pos]} · ${data.log[days[pos]].runs} finished sessions</p>`:''}
+   ${days[pos]?`<p>Completed ${days[pos]} · ${data.log[days[pos]].runs} finished</p>
+   <details class="dayRuns"><summary>View day history</summary>
+   ${sessions.map(h=>`<a href="#results/${h.date}"><span>${esc(h.name)}</span><b>${Math.round(h.wpm)} WPM · ${h.accuracy.toFixed(1)}%</b></a>`).join('')}
+   ${sessions.length<data.log[days[pos]].runs?'<p>Individual reports are kept for the last 100 sessions.</p>':''}</details>`:''}
    ${[['Warm up','Review a finger pattern','course/library'],['Explore',set[pos%5+1],routes[pos]],['Check in','See today’s key accuracy','progress']].map(([label,title,url],i)=>`<a href="#${url}"><small>${pad(i+1)}</small><span><b>${label}</b>${title}</span>${icon(ChevronRight)}</a>`).join('')}
    ${link('daily/'+(pos+1),(pos<n?'Replay day ':'Start day ')+(pos+1)+' →','btn hot')}</section>`
    root.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{pos=i;show();root.querySelectorAll('button')[i].focus({preventScroll:true})})

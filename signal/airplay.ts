@@ -357,7 +357,7 @@ export function airplay(){
      e.preventDefault();skip(e.key==='ArrowLeft'?-15:15);return
    }
    if(e.key==='Escape'){waiting=false;video.pause();playback();render();return}
-   const idle=video.paused&&!waiting&&!done&&e.target===document.body
+   const idle=!done&&!$('.airplay').hidden&&e.target===document.body
    if((e.target!==stage&&e.target!==input&&!idle)||e.key.length!==1&&!['Backspace','Enter'].includes(e.key))return
    e.preventDefault()
    if(!e.repeat)submit(e.key)
@@ -389,6 +389,10 @@ export function airplay(){
    if(starting&&k.length===1)void play()
    tick()
    const index=active<0&&video.currentTime===0&&session.graded?0:active
+   if(session.graded&&index<0&&k.length===1){
+     note('Listen for the next line. Typing resumes when it appears.')
+     return
+   }
    session.key(index,k,video.currentTime)
    render()
    if(waiting&&session.answers[active]===session.cues[active]?.text)void play(false)

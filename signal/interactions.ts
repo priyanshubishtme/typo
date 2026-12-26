@@ -16,7 +16,7 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
    return (['home','welcome'].includes(document.body.dataset.page||'')||!!document.querySelector('.console,.demoCopy'))&&document.body.classList.contains('immersive')
  }
  function find(e:MouseEvent){
-   if(!active()||(e.target as Element).closest('#dialPopup,button,a,header,.introText,.demoCopy,.prep,#reach,.cityGuide,footer,.console>.row,.viewport,.crt,dialog'))return
+   if(!active()||(e.target as Element).closest('#dialPopup,button,a,header,.introText,.lessonScreen,.demoCopy,.prep,#reach,.cityGuide,footer,.console>.row,.viewport,.crt,dialog'))return
    cursor.set(2*e.clientX/innerWidth-1,1-2*e.clientY/innerHeight)
    ray.setFromCamera(cursor,scene.viewer.scene.mainCamera)
    const round=!!document.querySelector('.console,.demoCopy')
@@ -81,7 +81,7 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
    if(!data.motion)scene.lean(0,0)
    else scene.lean(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5)
    document.body.classList.toggle('pointing',!!hit)
-   tip.hidden=!hit||!!document.querySelector(".console")
+   tip.hidden=!hit||!!document.querySelector(".console,.lessonScreen")
    if(!hit){tip.textContent='';return}
    tip.textContent=hit.label.replace('key-','Press ').replace('Lift ','Hold and drag ')
    if(hit.page==='games'||hit.page==='progress')tip.textContent+=' · Drag to lift'
@@ -153,7 +153,7 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
      const action=hit.label
      const click=(q:string)=>document.querySelector<HTMLButtonElement>(q)?.click()
      if(action.startsWith('key-'))window.dispatchEvent(new CustomEvent('deskkey',{detail:action.slice(4)}))
-     if(action==='Pause or resume'){if(document.querySelector('#pause'))click('#pause');else location.hash='titan'}
+     if(action==='Pause or resume'){if(document.querySelector('#pause'))click('#pause');else if(document.querySelector('#watch'))click('#watch');else location.hash='titan'}
      if(action==='Speaker')click(document.querySelector('#soundRound')?'#soundRound':'#mute')
      if(action.startsWith('Volume'))adjust(undefined,data.volume[2]+(action==='Volume up'?10:-10))
    }

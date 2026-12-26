@@ -81,9 +81,11 @@ function drill(i:number,j:number){
 function lesson(i:number){
  clear()
  const [name,demo,target,tip]=lessons[i]
- main.innerHTML=`<button id="lessonList">← Course</button> <small>LESSON ${pad(i+1)} · ${SYSTEMS[i].name} · STEP 1 / 3 · WATCH</small><h2>${name}</h2><p>${tip} Watch the gold key. Tap Space once for ␣. Guided practice waits for the right key.</p>
- <div class="row"><button class="btn hot" id="guide">Guided practice →</button><button id="hearStep" class="btn">Hear instructions</button><button id="watch" class="btn">Pause demo</button><button id="nextKey" class="btn">Next key</button><label>Speed <select id="tempo" aria-label="Demo speed"><option value="950">Slow</option><option value="520">Normal</option><option value="270">Fast</option></select></label><code></code></div>
- <div id="reach"></div><div class="demoCopy"><b></b><span>Step with Next key, or type ${demo[0]} to start</span></div><div id="desk"></div><div class="actions prep"><button id="allDrills">All ${i===6?16:14} exercises →</button>${drills[i].map(([title],j)=>`<button data-practice="${j}">${title} ↗</button>`).join('')}</div>`
+ main.innerHTML=`<section class="lessonScreen"><div class="lessonHead"><button id="lessonList">← Course</button> <small>LESSON ${pad(i+1)} · ${SYSTEMS[i].name} · STEP 1 / 3 · WATCH</small><button id="hearStep" class="btn">Hear instructions</button></div><h2>${name}</h2><p>${tip} Tap Space once for ␣.</p>
+ <div class="lessonRoll"><div class="demoCopy"><b></b></div><span id="reach"></span></div>
+ <div class="lessonStep"><progress max="${demo.length}" aria-label="Demo progress"></progress><code></code></div>
+ <div class="row"><button class="btn hot" id="guide">Guided practice →</button><button id="watch" class="btn">Pause demo</button><button id="nextKey" class="btn">Next key</button><label>Speed <select id="tempo" aria-label="Demo speed"><option value="950">Slow</option><option value="520">Normal</option><option value="270">Fast</option></select></label></div>
+ <div class="lessonTip">Type <b>${esc(demo[0])}</b> to start. Guided practice waits for each correct key.</div></section><div id="desk"></div><div class="actions prep"><button id="allDrills">All ${i===6?16:14} exercises →</button>${drills[i].map(([title],j)=>`<button data-practice="${j}">${title} ↗</button>`).join('')}</div>`
  $('#lessonList').onclick=()=>{
    if(location.hash==='#course')window.dispatchEvent(new Event('hashchange'))
    else location.hash='course'
@@ -111,11 +113,13 @@ function lesson(i:number){
    if((hold&&!manual)||document.hidden)return
    const step=index++%demo.length,k=demo[step]
    const home='asdf jkl;'[finger(k)]
-   const move=k===' '?'Tap Space with a thumb':base(k)===home?'Tap '+home.toUpperCase()+' from rest':'Reach from '+home.toUpperCase()+' to '+base(k).toUpperCase()+' and return'
+   const move=k===' '?'Tap Space once':base(k)!==k?'Hold the opposite Shift and tap '+base(k).toUpperCase():base(k)===home?'Tap '+home.toUpperCase()+' from rest':'Reach from '+home.toUpperCase()+' to '+base(k).toUpperCase()+' and return'
    $('#reach').textContent=fingers[finger(k)]+'  ·  '+move
    const visible=(v:string)=>esc(v.replaceAll(' ','␣'))
    $('.demoCopy b').innerHTML=visible(demo.slice(0,step))+'<mark>'+visible(k)+'</mark>'+visible(demo.slice(step+1))
-   $('code').textContent=(step+1)+' / '+demo.length+'  ·  '+update('',k)
+   $('.lessonStep code').textContent=(step+1)+' / '+demo.length
+   $<HTMLProgressElement>('.lessonStep progress').value=step+1
+   update('',k)
  }
  show()
  if(!data.motion){hold=true;$('#watch').textContent='Play demo'}

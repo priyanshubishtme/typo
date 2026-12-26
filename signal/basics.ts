@@ -1,7 +1,7 @@
 import {main,$,data,save,cleanups,esc} from './state'
 import {keyboard} from './keyboard'
 import {finger,fingers} from './engine'
-import {keySound,fx} from './sound'
+import {keySound,fx,speak,silence} from './sound'
 
 const steps=[
  ['Find the bumps','Rest your index fingers on the bumps on F and J. Keep your wrists loose. Tap F with your left index, then J with your right.','fjfj'],
@@ -15,7 +15,7 @@ const steps=[
 ]
 export function basics(){
  let step=Math.min(steps.length-1,Math.max(0,Math.trunc(data.extra.basics||0))),at=0,misses=0
- main.innerHTML=`<section class="primer"><div class="row"><a href="#course">← Course</a><small></small></div>
+ main.innerHTML=`<section class="primer"><div class="row"><a href="#course">← Course</a><small></small><button id="readPrimer" class="btn">Hear step</button></div>
  <h2></h2><p></p><div class="roll"></div><output aria-live="polite"></output>
  <div class="actions"><button id="earlier" class="btn">Previous</button><button id="again" class="btn">Repeat</button><button class="btn hot" id="forward">Next</button></div><div id="desk"></div></section>`
  const update=keyboard($('#desk')),next=$<HTMLButtonElement>('#forward')
@@ -34,6 +34,8 @@ export function basics(){
    update('',c||'')
  }
  function start(i:number){step=i;at=misses=0;show()}
+ $('#readPrimer').onclick=()=>speak('Vela',steps[step][1]+' Start with '+label(steps[step][2][at]||steps[step][2][0])+'.')
+ cleanups.add(()=>silence())
  $('#earlier').onclick=()=>start(Math.max(0,step-1))
  $('#again').onclick=()=>start(step)
  next.onclick=()=>{if(step===steps.length-1)location.hash='course/start';else start(step+1)}

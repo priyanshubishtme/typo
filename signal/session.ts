@@ -59,7 +59,7 @@ export function coach(parent:HTMLElement,stats=data.stats){
  start.textContent='Practise '+assignment.name+' →'
  start.onclick=()=>play({
    name:'Practice · '+assignment.name,text:assignment.prompt,strict:true,guide:true,
-   stage:'Follow the guide · Aim for 95% accuracy',pass:r=>r.accuracy>=95,
+   stage:assignment.tip,pass:r=>r.accuracy>=95,
    after:(_,passed)=>passed?'Practice complete. Try the next exercise in your course.':'Repeat slowly. Every corrected key still counts towards accuracy.'
  })
  coach.append(caption,start)
@@ -196,7 +196,7 @@ export function play(o:Round){
    const chunk=pos<stride*2?0:(Math.floor(pos/stride)-1)*stride
    const left=chunk?Math.max(chunk-16,o.text.lastIndexOf(' ',chunk)+1):0
    const prev=run.input.slice(o.visual?Math.max(0,pos-32):left).split('').map((c,i)=>o.blind?'•':o.visual?esc(c):c===o.text[left+i]?run.repaired.has(left+i)?`<u class="fixedKey">${esc(c)}</u>`:esc(c):`<mark>${esc(o.text[left+i])}</mark>`).join('')
-   line.innerHTML=`<span>${prev}</span><strong>${esc(ch)}</strong>${esc(o.text.slice(pos+1,pos+(o.visual?160:660)))}`
+   line.innerHTML=`<span>${prev}</span><strong class="${ch===' '&&o.guide&&!o.visual?'spaceTarget':''}">${esc(ch)}</strong>${esc(o.text.slice(pos+1,pos+(o.visual?160:660)))}`
    if(!o.visual&&!follow)follow=requestAnimationFrame(scrollCaret)
    if(!o.visual&&data.motion&&k&&k.length===1&&(!o.strict||ok)){
      const span=line.querySelector('span')!
@@ -230,7 +230,18 @@ export function play(o:Round){
    const r=run.result(ms)
    const passed=o.pass?.(r)??true
    const score=Math.max(0,r.correct*10-r.errors*5)
-   const msg=o.after?.(r,passed)??''
+   let msg=o.after?.(r,passed)??''
+   if(o.name==='Practice · Even spacing'){
+     const space=run.stats[' ']
+     const attempts=space?.hits||0
+     const clean=Object.values(space?.pairs||{}).reduce(([ms,n],[time,count])=>[ms+time,n+count],[0,0])
+     const times=Object.values(run.stats).flatMap(s=>s.pairs[' ']?[s.pairs[' ']]:[])
+     const [total,count]=times.reduce(([ms,n],[t,c])=>[ms+t,n+c],[0,0])
+     const before=clean[1]?Math.round(clean[0]/clean[1]):0
+     const after=count?Math.round(total/count):0
+     msg=`Space · ${attempts-(space?.errors||0)} correct out of ${attempts} attempts. `+
+       (before&&after?`Into Space ${before} ms · Next letter ${after} ms. `+(after>before*1.4?'Read the next word before tapping Space.':before>after*1.4?'Keep your thumb close to Space.':'Keep this steady beat.'):'Try linking two words without a pause.')
+   }
    combine(data.stats,run.stats)
    const date=Date.now()
    record(data.log,new Date(date),passed?'passed':'failed',ms,r,run.stats)
@@ -240,7 +251,9 @@ export function play(o:Round){
    const previous=data.best[o.name]||0
    const best=short?previous:Math.max(previous,r.wpm)
    if(!short)data.best[o.name]=best
-   if(o.name.startsWith('Test')&&r.correct>=10&&!data.mail.includes(Math.min(data.chapter,6)))data.mail.push(Math.min(data.chapter,6))
+   const dispatch=Math.min(data.chapter,6)
+   const newMail=o.name.startsWith('Test')&&r.correct>=10&&!data.mail.includes(dispatch)
+   if(newMail){data.mail.push(dispatch);data.extra['dispatchDate'+dispatch]=date}
    save()
    if(o.name.startsWith('Test')){
      history.pushState({typoVisit:true,typoPrevious:true},'','#results/'+date)
@@ -267,7 +280,7 @@ export function play(o:Round){
      $('h2').textContent='Transmission sent'
      $('h3').textContent=`Earth received ${r.correct} correct characters. ${short?'Too short for a personal best. Try a longer passage.':r.wpm>previous?'Personal best for this mode.':''}`
    }
-   if(o.name.startsWith('Test')&&r.correct>=10)$('h3').insertAdjacentHTML('afterend','<a class="mailLink" href="#map">Earth replied · Open the island chart ↗</a>')
+   if(newMail)$('h3').insertAdjacentHTML('afterend','<a class="mailLink" href="#map/inbox">Earth replied · Read the new dispatch ↗</a>')
    if(o.repair!==undefined&&passed){
      const system=SYSTEMS[o.repair]
      power(o.repair)

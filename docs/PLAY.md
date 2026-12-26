@@ -123,3 +123,9 @@ Flight log shows your current challenge day and the dates of completed days. Fin
 In Course, use **Hear instructions** to pause the demo and hear the current finger movement. The narrator needs sound enabled. **Next key** advances one step. The ␣ symbol means one tap of the space bar. Guided practice waits for a correct key before moving on.
 
 In Media, focus the highlighted line and start typing. **Play** starts at the first timed cue. **Play from beginning** includes the video introduction. **Wait for me** holds playback until you finish the line. Use **Exit expanded TV** or Escape to leave cinema view. Files without timed text have one dictation field. Enter saves a line.
+
+### Review a practice day
+
+Select a completed day in Flight log and open **View day history** for individual reports. Dates and counts remain available after older reports leave the 100-session history. **Train a finger** starts a targeted reach drill. The finger labels assume standard US QWERTY placement. Even spacing compares the average delay into Space with the delay from Space to the next letter, using correct transitions up to two seconds apart.
+
+The rescue inbox shows the current mission before you receive any messages. Completing a typing test with ten correct characters unlocks one dispatch for the current chapter. Repeat tests in that chapter keep the original dispatch and its date.

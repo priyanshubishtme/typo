@@ -100,3 +100,63 @@ body[data-page=course] main:has(#lessonList) #desk kbd.lit{background:#ffce89;co
  body[data-page=course] main:has(#lessonList) #desk kbd{height:clamp(24px,7.6vw,39px);font-size:11px;margin-block:3px}
  body[data-page=course] main:has(#lessonList) #desk kbd.dark{font-size:9px}
 }
+
+body #fingerStats .fingerLessons{grid-column:1/-1;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));width:100%}
+.fingerLessons :is(h4,p){grid-column:1/-1;margin:2px 0}
+.fingerLessons button{display:grid;gap:7px;text-align:left;padding:14px;border:1px solid #474b68;border-left:4px solid var(--finger);border-radius:10px;background:#15182e}
+.fingerLessons button:hover,.fingerLessons button:focus-visible{border-color:var(--finger)}
+.fingerLessons code{color:var(--finger);white-space:normal;font:14px/1.5 var(--mono)}
+.fingerLessons button span{color:#cdd2e7;font-size:13px}
+.nextRescue,.briefing{padding:14px;border-radius:10px;background:#1c2037;margin-bottom:12px}
+.briefing summary{color:#ffcd90;cursor:pointer}
+.briefing li{margin-bottom:8px}
+body #line .spaceTarget{position:relative}
+body #line .spaceTarget::after{position:absolute;inset:0;content:"␣";line-height:1.35;text-align:center}
+
+body[data-page=course][data-view=operator] main:has(.lessonScreen){padding:0;background:transparent;margin:0 auto}
+.lessonScreen{margin:auto;display:grid;gap:10px;padding:20px clamp(14px,3vw,44px);background:linear-gradient(155deg,#242a45,#121528);border:1px solid #555b78;box-shadow:inset 0 0 20px #0a0f2466;border-radius:14px}
+.lessonScreen :is(h2,p){margin:0}
+.lessonHead,.lessonStep,.lessonRoll{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.lessonHead small{flex:1;font:13px var(--mono);color:#ffce89}
+.lessonScreen .btn,.lessonScreen #tempo{padding:8px 12px;font-size:14px}
+.lessonScreen .row{flex-wrap:wrap}
+.lessonScreen .row label{margin:0;gap:8px}
+.lessonStep progress{flex:1;height:6px;accent-color:#7ce9d5}
+.lessonStep code,.lessonTip{color:#c8cde4;font:14px var(--mono)}
+.lessonRoll{padding:12px 16px;background:#0c1022;border:1px solid #414763;border-radius:10px;flex-wrap:wrap}
+body .lessonRoll .demoCopy{margin:0;color:#f0ebff;font-size:clamp(17px,2vw,28px);min-width:0;overflow-wrap:anywhere}
+body .lessonRoll #reach{margin:0;font-size:15px}
+body.immersive:has(.lessonScreen) header{display:none}
+body.immersive .lessonScreen{position:fixed;top:6vh;left:50%;transform:translateX(-50%);width:min(82vw,139vh);z-index:2;gap:clamp(5px,1vh,12px);padding:1.6vh 2vw}
+body.immersive .lessonScreen h2{font-size:clamp(16px,2.7vh,26px)}
+body.immersive .lessonScreen p{font-size:clamp(14px,2.2vh,18px);line-height:1.35}
+body.immersive .lessonScreen .lessonRoll{padding:7px 12px}
+body.immersive:has(.lessonScreen) .prep{position:fixed;bottom:1vh;left:50%;transform:translateX(-50%);background:#121528e8;padding:6px 14px;width:max-content;max-width:96vw;justify-content:center;border-radius:10px}
+body.immersive:has(.lessonScreen,.console) .hotspot{display:none}
+body.immersive:has(.lessonScreen,.console) #dialPopup{max-height:34vh;overflow:auto;bottom:8px;right:8px}
+@media(max-width:680px){.lessonHead{flex-wrap:wrap;gap:4px}.lessonHead small{order:3;flex-basis:100%}.lessonRoll{gap:6px}.lessonScreen{gap:6px}.lessonScreen .btn{padding:7px}.lessonTip{font-size:12px}}
+@media(max-height:640px){body.immersive .lessonScreen .lessonTip{display:none}body.immersive .lessonScreen .btn{padding:5px 9px}body.immersive .lessonScreen{gap:4px}}
+body .airplay.watching .faceplate,body .airplay .lyricPanel{background:linear-gradient(130deg,#252a46,#171b32);border-color:#494f70}
+body .airplay.watching:not(.cinema) .airTV :is(#stereo,video){height:clamp(195px,min(36vw,calc(100dvh - 450px)),500px);max-height:none;object-fit:contain}
+body .airplay.watching.cinema .airTV :is(#stereo,video){height:clamp(225px,calc(100dvh - 380px),65dvh);max-height:none}
+body .airplay .transport{gap:6px}
+body .airplay .transport :is(button,select){padding-inline:9px}
+body .airplay .transport label{font-size:14px}
+body .airplay .airMetrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+body .airplay .airMetrics span{background:#10152b;border-radius:8px;padding:6px 2px;color:#cdd3ea;font:13px/1.4 var(--mono)}
+@media(max-width:640px){body .airplay.watching:not(.cinema) .airTV :is(#stereo,video){height:clamp(145px,49vw,265px)}body .airplay .airMetrics span{font-size:11px}}
+body .dayRuns{padding:10px 14px;background:#10152b;border-radius:10px}
+.dayRuns summary{cursor:pointer;color:#8ce8de}
+body #routine .dayRuns a{justify-content:space-between;flex-wrap:wrap}
+body #routine .dayRuns a b{font:14px var(--mono);color:#ffcf89}
+body .case .manifest{background:#191e35;color:#f7f4ff;border:1px solid #545678}
+body .manifest .board button{background:#222940;border:1px solid #474d66;color:#f3efff;padding:9px}
+body .manifest .board button.here{background:#ffce89;color:#151526}
+body .manifest .board button:disabled{opacity:1;color:#bcc3d9;background:#15192a}
+@media(min-width:840px) and (max-height:780px){
+ body .airplay.watching:not(.cinema) .transport{gap:4px}
+ body .airplay.watching:not(.cinema) .transport :is(button,select){padding:6px;min-width:28px}
+ body .airplay.watching:not(.cinema) .transport label{margin:0;font-size:12px}
+ body .airplay.watching:not(.cinema) .airTV :is(#stereo,video){height:clamp(180px,calc(100dvh - 490px),280px)}
+ body .airplay.watching:not(.cinema) #airNote:empty{display:none}
+}

@@ -13,6 +13,8 @@ export function spacewalk(){
  <div class="flightButtons">${['a','w','s','d','q','e'].map((key,i)=>`<button data-move="${key}" aria-label="${['Left','Forward','Reverse','Right','Down','Up'][i]}">${['←','↑','↓','→','−','+'][i]}</button>`).join('')}</div></div>
  <dialog id="payload"><small>ORBITAL LAB</small><h2></h2><p></p>
  <div id="instruments"></div><div id="slot" role="status">Drop an instrument here or tap one above</div>
+ <form id="sendReading" hidden><label>Light the sky kite · Relay to Fujiyasu · Type <b></b><input required autocomplete="off" autocapitalize="off"></label>
+ <button class="btn hot">Transmit</button><output></output></form>
  <button class="btn" id="closeLab">Return to flight</button></dialog></section>`
  const pad=$('.flightDeck'),note=$('#navPoint'),controls=$('.flightPad')
  const scope=new AbortController(),opts={signal:scope.signal},held=new Set<string>()
@@ -29,12 +31,30 @@ export function spacewalk(){
  const choose=()=>{index=Number(select.value);approach=false;face(targets[index].at)}
  select.onchange=choose
  $('#approach').onclick=()=>{choose();approach=true}
- const slot=$('#slot')
+ const slot=$('#slot'),form=$<HTMLFormElement>('#sendReading')
+ const reply=form.querySelector('output')!,field=form.querySelector('input')!
+ const reports=['clouds above earth','red dust on mars','ice around saturn','wind over neptune']
+ form.onsubmit=e=>{
+   e.preventDefault()
+   if(field.value.trim().toLowerCase()!==reports[index]){
+     reply.textContent='Check the message against the highlighted words.';return
+   }
+   data.extra['report'+index]=1;save()
+   const count=targets.filter((_,j)=>data.extra['report'+j]).length
+   reply.textContent=count===4?'Kite online. Visit Night district and take the Cloud walk lift.':'Delivered · '+count+' / 4'
+   if(count===4)$('#downlink').hidden=false
+ }
+ function report(){
+   form.hidden=!data.extra['probe'+index];field.value=''
+   form.querySelector('b')!.textContent=reports[index]
+   reply.textContent=data.extra['report'+index]?'Sent ✓':''
+ }
  function deploy(id:string){
    const target=targets[index]
    if(id!==target.probe){slot.textContent='Try a different tool. '+target.task;return}
    data.extra['probe'+index]=1;data.extra['planet'+target.chart]=1;save()
    const count=targets.filter((_,i)=>data.extra['probe'+i]).length
+   report()
    slot.textContent='✓ '+target.name+' surveyed · '+count+'/4'+(count===4?' · Survey complete!':'')
  }
  for(const i of [2,0,3,1]){
@@ -49,7 +69,7 @@ export function spacewalk(){
    lab.querySelector('h2')!.textContent=targets[index].name
    lab.querySelector('p')!.textContent=targets[index].task
    slot.textContent='Drop an instrument here or tap one above'
-   held.clear();approach=false;lab.showModal()
+   report();held.clear();approach=false;lab.showModal()
  }
  $('#closeLab').onclick=()=>lab.close()
  face(earth)
@@ -118,7 +138,7 @@ export function spacewalk(){
    const message=approach?'Approaching '+target.name:!probe.disabled?target.name+' · Choose Probe':data.extra.relayVisit?'Relay online · Night Owl signal received':'Find the gold relay · '+range.toFixed(1)+' m'
    if(note.textContent!==message){
      note.textContent=message
-     $('#downlink').hidden=!data.extra.relayVisit
+     $('#downlink').hidden=!data.extra.relayVisit&&!targets.every((_,i)=>data.extra['report'+i])
    }
  }
  frame=requestAnimationFrame(tick)

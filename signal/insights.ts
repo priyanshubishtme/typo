@@ -66,13 +66,13 @@ export function insights(){
  <p>${index===15?'Connect the rails in fewer moves to improve your record.':detail?'Last 24 runs per chart, oldest first.':'Choose an activity to see your progress and session history.'}</p>
  <div class="${detail?'singleJourney':'journeys'}">
  ${card('Typing tests','test',test,new Set(test.map(r=>r.name)).size+' different tests')}
- ${card('Course & practice','course',course,data.lesson+' / 7 systems restored')}
+ ${card('Course & practice','course',course,data.lesson+' / 7 systems · '+Object.keys(data.extra).filter(k=>/^path[0-5]_[0-4]$/.test(k)).length+' / 30 guided stages')}
  ${card('The Last Signal','story',story,data.chapter+' / 7 chapters')}
  ${card('Titan Hunt','titan',titan,data.titan+' / '+totalCases+' cases · '+(data.extra.manifest||0)+'/6 records')}
  ${card('Media','music',recent(),'Songs, video and dictation')}
  ${games.slice(0,6).map((_,i)=>gameCard(i)).join('')}
  ${card('Daily practice','routine',daily,Math.min(30,Object.values(data.log).filter(d=>d.runs>0).length)+' / 30 active days · Daily drill reports')}
  ${gameCard(6)}
- ${card('After Hours','diner',data.history.filter(h=>h.name.startsWith('After hours ·')),data.afterHours+' / 6 mysteries solved')}
+ ${card('After Hours','diner',data.history.filter(h=>h.name.startsWith('After hours ·')),data.afterHours+' / 6 mysteries · '+[0,1,2,3].filter(i=>data.extra['report'+i]).length+' / 4 planet reports')}
  ${railReport}${gameCard(7)}${gameCard(8)}</div></section>`
 }

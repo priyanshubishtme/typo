@@ -118,6 +118,20 @@ export function cabin(scene:StationScene){
      ring.rotation.set(1.2,-.4,.18)
    }
  }
+ // A survey kite follows a rolling path beyond the port. Transmissions light its spine.
+ const kite=group(parent,0,0,0)
+ const spine=Array.from({length:16},(_,i)=>{
+   const size=.15*(1-i*.043)
+   const segment=solid(kite,new SphereGeometry(size,10,7),0,0,0,'#533550',true)
+   if(i===0){
+     const kiteHead=new Group();segment.add(kiteHead)
+     for(const side of [-1,1]){
+       solid(kiteHead,new SphereGeometry(.043,8,5),side*.09,.05,.11,'#fff5c9',true)
+       box(kiteHead,side*.145,.085,-.05,.05,.22,.055,'#ffbb69',0,true).rotation.z=-side*.67
+     }
+   }
+   return segment
+ })
  const windowPane=group(parent,0,0,0)
  const glass=box(windowPane,0,1.65,-1.8,6,2.3,.01,'#ffffff')
  glass.material.transparent=true;glass.material.opacity=0;glass.material.depthWrite=false
@@ -172,6 +186,11 @@ export function cabin(scene:StationScene){
  box(crt,0,.65,.39,1.38,.975,.039,'#c9a577',.06)
  box(crt,0,.69,.412,1.293,.843,.027,'#4a362b',.067)
  box(crt,0,.69,.429,1.265,.814,.018,'#140f12',.065)
+ // Glass gasket, phosphor status strip and channel badge on the lower bezel.
+ box(crt,0,1.105,.443,1.14,.008,.009,'#b99775')
+ box(crt,0,.279,.445,1.14,.009,.009,'#151427')
+ box(crt,.125,.216,.416,.118,.038,.014,'#262030')
+ type(crt,.125,.216,.426,.092,.022,'STEREO','#ffc778')
  const art=vista()
  const tv=decal(crt,0,.69,.46,1.21,.767,art.canvas)
  tv.material.transparent=false
@@ -331,7 +350,15 @@ export function cabin(scene:StationScene){
    if(!show)return
    const deskView=scene.getView()==='operator'
    const outside=document.body.dataset.page==='eva'
-   planets.visible=hull.visible=cosmos.visible=outside
+   kite.visible=planets.visible=hull.visible=cosmos.visible=outside
+   if(outside){
+     const phase=data.motion?t*.36:1
+     for(let j=0;j<spine.length;j++){
+       const a=phase-j*.06,link=spine[j]
+       link.position.set(4.7*Math.sin(a),5.4+.45*Math.sin(a*4),-12.6+1.65*Math.cos(a))
+       link.material.emissive.set(data.extra['report'+Math.floor(j/4)]?'#4bfbe1':j%4===0?'#ffbd6e':'#804859')
+     }
+   }
    sky.visible=!outside
    windowPane.visible=document.body.dataset.page==='home'
    attachScreen(deskView)

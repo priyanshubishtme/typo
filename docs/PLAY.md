@@ -90,3 +90,15 @@ During flight, choose Earth, Mars, Saturn or Neptune, then **Approach**. When cl
 The rescue finale leads into the mystery at Booth 9. Check **Transcript** in After Hours for the preceding dispatch. Restoring the orbital relay changes Norman’s final briefing.
 
 For browser checks set TYPO_URL to the running beta root and run node spec/exterior.mjs, node spec/diner.mjs and node spec/local-media.mjs. The media check substitutes a timed Hindi worker response so it can run offline. It verifies decoding, draft review, playback and persistence, not model quality.
+
+### Guided practice and arcade focus
+
+Use **Course → Guided practice** for 30 fixed stages across six groups. Work through keys, word building, pairs, words and connected text. Each stage records a normal session and personal best accuracy. Mistakes wait for correction and remain in the score. **Insights** counts completed stages separately from the seven course systems.
+
+In the arcade, **Focus** enlarges the game and **Desk** returns to the normal view. A clean run of 10, 25 or 50 consecutive correct keys lights one, two or three stars. A miss resets the chain. Finish the round to keep your best streak.
+
+### Fujiyasu and the sky kite
+
+From the desktop 3D station, choose **Fly through window**. Select each planet, approach, match a probe and type the requested report. Each transmission lights part of the kite. On the street, choose **Cloud walk** to ride up to the relay. Walk to Weather, Dispatch and Fujiyasu and type the reversed signs. The three connections unlock **Relay finale**. The dispatch needs 90% accuracy. With all four planetary reports, the courier brings a different message to Booth 9. Return to the street with **Street ↓**.
+
+Speech transcription now raises quiet audio before recognition and checks for silent tracks. English uses word timing, while Hindi and automatic detection use segment timing. Check the draft before applying it.

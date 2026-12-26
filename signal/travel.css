@@ -30,3 +30,10 @@ body.immersive .deskPlay:not(.typingNow){visibility:hidden}
 .flightDeck .flightButtons{flex-wrap:wrap;justify-content:center}
 .flightDeck .flightHelp{border:1px solid #8381b855}
 .flightDeck .flightBar{box-shadow:0 8px 24px #03041655}
+
+#lift{color:#9cf7ed;padding:6px 10px;border-radius:7px;background:#243341;white-space:nowrap}
+#sendReading{margin-bottom:14px}
+#sendReading b{display:block;color:#ffcf87;font:600 17px/1.5 var(--mono)}
+#sendReading output{display:block;margin-top:8px}
+.flightDeck dialog{max-height:88dvh;overflow:auto}
+@media(max-width:530px){.flightBar{width:94%;justify-content:space-between;flex-wrap:wrap}.flightBar output{order:4;flex-basis:100%}}

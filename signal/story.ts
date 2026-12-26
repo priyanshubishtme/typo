@@ -32,6 +32,12 @@ export function story(index=data.chapter,episode=-1){
    chapter.lines=[...chapter.lines]
    chapter.lines[1]='Norman|That is the relay you brought online. Its beam is sweeping the windows. We can send the brake order through it.'
  }
+ if(special&&episode===0&&data.extra.relayEnding){
+   chapter.lines=[...chapter.lines]
+   chapter.lines[0]=data.extra.relayEnding===2?
+     'Mira|I followed the golden kite here. The till printed four reports and a bill for a hundred and six coffees. I ordered one.':
+     'Mira|I took the cloud lift down for one coffee. The till just charged me for a hundred and six.'
+ }
  const restored=data.lesson>index
  let line=!finale&&index===data.chapter?Math.min(data.storyLine,chapter.lines.length-1):0
  let timer=0,awaiting=false,wide=false

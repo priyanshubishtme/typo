@@ -1,3 +1,4 @@
+import {codeLab,deliveries} from './lab'
 import {play} from './session'
 import * as T from 'three'
 import {main,$,data,save,cleanups} from './state'
@@ -16,12 +17,13 @@ export function district(){
  let upper=false,doors=street,altitude=0
  main.innerHTML=`<section class="flightDeck">
  <canvas aria-label="Night district"></canvas>
- <div class="flightBar"><a href="#home">← Studio</a><output></output><button id="lift">Cloud walk ↑</button><a href="#diner">Night Owl</a></div>
+ <div class="flightBar"><a href="#home">← Studio</a><output></output><button id="labWalk">Drone lab</button><button id="lift">Cloud walk ↑</button><a href="#diner">Night Owl</a></div>
  <div class="flightPad"><div class="flightHelp">Choose a sign or walk with WASD · Power all three to light the street</div>
  <div class="flightButtons"><select id="stops" aria-label="Walk to a sign"></select><button hidden id="finalCall">Relay finale</button><button id="door"></button></div>
  <div class="flightButtons">${['arrowleft','w','s','arrowright'].map((k,i)=>`<button aria-label="${['Turn left','Walk forward','Walk back','Turn right'][i]}" data-dir="${k}">${['↶','↑','↓','↷'][i]}</button>`).join('')}</div></div>
  <dialog><form><small>POWER GRID</small><h2></h2><label><span id="instruction">Enter the code under the sign</span><input autocomplete="off" required maxlength="8"></label><output role="status"></output>
- <div class="row"><button class="btn hot">Connect</button><button class="btn" type="button">Back</button></div></form></dialog></section>`
+ <div class="row"><button class="btn hot">Connect</button><button class="btn" type="button">Back</button></div></form></dialog>
+ <dialog class="labCard" aria-label="Drone route challenge"><form method="dialog"><button class="btn">Close ×</button></form><div id="consoleLab"></div></dialog></section>`
  const canvas=$<HTMLCanvasElement>('.flightDeck canvas'),info=$('.flightBar output'),door=$<HTMLButtonElement>('#door')
  const popup=$<HTMLDialogElement>('.flightDeck dialog'),input=$<HTMLInputElement>('.flightDeck input')
  let renderer:T.WebGLRenderer
@@ -171,6 +173,43 @@ export function district(){
    const mesh=new T.InstancedMesh(cube,new T.MeshBasicMaterial({color}),matrices.length)
    matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));scene.add(mesh)
  }
+ // A beacon at each physical stop lights after a successful delivery.
+ const mint=new T.MeshBasicMaterial({color:'#79f9cd'})
+ const markers=[...street,...towers].map((stop,i)=>{
+   const marker=new T.Mesh(new T.OctahedronGeometry(.21),mint)
+   marker.position.set(stop.x,3.53+(i>=3?roof:0),stop.z)
+   scene.add(marker)
+   return marker
+ })
+ const drone=new T.Group()
+ scene.add(drone)
+ function part(x:number,y:number,w:number,h:number,d:number,mat:T.MeshBasicMaterial){
+   const m=new T.Mesh(cube,mat)
+   m.scale.set(w,h,d);m.position.set(x,y,0);drone.add(m)
+ }
+ part(0,0,.2,.1,.11,lights);part(0,0,.44,.025,.05,mint)
+ const graphite=new T.MeshBasicMaterial({color:'#151528'})
+ part(0,-.09,.11,.08,.1,graphite)
+ for(const s of [-1,1]){part(s*.18,.04,.05,.08,.05,graphite);part(s*.18,.09,.13,.018,.08,lights)}
+ let replay:number[]=[],sent=0
+ drone.visible=false
+ const lab=$<HTMLDialogElement>('.labCard'),toggle=$('#labWalk')
+ let coding=false
+ function delivery(i:number){
+   held.clear()
+   const id=i+(upper?3:0)
+   codeLab($('#consoleLab'),id,path=>{
+     lab.close()
+     sent=performance.now()
+     replay=path
+     const d=doors[i]
+     drone.rotation.y=Math.atan2(cam.position.x-d.x,cam.position.z-d.z)
+     drone.userData.anchor=new T.Vector3(d.x,upper?roof:0,d.z)
+     drone.visible=true
+     list()
+   })
+   lab.showModal()
+ }
  const hint=$('.flightHelp')
  const scope=new AbortController(),opts={signal:scope.signal},held=new Set<string>()
  let yaw=0,drag=-1,lastX=0,frame=0,prev=0,active=0
@@ -181,9 +220,12 @@ export function district(){
  let trip:null|{i:number,start:T.Vector3,t:number}=null
  function list(){
    trip=null
-   stops.innerHTML='<option value="">Walk to…</option>'+doors.map((d,i)=>`<option value="${i}">${d.name}</option>`).join('')
+   toggle.textContent=coding?'Exit lab':'Drone lab · '+deliveries()+'/6'
+   toggle.setAttribute('aria-pressed',String(coding))
+   stops.innerHTML='<option value="">Walk to…</option>'+doors.map((d,i)=>`<option value="${i}">${d.name}${coding&&data.extra['parcel'+(i+(upper?3:0))]?' ✓':''}</option>`).join('')
  }
  list()
+ toggle.onclick=()=>{coding=!coding;held.clear();list()}
  function walk(i:number){
    held.clear()
    trip={i,start:cam.position.clone(),t:data.motion?0:1}
@@ -191,6 +233,7 @@ export function district(){
  stops.onchange=()=>{if(stops.value)walk(Number(stops.value));stops.value=''}
  const lift=$<HTMLButtonElement>('#lift')
  lift.onclick=()=>{
+   drone.visible=false
    upper=!upper;doors=upper?towers:street;list()
    held.clear();yaw=0;cam.position.set(0,altitude+1.58,9)
    lift.textContent=upper?'Street ↓':'Cloud walk ↑'
@@ -226,10 +269,14 @@ export function district(){
  }
  const ready=(i:number)=>!!(power()&(1<<i))
  function visit(){
-   if(door.disabled||popup.open)return
+   if(door.disabled||popup.open||lab.open)return
    const d=doors[active]
    if(Math.hypot(cam.position.x-d.x,cam.position.z-d.z)>3.6){walk(active);return}
    $('#instruction').textContent=upper?'Read '+towers[active].signal+' backwards to reconnect '+d.name+'.':'Type '+d.code+' to restore power to '+d.name+'.'
+   if(coding){
+     yaw=Math.atan2(cam.position.x-d.x,cam.position.z-d.z)
+     return delivery(active)
+   }
    if(ready(active)){location.hash=doors[active].path;return}
    held.clear();popup.querySelector('h2')!.textContent=doors[active].name
    popup.querySelector('output')!.textContent='';input.value='';popup.showModal();input.focus()
@@ -247,11 +294,12 @@ export function district(){
    save();popup.close()
  }
  window.addEventListener('keydown',e=>{
-   if(popup.open||e.altKey||e.ctrlKey||e.metaKey)return
+   if(lab.open||popup.open||e.altKey||e.ctrlKey||e.metaKey)return
    if(e.key==='Escape')location.hash='home'
+   if((e.target as Element).closest('select')&&(!/^[wasd]$/i.test(e.key)))return
    if(e.key==='Enter'&&!e.repeat&&!(e.target as Element).closest('button,a'))visit()
    if(e.key.startsWith('Arrow'))e.preventDefault()
-   held.add(e.key.toLowerCase())
+   if(/^(Arrow(Left|Right|Down|Up)|[wasd])$/i.test(e.key))held.add(e.key.toLowerCase())
  },opts)
  window.addEventListener('keyup',e=>held.delete(e.key.toLowerCase()),opts)
  window.addEventListener('blur',()=>held.clear(),opts)
@@ -280,7 +328,21 @@ export function district(){
  function tick(t:number){
    frame=requestAnimationFrame(tick)
    const dt=Math.min(.06,(t-prev)/1000);prev=t
-   if(popup.open||document.hidden)return
+   if(lab.open||popup.open||document.hidden)return
+   markers.forEach((marker,i)=>{
+     marker.visible=!!data.extra['parcel'+i]&&upper===(i>=3)
+     if(marker.visible&&data.motion)marker.rotation.y=t*.002
+   })
+   if(drone.visible){
+     const a=drone.userData.anchor
+     const at=data.motion?Math.min(replay.length-1,Math.max(0,t-sent)/240):replay.length-1
+     const j=Math.max(0,Math.floor(at)),f=Math.max(0,at-j)
+     const from=replay[j],to=replay[Math.min(j+1,replay.length-1)]
+     const side=((from%5)*(1-f)+(to%5)*f-2)*.37
+     const row=Math.floor(from/5)*(1-f)+Math.floor(to/5)*f
+     drone.position.set(side,1.95-row*.28,.82).applyQuaternion(drone.quaternion).add(a)
+     drone.visible=t-sent<replay.length*240+1500
+   }
    if(held.size)trip=null
    if(trip){
      const d=doors[trip.i],p=cam.position
@@ -291,7 +353,8 @@ export function district(){
      yaw=Math.atan2(p.x-d.x,p.z-d.z)
      if(t===1){
        active=trip.i;trip=null;door.disabled=false
-       if(!ready(active))visit()
+       if(!coding&&ready(active))door.focus({preventScroll:true})
+       else visit()
      }
    }
    const key=(a:string,b='')=>Number(held.has(a)||held.has(b))
@@ -317,7 +380,7 @@ export function district(){
    let dist=Infinity
    doors.forEach((d,i)=>{const m=Math.hypot(d.x-p.x,d.z-p.z);if(m<dist){dist=m;active=i}})
    const d=doors[active],count=doors.filter((_,i)=>ready(i)).length
-   const unlocked=count===3
+   const unlocked=!coding&&count===3
    const call=upper?'Relay finale':data.extra.streetEnding?'Replay last bus':'Call the last bus'
    if(finale.textContent!==call)finale.textContent=call
    if(finale.hidden===unlocked)finale.hidden=!unlocked
@@ -325,12 +388,12 @@ export function district(){
    const angle=Math.atan2(d.x-p.x,p.z-d.z)+yaw
    const turn=Math.atan2(Math.sin(angle),Math.cos(angle))
    const way=turn<-.45?'↶ ':turn>.45?'↷ ':'↑ '
-   const prompt=upper?(count===3?'Fujiyasu online · '+reports+'/4 reports · Send the final dispatch':dist<=3.6?'Reverse the signal on the sign, then type the word':'Walk to the three floating crystals · Recover the reversed signals'):count===3?'Grid restored · Call the last bus to pick up six stranded passengers':dist<=3.6&&!ready(active)?'Read the code between the dots, then press Power':'Choose a sign or walk with WASD · Power all three to light the street'
+   const prompt=coding?(drone.visible?'Parcel delivered · '+deliveries()+'/6 · Follow the drone to see your route':'Choose a stop to code a delivery · Three jobs on each floor · '+deliveries()+'/6 delivered'):upper?(count===3?'Fujiyasu online · '+reports+'/4 reports · Send the final dispatch':dist<=3.6?'Reverse the signal on the sign, then type the word':'Walk to the three floating crystals · Recover the reversed signals'):count===3?'Grid restored · Call the last bus to pick up six stranded passengers':dist<=3.6&&!ready(active)?'Read the code between the dots, then press Power':'Choose a sign or walk with WASD · Power all three to light the street'
    if(hint.textContent!==prompt)hint.textContent=prompt
-   const msg=(count===3?upper?'Cloud link restored':'Lights restored':count+'/3 online')+' · '+way+d.name+' '+Math.round(dist)+' m'
+   const msg=(coding?'Drone lab · '+deliveries()+'/6':count===3?upper?'Cloud link restored':'Lights restored':count+'/3 online')+' · '+way+d.name+' '+Math.round(dist)+' m'
    if(info.textContent!==msg)info.textContent=msg
    if(door.disabled!==!!trip)door.disabled=!!trip
-   const label=trip?'Walking…':dist>3.6?'Approach '+d.name:upper?(ready(active)?'Enter '+['Night Sky','Night Line','Night Owl'][active]:'Decode '+d.name):(ready(active)?'Enter ':'Power ')+d.name
+   const label=trip?'Walking…':coding?(data.extra['parcel'+(active+(upper?3:0))]?'Replay ':'Code ')+d.name:dist>3.6?'Approach '+d.name:upper?(ready(active)?'Enter '+['Night Sky','Night Line','Night Owl'][active]:'Decode '+d.name):(ready(active)?'Enter ':'Power ')+d.name
    if(door.textContent!==label)door.textContent=label
    renderer.render(scene,cam)
  }

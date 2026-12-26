@@ -1,3 +1,5 @@
+import {deliveries} from './lab'
+import {routes} from './parcel'
 import {activity} from './activity'
 import {main,data,link,esc} from './state'
 import {recent} from './media-session'
@@ -45,7 +47,7 @@ function timeline(title:string,_route:string,list:Sample[],note:string,id:number
  }).join(''):''
  return `<article><h3>${title}</h3><p>${note}</p>${track}
  <div class="reportStats">${widgets}</div>
- ${runs.length?`<div class="reportGraphs">${chart('Speed · WPM','wpm','#ffbb75')}${chart('Accuracy','accuracy','#71d9d4')}${chart('Active time','ms','#b79aff')}${(id>=6&&id<12||id===13)?chart('Points','score','#ef94ad'):''}</div>
+ ${runs.length?`<div class="reportGraphs">${chart('Speed · WPM','wpm','#ffbb75')}${chart('Accuracy','accuracy','#71d9d4')}${chart('Active time','ms','#b79aff')}${(id>=6&&id<12||id===13||id===16||id===17)?chart('Points','score','#ef94ad'):''}</div>
  <p>${scored.length>1?(delta>0?'+':'')+delta.toFixed(1)+' WPM across '+scored.length+' scored runs. ':''}Choose a bar for its report.</p>
  <h3>Session history</h3>${runs.slice().reverse().map(r=>`<a class="sessionLink" href="#${id===5?'music/history':'results'}/${r.date}"><span>${esc(r.name)} · ${new Date(r.date).toLocaleDateString()}</span><b>${duration(r.ms)} · ${r.wpm?.toFixed(1)??'—'} WPM · ${r.accuracy==null?'Dictation':r.accuracy.toFixed(1)+'%'} ↗</b></a>`).join('')}`:'<p>Finish a session here to start your timeline.</p>'}${ledger}</article>`
 }
@@ -82,5 +84,7 @@ export function insights(){
  ${card('Daily practice','routine',daily,Math.min(30,Object.values(data.log).filter(d=>d.runs>0).length)+' / 30 active days · Daily drill reports')}
  ${gameCard(6)}
  ${card('After Hours','diner',data.history.filter(h=>h.name.startsWith('After hours ·')),data.afterHours+' / 6 mysteries · '+[0,1,2,3].filter(i=>data.extra['report'+i]).length+' / 4 planet reports · '+(data.extra.pilotGates||0)+' / 3 flight rings · '+['streetPower','cloudDeck'].reduce((sum,k)=>sum+[1,2,4].filter(b=>Number(data.extra[k])&b).length,0)+' / 6 signs')}
- ${railReport}${gameCard(7)}${gameCard(8)}</div></section>`
+ ${railReport}${gameCard(7)}${gameCard(8)}
+ ${detail?'':`<article class="labReport"><h3>Drone lab · ${deliveries()}/6</h3><progress class="routeProgress" max="6" value="${deliveries()}" aria-label="Deliveries complete"></progress>
+ ${routes.map((r,i)=>link('lab/'+(i+1),r.name+' · '+(data.extra['parcel'+i]?data.extra['parcel'+i]+' steps':'Start')+' ↗','sessionLink')).join('')}</article>`}</div></section>`
 }

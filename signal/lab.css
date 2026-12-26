@@ -1,0 +1,38 @@
+body .labPage{max-width:900px;margin:0 auto}
+.labTabs,.labConsole .commands{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.labTabs a,.labConsole .choice,.labConsole .commands button,.flightBar #labWalk{border:1px solid #56536d;border-radius:9px;background:#2b2940;color:#fff1e2;padding:9px 11px}
+.labTabs .solved:after{content:' ✓';color:#8ce8cc}
+.labTabs [aria-current],.labTabs a:hover,.labConsole button:hover,.flightBar #labWalk{color:#ffcf8c;border-color:#efb975;background:#3a302f}
+.labCard.panel,.flightDeck dialog.labCard{padding:clamp(14px,2vw,26px);background:linear-gradient(145deg,#242237,#171729);color:#fff3df;border:1px solid #575675;border-radius:20px;touch-action:auto;cursor:auto}
+.flightDeck dialog.labCard{width:min(850px,94vw);margin:auto;max-height:92dvh}
+.labCard form{float:right}
+.labCard .labTitle h2{font:600 clamp(26px,3vw,42px)/1.1 'Space Grotesk';margin:7px 0}
+.labCard .labPlay{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(16px,3vw,40px);margin-top:20px}
+.labCard p,.labCard h3{margin:8px 0 12px;line-height:1.45}
+.labCard p{font:500 15px/1.45 'Space Grotesk';color:#dbd6ed}
+.labBoard{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;border:1px solid #504f75;background:#111321;border-radius:14px}
+.labBoard span{display:grid;place-items:center;border-radius:7px;aspect-ratio:1;background:#22283e;color:#85f4de;font-size:clamp(16px,2vw,25px)}
+.labBoard .wall{background:repeating-linear-gradient(135deg,#492f46 0 6px,#3c283d 6px 12px);color:#ff9989}
+.labBoard .goal{color:#ffcf82;background:#4a3931}
+.labBoard .visited{background:#235556}
+.labBoard .current{box-shadow:inset 0 0 0 3px #89fcdb;background:#287779}
+.labCard .legend{text-align:center;font:13px var(--mono)}
+.labConsole .choice{display:block;width:100%;margin:7px 0;text-align:left}
+.labConsole .choice:disabled{opacity:.5;text-decoration:line-through}
+.labConsole textarea{width:100%;padding:10px 14px;margin:0 0 10px;min-height:120px;font:16px/1.4 var(--mono);resize:vertical;border:1px solid #686884;color:#a7ffe8;background:#101521;border-radius:10px}
+.labConsole .commands button{font:13px var(--mono);padding:7px}
+.labConsole output,.labConsole output a{display:block;color:#ffd296;margin-top:10px;line-height:1.5}
+.labConsole output a{color:#8afae4}
+@media(max-width:660px){
+ .labCard .labPlay{grid-template-columns:1fr;gap:4px}
+ .labBoard{max-width:202px;margin:auto}
+ .labTabs a{font-size:13px}
+ .flightDeck .flightBar:has(#labWalk){gap:7px;justify-content:center;flex-wrap:wrap;padding:6px}
+ .flightDeck .flightBar:has(#labWalk) output{order:5;flex-basis:100%}
+}
+
+
+body.immersive .flatLab{display:none}
+.flightBar #labWalk[aria-pressed=true]{background:#91f3da;color:#171728}
+.labReport .sessionLink{display:block;padding:8px 0;color:#a3efdf}
+body[data-page=lab] .labPage .labCard{margin:12px 0 20px;max-width:none}

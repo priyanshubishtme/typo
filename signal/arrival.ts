@@ -33,7 +33,7 @@ const daily=[
  'The morning train arrived early. We crossed the bridge before the first ferry left the shore.','I hear the distant voice, and then the echo.','Keep the fire burning until the ferry comes.','READ 04:12 | EAST | transmit #9','Faster hands come from fewer stops.',
  'tr rt er re th ht an na ing gin','The live pilot will wait three seconds.','Noor unlocked the signal box and found a map beneath the clock. Three dots marked the line home.','Quiet hands, clear eyes, one word at a time.','A steady hand takes the signal home.'
 ]
-function challenge(){
+export function challenge(){
  const today=day(new Date())
  const days=Object.keys(data.log).filter(d=>d<=today&&data.log[d].runs>0).sort().slice(0,30)
  const done=days.includes(today)

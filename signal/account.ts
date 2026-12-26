@@ -1,9 +1,15 @@
-import {main,$,data,fresh,repairCases,save,link} from './state'
+import {challenge} from './arrival'
+import {main,$,data,fresh,repairCases,save,link,esc} from './state'
 import {unlock,user,logout} from './vault'
 export function account(){
  const signup=location.hash.endsWith('/signup')
  if(user){
-   main.innerHTML=`<section class="panel signForm"><small>${user.token?'CLOUD PROFILE':'LOCAL PROFILE'}</small><h2>${user.name}</h2><p>Your results and course progress are encrypted ${user.token?'and synced to the server':'in this browser'}. Kept media files use separate, unencrypted device storage. Reloading signs you out.</p>
+   const {days,done}=challenge()
+   main.innerHTML=`<section class="panel signForm"><small>${user.token?'CLOUD PROFILE':'LOCAL PROFILE'}</small><h2>${esc(user.name)}</h2><p>Your results and course progress are encrypted ${user.token?'and synced to the server':'in this browser'}. Kept media files use separate, unencrypted device storage. Reloading signs you out.</p>
+   <a href="#routine" class="accountPlan"><small>30-DAY CHALLENGE</small>
+   <b>${days.length} of 30 days complete</b>
+   <progress max="30" value="${days.length}" aria-label="Active days"></progress>
+   <span>${days.length===30?'Review the plan':done?'View today’s results':'Open today’s practice'} →</span></a>
    <div class="actions">${link('insights','Insights')}<button class="btn hot" id="logout">Sign out</button></div></section>`
    $('#logout').onclick=logout
    return
@@ -31,6 +37,7 @@ export function account(){
  form.onsubmit=async e=>{
    e.preventDefault()
    const button=form.querySelector('button')!
+   if(button.disabled)return
    button.disabled=true;status.textContent='Opening profile…'
    try{
      const profile=await unlock($<HTMLInputElement>('#handle').value.toLowerCase(),$<HTMLInputElement>('#pass').value,signup,signup&&$<HTMLInputElement>('#carry').checked?structuredClone(data):fresh(),place.value==='cloud')

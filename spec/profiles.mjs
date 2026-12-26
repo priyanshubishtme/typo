@@ -58,6 +58,7 @@ try{
  await click('.signForm button')
  await p.waitForSelector('#flatMode[aria-pressed=true]')
  await go('account')
+ assert.match(await p.innerText('.accountPlan'),/0 of 30 days complete/)
  await click('a[href="#routine"]')
  await p.waitForSelector('#routine .calendar')
  assert.deepEqual(errors,[])

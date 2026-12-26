@@ -17,6 +17,7 @@ try{
    await p.selectOption('#length',String(seconds))
    await p.click('[data-game="'+i+'"]')
    assert.equal(await p.inputValue('#gameSelect'),String(i))
+   if(i>=6)assert.ok((await p.innerText('.screenTitle')).includes(['NIGHT FREIGHT','DEEP DIVE','POLLINATION'][i-6]))
    await p.click('#launch')
    await p.keyboard.type('~')
    await p.click('#pause')

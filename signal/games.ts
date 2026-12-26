@@ -26,8 +26,8 @@ export const games=[
  ['Orbit lock','Numbers & punctuation','A miss costs a shield. Finish a coordinate to repair one. Dock with a shield.'],
  ['Sky mail','Shift & symbols','Pop the gold target. Use the opposite Shift key for upper symbols.'],
  ['Comet courier','Capital letters','Type a city and Space without a miss to deliver cargo. Three clean cities trigger a boost.'],
- ['Reef pilot','Double letters','Type each double letter carefully. Reach the last light by the end of the dive.'],
- ['Moon garden','Word endings','Type each word and Space to grow the garden. Fill twelve beds by sunrise.']
+ ['Reef pilot','Double letters','Type the repeated letters, then Space. Light all six beacons to guide the sub home.'],
+ ['Moon garden','Word endings','Type each word and Space to grow twelve flowers. Look ahead for matching endings.']
 ]
 const alarms=[
  ['Oxygen leak','Static has crossed the air sensors. Break each cluster with a clean word.','Air pressure steady.'],
@@ -36,8 +36,6 @@ const alarms=[
  ['Damaged circuits','Reconnect the keys that drop out most often.','Keyboard circuits restored.'],
  ['Docking alert','Enter the approach coordinates through the rings.','Docking clamps engaged.'],
  ['Weather window','Pop the highlighted balloon.','Air mail delivered.'],
- ['Deep dive','Chart the reef.','Reef mapped.'],
- ['Pollination','Help the night bees.','Garden restored.'],
  ['Night freight','Route the next shipment to its city.','All shipments delivered.'],
  ['Deep dive','Chart the reef.','Reef mapped.'],
  ['Pollination','Help the night bees.','Garden restored.']
@@ -53,21 +51,21 @@ export function gamesPage(){
  let selected=0
  main.innerHTML=`<div class="arcadeHeading"><h2>Typo Arcade</h2><a href="#insights">Scores ↗</a></div>
  <section class="machine">
- <div class="slots">${games.map(([title,skill],i)=>`<button class="cartridge" data-game="${i}" style="--rail:${colors[i]}">
+ <div class="slots" role="group" aria-label="Choose a game">${games.map(([title,skill],i)=>`<button class="cartridge" data-game="${i}" style="--rail:${colors[i]}">
  <canvas class="cover" aria-hidden="true"></canvas>${createElement(icons[i]).outerHTML}<span>${title}<small>${skill}</small></span>
  <code>LV ${pad(difficulty(i))}</code></button>`).join('')}</div>
  <div class="cabinet">
  <div class="row selection"><small class="screenTitle"></small>
  <select id="gameSelect" aria-label="Choose game">${games.map(([title],j)=>`<option value="${j}">${title}</option>`).join('')}</select></div>
  <div class="inset"><canvas></canvas></div>
- <div class="row"><h3></h3><code id="record"></code></div><p id="rules"></p>
+ <div class="row" aria-live="polite"><h3></h3><code id="record"></code></div><p id="rules"></p>
  <div id="roundTargets" aria-live="polite"></div>
  <div class="chainGoal"><span>Clean streak</span><b id="chainAim"></b></div>
  <div class="row gameOptions"><button class="btn hot" id="launch">${createElement(Play).outerHTML} Play</button>
  <label>Round <select id="length"><option value="120">2 min</option><option value="180">3 min</option><option value="300">5 min</option></select></label>
  <label>Level <select id="level">${Array.from({length:9},(_,i)=>`<option value="${i+1}">${pad(i+1)}</option>`).join('')}</select></label></div>
  <div class="screenOptions"><a id="myGame">My runs ↗</a><label><input type="checkbox" id="bezel" ${data.arcadeFrame?'checked':''}> Retro frame</label>
- <label><input type="checkbox" id="scan" ${data.scanlines?'checked':''}> Scanlines · horizontal stripes</label></div>
+ <label><input type="checkbox" id="scan" title="Overlay subtle horizontal lines on the display" ${data.scanlines?'checked':''}> Scanlines</label></div>
 
  </div></section>`
  const p=painter($<HTMLCanvasElement>('.inset canvas'))
@@ -98,11 +96,6 @@ export function gamesPage(){
    selected=i
    picker.value=String(i)
    $('.selection').dataset.slide=(i+1)+' / '+games.length
-   const strip=$('.slots')
-   if(strip.scrollWidth>strip.clientWidth){
-     const dx=controls[i].getBoundingClientRect().left-strip.getBoundingClientRect().left
-     strip.scrollLeft+=dx
-   }
    const [title,,goal]=games[i]
    const previous=data.history.filter(h=>h.name.startsWith(title))
    const high=Math.max(data.arcade[title]?.best||0,...previous.map(h=>h.score))
@@ -118,19 +111,23 @@ export function gamesPage(){
    $('#launch').setAttribute('aria-label','Play '+title)
    $<HTMLAnchorElement>('#myGame').href='#insights/'+(i>=7?i+9:i===6?13:i+6)
    level.value=String(difficulty(i))
+   if(!level.value)level.value='1'
    targets()
    controls.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
    render()
  }
  controls.forEach((b,i)=>{
    stages[i](painter(b.querySelector('canvas')!),{energy:.8,text:samples[i],at:0,misses:0,progress:.5,clock:.5,time:0,t:0,hurt:1,burst:1,showcase:true,level:difficulty(i)})
-   b.onfocus=()=>{if(i!==selected)select(i)}
    b.title='Select '+games[i][0]
    b.onclick=()=>{if(i!==selected)select(i);}
    b.onkeydown=e=>{
-     if(!['ArrowUp','ArrowDown'].includes(e.key))return
+     const cols=matchMedia('(max-width:960px)').matches?3:1
+     const delta=({ArrowUp:-cols,ArrowDown:cols,ArrowLeft:-1,ArrowRight:1} as Record<string,number>)[e.key]
+     if(!delta)return
      e.preventDefault()
-     controls[(i+(e.key==='ArrowUp'?controls.length-1:1))%controls.length].focus()
+     const j=(i+delta+controls.length)%controls.length
+     controls[j].focus()
+     select(j)
    }
  })
  select(Number(location.hash.split("/")[1]) in games?Number(location.hash.split("/")[1]):0)
@@ -221,7 +218,7 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
      hitAt=t
    }
    const elapsed=seconds?Math.min(1,t/seconds):0
-   const quotaProgress=Math.min(1,r.input.length/quota)
+   const quotaProgress=mission?0:Math.min(1,r.input.length/quota)
    // A sprint is a checkpoint on one continuous trip. Banking extra keys
    // can build a lead, but only the last second opens the finish gate.
    const fraction=mission?r.input.length/text.length:i===2?elapsed:
@@ -234,6 +231,7 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
    const pct=r.hits?100*(r.hits-r.errors)/r.hits:100
    $('#score').textContent=mission?'Signal '+Math.round(fraction*100)+'%':Math.max(0,count*10-r.errors*5)+' pts'
    $('#goal').textContent=mission?'Type the highlighted message · '+minimum+'% accuracy':
+     (i===7?Math.floor(fraction*6)+'/6 lights · ':i===8?Math.floor(fraction*12)+'/12 flowers · ':'')+
      count+'/'+quota+' keys  ·  '+pct.toFixed(1)+'% / '+minimum+'%'+(i===1?'  ·  '+won+'/'+Math.ceil(legs/2)+' wins':'')
    $('#goal').classList.toggle('warning',pct<minimum)
    {

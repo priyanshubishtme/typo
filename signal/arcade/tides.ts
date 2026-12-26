@@ -2,7 +2,7 @@ import {type PixelStage} from './paint'
 
 export const reef:PixelStage=({sky,circle,r,sparks,label},f)=>{
  sky('#194568','#0e7684','#0b203e')
- const x=38+385*f.progress,y=57+7*Math.sin(f.t*2.5)
+ const x=38+402*f.progress,y=57+7*Math.sin(f.t*2.5)
  for(let i=0;i<46;i++){
    const a=(i*53+480-(f.t*12)%480)%480
    const b=89+9*Math.sin(i*4.3)
@@ -13,9 +13,19 @@ export const reef:PixelStage=({sky,circle,r,sparks,label},f)=>{
    }
  }
  for(let i=0;i<6;i++){
-   const a=52+i*74
-   circle(a,62,6,a<x?'#62ecbe':'#0c2e47')
-   circle(a,62,3,a<x?'#e9fcac':'#8396ae')
+   const a=38+(i+1)*67
+   if(a<=x){
+     r(a-1,68,2,23,'#60cebf')
+     const ray=5+3*Math.sin(f.t*4-i)
+     r(a-1,47-ray,2,ray,'#fff5ac')
+   }
+   circle(a,62,6,a<=x?'#62ecbe':'#0c2e47')
+   circle(a,62,3,a<=x?'#e9fcac':'#8396ae')
+ }
+ for(let k=0;k<4;k++){
+   const drift=(f.t*17+k*120)%580
+   const fx=drift-20,fy=33+Math.sin(k*2+drift*.05)*7
+   r(fx,fy,9,4,'#5ecac9');r(fx-3,fy-1,3,6,'#459ca9');r(fx+6,fy,1,1,'#0a3848')
  }
  r(x-19,y-5,8,11,'#ff784a')
  r(x-13,y-1,10,3,'#ffd873')
@@ -30,9 +40,14 @@ export const garden:PixelStage=({sky,r,circle,sparks,label},f)=>{
  for(let j=0;j<23;j++)circle(j*24,90+Math.cos(j*2)*9,29,'#343264')
  r(0,86,480,25,'#152940')
  const count=Math.floor(f.progress*12)
+ for(let k=0;k<18;k++){
+   const px=(k*103+f.t*8)%480,py=20+k%6*10+7*Math.sin(f.t*1.2+k)
+   r(px,py,2,2,k<count?'#fff19a':'#ffffff60')
+ }
  for(let i=0;i<12;i++){
    const a=20+i*40,b=78-(i<count?24+Math.sin(i*2)*9:0)
    r(a-1,b,3,92-b,'#73c9a8');r(a-7,b+6,7,3,'#73c9a8')
+   if(i===count-1)sparks(a,b,f.burst,'#fff6ac')
    if(i<count){
      for(let j=0;j<5;j++)circle(a+7*Math.sin(j*1.257),b+7*Math.cos(j*1.257),5,i%2?'#f9abc9':'#ffe6af')
      circle(a,b,4,'#ee7944')

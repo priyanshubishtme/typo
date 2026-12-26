@@ -46,7 +46,7 @@ export function challenge(i:number,level:number,seconds:number,stats:Stats){
    const tier=Math.min(2,Math.floor((level-1)/3)+Math.floor(size/500))
    let s=''
    if(i>=7){
-     const lists=i===7?['reef pool shell eel deep still','bubble current ripple lagoon coral','pressure ballast compass jellyfish']:
+     const lists=i===7?['reef pool shell eel deep still','bubble current ripple lagoon pebble','pressure ballast compass jellyfish']:
        ['seed weed feed moon soon bloom','growing glowing sowing flowing','pollination rotation migration creation']
      const choices=lists[tier].split(' ')
      s=choices[Math.floor(Math.random()*choices.length)]

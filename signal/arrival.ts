@@ -74,7 +74,7 @@ export function arrival(){
  const cases=Math.min(data.titan,totalCases)
  const destinations:readonly (readonly [typeof Keyboard,string,string,string])[]=[
    [MapPinned,'titan','Titan Hunt',`Investigate a shutdown order in a desktop full of evidence. ${cases} of ${totalCases} cases solved.`],
-   [MonitorDot,'lab','Drone lab','Predict each move, then write a route to deliver six parcels across the city.'],
+   [MonitorDot,'lab','Drone lab · Coding quiz','Predict the next move and write a route through six city grids.'],
    flat?[Coffee,'after/'+Math.min(data.afterHours+1,6),'After Hours','A receipt from tomorrow starts six mysteries at the Night Owl diner.']:[Coffee,'diner','Night Owl diner','Walk to Booth 9. A receipt from tomorrow starts six After Hours mysteries.'],
    flat?[Compass,'nightline','Night Line','Rotate the tracks on a lost laptop to guide the last train across three crossings.']:[Compass,'night','Night district','Walk the neon streets, reconnect three signs and ride the lift above the clouds.']
  ] as const
@@ -91,7 +91,8 @@ export function arrival(){
  </div><button id="guideHere">How to play →</button></div>
  <div class="lineup">${['Mira','Kabir','Norman'].map(n=>`<figure><div></div><figcaption>${n}</figcaption></figure>`).join('')}</div></section>
  <section id="directory"><small>INSIDE THE STATION</small><h2>More to discover</h2>
- <div class="directoryLinks">${destinations.map(([shape,url,name,desc])=>`<a href="#${url}">${icon(shape)}<span><b>${name}</b>${desc}</span>${icon(ChevronRight)}</a>`).join('')}</div></section>
+ <div class="directoryLinks">${destinations.map(([shape,url,name,desc])=>`<a href="#${url}">${icon(shape)}<span><b>${name}</b>${desc}</span>${icon(ChevronRight)}</a>`).join('')}</div>
+ <div class="cityRoutes"><a href="#missions">Night missions →</a><a href="#course/path">Guided practice →</a><a href="#course/plan">100-day course →</a><a href="#routine">30-day challenge →</a><a href="#insights">Insights →</a></div></section>
  <footer><div><a href="#home" class="brand"><img src="./beacon.svg" alt="" width="42">typo</a><p>Touch typing through play.</p></div>
  <div><small>PRACTISE</small>${link('course','Course','')}${link('test','Typing test','')}${link('games','Arcade','')}${link('music','Media','')}</div>
  <div><small>YOUR SPACE</small>${link('progress','Flight log','')}${link('insights','Insights','')}${link('account','Account','')}${link('settings','Settings','')}</div>

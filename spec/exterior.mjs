@@ -20,7 +20,7 @@ try{
  await go('home')
  await click('.flyOut')
  await p.waitForSelector('.flightBar')
- for(const [i,tool] of ['Weather camera','Rock drill','Particle counter','Wind gauge'].entries()){
+ for(const [i,tool] of ['Weather camera','Rock drill','Particle counter','Wind gauge','Thermometer','Barometer','Radio antenna','Magnetometer'].entries()){
    await p.selectOption('#destination',String(i))
    await click('#approach')
    await p.waitForSelector('#probe:enabled')

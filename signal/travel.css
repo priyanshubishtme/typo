@@ -37,3 +37,17 @@ body.immersive .deskPlay:not(.typingNow){visibility:hidden}
 #sendReading output{display:block;margin-top:8px}
 .flightDeck dialog{max-height:88dvh;overflow:auto}
 @media(max-width:530px){.flightBar{width:94%;justify-content:space-between;flex-wrap:wrap}.flightBar output{order:4;flex-basis:100%}}
+
+body[data-page=walk] main{max-width:none;width:100%;margin:0;padding:0}
+body.immersive[data-page=walk]:before{background:transparent}
+body .flightPad.airRace :is(#probe,#destination,#approach,[data-face]){display:none}
+.flightDeck .flightButtons #cruise,.flightDeck .flightButtons #approach{background:#ffca86;color:#16172b}
+#flightTrack{position:absolute;top:80px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:12px;background:#111326df;border:1px solid #ffffff38;color:#fff0d8}
+#flightTrack[hidden]{display:none}
+#flightTrack progress{width:110px;accent-color:#79eac9}
+#flightTrack span{font:14px var(--mono);color:#84ead5}
+.flightDeck .flightButtons{max-width:100%}
+.flightDeck .flightButtons a{color:#ffda94}
+.flightDeck dialog{touch-action:pan-y}
+.flightDeck #instruments button{padding:9px}
+@media(max-height:560px){#flightTrack{top:62px;font-size:14px}.flightPad{bottom:5px}.flightHelp{font-size:12px}}

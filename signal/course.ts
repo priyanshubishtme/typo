@@ -1,4 +1,5 @@
 import {speak,silence} from './sound'
+import {century} from './century'
 import {keyPath} from './key-path'
 import {basics} from './basics'
 import {library} from './practice'
@@ -22,6 +23,7 @@ const lessons=[
  ['Speed','light over the bay','The last light over the bay is still on. I can hear your voice from here.','Look one word ahead. Let a steady beat carry you through the spaces.']
 ]
 export function course(){
+ if(location.hash==='#course/plan')return century()
  if(location.hash.startsWith('#course/path'))return keyPath()
  if(location.hash==='#course/basics')return basics()
  if(location.hash==='#course/start')return lesson(0)
@@ -42,7 +44,7 @@ export function course(){
  main.innerHTML=`<div class="repairTitle"><div><small>${data.lesson} / 7 LESSONS COMPLETE</small><h2>Typing course</h2></div><div class="actions practiceLinks"><a href="#course/place" id="place">Check my level</a></div>
  </div>
  <a class="foundation" href="#course/basics"><span><small>FIRST TIME AT A KEYBOARD?</small><strong>Learn A S D F with your left hand</strong>Then add the right hand, spaces and your first words.</span><b>${data.extra.basics===8?'Review':data.extra.basics?'Resume':'Start'} · ${data.extra.basics||0}/8 →</b></a>
- <a class="pathOpen" href="#course/path">Guided practice <span>Single keys → Pairs → Words → Paragraphs</span> ↗</a><div class="syllabus"><div class="sequence">${lessons.map(([name],i)=>`<button class="tile ${i===current?'focus':''}" data-l="${i}" ${i>data.lesson?'disabled':''}>
+ <a class="pathOpen" href="#course/path">Guided practice <span>Single keys → Pairs → Words → Paragraphs</span> ↗</a><div class="studyRoutes"><a href="#course/plan">100-day course · ${data.extra.studyDays||0}/100</a><a href="#course/library">All 100 exercises</a><a href="#test">Typing test →</a></div><div class="syllabus"><div class="sequence">${lessons.map(([name],i)=>`<button class="tile ${i===current?'focus':''}" data-l="${i}" ${i>data.lesson?'disabled':''}>
  <span class="unit" style="--lamp:${SYSTEMS[i].color}">${pad(i+1)}</span>
  <span class="unitTitle">${name}<small>${SYSTEMS[i].name}</small></span>
  <span class="milestone">${i<data.lesson?'PASSED':i===data.lesson?'READY':'LOCKED'} ${icon(i<data.lesson?Check:i===data.lesson?Play:LockKeyhole)}</span></button>`).join('')}</div>
@@ -50,12 +52,13 @@ export function course(){
  <section class="panel warm"><small>${icon(Activity)} ${SYSTEMS[current].name.toUpperCase()} · ${current>data.lesson?'LOCKED':'WARM-UP'}</small>
  <h3>${lessons[current][0]}</h3>
  <p>${current>data.lesson?'Pass '+lessons[current-1][0]+' with 95% accuracy to unlock these exercises.':lessons[current][3]}</p>
- <details class="handTip"><summary>Finger placement</summary><p>${technique[current]}</p></details>
+ <details class="handTip"><summary>Finger placement</summary><p>${technique[current]}</p><button class="btn" id="showFingers" ${current>data.lesson?'disabled':''}>Watch the keys light up →</button></details>
  ${current<=data.lesson?`<a class="focusDrill" href="#course/library/${current+1}">Practice library · ${lessons[current][0]} and all 100 exercises ↗</a>`:''}
  <ol class="lessonSteps"><li>Watch</li><li>Practise</li><li>Score 95%</li></ol>
  <button class="btn hot" id="continue">${current>data.lesson?'Go to '+lessons[data.lesson][0]:current<data.lesson?'Repeat lesson':'Start lesson'} →</button></section>
  <div class="placementNote">${esc(data.placement)||'New here? The placement test recommends a starting pace.'}</div>
  ${weak.length?`<button class="btn" id="review">Review missed keys · ${esc(weak.join(' '))}</button>`:''}</aside></div>`
+ $('#showFingers').onclick=()=>lesson(Math.min(data.lesson,current))
  $('#continue').onclick=()=>lesson(Math.min(data.lesson,current))
  main.querySelectorAll<HTMLButtonElement>('[data-drill]').forEach(b=>b.onclick=()=>drill(current,Number(b.dataset.drill)))
  if(location.hash==='#course/place')return play({name:'Placement',back:'course',guide:true,text:'Ask Mira to send 5 short waves, then wait for a reply.',

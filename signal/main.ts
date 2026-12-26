@@ -1,5 +1,4 @@
 import {systemQuiz} from './system-quiz'
-import {totalCases} from './cases'
 import {mediaHistory} from './media-history'
 import {resultPage} from './session'
 import {account} from './account'
@@ -42,13 +41,14 @@ import './polish.css'
 import './signal-room.css'
 import './navigation.css'
 import './studio.css'
+import './pocket.css'
 import {tourCamera} from './tour-camera'
 import {spacewalk} from './spacewalk'
 import {nightSky} from './sky'
 import {nightLine} from './night-line'
 import {warmup} from './warmup'
 import {silence,mix} from './sound'
-import {createElement,Settings,Menu,Compass,User,Info,Volume2,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
+import {createElement,Settings,Menu,Compass,User,Info,Volume2,ChartSpline,TrainFront,CloudMoon,CodeXml,Coffee,ChevronRight,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
 import {$,main,data,clear,link,save,pad,esc} from './state'
 const icon=(i:typeof Settings)=>createElement(i).outerHTML
 const nav=[
@@ -62,7 +62,10 @@ function header(page:string){
  <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`}
  <details class="drawer"><summary title="Menu" aria-label="Menu">${icon(Menu)}</summary>
  <div>${nav.map(([id,name,i])=>link(id,icon(i)+name,'shortcut mainLink')).join('')}
+ ${link('insights',icon(ChartSpline)+'Insights','shortcut')}
+ ${link('missions',icon(CloudMoon)+'Night missions','shortcut')}
  ${link('account',icon(User)+esc(user?.name||'Account'),'shortcut')}
+ ${link('settings',icon(Settings)+'Settings','shortcut phoneSettings')}
  ${link('credits',icon(Info)+'Credits','shortcut')}
 
  </div></details>`
@@ -70,26 +73,40 @@ function header(page:string){
  $('#goBack').onclick=()=>{if(main.querySelector('.console .exit')){$('.console .exit').click();return}if(history.state?.typoPrevious)history.back();else location.hash=page==='home'?'':'home'}
  $('#mute').onclick=()=>{data.mute=!data.mute;silence();mix();save();header(page);if($('#music'))$('#music').textContent=data.mute?'Unmute & play music':!data.volume[2]?'Play music':'Stop music'}
 }
+function nightLinks(){
+ const rail=Math.min(3,data.extra.nightLine||0)
+ const parcel=Array.from({length:6},(_,i)=>data.extra['parcel'+i]).filter(Boolean).length
+ const list=[
+   ['lab','Drone lab','Programming quiz · Write a delivery route',CodeXml,parcel,6],
+   ['nightline','Night Line','Rotate track tiles to send the last train',TrainFront,rail,3],
+   ['sky','Night Sky',rail?'Repeat the stars in the order they light up':'Run a train in Night Line to power a beacon',CloudMoon,data.extra.beacons||0,3],
+   ['after/'+Math.min(6,data.afterHours+1),'Night Owl','Solve six mysteries from the diner inbox',Coffee,data.afterHours,6]
+ ] as const
+ return list.map(([route,name,desc,glyph,n,total])=>`<a href="#${route}">${icon(glyph)}<span><strong>${name}</strong>${desc}</span><b>${n}/${total}</b></a>`).join('')
+}
 function missions(){
- main.innerHTML=`<div class="missionList"><small>THE LAST SIGNAL</small><h2>Choose a mission</h2>
- ${[['map','Rescue route','Bring Mira home, then trace a distress call beneath the harbour.',data.chapter+(data.extra.undertow||0),14],['nightline','Night Line','Connect the tracks to power three beacons.',data.extra.nightLine||0,3],['sky','Night Sky','Light the way home for the night train.',data.extra.beacons||0,3],['titan','Titan Hunt','Search the desktop and run recovery commands to solve '+totalCases+' cases.',data.titan,totalCases]].map(([route,name,desc,count,total])=>`<a href="#${route}"><span><b>${name}</b>${desc}</span><strong>${count} / ${total} ↗</strong></a>`).join('')}
- ${link('home','← Back to station','btn')}</div>`
+ document.title='Typo • Night missions'
+ main.innerHTML=`<section class="nightHub"><a href="#home">← Station</a><h2>Night missions</h2>
+ <p>Start a delivery, solve a diner mystery or guide the night train. Each train journey powers one Night Sky puzzle.</p>
+ <div class="missionGrid">${nightLinks()}</div>
+ ${data.graphics!=='2D'&&innerWidth>760?link('night','Walk the 3D district →','btn hot'):''}</section>`
 }
 function home(){
  main.innerHTML=`<div class="cockpit">
  <section class="introText">
  <small><i></i> TOUCH TYPING · ${data.lesson}/7 LESSONS</small>
- <h1>Learn to<br><em>type.</em></h1>
+ <h1>Learn to <br><em>type.</em></h1>
  <p>${data.lesson?'Practise your rhythm or take a speed test.':'Start on the home row. Build speed one word at a time.'}</p>
- <div class="actions">${link(data.lesson||data.extra.basics===8?'course':'course/basics',icon(Play)+(data.lesson?'Resume':'Learn keys'),'btn hot')}${link('test','Typing test')}</div>
+ <div class="actions">${link('music',icon(Play)+'Media','btn hot')}${link('games',icon(Gamepad2)+'Arcade')}</div>
  <div class="storyShortcuts">${link('titan',icon(Compass)+'Titan Hunt','')}${link('map',icon(BookOpen)+'Rescue route','')}</div>
  </section>
  <section class="deskPlay"><small>KEYBOARD WARM-UP</small><output id="deskPrompt"></output><span id="warmHint">Type the message or tap a key.</span></section>
- <section class="flatDispatch"><small>NIGHT SHIFT · PUZZLES</small><h3>Guide the night trains</h3>
- <a href="#nightline"><strong>Night Line ↗</strong>Tracks · ${data.extra.nightLine||0}/3</a>
- <a href="#sky"><strong>Night Sky ↗</strong>Beacons · ${data.extra.beacons||0}/3</a></section>
+ <section class="flatDispatch">
+ <div class="stationPractice">${link(data.lesson||data.extra.basics===8?'course':'course/basics',icon(GraduationCap)+(data.lesson?'Resume course':'Learn keys'),'')}${link('test',icon(Keyboard)+'Typing test','')}</div>
+ <a href="#missions" class="nightTitle">Night missions ${icon(ChevronRight)}</a>
+ <div class="missionGrid">${nightLinks()}</div></section>
  <div class="deskTools"><div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D</button><button id="roomMode">3D</button></div>
- <a class="districtLink" href="#night">Night district ↗</a><a class="flyOut" href="#eva">Fly through window ↗</a><a class="flatLab" href="#lab">Drone lab</a><a href="#systems/1">Systems</a></div></div>
+ <a class="districtLink" href="#night">Night district ↗</a><a class="flyOut" href="#eva">Fly through window ↗</a><a class="walkLink" href="#walk">Walk inside</a><a href="#insights">Insights</a><a href="#systems/1">Systems</a></div></div>
  `
  warmup()
  tourCamera(false)
@@ -155,7 +172,7 @@ function renderPage(){
  const path=location.hash.slice(1)
  if(path==='routine'){document.title='Typo • Daily practice';document.body.dataset.page='welcome';pageView();header('routine');main.innerHTML='<div class="arrival"><section id="routine"></section></div>';routine();return}
  if(/^#daily\/([1-9]|[12]\d|30)$/.test(location.hash)){document.title='Typo • Daily drill';document.body.dataset.page='course';header('course');dailyRun(Number(path.split('/')[1])-1);return}
- const name=path.includes('/')&&!/^(lab\/[1-6]|undertow\/[1-7]|after\/[1-6]|story\/[1-8]|course\/(?:[1-7]|basics|start|path(?:\/[1-6](?:\/[1-5])?)?|place|library(?:\/[1-7])?|practice)|map\/inbox|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-8]|insights\/(?:[0-9]|10|11|12|13|14|15|16|17)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
+ const name=path.includes('/')&&!/^(lab\/[1-6]|undertow\/[1-7]|after\/[1-6]|story\/[1-8]|course\/(?:[1-7]|basics|start|plan|path(?:\/[1-6](?:\/[1-5])?)?|place|library(?:\/[1-7])?|practice)|map\/inbox|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-8]|insights\/(?:[0-9]|10|11|12|13|14|15|16|17)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
  document.body.dataset.page=name==='undertow'?'story':name
  document.title='Typo • '+({music:'Type to the beat',insights:'Insights',titan:'Titan Hunt',home:'Typing studio',course:'Course',test:'Typing test',story:'Story',progress:'Flight log',games:'Arcade',map:'Island map',systems:'Station tour',settings:'Settings',credits:'Credits'}[name]||'The Last Signal')
  document.body.classList.toggle('still',!data.motion)
@@ -167,11 +184,11 @@ function renderPage(){
  if(name==='lab')return labPage()
  if(name==='sky')return nightSky()
  if(name==='nightline')return nightLine()
- if(['night','diner','eva'].includes(name)&&data.graphics==='2D'){
+ if((['night','diner','eva','walk'].includes(name)&&data.graphics==='2D')||(['eva','walk'].includes(name)&&innerWidth<=760)){
    location.replace(name==='night'?'#lab':name==='diner'?'#after/'+Math.min(6,1+data.afterHours):'#home')
    return
  }
- if(name==='eva')return spacewalk()
+ if(name==='eva'||name==='walk')return spacewalk(name==='walk')
  if(name==='night'){
    document.title='Typo • Night district'
    main.innerHTML='<section class="panel">Lighting the district…</section>'

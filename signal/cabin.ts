@@ -98,12 +98,17 @@ export function cabin(scene:StationScene){
    if(!i)continue
    const [x,y,z]=world.at,r=world.r
    const g=surface(256,128)
-   const tones=[[],['#d97b51','#a84c33','#edb688'],['#f9cc89','#af7452','#ffebb2'],['#3777da','#2c49aa','#6bb1ff']][i]
+   const tones=[[],['#d97b51','#a84c33','#edb688'],['#f9cc89','#af7452','#ffebb2'],['#3777da','#2c49aa','#6bb1ff'],
+     ['#817579','#aea0a2','#ddd1c1'],['#c37b30','#fbbe5d','#fff5b3'],
+     ['#a66b52','#f6d7b3','#ffeacb'],['#4bc0bc','#80e4d7','#9befe9']][i]
    for(let j=0;j<128;j++){
      g.fillStyle=tones[Math.round(1+Math.sin(j*.26)+.3*Math.sin(j*.7))]
      g.fillRect(0,j,256,1)
    }
-   if(i===1){
+   if(i===6){
+     g.fillStyle='#974e41';g.beginPath();g.ellipse(150,78,18,7,.06,0,Math.PI*2);g.fill()
+   }
+   if(i===1||i===4){
      for(let j=0;j<85;j++){
        g.fillStyle=j%2?'#71312255':'#ffd3a244';g.beginPath()
        g.ellipse(128+125*Math.sin(j*19),64+60*Math.sin(j*4),4+j%17,3+j%9,.34,0,Math.PI*2);g.fill()

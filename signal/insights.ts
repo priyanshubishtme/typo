@@ -34,7 +34,15 @@ function timeline(title:string,_route:string,list:Sample[],note:string,id:number
     <div class="runChart">${points.map(r=>`<a style="height:${Math.max(3,r[key]!*100/max)}%;background:${color}" href="#${id===5?'music/history':'results'}/${r.date}" title="${new Date(r.date).toLocaleString()} · ${val(r)}" aria-label="${label} · ${val(r)}"></a>`).join('')}</div>
     <small>First ${val(points[0])} &nbsp; / &nbsp; ${key==='ms'?'Longest':'Best'} ${val(points.reduce((a,b)=>a[key]!>=b[key]!?a:b))}</small></section>`:''
  }
- const ledger=id===3?'<h3>Case files</h3>'+cases.map((c,i)=>'<p>'+(data.caseDates[i]?'✓ '+new Date(data.caseDates[i]).toLocaleDateString():i===data.titan?'Open':'Locked')+' · '+esc(c.title)+'</p>').join(''):''
+ const ledger=id===3?'<h3>Case files</h3>'+Array.from({length:Math.ceil(totalCases/8)},(_,arc)=>{
+   const start=arc*8
+   const name=arc?cases[start].file.split(' / ')[0]:'Paper Moon'
+   return `<details ${Math.floor(Math.min(totalCases-1,data.titan)/8)===arc?'open':''}><summary>${esc(name)} · ${Math.min(8,Math.max(0,data.titan-start))}/8</summary>`+
+     cases.slice(start,start+8).map((c,j)=>{
+       const i=start+j
+       return '<p>'+(data.caseDates[i]?'✓ '+new Date(data.caseDates[i]).toLocaleDateString():i===data.titan?'Open':'Locked')+' · '+esc(c.title)+'</p>'
+     }).join('')+'</details>'
+ }).join(''):''
  return `<article><h3>${title}</h3><p>${note}</p>${track}
  <div class="reportStats">${widgets}</div>
  ${runs.length?`<div class="reportGraphs">${chart('Speed · WPM','wpm','#ffbb75')}${chart('Accuracy','accuracy','#71d9d4')}${chart('Active time','ms','#b79aff')}${(id>=6&&id<12||id===13)?chart('Points','score','#ef94ad'):''}</div>

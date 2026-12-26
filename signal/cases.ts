@@ -1,3 +1,4 @@
+import {investigations} from './investigations'
 export const cases=[
  {title:'The black box',who:'Mira',
  message:'Kabir, my flight recorder says Norman cut my engine. He says he never touched it. Find the recorder that was actually on my ship.',
@@ -39,7 +40,8 @@ export const cases=[
  message:'The note is mine. I typed it at sixteen, learning emergency landings. My ship in the lesson had a name, not a number. Match the date to the hangar log.',
  file:'Student logbook',evidence:['Note saved 14 July, 18:20','12 July | East Wind','14 July | Paper Moon','17 July | Gull'],
  question:'What did Mira call her training ship?',answer:'paper moon',hint:'Read the log for 14 July.',
- command:'move Paper Moon to archive and close the flight link',result:'Mira’s first flight is safe in the museum. No training job can reach a ship.'}
+ command:'move Paper Moon to archive and close the flight link',result:'Mira’s first flight is safe in the museum. No training job can reach a ship.'},
+ ...investigations
 ]
 export const totalCases=cases.length
 // A progress counter alone cannot prove an old command was completed.

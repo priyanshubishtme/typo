@@ -1,3 +1,4 @@
+import {investigations} from '../signal/investigations.ts'
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 const browser=await chromium.launch({executablePath:process.env.BROWSER_EXE||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'})
@@ -12,14 +13,15 @@ try{
  await p.goto(base+'#home')
  await p.click('.introText a[href="#titan"]')
  await p.waitForSelector('#reply')
- assert.match(await p.innerText('.osMenu'),/00 \/ 08/)
+ assert.match(await p.innerText('.osMenu'),/00 \/ 64/)
  await p.click('#reply')
  await p.click('[aria-label="Minimise Terminal"]')
  await p.click('[data-task="3"]')
  await p.fill('#command','T-14')
  await p.press('#command','Enter')
  await p.getByText(/Check the evidence/).waitFor()
- const solutions=['T-41','108.4','12','east','E17','mirror','29','paper moon']
+ const solutions=['T-41','108.4','12','east','E17','mirror','29','paper moon',...investigations.map(c=>c.answer)]
+ assert.equal(new Set(investigations.map(c=>c.title)).size,56)
  for(const [n,key] of solutions.entries()){
    if(n===2)await p.setViewportSize({width:390,height:844})
    await p.click('[data-app="0"]')
@@ -34,9 +36,9 @@ try{
    await p.waitForSelector('#line')
    await p.keyboard.type(await p.textContent('#line'))
    await p.click('#next')
-   assert.match(await p.innerText('.osMenu'),new RegExp('0'+(n+1)+' / 08'))
+   assert.match(await p.innerText('.osMenu'),new RegExp(String(n+1).padStart(2,'0')+' / 64'))
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
-   await p.reload()
+   if(n%8===7)await p.reload()
  }
  await p.getByText('Paper Moon recovered').waitFor()
  await p.goto(base+'#course/library')
@@ -68,5 +70,5 @@ try{
  await p.keyboard.type('ab')
  assert.equal(await p.textContent('#line span'),'••')
  assert.deepEqual(errors,[])
- console.log('Eight desktop missions, reload, narrow layout, course protection, modifiers and blind mode passed')
+ console.log('64 desktop missions, reload, narrow layout, course protection, modifiers and blind mode passed')
 }finally{await browser.close()}

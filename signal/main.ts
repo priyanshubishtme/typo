@@ -67,7 +67,7 @@ function header(page:string){
 }
 function missions(){
  main.innerHTML=`<div class="missionList"><small>THE LAST SIGNAL</small><h2>Choose a mission</h2>
- ${[['map','Rescue route','Help Mira reach Earth through seven story chapters.',data.chapter,7],['nightline','Night Line','Connect the tracks to power three beacons.',data.extra.nightLine||0,3],['sky','Night Sky','Light the way home for the night train.',data.extra.beacons||0,3],['titan','Titan Hunt','Search the desktop and run recovery commands to solve eight cases.',data.titan,totalCases]].map(([route,name,desc,count,total])=>`<a href="#${route}"><span><b>${name}</b>${desc}</span><strong>${count} / ${total} ↗</strong></a>`).join('')}
+ ${[['map','Rescue route','Help Mira reach Earth through seven story chapters.',data.chapter,7],['nightline','Night Line','Connect the tracks to power three beacons.',data.extra.nightLine||0,3],['sky','Night Sky','Light the way home for the night train.',data.extra.beacons||0,3],['titan','Titan Hunt','Search the desktop and run recovery commands to solve '+totalCases+' cases.',data.titan,totalCases]].map(([route,name,desc,count,total])=>`<a href="#${route}"><span><b>${name}</b>${desc}</span><strong>${count} / ${total} ↗</strong></a>`).join('')}
  ${link('home','← Back to station','btn')}</div>`
 }
 function home(){

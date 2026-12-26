@@ -72,7 +72,7 @@ export function arrival(){
   [MonitorDot,'home','Interactive desk','Fly through the studio window. Choose a planet, approach it and deploy a scientific probe.'],
   [Compass,'night','Night district','Walk the neon streets, reconnect three signs and ride the lift above the clouds.'],
   [Coffee,'diner','Night Owl diner','Walk to Booth 9. A receipt from tomorrow starts six After Hours mysteries.'],
-  [MapPinned,'titan','Titan Hunt','Search a desktop for evidence and solve eight cases with typed commands.'],
+  [MapPinned,'titan','Titan Hunt','Search a desktop for evidence and solve 64 cases with typed commands.'],
  ] as const).map(([shape,url,name,desc])=>`<a href="#${url}">${icon(shape)}<span><b>${name}</b>${desc}</span>${icon(ChevronRight)}</a>`).join('')}</div></section>
  <footer><div><a href="#home" class="brand"><img src="./beacon.svg" alt="" width="42">typo</a><p>Touch typing through play.</p></div>
  <div><small>PRACTISE</small>${link('course','Course','')}${link('test','Typing test','')}${link('games','Arcade','')}</div>

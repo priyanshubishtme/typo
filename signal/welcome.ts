@@ -5,12 +5,12 @@ import {speak,keySound,fx,silence} from './sound'
 
 const icon=(shape:typeof Map)=>createElement(shape).outerHTML
 const steps=[
- ['Your first five minutes','Start at the station. Match the gold key to send a message, then try a lesson. In Arcade, each word moves the game forward. Finish a round to see your score in Insights.','home'],
+ ['Your first five minutes','Tap a gold key or type it on a connected keyboard. Choose Course for step-by-step lessons, Arcade for a game or Media to type along. Insights shows your progress.','home'],
  ['Find your home keys','Feel the bumps on F and J. Rest an index finger on each. Tap or type the glowing keys, using either thumb for Space.','course'],
- ['Learn one row at a time','Choose Home row in Course. Watch the hand demonstration, follow the highlighted keys, then score 95% in the challenge to advance. Use the 100 exercises to repeat tricky reaches.','course'],
+ ['Learn one row at a time','Choose Home row in Course. Watch the hand demonstration, follow the highlighted keys, then score 95% in the challenge to advance. Choose the 100-day course for one daily exercise, or use the library to practise freely.','course'],
  ['Measure your speed','Choose a time and text style. Your first character starts the clock. Backspace repairs the text. The original miss stays in keypress accuracy. Finish for a printable certificate.','test'],
- ['Rescue or investigate','Story opens the island. Read the clues and send seven messages to bring Mira home. Open Act II to find a diver under the harbour. In Drone Lab, answer a quiz and write one move per line, such as east(3). For Titan Hunt, open the station computer. Read Inbox, check Files or Radio, then type your answer in Terminal.','titan'],
- ['Nine arcade games','Choose a cartridge, level and time, then Play. Type the gold key. Red means retry. Escape pauses. Select a game below to see its setup.','games'],
+ ['Rescue or investigate','Story opens the island. Read the clues and send seven messages to bring Mira home. Finish the rescue to unlock Act II beneath the harbour. In Drone Lab, answer a quiz and write one move per line, such as east(3). For Titan Hunt, open the station computer. Read Inbox, check Files or Radio, then type your answer in Terminal.','titan'],
+ ['Nine arcade games','Pick any cartridge and time, then Play. Clear the goal to open the next level. Type the gold key. Red means retry. Escape pauses. Select a game below to see its setup.','games'],
  ['Type to the beat','Choose a song, film or file. Press Play and type the highlighted line. Wait for me pauses between lines. My files accepts matching subtitles. Drag the 3D tape to seek.','music'],
  ['Find the difficult keys','Flight log shows your practice time and typing patterns. Pick a key and choose After to see what happens when you type the next letter. Click a pair for a drill.','progress'],
  ['Compare your runs','Choose an activity in Insights. Compare speed and accuracy across sessions and open a report. Visit Daily practice to find tomorrow’s drill.','insights']
@@ -75,11 +75,11 @@ export function welcome(){
    silence()
    if(step===steps.length-1)data.intro=1
    save()
-   if(document.body.dataset.page==='home')button.textContent='How to play'
+   if(document.body.dataset.page==='home')button.textContent='Guide'
  }
  dialog.onclose=finish
  dialog.onclick=e=>{if((e.target as HTMLElement).closest('a'))dialog.close()}
- button.onclick=()=>{pos=step=0;dialog.showModal();show()}
+ button.onclick=()=>{pos=step=0;show();dialog.showModal()}
  window.addEventListener('keydown',key)
  cleanups.add(()=>{
    window.removeEventListener('keydown',key)

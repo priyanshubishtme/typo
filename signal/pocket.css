@@ -256,3 +256,16 @@ body:not(.immersive) main .console #screenStatus:empty{display:none}
  body:not(.immersive) main .console:not(.theatre) #desk kbd{height:9svh}
  body:not(.immersive) main .console:not(.theatre) .viewport .field{height:34svh}
 }
+
+body:not(.immersive) main .fallbackVista{filter:brightness(.88)}
+@media(min-width:961px){
+ body[data-page=home]:not(.immersive) main:before{position:absolute;content:'';inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0e1022af,transparent 53%)}
+ body:not(.immersive) main .cockpit{z-index:2}
+ body:not(.immersive) .cockpit .introText{align-self:center}
+}
+#owlGuide{padding:7px 10px;color:#f7ddff;border:1px solid #68608c;border-radius:7px}
+.owlGuide li{line-height:1.5;margin-bottom:8px}
+body .dinerBar{flex-wrap:wrap;justify-content:center;max-height:68%;overflow:auto}
+body .dinerBar details[open]{flex-basis:100%;grid-template-columns:repeat(auto-fit,minmax(126px,1fr))}
+body .dinerBar details[open] summary{grid-column:1/-1}
+@media(max-width:600px){body .dinerBar{padding:8px;gap:8px;font-size:14px}}

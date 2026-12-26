@@ -295,7 +295,11 @@ export function play(o:Round){
    if(!o.visual&&!o.name.startsWith('Chapter')&&!o.name.startsWith('Practice · '))coach($('.report'),run.stats)
    if($('#next'))$('#next').onclick=o.next!
    $('#restart').onclick=()=>{history.replaceState(null,'',origin);play(o)}
-   $('#back').onclick=()=>{if(o.back||origin!==location.hash)location.hash=o.back||origin;else window.dispatchEvent(new Event('hashchange'))}
+   $('#back').onclick=()=>{
+     const destination=o.back?'#'+o.back:origin
+     if(destination===location.hash)window.dispatchEvent(new Event('hashchange'))
+     else location.hash=destination
+   }
  }
  function tick(){
    if(ended||paused)return

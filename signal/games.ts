@@ -44,6 +44,10 @@ const stages:PixelStage[]=[swarm,express,camp,keeper,lock,balloons,courier,reef,
 const samples=['star glow wave moon home sky','run fly go zip','the wind over the camp','fdjklspa','42.5 67:8','~_+[{]}','Delhi Lima Oslo Pune','reef deep shell','growing glowing blooming']
 const colors=['#fa956b','#89ddce','#fcc774','#efa2da','#93b6f5','#83d8f1','#82e6d7','#85e9d0','#ffabc9']
 const icons=[Bug,Bus,Flame,KeyRound,Orbit,CloudSun,Plane,Orbit,Flame]
+function unlockedLevel(i:number){
+ const existing=data.arcade[games[i][0]]?.next||1
+ return Math.min(9,Math.max(existing,Math.floor(data.extra['arcadeLevel'+i]||1)))
+}
 function difficulty(i:number){
  return data.arcade[games[i][0]]?.next??1
 }
@@ -110,6 +114,12 @@ export function gamesPage(){
    $('#launch').title='Play '+title
    $('#launch').setAttribute('aria-label','Play '+title)
    $<HTMLAnchorElement>('#myGame').href='#insights/'+(i>=7?i+9:i===6?13:i+6)
+   const unlocked=unlockedLevel(i)
+   for(const option of level.options){
+     option.disabled=Number(option.value)>unlocked
+     option.textContent=pad(Number(option.value))+(option.disabled?' · Locked':'')
+   }
+   level.title=unlocked<9?'Clear level '+unlocked+' to unlock the next level':'All levels open'
    level.value=String(difficulty(i))
    if(!level.value)level.value='1'
    targets()
@@ -140,7 +150,7 @@ export function gamesPage(){
 type Mission={objective:string,title:string,text:string,reward:string,assisted:boolean,earn:()=>void,complete:()=>void}
 export function game(i:number,mission?:Mission,level?:number,duration=120){
  const [title,,goal]=games[i]
- const lv=level??difficulty(i)
+ const lv=mission?level??difficulty(i):Math.min(level||difficulty(i),unlockedLevel(i))
  const seconds=mission?0:duration
  const {text:stream,quota,accuracy,pace,required}=challenge(i,lv,seconds,data.stats)
  const text=mission?.text??stream
@@ -262,8 +272,9 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
    if(ok)mission?.earn()
    if(!mission){
      data.extra['combo'+i]=Math.max(data.extra['combo'+i]||0,longest)
+     data.extra['arcadeLevel'+i]=Math.max(unlockedLevel(i),Math.min(9,lv+Number(ok)))
      data.arcade[title]={best:Math.max(data.arcade[title]?.best||0,r.correct*10-r.errors*5),
-       next:Math.max(1,Math.min(9,lv+(!ok?-1:r.accuracy>=95&&r.wpm>=15?1:0)))}
+       next:Math.max(1,Math.min(9,lv+(ok?1:-1)))}
    }
    return ok?(mission?.reward||emergency[2]+' · '+Math.max(0,r.correct*10-r.errors*5)+' points · Best chain '+longest+' · '+[10,25,50].filter(n=>longest>=n).length+'/3 stars'):
  mission?'Mira is still listening. Try a little slower.':r.correct<quota?'You reached '+r.correct+' of '+quota+' keys. Aim for '+pace+' WPM.':r.accuracy<minimum?'Slow down a little. Aim for '+minimum+'% accuracy.':i===1?'You won '+won+' sprints. Win '+Math.ceil(legs/2)+' to advance.':i===2?'Keep the fire lit until sunrise.':i===6?'Delivered '+delivery.total+' of '+required+' packages. Try each city slowly, including Space.':'Finish with at least one shield.'},

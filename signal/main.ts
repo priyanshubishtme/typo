@@ -47,6 +47,7 @@ import {tourCamera} from './tour-camera'
 import {spacewalk} from './spacewalk'
 import {nightSky} from './sky'
 import {nightLine} from './night-line'
+import {welcome} from './welcome'
 import {warmup} from './warmup'
 import {silence,mix} from './sound'
 import {createElement,Settings,Menu,Compass,User,Info,Volume2,ChartSpline,TrainFront,CloudMoon,CodeXml,Coffee,ChevronRight,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
@@ -107,8 +108,9 @@ function home(){
  <a href="#missions" class="nightTitle">Night missions ${icon(ChevronRight)}</a>
  <div class="missionGrid">${nightLinks()}</div></section>
  <div class="deskTools"><div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D</button><button id="roomMode">3D</button></div>
- <a class="districtLink" href="#night">Night district ↗</a><a class="flyOut" href="#eva">Fly through window ↗</a><a class="walkLink" href="#walk">Walk inside</a><a href="#insights">Insights</a><a href="#systems/1">Systems</a></div></div>
+ <a class="districtLink" href="#night">Night district ↗</a><a class="flyOut" href="#eva">Fly through window ↗</a><a class="walkLink" href="#walk">Walk inside</a><button id="firstTour">Guide</button><a href="#systems/${nextSystem()+1}">Systems</a></div></div>
  `
+ welcome()
  warmup()
  tourCamera(false)
  const display=()=>{
@@ -133,20 +135,27 @@ function home(){
    cleanups.add(()=>clearInterval(task))
  }
 }
+function nextSystem(){
+ const i=SYSTEMS.findIndex((_,n)=>!data.extra['systemQuiz'+n])
+ return i<0?0:i
+}
 function gallery(){
  const id=Number(location.hash.split('/')[1])-1
  const i=SYSTEMS[id]?id:0
  const s=SYSTEMS[i]
  const powered=data.lesson>i
+ const first=nextSystem()
+ const locked=!data.extra['systemQuiz'+i]&&i!==first
  inspectSystem(i)
  main.innerHTML=`<section class="panel inspection">
  <small>STATION TOUR · ${pad(i+1)} / 07</small>
  <h2>${s.name}</h2><small style="color:${powered?s.color:'#ffb87d'}">● ${powered?'ONLINE':'OFFLINE'}</small>
  <p>${s.blurb} ${powered?s.onlineLine:'Complete lesson '+(i+1)+' at 95% accuracy to bring this system online.'}</p>
- <div class="actions"><button id="quizStart" class="btn hot">${data.extra['systemQuiz'+i]?'Replay puzzle':'Solve puzzle'}</button>${link('home','Back to desk')}</div>
+ ${locked?link('systems/'+(first+1),'Solve '+SYSTEMS[first].name+' first →','btn hot'):''}
+ <div class="actions"><button ${locked?'disabled':''} id="quizStart"  class="btn hot">${data.extra['systemQuiz'+i]?'Replay puzzle':'Solve puzzle'}</button>${link('home','Back to desk')}</div>
  <section id="quizBoard" hidden></section><div class="row switches">${SYSTEMS.map((sys,j)=>link('systems/'+(j+1),sys.name,j===i?'selected':'')).join('')}</div>
  </section>`
- systemQuiz(i)
+ if(!locked)systemQuiz(i)
 }
 function route(){
  try{renderPage()}catch(error){

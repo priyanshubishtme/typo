@@ -12,9 +12,20 @@ export function diner(){
  main.innerHTML=`<section id="diner">
  <canvas tabindex="0" aria-label="Walk with WASD or arrows. Drag to look. Enter opens the nearest station."></canvas>
  <div class="dinerBar"><b>Night Owl</b><a href="#${spots[0][1]}">${data.afterHours?'Continue':'Start'} After hours · ${data.afterHours}/6</a>
- <a href="#nightline">Night Line ↗</a><details><summary>Destinations</summary><a href="#night">Walk outside ↗</a><a href="#sky">Night Sky ↗</a>${spots.map(([name,path])=>`<a href="#${path}">${name}</a>`).join('')}</details></div>
- <div class="dinerHelp"><span>Start at Booth 9 · Click a sign or walk with WASD</span><button id="visit" class="btn hot">Walk up to a sign</button>
+ <a href="#nightline">Night Line ↗</a><button id="owlGuide">How to play</button><details><summary>Destinations</summary><a href="#night">Walk outside ↗</a><a href="#sky">Night Sky ↗</a>${spots.map(([name,path])=>`<a href="#${path}">${name}</a>`).join('')}</details></div>
+ <div class="dinerHelp"><span>Booth 9 · Solve the mystery of tomorrow’s receipt</span><button id="visit" class="btn hot">Walk up to a sign</button>
  <div>${['↶','↑','↓','↷'].map((s,i)=>`<button class="btn" data-walk="${['arrowleft','w','s','arrowright'][i]}">${s}</button>`).join('')}</div></div></section>`
+ const guide=document.createElement('dialog')
+ guide.className='welcome owlGuide'
+ guide.ariaLabel='Night Owl case guide'
+ guide.innerHTML=`<small>NIGHT OWL · AFTER HOURS</small><h2>A receipt from tomorrow</h2>
+ <p>At Booth 9, someone has paid for two coffees a day early. Follow six linked cases to find the missing passengers. This investigation has its own save.</p>
+ <ol><li>Open the next case at Booth 9.</li><li>Compare the dialogue with the clue and choose an answer.</li><li>Type the dispatch to unlock the next case.</li></ol>
+ <p>For a separate puzzle, find Rafi’s laptop and turn the tracks in Night Line. Each train lights a Night Sky beacon.</p>
+ <div class="actions"><a class="btn hot" href="#${spots[0][1]}">Go to Booth 9 →</a><button class="btn">Explore diner</button></div>`
+ main.append(guide)
+ $('#owlGuide').onclick=()=>guide.showModal()
+ guide.querySelector('button')!.onclick=()=>guide.close()
  const canvas=$<HTMLCanvasElement>('#diner canvas')
  let renderer:T.WebGLRenderer
  try{renderer=new T.WebGLRenderer({canvas,antialias:data.graphics==='High'})}
@@ -181,7 +192,7 @@ export function diner(){
    else $('.dinerBar summary').click()
  }
  window.addEventListener('keydown',e=>{
-   if(talk.open||e.ctrlKey||e.altKey||e.metaKey||e.target instanceof HTMLInputElement)return
+   if(guide.open||talk.open||e.ctrlKey||e.altKey||e.metaKey||e.target instanceof HTMLInputElement)return
    if(e.key==='Escape')location.hash='home'
    if(e.key==='Enter'&&e.target===canvas)enter(near)
    if(e.key.startsWith('Arrow'))e.preventDefault()

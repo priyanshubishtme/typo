@@ -25,3 +25,78 @@ body[data-page=systems] .inspection{background:#14172df5;border:1px solid #59597
 .flightDeck .flightButtons select{max-width:150px;background:#191c35;color:#fff;border:1px solid #7678a1;border-radius:9px;padding:6px}
 .flightDeck .flightButtons [hidden]{display:none}
 .flightDeck #door,.flightDeck #pilot{background:#ffcf89;color:#19172a;font-weight:700}
+
+body[data-page] header #goBack{position:relative;isolation:isolate;z-index:2;flex:0 0 38px;display:inline-flex;align-items:center;margin:0}
+body[data-page] header:has(#goBack) .brand{position:static;margin:0;transform:none}
+body #routine .calendar button:disabled{background:#171a30;border:1px dashed #42445e;color:#a1a5bb;opacity:1;cursor:not-allowed}
+body #routine .calendar button{font-size:13px;white-space:nowrap}
+body #routine .calendar button[aria-current]{outline:2px solid #87e7dd;outline-offset:1px}
+body .flight #routine{background:#15182e;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+body .flight #routine .calendar{grid-template-columns:repeat(6,minmax(0,1fr))}
+body .flight #routine section{background:#202440;padding:20px}
+body .flight .todayDrill{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.todayDrill p{font:16px/1.6 var(--mono);overflow-wrap:anywhere}
+.todayDrill .actions{flex-wrap:wrap}
+body .earthMail{max-width:760px;margin:auto;background:#1b1e36}
+.earthMail .row{justify-content:space-between;margin-bottom:32px}
+.earthMail details{background:#13162b;border-radius:12px;margin-bottom:10px;padding:16px}
+.earthMail summary{cursor:pointer;color:#ffcd8a}
+.earthMail .btn{margin-top:24px;width:fit-content}
+body[data-page] main .console:not(:has(.viewport))>.row{background:linear-gradient(#33374e,#26293f);border:1px solid #575c78;border-bottom:0;border-radius:14px 14px 0 0;padding:6px 12px;gap:6px}
+body[data-page] main .console:not(:has(.viewport)) .crt{background:radial-gradient(ellipse at 50% 0,#242b45,#101326 85%);border:1px solid #535a78;box-shadow:inset 0 2px 12px #050919a6,0 6px 12px #08091633;border-radius:0 0 14px 14px;padding:clamp(8px,1.3vh,16px) 3%}
+body[data-page] main .console:not(:has(.viewport)) #rating:not([hidden]){display:flex;align-items:center;justify-content:center;height:auto;gap:0;margin:6px auto;font:13px/1.45 var(--mono);color:#dce2fa}
+body[data-page] main .console:not(:has(.viewport)) #rating span{padding:0 14px;white-space:nowrap}
+#rating span+span{border-left:1px solid #535973}
+body[data-page] main .console:not(:has(.viewport)) #rating b{font-size:17px;color:#83efda}
+body .console:not(:has(.viewport)) #cue{text-align:center;color:#c6cce2}
+body .console:not(:has(.viewport)) #line{line-height:1.52}
+body .console:not(:has(.viewport)) #hint{color:#a8e5ec}
+body #reach{color:#92eee2;font:600 17px/1.5 var(--mono)}
+@media(max-width:850px){body .flight #routine{grid-template-columns:minmax(0,1fr);padding:14px}}
+@media(max-width:620px){
+ body[data-page] main .console:not(:has(.viewport)) #rating span{padding:0 6px;font-size:11px}
+ body[data-page] main .console:not(:has(.viewport)) #rating b{font-size:14px}
+ body[data-page] main .console:not(:has(.viewport))>.row{padding:4px;flex-wrap:wrap}
+ body[data-page] header:has(#goBack){padding-inline:8px;gap:5px}
+}
+
+body .airplay #leaveTV:not([hidden]){display:flex;position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;padding:10px 14px;background:#ffcf8f;color:#18162a;font-size:14px;border-radius:10px;box-shadow:0 3px 16px #08081877;z-index:100}
+body .airplay .airTV{position:relative}
+body .airplay #watchFilm:not([hidden]){position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);background:#10152cec;border:1px solid #e9ca9d;color:#ffda9d;border-radius:24px;padding:10px 16px;white-space:nowrap}
+body .airplay #movie{cursor:pointer}
+body .airplay #typingStage:not(.inlineCue) #nowLine{display:none}
+body .airplay #typingStage:focus-within{outline:2px solid #82e8d6;outline-offset:2px}
+body .airplay .inlineCue #nowLine{cursor:text}
+body .airplay .airMetrics span{text-align:center;font-variant-numeric:tabular-nums}
+body .airplay .airMetrics span b{display:block}
+body .airplay #upNext{color:#c1c9e4}
+body header .tools a[aria-label=Settings]{border-radius:10px;background:#272a43;border-color:#515678}
+@media(min-width:1150px){body header .tools a[aria-label=Settings]{width:auto;padding-inline:12px}body header .tools a[aria-label=Settings]:after{content:'Settings';font-size:14px}}
+
+body[data-page] main .console:not(:has(.viewport)) #line{height:4lh;line-height:1.55}
+body[data-page] main .console.focusText:not(:has(.viewport)) #line{height:6lh}
+body[data-page=course]:not(.immersive):has(#desk)::before,body[data-page=course]:not(:has(#desk))::before{background:radial-gradient(ellipse at 50% 0,#292b48,#101225 80%)}
+body[data-page=course][data-view=operator] main:not(:has(.console)),body[data-page=course] .syllabus .panel.warm,body[data-page=course] .sequence button.tile:not(.focus){background:#1b1e34;border-color:#464a66}
+body[data-page=course] .sequence button.tile.focus{background:#292c47}
+body[data-page=course] main #tempo{background:#171a32}
+body:not(.immersive) main:is(:has(.console),:has(#lessonList)) #desk{background:linear-gradient(#343952,#1a1e35);border:1px solid #565c7a;box-shadow:0 4px 0 #0b0e20}
+body .manifest progress{width:100%;height:7px;accent-color:#78e7d6;margin:14px 0}
+body[data-page=settings] .panel label{gap:10px;border-bottom:1px solid #ffffff14;padding-block:12px}
+body[data-page=settings] input{accent-color:#7edccc}
+body[data-page=settings] .panel input[type=checkbox]{width:20px;height:20px}
+body[data-page=settings] .panel input[type=range]{min-width:0;max-width:46%}
+@media(max-width:620px){
+ body[data-page=course] main:has(#lessonList) p{font-size:15px;line-height:1.4;margin:8px 0}
+ body[data-page=course] main:has(#lessonList) .row{gap:6px}
+ body[data-page=course] main:has(#lessonList) .row .btn{padding:9px;font-size:14px}
+ body[data-page=course] main:has(#lessonList) #reach{font-size:15px}
+ body[data-page] main .console:not(:has(.viewport)) #line{height:5lh}
+}
+@media(max-height:600px){body[data-page] main .console:not(:has(.viewport)) #line{height:3lh}}
+
+body[data-page=course] main:has(#lessonList) #desk kbd:not(.lit){background:linear-gradient(#393854,#2f2f48);color:#faf7ff;box-shadow:0 3px #090a18}
+body[data-page=course] main:has(#lessonList) #desk kbd.lit{background:#ffce89;color:#17152a}
+@media(max-width:620px){
+ body[data-page=course] main:has(#lessonList) #desk kbd{height:clamp(24px,7.6vw,39px);font-size:11px;margin-block:3px}
+ body[data-page=course] main:has(#lessonList) #desk kbd.dark{font-size:9px}
+}

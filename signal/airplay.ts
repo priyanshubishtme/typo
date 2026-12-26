@@ -80,6 +80,7 @@ export function airplay(){
    $('.airplay').classList.toggle('watching',wide)
    if(!wide)setCinema(false)
    $('#wideTV').hidden=!wide
+   $('#watchFilm').hidden=!wide||!!song.live||!video.paused||video.currentTime>0
 
 
    $('#angle').hidden=!active
@@ -102,9 +103,13 @@ export function airplay(){
  }
  function setCinema(wide:boolean){
    $('.airplay').classList.toggle('cinema',wide)
+   $('#leaveTV').hidden=!wide
    $('#wideTV').textContent=wide?'Exit cinema':'Expand TV'
    $('#wideTV').setAttribute('aria-pressed',String(wide))
  }
+ $('#leaveTV').onclick=()=>{setCinema(false);$('#wideTV').focus()}
+ $('#watchFilm').onclick=()=>{jump(0);void play(false)}
+ video.onclick=()=>btn('playMusic').click()
  $('#wideTV').onclick=()=>{setCinema(!$('.airplay').classList.contains('cinema'));stage.focus({preventScroll:true})}
 
  $('#readLine').onclick=()=>{
@@ -139,9 +144,9 @@ export function airplay(){
    stage.classList.toggle('inlineCue',session.graded)
    const answer=session.graded?typed:session.draft
    if(input.value!==answer)input.value=answer
-   input.placeholder=done?'Finished':waiting?'Finish this line to continue':video.paused?'Press Play to start':cue?'Type the highlighted words…':session.graded?'Listen for the next line…':'Type what you hear…'
+   input.placeholder=done?'Finished':waiting?'Finish this line to continue':video.paused?'Type to start dictation…':cue?'Type the highlighted words…':session.graded?'Listen for the next line…':'Type what you hear…'
    if(done)line.textContent='Track complete'
-   else if(!session.graded)line.textContent=session.draft||'Type what you hear'
+   else if(!session.graded)line.textContent=''
    else if(!cue)line.textContent=preview?next.text:next?'Get ready…':'Instrumental outro'
    else{
      let n=0
@@ -155,7 +160,7 @@ export function airplay(){
      if(line.scrollHeight>line.clientHeight)line.scrollTop=(line.querySelector<HTMLElement>('.caret')?.offsetTop||0)-22
      else line.scrollTop=0
    }
-   $('#upNext').textContent=done?'':preview?'First line  /  Press Play to begin':waiting?'Waiting · Finish this line to resume':!session.graded?'Enter saves a timed line · No reference score':next?'Next  /  '+next.text:''
+   $('#upNext').textContent=done?'':preview?'Type here to start · Backspace corrects':waiting?'Waiting · Finish this line to resume':!session.graded?'Enter saves a timed line · No reference score':next?'Next  /  '+next.text:''
    btn('repeatLine').disabled=!cue||!!song.live
    btn('nextLine').disabled=!next||!!song.live
    metrics()
@@ -241,12 +246,13 @@ export function airplay(){
    $('#tapeName').textContent=item.title
    $('#artist').textContent=item.artist
    silence();present()
+   btn('watchFilm').hidden=!item.video||!!item.live
    video.playbackRate=Number(speed.value)
    $('#speechLang').hidden=$('#listen').hidden=!item.file||item.id==='demo'
    $('#credit').hidden=!!item.live||!!item.file&&item.id!=='demo'
    $('#editText').textContent='Lyrics & sync'
    const loading=!!item.source&&!item.cues&&!item.lines
-   btn('editText').disabled=btn('playMusic').disabled=loading
+   btn('watchFilm').disabled=btn('editText').disabled=btn('playMusic').disabled=loading
    video.removeAttribute('src');video.load()
    const src=url||item.record!
    if(item.live&&/\.m3u8($|\?)/i.test(src)&&!video.canPlayType('application/vnd.apple.mpegurl'))void connect(src,id)
@@ -263,16 +269,20 @@ export function airplay(){
      }catch{if(id!==tuning||disposed)return;note('Lyrics unavailable. Drop a caption file to practise.')}
    }
    if(item.genre==='Instrumentals'&&!item.lines){item.lines=practice(item,duration()||300);item.kind='Beat drill'}
-   reset();btn('editText').disabled=btn('playMusic').disabled=false
-   note(item.kind==='Timed drill'?'Timed practice phrases · No lyric matching. Add your own text in Lyrics & sync.':item.kind==='Beat drill'?'Instrumental · Type the practice lines in time.':session.graded?'Play starts at the first line. Escape pauses.':item.file?'Choose a language and Transcribe, or drop a caption file.':'Drop timed captions or type by ear. Press Enter after each line.')
+   reset();btn('watchFilm').disabled=btn('editText').disabled=btn('playMusic').disabled=false
+   note(item.kind==='Timed drill'?'Timed practice phrases · No lyric matching. Add your own text in Lyrics & sync.':item.kind==='Beat drill'?'Instrumental · Type the practice lines in time.':session.graded?'Type on the highlighted line. Wait for me pauses playback until you finish.':item.file?'Choose a language and Transcribe, or drop a caption file.':'Drop timed captions or type by ear. Press Enter after each line.')
    if(loading&&!session.graded)note('Timing unavailable. Retry the track or drop captions.')
  }
  video.onloadedmetadata=()=>{
+   $('#watchFilm').hidden=!song.video||!!song.live||!video.paused||video.currentTime>0
    video.playbackRate=Number(speed.value)
    if(!session.hits&&song.lines&&!song.cues)reset()
    tick()
  }
- video.onerror=()=>note('Could not play this file. Try MP3, MP4 or WebM.')
+ video.onerror=()=>{
+   if(!video.getAttribute('src')||disposed)return
+   note(video.error?.code===2?'Network interrupted. Choose Play to retry.':'This browser could not decode the recording. Try MP4 with H.264 or WebM.')
+ }
  function jump(t:number){
    if(song.live||!duration())return
    waiting=done=false
@@ -281,9 +291,10 @@ export function airplay(){
  }
  async function play(first=true){
    silence()
+   if(video.error&&!song.live)video.load()
    if(done){reset();jump(0)}
    const id=tuning
-   if(first&&video.currentTime===0&&session.cues[0]?.start>1&&!song.live){
+   if(first&&video.currentTime===0&&session.cues[0]?.start>0&&!song.live){
      if(!duration())await new Promise<void>(resolve=>{
        video.addEventListener('loadedmetadata',()=>resolve(),{once:true})
        setTimeout(resolve,4000)
@@ -296,6 +307,7 @@ export function airplay(){
  }
  function playback(){
    const live=!video.paused
+   $('#watchFilm').hidden=!song.video||!!song.live||live||video.currentTime>0||waiting
    if(live){
      waiting=false;if(!session.graded||active>=0)session.resume()
      if(document.activeElement!==input)stage.focus({preventScroll:true})
@@ -345,14 +357,15 @@ export function airplay(){
      e.preventDefault();skip(e.key==='ArrowLeft'?-15:15);return
    }
    if(e.key==='Escape'){waiting=false;video.pause();playback();render();return}
-   if((e.target!==stage&&e.target!==input)||e.key.length!==1&&!['Backspace','Enter'].includes(e.key))return
+   const idle=video.paused&&!waiting&&!done&&e.target===document.body
+   if((e.target!==stage&&e.target!==input&&!idle)||e.key.length!==1&&!['Backspace','Enter'].includes(e.key))return
    e.preventDefault()
    if(!e.repeat)submit(e.key)
  }
  document.addEventListener('keydown',key)
  stage.onclick=()=>{
    input.focus()
-   if(video.paused&&!waiting&&!done&&!btn('playMusic').disabled)void play()
+   if(!session.graded&&video.paused&&!waiting&&!done&&!btn('playMusic').disabled)void play()
  }
  input.onpaste=e=>e.preventDefault()
  input.ondrop=e=>e.preventDefault()
@@ -371,9 +384,12 @@ export function airplay(){
  })
  input.oninput=()=>{if(!composing)render()}
  function submit(k:string){
-   if(video.paused&&!waiting||done)return
+   if(done||btn('playMusic').disabled)return
+   const starting=video.paused&&!waiting
+   if(starting&&k.length===1)void play()
    tick()
-   session.key(active,k,video.currentTime)
+   const index=active<0&&video.currentTime===0&&session.graded?0:active
+   session.key(index,k,video.currentTime)
    render()
    if(waiting&&session.answers[active]===session.cues[active]?.text)void play(false)
  }

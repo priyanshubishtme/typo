@@ -3,13 +3,13 @@ import {$,main,data,save,link,permanent} from './state'
 import {tune,speak,silence,mix,keySound,fx} from './sound'
 export function settings(){
  main.innerHTML=`<small>STATION CONTROL</small><h2>Settings</h2>
- <div class="grid"><div class="panel"><h3>Picture</h3>
+ <div class="grid"><div class="panel"><h3>Display &amp; typing</h3>
  <label>Graphics <select id="graphics">${['High','Medium','2D'].map(g=>`<option ${g===data.graphics?'selected':''}>${g}</option>`).join('')}</select></label>
  <label>Reduce motion <input type="checkbox" id="motion" ${data.motion?'':'checked'}></label>
- <label>3D hand guides <input type="checkbox" id="hands" ${data.hands?'checked':''}></label>
+ <label>Show hands in 3D <input type="checkbox" id="hands" ${data.hands?'checked':''}></label>
  <label>Live speed and accuracy <input type="checkbox" id="showRate" ${data.liveRating?'checked':''}></label>
  <label>Large typing text <input type="checkbox" id="bigText" ${data.largeText?'checked':''}></label>
- <p>2D uses a flat keyboard and animated pixel scenes. Reduce motion stops camera drift and prints dialogue instantly.</p>
+ <p>Choose High for the full 3D desk, Medium for smoother play or 2D for a flat keyboard. Reduce motion stops camera drift and shows dialogue instantly.</p>
  ${link('credits','Credits ↗')}</div>
  <div class="panel"><h3>Audio mixer</h3><p>Use the speaker in the header to mute everything.</p>
  ${['Key clicks','Game effects','Music','Narrator'].map((s,i)=>`<label>${s} <input type="range" value="${data.volume[i]}" min="0" max="100"><output>${data.volume[i]||'Off'}</output></label>`).join('')}

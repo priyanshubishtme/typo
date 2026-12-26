@@ -115,3 +115,11 @@ Choose **Continue as guest** to practise on this device. To create a profile, ch
 - **Night district** lets you walk with WASD, click a sign or choose a destination from **Walk to**. Enter the displayed code to power the sign, then choose **Enter**. Connect all three signs to unlock **Call the last bus**. Deliver the dispatch at 90% accuracy to meet the passengers at Booth 9.
 - **Cloud walk** has three reversed codes. Decode them to open the relay finale. Survey all four planets for the sky courier ending.
 - **Night Owl** opens the diner. Choose **Start After hours** or **Continue After hours** for the next mystery. Use **Destinations** to visit the laptop and other stops without walking.
+
+## Daily challenge and media controls
+
+Flight log shows your current challenge day and the dates of completed days. Finishing a scored session counts once per local calendar day. Attempts that you leave early do not count. Replay a completed day at any time. Future days stay locked even when opened directly. Today’s practice cycles through all 100 exercises in a shuffled order, with the same exercise available all day.
+
+In Course, use **Hear instructions** to pause the demo and hear the current finger movement. The narrator needs sound enabled. **Next key** advances one step. The ␣ symbol means one tap of the space bar. Guided practice waits for a correct key before moving on.
+
+In Media, focus the highlighted line and start typing. **Play** starts at the first timed cue. **Play from beginning** includes the video introduction. **Wait for me** holds playback until you finish the line. Use **Exit expanded TV** or Escape to leave cinema view. Files without timed text have one dictation field. Enter saves a line.

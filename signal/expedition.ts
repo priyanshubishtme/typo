@@ -10,15 +10,18 @@ import type {islandModel} from './archipelago'
 const locations=['Records office','Radio tower','Bus stop','Night Owl diner','Camp','North antenna','Lighthouse']
 export function expedition(){
  if(location.hash==='#map/inbox'){
-   main.innerHTML=`<section class="panel"><div class="row">${link('map','← Rescue route')}${link('test','Send transmission')}</div><h2>Inbox from Earth</h2>
-   ${data.mail.map(i=>`<p>${pad(i+1)} · ${earthMessages[i]}</p>`).join('')||'<p>Type ten correct characters in a test to receive a message from Earth.</p>'}</section>`
+   main.innerHTML=`<section class="panel earthMail"><div class="row">${link('map','← Rescue route')}${link('test','Send transmission')}</div>
+   <small>EARTH LINK · ${data.mail.length} RECEIVED</small><h2>Inbox from Earth</h2>
+   <p>Type ten correct characters in a typing test to receive a message. Open a dispatch to read it.</p>
+   ${[...data.mail].reverse().map((i,j)=>`<details ${j?'':'open'}><summary>Dispatch ${pad(i+1)} ${j?'':' · Latest'}</summary><p>${earthMessages[i]}</p></details>`).join('')}
+   ${link('story/'+Math.min(8,data.chapter+1),data.chapter===7?'See ending':'Resume rescue · '+locations[data.chapter],'btn hot')}</section>`
    return
  }
  const chapter=Math.min(data.chapter,6)
  main.innerHTML=`<div class="chartHeader"><div><small>THE LAST SIGNAL · ${data.chapter}/7 CHAPTERS</small><h2>Rescue route</h2></div><a class="btn" href="#after/${Math.min(data.afterHours+1,6)}">After Hours · ${data.afterHours}/6 ↗</a></div>
  <div class="case"><div><div class="island">${locations.map((name,i)=>`<button title="${name}" aria-label="${i+1} · ${name}" data-id="${i}">${i+1}</button>`).join('')}</div>
  <div class="mapTools"><span id="chartType">Island chart</span><button id="leftTurn" aria-label="Rotate left">↶</button><button id="resetView">Reset</button><button id="rightTurn" aria-label="Rotate right">↷</button><button id="zoomMap">Zoom</button><button id="zoomOut" aria-label="Zoom out" title="Zoom out">${glyph(ZoomOut)}</button></div></div>
- <aside class="manifest"><small id="missionLabel"></small><h3 id="missionName"></h3><p id="missionGoal" aria-live="polite"></p><div class="board"></div></aside></div>
+ <aside class="manifest"><progress aria-label="Rescue chapters completed" max="7" value="${data.chapter}"></progress><small id="missionLabel"></small><h3 id="missionName"></h3><p id="missionGoal" aria-live="polite"></p><div class="board"></div></aside></div>
  <div class="letters"><div class="actions">${link('map/inbox',glyph(Mail)+'Inbox ('+data.mail.length+')')}<button id="resumeStory" class="btn hot">${data.chapter===7?'See ending':data.chapter||data.storyLine?'Continue rescue':'Start rescue'}</button></div></div>`
  $('.manifest').prepend($('.letters'))
  for(const [id,label,icon] of [['leftTurn','Rotate left',RotateCcw],['rightTurn','Rotate right',RotateCw],['resetView','Reset view',Focus],['zoomMap','Zoom in',ZoomIn]] as const){

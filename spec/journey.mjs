@@ -12,7 +12,7 @@ try{
  p.setDefaultTimeout(18000)
  await p.addInitScript(()=>localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]??=JSON.stringify({graphics:'2D',mute:true,motion:false}))
  await go('welcome')
- await click('.welcomeNav [data-jump=guide]')
+ await click('#firstTour')
  await click('#nextTour')
  await p.keyboard.type('fj jf')
  assert.match(await p.textContent('#tourHint'),/Connected/)

@@ -299,7 +299,7 @@ export function play(o:Round){
      if($('#cue').textContent!==message)$('#cue').textContent=message
    }
    live.textContent=clock(limit?Math.ceil((limit-ms)/1000):Math.floor(ms/1000))
-   const value=`<b>${ms<1000?'—':Math.round(pace.wpm)}</b> WPM <b>${pace.accuracy.toFixed(1)}%</b> Accuracy <span class="keyCount">${run.input.length} chars</span>`
+   const value=`<span><b>${ms<1000?'—':Math.round(pace.wpm)}</b> WPM</span><span><b>${pace.accuracy.toFixed(1)}%</b> Accuracy</span><span class="keyCount"><b>${run.input.length}</b> chars</span>`
    if(rating.dataset.last!==value){rating.innerHTML=value;rating.dataset.last=value}
    if(limit&&!o.strict)bar.value=ms/limit
  }

@@ -20,11 +20,11 @@ export function shell(){
  <div class="airTools"><button id="findPicks">Library</button><button id="liveTV">${icon(Radio)} Live TV</button>
  <button id="past">${icon(History)} History</button>
  ${selectFile('tracks',icon(Upload)+' Import files','audio/*,video/*,.lrc,.srt,.vtt,.txt')}</div></div>
- <div class="airGrid"><div class="airDeck">
+ <button id="leaveTV" type="button" hidden>× Exit expanded TV</button><div class="airGrid"><div class="airDeck">
  <section class="receiver">
  <div class="faceplate">
  <div class="maker"><button id="wideTV" type="button" hidden>Expand TV</button><button id="angle" hidden>Reset angle</button><span id="rigTip"></span><span id="onAir">STANDBY</span></div>
- <div class="airTV"><div id="stereo" hidden></div>${deck}<video id="movie" playsinline preload="metadata" hidden></video></div>
+ <div class="airTV"><button id="watchFilm" hidden>▶ Play from beginning</button><div id="stereo" hidden></div>${deck}<video id="movie" playsinline preload="metadata" hidden></video></div>
  <div class="display"><div class="trackID"><b id="airTitle"></b><span id="artist"></span></div>
  <div id="queueBar" hidden role="group" aria-label="Playlist">
  <button id="previousSong" aria-label="Previous track">‹</button><span id="queuePosition"></span><button id="nextSong" aria-label="Next track">›</button></div>
@@ -45,7 +45,7 @@ export function shell(){
  <button id="readLine" title="Pause and read this line aloud">Hear line</button><button id="editText">${icon(FileText)} Lyrics</button></div></div>
  <div id="typingStage" tabindex="0" role="region" aria-label="Typing area. Left and right skip 15 seconds. Escape exits cinema or pauses.">
  <div class="cueIndex"></div><div id="nowLine"></div>
- <input id="singInput" aria-label="Type the current line" placeholder="Press Play to start" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"><div id="upNext"></div><progress id="pace" max="1" value="0"></progress></div>
+ <input id="singInput" aria-label="Type the current line" placeholder="Type what you hear" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"><div id="upNext"></div><progress id="pace" max="1" value="0"></progress></div>
  <div class="airMetrics" hidden><span><b id="wpm">—</b>WPM</span><span><b id="raw">—</b>Raw WPM</span>
  <span><b id="score">—</b>Accuracy</span><span><b id="errors">—</b>Errors</span><span><b id="linesDone">—</b>Lines</span></div>
  <div id="airNote" role="status"></div><div id="airResult" role="status"></div>

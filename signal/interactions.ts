@@ -81,7 +81,7 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
    if(!data.motion)scene.lean(0,0)
    else scene.lean(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5)
    document.body.classList.toggle('pointing',!!hit)
-   tip.hidden=!hit
+   tip.hidden=!hit||!!document.querySelector(".console")
    if(!hit){tip.textContent='';return}
    tip.textContent=hit.label.replace('key-','Press ').replace('Lift ','Hold and drag ')
    if(hit.page==='games'||hit.page==='progress')tip.textContent+=' · Drag to lift'

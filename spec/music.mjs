@@ -17,7 +17,8 @@ try{
  await p.goto(base+'#music')
  await ready()
  assert.equal(await p.locator('.depth').count(),0)
- assert.ok(await p.isHidden('.airMetrics'))
+ assert.ok(await p.isVisible('.airMetrics'))
+ assert.equal(await p.innerText('#score'),'—')
  await click('#readLine')
  assert.match(await p.innerText('#airNote'),/Press Play|Enable sound|speech synthesis/)
 

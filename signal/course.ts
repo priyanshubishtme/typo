@@ -1,3 +1,4 @@
+import {speak,silence} from './sound'
 import {keyPath} from './key-path'
 import {basics} from './basics'
 import {library} from './practice'
@@ -38,7 +39,7 @@ export function course(){
    'Practise a short phrase in even bursts. Read one word ahead. If accuracy falls under 95%, slow down and repeat the missed pair.'
  ]
  const icon=(i:typeof Check)=>createElement(i).outerHTML
- main.innerHTML=`<div class="repairTitle"><div><small>${data.lesson} / 7 LESSONS COMPLETE</small><h2>Typing course</h2></div><div class="actions practiceLinks"><a class="btn" href="#course/library" id="browse">Practice library ↗</a><a href="#course/place" id="place">Check my level</a></div>
+ main.innerHTML=`<div class="repairTitle"><div><small>${data.lesson} / 7 LESSONS COMPLETE</small><h2>Typing course</h2></div><div class="actions practiceLinks"><a href="#course/place" id="place">Check my level</a></div>
  </div>
  <a class="foundation" href="#course/basics"><span><small>FIRST TIME AT A KEYBOARD?</small><strong>Learn A S D F with your left hand</strong>Then add the right hand, spaces and your first words.</span><b>${data.extra.basics===8?'Review':data.extra.basics?'Resume':'Start'} · ${data.extra.basics||0}/8 →</b></a>
  <a class="pathOpen" href="#course/path">Guided practice <span>Single keys → Pairs → Words → Paragraphs</span> ↗</a><div class="syllabus"><div class="sequence">${lessons.map(([name],i)=>`<button class="tile ${i===current?'focus':''}" data-l="${i}" ${i>data.lesson?'disabled':''}>
@@ -49,8 +50,8 @@ export function course(){
  <section class="panel warm"><small>${icon(Activity)} ${SYSTEMS[current].name.toUpperCase()} · ${current>data.lesson?'LOCKED':'WARM-UP'}</small>
  <h3>${lessons[current][0]}</h3>
  <p>${current>data.lesson?'Pass '+lessons[current-1][0]+' with 95% accuracy to unlock these exercises.':lessons[current][3]}</p>
- <p>${technique[current]} <a href="#systems/${current+1}">View system ↗</a></p>
- ${current<=data.lesson?`<a class="focusDrill" href="#course/library/${current+1}">Practise ${lessons[current][0]} exercises ↗</a>`:''}
+ <p>${technique[current]}</p>
+ ${current<=data.lesson?`<a class="focusDrill" href="#course/library/${current+1}">Practice library · ${lessons[current][0]} and all 100 exercises ↗</a>`:''}
  <div class="lessonSteps"><b>1 &nbsp; Watch the keys</b><b>2 &nbsp; Type with guidance</b><b>3 &nbsp; Pass at 95% accuracy</b></div>
  <button class="btn hot" id="continue">${current>data.lesson?'Go to '+lessons[data.lesson][0]:current<data.lesson?'Repeat lesson':'Start lesson'} →</button></section>
  <div class="placementNote">${esc(data.placement)||'New here? The placement test recommends a starting pace.'}</div>
@@ -80,9 +81,9 @@ function drill(i:number,j:number){
 function lesson(i:number){
  clear()
  const [name,demo,target,tip]=lessons[i]
- main.innerHTML=`<button id="lessonList">← Course</button> <small>LESSON ${pad(i+1)} · ${SYSTEMS[i].name} · STEP 1 / 3 · WATCH</small><h2>${name}</h2><p>${tip} Follow the gold key, then start guided practice. A missed key waits for you to retry.</p>
- <div class="row"><button class="btn hot" id="guide">Guided practice →</button><button id="watch" class="btn">Pause demo</button><button id="nextKey" class="btn">Next key</button><label>Speed <select id="tempo" aria-label="Demo speed"><option value="950">Slow</option><option value="520">Normal</option><option value="270">Fast</option></select></label><code></code></div>
- <div id="reach"></div><div class="demoCopy"><b></b><span>Press Next key to step through, or type ${demo[0]} to start</span></div><div class="actions prep"><button id="allDrills">All ${i===6?16:14} exercises →</button>${drills[i].map(([title],j)=>`<button data-practice="${j}">${title} ↗</button>`).join('')}</div><div id="desk"></div>`
+ main.innerHTML=`<button id="lessonList">← Course</button> <small>LESSON ${pad(i+1)} · ${SYSTEMS[i].name} · STEP 1 / 3 · WATCH</small><h2>${name}</h2><p>${tip} Watch the gold key. Tap Space once for ␣. Guided practice waits for the right key.</p>
+ <div class="row"><button class="btn hot" id="guide">Guided practice →</button><button id="hearStep" class="btn">Hear instructions</button><button id="watch" class="btn">Pause demo</button><button id="nextKey" class="btn">Next key</button><label>Speed <select id="tempo" aria-label="Demo speed"><option value="950">Slow</option><option value="520">Normal</option><option value="270">Fast</option></select></label><code></code></div>
+ <div id="reach"></div><div class="demoCopy"><b></b><span>Step with Next key, or type ${demo[0]} to start</span></div><div id="desk"></div><div class="actions prep"><button id="allDrills">All ${i===6?16:14} exercises →</button>${drills[i].map(([title],j)=>`<button data-practice="${j}">${title} ↗</button>`).join('')}</div>`
  $('#lessonList').onclick=()=>{
    if(location.hash==='#course')window.dispatchEvent(new Event('hashchange'))
    else location.hash='course'
@@ -95,6 +96,11 @@ function lesson(i:number){
 
  const update=keyboard($('#desk'))
  let index=0,hold=false
+ $('#hearStep').onclick=()=>{
+   if(!hold)$('#watch').click()
+   speak('Vela',tip+' Watch the highlighted letter. '+$('#reach').textContent+'. Tap the space bar once for each gap. Choose guided practice to try the sequence yourself.')
+ }
+ cleanups.add(()=>silence())
  $('#watch').onclick=()=>{hold=!hold;track();$('#watch').textContent=hold?'Play demo':'Pause demo'}
  main.querySelectorAll<HTMLButtonElement>('[data-practice]').forEach(b=>b.onclick=()=>drill(i,Number(b.dataset.practice)))
  $('#nextKey').onclick=()=>{

@@ -136,7 +136,7 @@ Run the checks from another shell. Set `BROWSER_EXE` to a Chromium executable if
 
 ```powershell
 $env:TYPO_URL = "http://127.0.0.1:4391/"
-foreach ($check in "phone","missions","key-path","audio","cabinet","diner","landing","profiles","cloud","quick-play","course","expedition","studio","exterior","pilot","display","desk","arcade","night-shift","playlist","local-media","library","tv") {
+foreach ($check in "phone","visitors","missions","key-path","audio","cabinet","diner","landing","profiles","cloud","quick-play","course","expedition","studio","exterior","pilot","display","desk","arcade","night-shift","playlist","local-media","library","tv") {
     node "spec/$check.mjs"
     if ($LASTEXITCODE -ne 0) { throw "Failed $check" }
 }
@@ -147,6 +147,12 @@ foreach ($check in "phone","missions","key-path","audio","cabinet","diner","land
 `spec/phone.mjs` exercises the guide, daily rollover, a repeated day, locked routes, native text insertion, physical key events, Backspace, the mixer, and a maximised Titan window. It checks 18 routes at 320 × 568, 390 × 780, 667 × 375 and 778 × 700 in a touch-enabled Chromium context. The controls and viewport checks are automated. Before publishing, use a real phone to verify the system keyboard opening and closing, an OTG keyboard, orientation changes and audio output.
 
 `spec/cloud.mjs` verifies that a completed study day and a Titan note survive logout and a fresh browser login. Use a disposable database for this test. `spec/profiles.mjs` also checks local encrypted profiles, guest separation and certificate recovery.
+
+## Delivery and load checks
+
+The profile server indexes the production build on startup. It keeps uncompressed, Brotli and gzip versions of the HTML, JS and CSS in memory. It streams audio and video from disk. A seek requests only the selected byte range. Restart the service after replacing the build. Direct static hosting needs equivalent cache and range support from the hosting provider.
+
+`spec/visitors.mjs` runs six separate guest browser contexts concurrently. `npm run test:capacity -- --steady` starts its own loopback service with a temporary database. See [capacity measurements and limitations](CAPACITY.md) before choosing a rollout size.
 
 ## Deployment boundaries
 

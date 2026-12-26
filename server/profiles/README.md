@@ -7,3 +7,8 @@ For a public deployment use a single Node web service on beta with the same buil
 The browser encrypts the profile using the password. The server receives credentials during authentication over HTTPS and stores a separate salted scrypt verifier, username, revision and encrypted profile. This is not zero-knowledge authentication. Opaque tokens stay in memory for up to eight hours. Reload or restart requires signing in again. A stale save is rejected. Finish syncing before closing the tab. Simultaneous edits do not merge. Kept recordings remain on the original device.
 
 Cloud profiles are separate from local ones. A guest can copy progress at registration. Password recovery and self-service deletion are unavailable. Before public registration provide account support, deletion and retention policies. This beta has no public server provisioned.
+## Operating limits
+
+The single process runs two password checks at once and queues up to six more. Sign-in and registration share a budget of 40 attempts per minute across the process. Each handle also has an eight-attempt window of five minutes that clears on successful authentication. A full queue or exhausted budget returns HTTP 429 with a Retry-After value. Expiring sessions are held in memory, with a ceiling of 1,000. Save requests still use revision checks. A conflicting write returns HTTP 409.
+
+Run `npm run test:capacity -- --steady` from the repository root after a build. It uses a disposable local server and database and never contacts a deployment. Read the [measurement report](../../docs/CAPACITY.md) for the tested traffic mix and release limits.

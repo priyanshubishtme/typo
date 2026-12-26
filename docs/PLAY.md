@@ -129,3 +129,9 @@ In Media, focus the highlighted line and start typing. **Play** starts at the fi
 Select a completed day in Flight log and open **View day history** for individual reports. Dates and counts remain available after older reports leave the 100-session history. **Train a finger** starts a targeted reach drill. The finger labels assume standard US QWERTY placement. Even spacing compares the average delay into Space with the delay from Space to the next letter, using correct transitions up to two seconds apart.
 
 The rescue inbox shows the current mission before you receive any messages. Completing a typing test with ten correct characters unlocks one dispatch for the current chapter. Repeat tests in that chapter keep the original dispatch and its date.
+
+### The 3D desk
+
+In the station, click the screen for Titan Hunt. The amber button freezes or resumes the preview. During typing and arcade sessions it pauses and resumes play. The dark button toggles sound. The same housing appears around the media TV with playback controls in the lower rail.
+
+The shared model lives in `signal/display.ts`. The station and media renderers supply the geometry and textures for their respective scenes. Run `node spec/display.mjs` with `TYPO_URL` set to the preview URL to check the physical controls.

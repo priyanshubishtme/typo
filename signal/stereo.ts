@@ -1,3 +1,4 @@
+import {display} from './display'
 import {Scene,WebGLRenderer,PerspectiveCamera,Group,Mesh,MeshStandardMaterial,MeshBasicMaterial,
  PlaneGeometry,CylinderGeometry,CanvasTexture,VideoTexture,SRGBColorSpace,DirectionalLight,HemisphereLight,
  Raycaster,Vector2,Color,LinearFilter} from 'three'
@@ -106,30 +107,27 @@ export function stereo(host:HTMLElement,video:HTMLVideoElement,action:(id:string
    pick(k,key)
    plate(deck,x,-1.27,1.005,.914,.265,['↺','◀◀','▶ Ⅱ','▶▶','TV'][i],i===2?dark:'#fff3dd')
  })
- // The wide set has its own cabinet, recessed glass and a lower control rail.
- box(monitor,0,0,0,7.46,4.83,1.6,'#664433',.14)
- box(monitor,0,.01,.785,7.36,4.73,.12,'#c4ad8a',.104)
- box(monitor,0,.31,.864,7.14,4.01,.093,'#403c40',.084)
- box(monitor,0,.31,.93,7.02,3.89,.104,'#09090b',.074)
- box(monitor,0,-1.985,.87,7.12,.55,.09,dark)
- plate(monitor,-2.84,-1.98,.925,1.03,.256,'T Y P O','#ffddb3')
- for(const sign of [-1,1]){
-   for(let i=0;i<12;i++)box(monitor,sign*(1.86+i*.047),-1.98,.924,.019,.326,.014,'#514a50',.004)
- }
- for(let i=0;i<2;i++){
-   const x=2.68+.54*i
-   drum(monitor,x,-1.98,.945,.228,'#0f0e13')
-   const knob=drum(monitor,x,-1.98,1.018,.18,cream,.145)
-   pick(knob,i?'Volume up':'Volume down')
-   plate(monitor,x,-1.98,1.094,.27,.29,i?'+':'−',dark)
- }
- const lamp=drum(monitor,-2.14,-1.98,.928,.053,'#f57437')
- keys.forEach((key,i)=>{
-   const x=(i-2)*.696
-   const k=box(monitor,x,-1.981,.966,.645,.387,.195,i===2?orange:graphite,.038)
-   pick(k,key)
-   plate(monitor,x,-1.975,1.068,.555,.234,['↺','◀◀','▶ Ⅱ','▶▶','TV'][i],i===2?dark:'#fff3dd')
+ const television=display(monitor,6.92/3.82,[
+   ['restartTrack','↺'],['repeatLine','◀◀'],['playMusic','▶'],['nextLine','▶▶'],['liveTV','TV'],
+   ['Volume down','−'],['Volume up','+']
+ ],false,{
+   group:p=>{const g=new Group();p.add(g);return g},
+   block:(p,x,y,z,w,h,d,r,color,metal)=>{
+     const m=box(p,x,y,z,w,h,d,color,r)
+     m.material.metalness=metal
+     return m
+   },
+   image:(p,x,y,z,w,h,c)=>{
+     const map=new CanvasTexture(c)
+     map.colorSpace=SRGBColorSpace;map.minFilter=LinearFilter
+     const face=new Mesh(new PlaneGeometry(w,h),new MeshBasicMaterial({map,transparent:true,toneMapped:false,depthWrite:false}))
+     face.position.set(x,y,z);p.add(face)
+     return face
+   }
  })
+ television.root.position.copy(screen.position)
+ television.root.scale.setScalar(3.82)
+ for(const key of television.buttons)pick(key.face,key.face.name)
  pick(screen,'playMusic')
  const cursor=new Vector2(),ray=new Raycaster()
  let hover:Mesh|undefined,frame=0,last=0,enabled=true,tv=false,rotation=0,dirty=true
@@ -149,7 +147,7 @@ export function stereo(host:HTMLElement,video:HTMLVideoElement,action:(id:string
    const rect=canvas.getBoundingClientRect()
    cursor.set((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2)
    ray.setFromCamera(cursor,camera)
-   return ray.intersectObjects(targets.filter(m=>m.parent?.visible&&m.visible&&(!tv||m!==tapeHit)),false)[0]?.object as Mesh|undefined
+   return ray.intersectObjects(targets.filter(m=>m.parent?.visible&&m.visible&&(m.parent===television.root?tv:!tv||m===screen)),false)[0]?.object as Mesh|undefined
  }
  function highlight(mesh?:Mesh){
    if(hover&&hover!==screen)(hover.material as MeshStandardMaterial).emissive.set(0)
@@ -164,13 +162,14 @@ export function stereo(host:HTMLElement,video:HTMLVideoElement,action:(id:string
  canvas.style.touchAction='none'
  canvas.onpointerdown=e=>{
    moved=false
+   if(tv){television.press(hit(e)?.name||'',true);dirty=true;canvas.setPointerCapture(e.pointerId)}
    if(hit(e)===tapeHit&&Number.isFinite(video.duration)){
      scrub={x:e.clientX,time:video.currentTime};canvas.setPointerCapture(e.pointerId)
    }else{
      turning={x:e.clientX,y:e.clientY,yaw:rotation,pitch:tilt};canvas.setPointerCapture(e.pointerId)
    }
  }
- canvas.onpointerup=canvas.onpointercancel=()=>{scrub=undefined;turning=undefined}
+ canvas.onpointerup=canvas.onpointercancel=()=>{scrub=undefined;turning=undefined;if(tv){for(const b of television.buttons)television.press(b.face.name,false);dirty=true}}
  canvas.onpointermove=e=>{
    if(turning){
      const dx=e.clientX-turning.x,dy=e.clientY-turning.y
@@ -203,7 +202,7 @@ export function stereo(host:HTMLElement,video:HTMLVideoElement,action:(id:string
    if(Math.abs(rig.rotation.x-tilt)>.001){rig.rotation.x+=(tilt-rig.rotation.x)*(data.motion?.28:1);dirty=true}
    if(Math.abs(rig.rotation.y-rotation)>.001){rig.rotation.y+=(rotation-rig.rotation.y)*(data.motion?.22:1);dirty=true}
    if(tv){
-     lamp.material.emissive.set(video.paused?0:'#ff5f28')
+     television.update(video.muted?0:Math.round(video.volume*7),!video.paused)
      const ratio=video.videoWidth/video.videoHeight
      const width=6.92*monitor.scale.x
      screen.visible=!!ratio&&video.readyState>=2

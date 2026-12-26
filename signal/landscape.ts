@@ -135,11 +135,11 @@ export function vista(){
 export function grain(){
  const c=surface(1024,512),r=dice()
  const rect=pixel(c)
- rect(0,0,1024,512,'#764433')
- for(let j=0;j<10500;j++){
+ rect(0,0,1024,512,'#80513d')
+ for(let j=0;j<6200;j++){
    const x=r()*1024,y=r()*512
-   rect(x,y,r()*150,1,r()<.58?'#180e0d19':'#ed995f15')
+   rect(x,y,r()*240,1,r()<.58?'#23151112':'#ecbd7915')
  }
- for(let j=0;j<512;j+=102)rect(0,j,1024,2,'#31212b')
+ for(let j=0;j<512;j+=170)rect(0,j,1024,1,'#422e27')
  return c.canvas
 }

@@ -1,6 +1,7 @@
+import {display} from './display'
 import {totalCases} from './cases'
 import {Group,Mesh,BoxGeometry,CylinderGeometry,SphereGeometry,TorusGeometry,MeshStandardMaterial,MeshBasicMaterial,
- TubeGeometry,CatmullRomCurve3,Vector3,CanvasTexture,PlaneGeometry,SRGBColorSpace,NearestFilter,PointLight,ExtrudeGeometry,Shape,Color} from 'threepipe'
+ TubeGeometry,CatmullRomCurve3,Vector3,CanvasTexture,PlaneGeometry,SRGBColorSpace,NearestFilter,PointLight,ExtrudeGeometry,Shape} from 'threepipe'
 import {targets,flight,gates} from './flight-plan'
 import {earth} from './earth'
 import {data} from './state'
@@ -14,14 +15,14 @@ export function cabin(scene:StationScene){
  parent.name='Night watch'
  const consoleGroup=scene.viewer.scene.getObjectByName('console')!
  const old=consoleGroup.parent!.children.filter(o=>o!==consoleGroup&&o!==scene.vela.group&&o.visible&&(o instanceof Group||o instanceof Mesh))
- const dark='#201a1d',cream='#d2b182',amber='#fb7736',green='#65f2aa'
+ const dark='#201a1d',cream='#d2b182',amber='#fb7736'
  function group(p:Group,x:number,y:number,z:number){
    const g=new Group(); g.position.set(x,y,z);p.add(g);return g
  }
  function solid(p:Group,geo:BoxGeometry|SphereGeometry|CylinderGeometry|TorusGeometry|ExtrudeGeometry,
  x:number,y:number,z:number,color:string,light=false){
    const m=new Mesh(geo,new MeshStandardMaterial({color,roughness:.66,metalness:.09,
-     emissive:light?color:'#000000',emissiveIntensity:light?1:0}))
+     emissive:light?color:'#000000',emissiveIntensity:1}))
    m.position.set(x,y,z)
    p.add(m)
    return m
@@ -185,69 +186,53 @@ export function cabin(scene:StationScene){
  shelf.material.map=new CanvasTexture(grain())
  shelf.material.map.colorSpace=SRGBColorSpace
  box(parent,0,.558,1.31,7,.033,.012,'#ac6443')
- box(parent,0,.622,.49,1.65,.007,.7,'#2c2827')
+ // Double welt around a graphite desk pad.
+ box(parent,0,.622,.57,1.69,.008,.79,'#875638')
+ box(parent,0,.627,.57,1.67,.003,.77,'#242529')
  shade(parent,0,.628,.47,1.95,.98)
  shade(parent,.1,.622,-.32,2.5,1.18)
- wire([[-.69,.65,.41],[-.8,.645,.39],[-.86,.647,.311],[-.795,.646,.201],[-.63,.65,.17],[-.56,.7,.06]],.009,'#231c21')
+ wire([[-.69,.65,.41],[-.8,.645,.39],[-.86,.647,.311],[-.795,.646,.201],[-.63,.65,.17],[-.56,.65,.06],[-.42,.65,-.115],[-.21,.65,-.18],[.02,.65,-.26]],.009,'#231c21')
  wire([[.59,.634,.294],[.739,.638,.311],[.841,.648,.247],[.932,.649,.142],[1.6,.646,.055],[1.69,.68,-.446],[1.2,.695,-.61]],.012,'#3e2920')
  const crt=group(parent,.07,.626,-.385)
  crt.rotation.y=-.115
- box(crt,0,.055,0,1.49,.11,.75,'#9a7651',.024)
- box(crt,0,.113,0,1.44,.012,.723,dark)
- box(crt,0,.646,0,1.47,1.065,.707,cream,.075)
- box(crt,0,.65,.368,1.392,.991,.026,'#674a35',.061)
- box(crt,0,.65,.39,1.38,.975,.039,'#c9a577',.06)
- box(crt,0,.69,.412,1.293,.843,.027,'#4a362b',.067)
- box(crt,0,.69,.429,1.265,.814,.018,'#140f12',.065)
- // Glass gasket, phosphor status strip and channel badge on the lower bezel.
- box(crt,0,1.105,.443,1.14,.008,.009,'#b99775')
- box(crt,0,.279,.445,1.14,.009,.009,'#151427')
- box(crt,.125,.216,.416,.118,.038,.014,'#262030')
- type(crt,.125,.216,.426,.092,.022,'STEREO','#ffc778')
+ const monitor=display(crt,1.21/.767,[['Pause or resume','Ⅱ'],['Speaker','♪']],true,{
+   group:p=>group(p,0,0,0),
+   block:(p,x,y,z,w,h,d,r,color,metal)=>{
+     const m=box(p,x,y,z,w,h,d,color,r)
+     m.material.metalness=metal
+     m.material.roughness=.4
+     return m
+   },
+   image:(p,x,y,z,w,h,c)=>{
+     const face=decal(p,x,y,z,w,h,c)
+     face.material.transparent=false
+     face.material.alphaTest=.2
+     face.material.depthWrite=true
+     return face
+   }
+ })
+ monitor.root.position.set(0,.69,.46)
+ monitor.root.scale.setScalar(.767)
  const art=vista()
  const tv=decal(crt,0,.69,.46,1.21,.767,art.canvas)
  tv.material.transparent=false
  tv.material.depthWrite=true
- const label=type(crt,-.47,.218,.43,.306,.043,'T Y P O','#3b2419')
- label.rotation.z=.004
- for(let i=0;i<5;i++)box(crt,-.26+i*.031,.217,.418,.028,.036,.012,[amber,'#efb73d','#72aa6f','#4baabe','#4778b4'][i])
- for(let i=0;i<13;i++)box(crt,-.037+i*.018,.218,.415,.008,.046,.01,dark)
- const switches:Mesh[]=[]
- for(let i=0;i<2;i++){
-   const x=.43+.107*i,id=i?'Speaker':'Pause or resume'
-   const bezel=cylinder(crt,x,.216,.438,.045,.048,'#483531',true)
-   bezel.name=id
-   const cap=cylinder(crt,x,.216,.461,.037,.02,'#241f25',true)
-   cap.name=id
-   switches.push(bezel,cap)
-   for(const sign of [-1,1]){
-     const indicator=box(crt,x+sign*.005,.216,.475,.0038,i?(sign>0?.027:.012):.023,.003,'#ffeece',0,true)
-     indicator.name=id
-   }
- }
- for(const sign of [-1,1]){
-   for(let i=0;i<2;i++){
-     cylinder(crt,sign*.665,.213+i*.875,.413,.012,.012,'#977b66',true)
-     box(crt,sign*.665,.213+i*.875,.42,.015,.003,.002,dark)
-   }
- }
- const lights=Array.from({length:7},(_,i)=>box(crt,.235+.023*i,.215,.424,.013,.021,.014,dark))
- for(let i=0;i<13;i++)box(crt,.737,.83,-.276+.029*i,.005,.397,.012,'#3e2c27')
- type(crt,-.34,.051,.38,.27,.033,'TYPO SYSTEMS','#331f13')
- box(crt,.326,.057,.38,.481,.019,.018,dark)
- box(crt,.605,.057,.381,.036,.019,.019,green,0,true)
- const stand=crt.children.filter(child=>child.position.y<=.114)
  // Shortwave receiver with tuner and a live equalizer.
  shade(parent,-1,.622,-.09,.91,.59)
  const radio=group(parent,-1.087,.633,-.14)
  radio.rotation.y=.21
- box(radio,0,.212,0,.693,.417,.454,'#57453a',.033)
+ box(radio,0,.212,0,.693,.417,.454,'#684536',.033)
+ box(radio,0,.214,.222,.659,.39,.027,'#bb9066',.026)
+ // Brass tuning scale and an inset top speaker.
+ for(let i=0;i<7;i++)box(radio,-.09,.421,-.126+i*.04,.36,.003,.014,'#302423')
+ for(let i=0;i<15;i++)box(radio,-.266+i*.038,.2,.247,.004,i%3?.009:.019,.004,'#d4b890')
  box(radio,0,.214,.232,.639,.371,.023,dark,.024)
  const dial=surface(320,96)
  const scope=decal(radio,0,.29,.264,.572,.137,dial.canvas)
  scope.material.transparent=false
  scope.material.depthWrite=true
  for(let i=0;i<3;i++){
+   cylinder(radio,.239-i*.115,.111,.254,.052,.018,'#c18e56',true)
    const knob=cylinder(radio,.239-i*.115,.111,.27,.045,.068,'#a79376',true)
    knob.name=['Tune station','Volume up','Volume down'][i]
    const needle=box(radio,.24-i*.115,.132,.306,.006,.032,.005,dark)
@@ -258,11 +243,20 @@ export function cabin(scene:StationScene){
  // Coffee cup, stacked books, plant.
  const mug=group(parent,.997,.628,.46)
  shade(parent,.99,.624,.46,.53,.46)
- cylinder(mug,0,.15,0,.116,.297,'#e5bd8b')
+ cylinder(parent,.997,.622,.46,.168,.009,'#402d28')
+ cylinder(parent,.997,.628,.46,.157,.004,'#aa7c4b')
+ cylinder(mug,0,.15,0,.116,.297,'#f1e0c5')
+ solid(mug,new TorusGeometry(.111,.006,8,36),0,.299,0,'#f9e7d3').rotation.x=Math.PI/2
+ solid(mug,new TorusGeometry(.095,.003,6,36),0,.304,0,'#a6653f').rotation.x=Math.PI/2
  cylinder(mug,0,.301,0,.105,.006,'#311c14')
  solid(mug,new TorusGeometry(.086,.016,8,24),.127,.158,0,'#dcb281')
  for(let i=0;i<3;i++)cylinder(mug,0,.06+i*.017,0,.117,.012,['#b13c25','#f28a32','#2c8a7d'][i])
- type(mug,0,.165,.118,.141,.044,'09','#422721')
+ const crest=surface(192,192)
+ crest.fillStyle='#bd532a'
+ crest.beginPath();crest.arc(96,91,49,0,2*Math.PI);crest.fill()
+ crest.strokeStyle='#243e44';crest.lineWidth=11
+ crest.beginPath();crest.ellipse(96,96,84,16,-.41,0,2*Math.PI);crest.stroke()
+ decal(mug,0,.19,.118,.123,.123,crest.canvas).rotation.y=-.25
  const vapour=surface(96,128)
  const steam=decal(mug,.01,.463,0,.24,.34,vapour.canvas)
  steam.material.opacity=.53
@@ -279,22 +273,40 @@ export function cabin(scene:StationScene){
    }
    steam.material.map!.needsUpdate=true
  }
- const books=group(parent,1.21,.63,-.24)
+ const books=group(parent,1.16,.62,-.21)
+ const cloth=['#344644','#9e5136','#393844']
+ const paper=surface(512,64)
+ paper.fillStyle='#f3d9af';paper.fillRect(0,0,512,64)
+ for(let j=1;j<64;j+=3){
+   paper.fillStyle=j%2?'#65382055':'#865f3a25'
+   paper.fillRect(0,j,512,1)
+ }
+ const pages=new CanvasTexture(paper.canvas)
+ pages.colorSpace=SRGBColorSpace
  for(let i=0;i<3;i++){
    const book=group(books,0,.045+.09*i,0)
-   book.rotation.y=i*.09-.08
-   box(book,0,0,0,.775,.087,.45,['#995238','#324b49','#863a2c'][i],.009)
+   book.rotation.y=[.08,-.11,.17][i]
+   book.scale.x=1-i*.07
+   book.position.x=[0,.018,-.023][i]
+   const leaves=box(book,0,0,-.008,.748,.067,.4,'#fff7e9')
+   leaves.material.map=pages
+   box(book,0,0,.202,.775,.089,.047,cloth[i],.013)
+   for(const edge of [-1,1])box(book,0,edge*.039,0,.775,.011,.45,cloth[i],.004)
+   // Silk bookmarks extend out from the fore edge.
+   if(i!==1)box(book,-.405,.003,.064-i*.086,.076,.005,.047,i?'#d56b53':'#ecb966')
    for(const s of [-1,1]){
      box(book,s*.313,0,.226,.009,.074,.003,'#cca66c')
      box(book,s*.325,0,.226,.003,.074,.003,'#deb986')
-     box(book,s*.388,0,0,.004,.061,.414,'#bd946e')
+     box(book,s*.28,0,.227,.022,.022,.003,'#ddb67a').rotation.z=Math.PI/4
    }
    type(book,0,0,.23,.48,.048,['THE LONG WAY HOME','ORBITAL MECHANICS','FIELD NOTES'][i],'#f7ce98')
  }
- cylinder(books,.094,.426,0,.167,.315,'#bb6543')
- cylinder(books,.094,.565,0,.181,.055,'#8c462f')
+ solid(books,new CylinderGeometry(.164,.123,.306,32),.094,.423,0,'#ded0b4')
+ cylinder(books,.094,.56,0,.169,.031,'#31514f')
+ cylinder(books,.094,.579,0,.152,.009,'#47312c')
+ cylinder(books,.094,.328,0,.133,.009,'#bf8d53')
  for(let j=0;j<24;j++){
-   const leaf=solid(books,new SphereGeometry(1,9,7),.1+Math.cos(j*2.4)*.102,.71+.07*Math.sin(j*3),Math.sin(j*2.4)*.084,['#416e4c','#64904c','#244e39'][j%3])
+   const leaf=solid(books,new SphereGeometry(1,9,7),.1+Math.cos(j*2.4)*.102,.71+.07*Math.sin(j*3),Math.sin(j*2.4)*.084,['#417766','#8aaa6b','#294f49'][j%3])
    leaf.scale.set(.055,.19+j%5*.026,.032)
    leaf.rotation.z=Math.cos(j*2.4)*-.98
    leaf.rotation.x=Math.sin(j*2.4)*.84
@@ -308,16 +320,20 @@ export function cabin(scene:StationScene){
  cylinder(lamp,0,.032,0,.16,.064,dark)
  cylinder(lamp,0,.065,0,.159,.012,'#ae7144')
  cylinder(lamp,0,.126,0,.048,.118,'#cd905a')
- cylinder(lamp,0,.568,0,.027,1.06,'#83694c')
+ cylinder(lamp,0,.568,0,.022,1.06,'#ba8b58')
+ cylinder(lamp,0,.183,0,.03,.02,'#372932')
+ solid(lamp,new SphereGeometry(.061,16,10),0,1.21,0,'#b98c53')
+ cylinder(lamp,-.098,.083,.04,.021,.028,'#352524')
  solid(lamp,new CylinderGeometry(.09,.248,.268,32),.045,1.112,0,'#a74829').rotation.z=.32
  const bulb=cylinder(lamp,.087,.989,0,.213,.016,'#ffac59')
- bulb.rotation.z=.32;bulb.material.emissive.set('#ffd697')
- solid(lamp,new TorusGeometry(.239,.009,8,32),.005,.986,.003,'#faaf57',true).rotation.set(Math.PI/2,.32,0)
+ bulb.rotation.z=.32;bulb.material.emissiveIntensity=1;bulb.material.emissive.set('#ffd697')
+ solid(lamp,new TorusGeometry(.239,.009,8,32),.087,.986,.003,'#faaf57',true).rotation.set(Math.PI/2,.32,0)
  const warm=new PointLight('#ffaa57',2.15,3.3,1.8)
  warm.position.set(-1.17,1.53,-.17);parent.add(warm)
  const screenLight=new PointLight('#fc764f',.32,1.6,1.4)
  screenLight.position.set(0,1.23,.31);parent.add(screenLight)
  scene.viewer.scene.addObject(parent)
+ let frozen=false
  instrumentDesk(scene,[
    {page:'eva',label:'Fly through the window',body:windowPane},
    {page:'sky',label:'Night Sky · relay beacons',body:surveyor},
@@ -326,30 +342,38 @@ export function cabin(scene:StationScene){
    {page:'test',label:'Typing test',body:scene.keyboard.group},
    {page:'games',label:'Drag to lift the cup',body:mug},
    {page:'progress',label:'Drag to lift the books',body:books}
- ])
+ ],monitor.press,()=>{frozen=!frozen;tick=-1})
  // Match the physical glass to the live HTML layer, including during camera motion.
  const point=new Vector3(),offset=new Vector3()
  let aligned=false
  function attachScreen(desk:boolean){
-   const panel=desk?document.querySelector<HTMLElement>('.console'):null
+   const panel=desk?document.querySelector<HTMLElement>('.console,.lessonScreen'):null
    if(!panel){
      if(aligned){
+       monitor.foot.visible=true
+       monitor.foot.scale.setScalar(1)
+       monitor.foot.position.y=0
        crt.position.set(.07,.626,-.385);crt.rotation.set(0,-.115,0);crt.scale.setScalar(1)
        radio.position.set(-1.087,.633,-.14);books.position.set(1.21,.63,-.24)
-       for(const m of switches)m.scale.x=1
-       tv.visible=true;aligned=false;stand.forEach(o=>o.visible=true);radio.scale.setScalar(1)
+       tv.visible=true;aligned=false;radio.scale.setScalar(1)
      }
      return
    }
    if(!aligned){
-     radio.position.set(-.95,.633,.39);radio.scale.setScalar(.64);stand.forEach(o=>o.visible=false);books.position.set(1.14,.63,-.08)
+
+     radio.position.set(-.95,.633,.39);radio.scale.setScalar(.64);books.position.set(1.14,.63,-.08)
      tv.visible=false;aligned=true
    }
    const box=panel.getBoundingClientRect(),cam=scene.viewer.scene.mainCamera
    const depth=1.32
    const unit=2*depth/cam.projectionMatrix.elements[5]/innerHeight
    crt.scale.set(box.width*unit/1.21,box.height*unit/.767,.48)
-   for(const m of switches)m.scale.x=crt.scale.y/crt.scale.x
+   // Anchor the neck under the glass and fit its base above the keyboard.
+   const clearance=(innerHeight*.61-box.bottom)/Math.max(1,box.height)
+   const stretch=Math.min(1.65,Math.max(.15,(clearance-.056)/.334))
+   monitor.foot.visible=clearance>.07
+   monitor.foot.scale.set(Math.min(1,crt.scale.y/crt.scale.x),stretch,1)
+   monitor.foot.position.y=.556*(stretch-1)
    crt.quaternion.copy(cam.quaternion)
    point.set((box.left+box.width/2-innerWidth/2)*unit,(innerHeight/2-box.top-box.height/2)*unit,-depth)
    offset.set(0,.69,.46).multiply(crt.scale)
@@ -406,11 +430,12 @@ export function cabin(scene:StationScene){
    lastPower=power
    tick=Math.floor(t*12)
    if(steam.visible)brew(t)
+   if(lastArea!=='home')frozen=false
    if(feed)art.canvas.getContext('2d')!.drawImage(feed,0,0)
    else if(!deskView){
-     art.render(t)
+     if(!frozen)art.render(t)
      const screen=art.canvas.getContext('2d')!
-     screen.fillStyle='#21161cdb'
+     screen.fillStyle=frozen?'#21161c':'#21161cdb'
      screen.fillRect(62,168,196,26)
      screen.font='bold 13px monospace'
      screen.fillStyle='#ffda96'
@@ -419,7 +444,7 @@ export function cabin(scene:StationScene){
        screen.fillRect(255+i*16,12,11,5)
      }
      screen.fillStyle='#ffda96'
-     screen.fillText('> TITAN HUNT  /  '+data.titan+' OF '+totalCases,79,186)
+     screen.fillText(frozen?'Ⅱ PAUSED  /  RESUME':'> TITAN HUNT  /  '+data.titan+' OF '+totalCases,79,186)
    }
    const area=document.body.dataset.page
    const transmit=area==='test'
@@ -436,6 +461,6 @@ export function cabin(scene:StationScene){
    }
    dial.font='14px monospace';dial.fillText((data.mute||!data.volume[2]?'OFF':'ON')+'                   '+['108.4','96.2','88.5'][data.radio]+' MHz',10,89)
    scope.material.map!.needsUpdate=true
-   lights.forEach((led,i)=>led.material.emissive.copy(new Color(i<power?green:'#441108')))
+   monitor.update(power,!data.mute)
  }
 }

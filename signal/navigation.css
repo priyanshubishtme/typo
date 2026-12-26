@@ -42,8 +42,8 @@ body .earthMail{max-width:760px;margin:auto;background:#1b1e36}
 .earthMail details{background:#13162b;border-radius:12px;margin-bottom:10px;padding:16px}
 .earthMail summary{cursor:pointer;color:#ffcd8a}
 .earthMail .btn{margin-top:24px;width:fit-content}
-body[data-page] main .console:not(:has(.viewport))>.row{background:linear-gradient(#33374e,#26293f);border:1px solid #575c78;border-bottom:0;border-radius:14px 14px 0 0;padding:6px 12px;gap:6px}
-body[data-page] main .console:not(:has(.viewport)) .crt{background:radial-gradient(ellipse at 50% 0,#242b45,#101326 85%);border:1px solid #535a78;box-shadow:inset 0 2px 12px #050919a6,0 6px 12px #08091633;border-radius:0 0 14px 14px;padding:clamp(8px,1.3vh,16px) 3%}
+body[data-page] main .console:not(:has(.viewport))>.row{background:linear-gradient(#353330,#282725);border:1px solid #544f49;border-bottom:0;border-radius:14px 14px 0 0;padding:6px 12px;gap:6px}
+body[data-page] main .console:not(:has(.viewport)) .crt{background:radial-gradient(ellipse at 50% 0,#292826,#171716 85%);border:1px solid #49453f;box-shadow:inset 0 2px 12px #050919a6,0 6px 12px #08091633;border-radius:0 0 14px 14px;padding:clamp(8px,1.3vh,16px) 3%}
 body[data-page] main .console:not(:has(.viewport)) #rating:not([hidden]){display:flex;align-items:center;justify-content:center;height:auto;gap:0;margin:6px auto;font:13px/1.45 var(--mono);color:#dce2fa}
 body[data-page] main .console:not(:has(.viewport)) #rating span{padding:0 14px;white-space:nowrap}
 #rating span+span{border-left:1px solid #535973}
@@ -114,7 +114,7 @@ body #line .spaceTarget{position:relative}
 body #line .spaceTarget::after{position:absolute;inset:0;content:"␣";line-height:1.35;text-align:center}
 
 body[data-page=course][data-view=operator] main:has(.lessonScreen){padding:0;background:transparent;margin:0 auto}
-.lessonScreen{margin:auto;display:grid;gap:10px;padding:20px clamp(14px,3vw,44px);background:linear-gradient(155deg,#242a45,#121528);border:1px solid #555b78;box-shadow:inset 0 0 20px #0a0f2466;border-radius:14px}
+.lessonScreen{margin:auto;display:grid;gap:10px;padding:20px clamp(14px,3vw,44px);background:linear-gradient(155deg,#2c2b28,#151514);border:1px solid #504b43;box-shadow:inset 0 0 20px #0a0f2466;border-radius:14px}
 .lessonScreen :is(h2,p){margin:0}
 .lessonHead,.lessonStep,.lessonRoll{display:flex;align-items:center;gap:14px;justify-content:space-between}
 .lessonHead small{flex:1;font:13px var(--mono);color:#ffce89}
@@ -123,7 +123,7 @@ body[data-page=course][data-view=operator] main:has(.lessonScreen){padding:0;bac
 .lessonScreen .row label{margin:0;gap:8px}
 .lessonStep progress{flex:1;height:6px;accent-color:#7ce9d5}
 .lessonStep code,.lessonTip{color:#c8cde4;font:14px var(--mono)}
-.lessonRoll{padding:12px 16px;background:#0c1022;border:1px solid #414763;border-radius:10px;flex-wrap:wrap}
+.lessonRoll{padding:12px 16px;background:#111110;border:1px solid #524f4b;border-radius:10px;flex-wrap:wrap}
 body .lessonRoll .demoCopy{margin:0;color:#f0ebff;font-size:clamp(17px,2vw,28px);min-width:0;overflow-wrap:anywhere}
 body .lessonRoll #reach{margin:0;font-size:15px}
 body.immersive:has(.lessonScreen) header{display:none}
@@ -136,14 +136,14 @@ body.immersive:has(.lessonScreen,.console) .hotspot{display:none}
 body.immersive:has(.lessonScreen,.console) #dialPopup{max-height:34vh;overflow:auto;bottom:8px;right:8px}
 @media(max-width:680px){.lessonHead{flex-wrap:wrap;gap:4px}.lessonHead small{order:3;flex-basis:100%}.lessonRoll{gap:6px}.lessonScreen{gap:6px}.lessonScreen .btn{padding:7px}.lessonTip{font-size:12px}}
 @media(max-height:640px){body.immersive .lessonScreen .lessonTip{display:none}body.immersive .lessonScreen .btn{padding:5px 9px}body.immersive .lessonScreen{gap:4px}}
-body .airplay.watching .faceplate,body .airplay .lyricPanel{background:linear-gradient(130deg,#252a46,#171b32);border-color:#494f70}
+body .airplay.watching .faceplate,body .airplay .lyricPanel{background:linear-gradient(130deg,#33302c,#1c1b19);border-color:#5c5851}
 body .airplay.watching:not(.cinema) .airTV :is(#stereo,video){height:clamp(195px,min(36vw,calc(100dvh - 450px)),500px);max-height:none;object-fit:contain}
 body .airplay.watching.cinema .airTV :is(#stereo,video){height:clamp(225px,calc(100dvh - 380px),65dvh);max-height:none}
 body .airplay .transport{gap:6px}
 body .airplay .transport :is(button,select){padding-inline:9px}
 body .airplay .transport label{font-size:14px}
 body .airplay .airMetrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-body .airplay .airMetrics span{background:#10152b;border-radius:8px;padding:6px 2px;color:#cdd3ea;font:13px/1.4 var(--mono)}
+body .airplay .airMetrics span{background:#181716;border-radius:8px;padding:6px 2px;color:#cdd3ea;font:13px/1.4 var(--mono)}
 @media(max-width:640px){body .airplay.watching:not(.cinema) .airTV :is(#stereo,video){height:clamp(145px,49vw,265px)}body .airplay .airMetrics span{font-size:11px}}
 body .dayRuns{padding:10px 14px;background:#10152b;border-radius:10px}
 .dayRuns summary{cursor:pointer;color:#8ce8de}
@@ -160,3 +160,29 @@ body .manifest .board button:disabled{opacity:1;color:#bcc3d9;background:#15192a
  body .airplay.watching:not(.cinema) .airTV :is(#stereo,video){height:clamp(180px,calc(100dvh - 490px),280px)}
  body .airplay.watching:not(.cinema) #airNote:empty{display:none}
 }
+
+/* Shared controls sit on the glass across the test, lesson and arcade views. */
+body[data-page] main :is(.console,.lessonScreen){--screen-ink:#fff8ec;--screen-edge:#56534e;--screen-surface:#1a1918}
+body[data-page] main .console>.row,body[data-page] main .console:not(:has(.viewport))>.row{background:#242321;border-color:#47433e}
+body[data-page] main :is(.console>.row,.lessonScreen) :is(button,a,select):not(.hot,.exit){
+ background:#312f2c;border:1px solid var(--screen-edge);color:var(--screen-ink);border-radius:8px;box-shadow:none
+}
+body[data-page] main :is(.console>.row,.lessonScreen) :is(button,a):hover{border-color:#ffc878;color:#ffd397}
+body[data-page] main .lessonScreen #lessonList{padding:6px 10px}
+body[data-page] main .console:not(:has(.viewport)) .crt #line{color:#e7e1d7;letter-spacing:0}
+body[data-page] main .console:not(:has(.viewport)) #rating:not([hidden]){color:#e5ded4;font-family:"Space Grotesk",sans-serif}
+body[data-page] main .console:not(:has(.viewport)) :is(#cue,#hint),body .lessonScreen :is(.lessonTip,code){color:#d3cec5}
+body .airplay.watching .airTV,body .airplay.watching #stereo{background:radial-gradient(ellipse at 50% 30%,#4a4742,#141312)}
+body .airplay.watching #watchFilm:not([hidden]){background:#171614df;color:#fff0d6;font-size:13px}
+body[data-page] header .brand,body:has(.horizon) header .brand{font-size:clamp(15px,1.42vw,20px);letter-spacing:-.07em}
+body[data-page] header .brand img,body:has(.horizon) header .brand img{width:30px;height:auto}
+body .introText h1{font-size:clamp(28px,3.8vw,58px);line-height:1.25}
+body.immersive .console:not(:has(.viewport)),body.immersive .lessonScreen{top:7vh}
+body .console:not(:has(.viewport)),body.immersive main .console[data-cabinet]{background:#191817;border-radius:10px}
+body[data-page] main .console:not(:has(.viewport))>.row{border-radius:9px 9px 0 0}
+body[data-page] main .console:not(:has(.viewport)) .crt{border-radius:0 0 9px 9px}
+@media(min-width:840px) and (max-height:750px){
+ body[data-page] main .console:not(:has(.viewport)) #line{height:3lh}
+ body.immersive .lessonScreen{padding-block:1.1vh;gap:5px}
+}
+@media(max-width:440px){body[data-page] header .brand,body:has(.horizon) header .brand{font-size:14px}}

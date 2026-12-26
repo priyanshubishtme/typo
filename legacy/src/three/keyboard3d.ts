@@ -14,7 +14,7 @@ import { ATLAS_COLS, ATLAS_ROWS, getLegendAtlas } from './textures'
 /** World size of one key unit (a letter key is 1u wide). */
 export const KEY_UNIT = 0.086
 export const KEY_GAP = 0.010
-export const KEY_HEIGHT = 0.030
+export const KEY_HEIGHT = 0.026
 export const KEYBOARD_WIDTH = 15 * KEY_UNIT
 export const KEYBOARD_DEPTH = 5 * KEY_UNIT
 /** Local Y of the top of the key caps. */
@@ -50,8 +50,8 @@ interface KeyState {
   flashColor: Color
 }
 
-const COL_KEY = new Color('#262729')
-const COL_FLASH_OK = new Color('#ffeabd')
+const COL_KEY = new Color('#413a35')
+const COL_FLASH_OK = new Color('#83d9bb')
 const COL_FLASH_BAD = new Color('#ff5d6c')
 
 export class Keyboard3D {
@@ -70,23 +70,24 @@ export class Keyboard3D {
   }
 
   private buildPlate(): void {
-    const plateMat = new MeshStandardMaterial({ color: '#887763', roughness: 0.42, metalness: 0.55 })
-    const plate = new Mesh(new BoxGeometry(KEYBOARD_WIDTH + 0.07, 0.024, KEYBOARD_DEPTH + 0.06), plateMat)
-    plate.position.set(0, -0.008, 0)
-    plate.name = 'keyboard-plate'
-    this.group.add(plate)
-
-    // Thin amber rim light along the front edge.
-    const rimMat = new MeshBasicMaterial({ color: '#ffb454' })
-    const rim = new Mesh(new BoxGeometry(KEYBOARD_WIDTH + 0.07, 0.004, 0.006), rimMat)
-    rim.position.set(0, 0.002, KEYBOARD_DEPTH / 2 + 0.032)
-    this.group.add(rim)
-
-    // Rubber feet strip on the desk shadow.
-    const footMat = new MeshStandardMaterial({ color: '#070c16', roughness: 0.8, metalness: 0.1 })
-    const foot = new Mesh(new BoxGeometry(KEYBOARD_WIDTH + 0.12, 0.012, KEYBOARD_DEPTH + 0.1), footMat)
-    foot.position.set(0, -0.026, 0)
-    this.group.add(foot)
+    const layer=(name:string,height:number,w:number,h:number,d:number,r:number,color:string)=>{
+      const path=new Shape(), x=w/2-r,y=d/2-r
+      path.moveTo(-x,-y);path.lineTo(x,-y);path.lineTo(x,y);path.lineTo(-x,y);path.closePath()
+      const tray=new ExtrudeGeometry(path,{depth:h-r*1.6,bevelThickness:r*.8,bevelSize:r,bevelSegments:3})
+      tray.center().rotateX(-Math.PI/2)
+      const mesh=new Mesh(tray,
+        new MeshStandardMaterial({color,roughness:.44,metalness:.23}))
+      mesh.position.y=height
+      mesh.name=name
+      this.group.add(mesh)
+      return mesh
+    }
+    layer('rubber base',-.024,KEYBOARD_WIDTH+.045,.012,KEYBOARD_DEPTH+.037,.006,'#211e1c')
+    layer('keyboard-plate',-.01,KEYBOARD_WIDTH+.065,.026,KEYBOARD_DEPTH+.056,.013,'#d5c7b1')
+    layer('key well',.002,KEYBOARD_WIDTH+.013,.005,KEYBOARD_DEPTH+.008,.002,'#39342f')
+    const light=layer('activity strip',-.008,.094,.003,.003,.001,'#67351a')
+    light.position.set(KEYBOARD_WIDTH*.41,-.008,KEYBOARD_DEPTH/2+.028)
+    light.material.emissive.set('#ff9750')
   }
 
   private buildKeys(): void {
@@ -104,7 +105,7 @@ export class Keyboard3D {
       if (!pos) continue
       const sx = def.width * KEY_UNIT - KEY_GAP
       const sz = KEY_UNIT - KEY_GAP
-      const s = new Shape(), x=sx/2-.006,y=sz/2-.006,r=.005
+      const s = new Shape(), x=sx/2-.006,y=sz/2-.006,r=.009
       s.moveTo(-x+r,-y); s.lineTo(x-r,-y); s.quadraticCurveTo(x,-y,x,-y+r)
       s.lineTo(x,y-r); s.quadraticCurveTo(x,y,x-r,y); s.lineTo(-x+r,y)
       s.quadraticCurveTo(-x,y,-x,y-r); s.lineTo(-x,-y+r); s.quadraticCurveTo(-x,-y,-x+r,-y)
@@ -112,9 +113,9 @@ export class Keyboard3D {
       bodyGeo.center().rotateX(-Math.PI/2)
       const fingerColor = new Color(FINGERS[def.finger].color)
       const mat = new MeshStandardMaterial({
-        color: def.kind === 'char' ? '#ead9bb' : def.label==='enter'?'#cd522a':COL_KEY,
+        color: def.kind === 'char' ? '#efdfc8' : def.label==='enter'?'#cd522a':COL_KEY,
         roughness: 0.5,
-        metalness: 0.28,
+        metalness: 0.08,
         emissive: fingerColor.clone(),
         emissiveIntensity: 0.04,
       })
@@ -122,8 +123,9 @@ export class Keyboard3D {
       const baseY = 0.004 + KEY_HEIGHT / 2
       body.position.set(pos.x, baseY, pos.z)
       if (def.kind === 'char') {
-        const stripe = new Mesh(new BoxGeometry(sx*.44,.001,.004),new MeshBasicMaterial({color:fingerColor}))
-        stripe.position.set(0,KEY_HEIGHT/2+.001,sz*.44)
+        const anchor=def.id==='f'||def.id==='j'
+        const stripe = new Mesh(new BoxGeometry(sx*(anchor ? .34:.16),anchor ? .003:.001,.004),new MeshBasicMaterial({color:fingerColor}))
+        stripe.position.set(0,KEY_HEIGHT/2+.001,sz*.36)
         body.add(stripe)
       }
       body.name = `key-${def.id}`
@@ -217,7 +219,7 @@ export class Keyboard3D {
       if (state.flash > 0) state.flash = Math.max(0, state.flash - dt * 4.2)
 
       // Pressed keys sink into the plate.
-      const pressDrop = Math.sin(Math.PI*Math.min(1,state.press)**1.52)*.012
+      const pressDrop = Math.sin(Math.PI*Math.min(1,state.press)**1.62)*.009
       state.body.position.y = state.baseY - pressDrop
 
       // Emissive: finger guide + expected pulse + press flash.

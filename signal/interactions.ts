@@ -4,7 +4,7 @@ import {data,save} from './state'
 import {mix,tune} from './sound'
 
 type Prop={page:string,label:string,body:Group}
-export function instrumentDesk(scene:StationScene,props:Prop[]){
+export function instrumentDesk(scene:StationScene,props:Prop[],press:(id:string,down:boolean)=>void,togglePreview:()=>void){
  // Intersect world-space props. Screen position follows resizing and camera drift.
  const ray=new Raycaster(),cursor=new Vector2()
  const tip=document.createElement('div')
@@ -38,7 +38,9 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
    if(moved&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
    moved=false
  },true)
+ let button=''
  function release(){
+   if(button){press(button,false);button=''}
    if(drag)drag.body.position.copy(drag.origin)
    drag=undefined
  }
@@ -46,6 +48,10 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
    moved=false
    if(e.button!==0)return
    const hit=find(e)
+   if(hit?.label==='Pause or resume'||hit?.label==='Speaker'){
+     button=hit.label
+     press(button,true)
+   }
    if(hit?.body&&(hit.label.startsWith('Lift')||hit.page==='games'||hit.page==='progress')){
      drag={body:hit.body,origin:hit.body.position.clone(),x:e.clientX,y:e.clientY}
      hit.body.position.y+=.12
@@ -153,7 +159,7 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
      const action=hit.label
      const click=(q:string)=>document.querySelector<HTMLButtonElement>(q)?.click()
      if(action.startsWith('key-'))window.dispatchEvent(new CustomEvent('deskkey',{detail:action.slice(4)}))
-     if(action==='Pause or resume'){if(document.querySelector('#pause'))click('#pause');else if(document.querySelector('#watch'))click('#watch');else location.hash='titan'}
+     if(action==='Pause or resume'){if(document.querySelector('#pause'))click('#pause');else if(document.querySelector('#watch'))click('#watch');else togglePreview()}
      if(action==='Speaker')click(document.querySelector('#soundRound')?'#soundRound':'#mute')
      if(action.startsWith('Volume'))adjust(undefined,data.volume[2]+(action==='Volume up'?10:-10))
    }

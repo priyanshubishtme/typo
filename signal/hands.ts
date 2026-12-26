@@ -41,8 +41,8 @@ function loft(parent:Group,n:number,material:MeshStandardMaterial,digit=false){
 function shell(root:Group,color:string,rows:Ring[]){
  loft(root,rows.length,new MeshStandardMaterial({color,roughness:.81}))(rows)
 }
-const skin='#df9165'
-const dims=[.04,.48,.75,.88,.91,.89,.95,.99,.96,1,1.03,1.02,1.02]
+const skin='#d49570'
+const dims=[.04,.52,.82,.89,.91,.89,.96,1,.97,.99,1.05,1.07,1.12]
 const axes=['x','y','z'] as const
 function damp(point:Vector3,velocity:Vector3,target:Vector3,dt:number,omega:number){
  const decay=Math.exp(-omega*dt)
@@ -74,10 +74,10 @@ function digit(hand:Group,name:FingerId,home:string,x:number,y:number,z:number,w
  const updateSkin=loft(hand,dims.length,surface,true)
  const tint=new Color(FINGERS[name].color)
  const nail=new Mesh(new SphereGeometry(1,18,12),new MeshStandardMaterial({color:'#efbe99',roughness:.55}))
- nail.scale.set(width*.55,.004,width*.75)
+ nail.scale.set(width*.59,.003,width*.68)
  hand.add(nail)
  const pos=keyLocalPosition(home)!
- const rest=new Vector3(thumb?x*.42:pos.x,.078,thumb?.19:pos.z+.045)
+ const rest=new Vector3(thumb?x*.42:pos.x,.078,thumb ? .194:pos.z+.036)
  const tip=rest.clone()
  const start=new Vector3(x,y,z)
  const aim=rest.clone()
@@ -105,8 +105,9 @@ function digit(hand:Group,name:FingerId,home:string,x:number,y:number,z:number,w
      }
      const phase=1-pressed/.104
      const contact=down?Math.sin(Math.PI*phase):0
-     aim.y-=contact*.018
-     damp(tip,velocity,aim,dt,down?72:34)
+     // Match the key travel, then lift on the return stroke.
+     aim.y-=contact*.011
+     damp(tip,velocity,aim,dt,down?98:39)
      const speed=Math.hypot(velocity.x,velocity.z)
      const distance=Math.hypot(start.x-tip.x,start.z-tip.z)
      const bend=Math.max(-.014,Math.min(.033,(.17-distance)*.32))
@@ -115,9 +116,9 @@ function digit(hand:Group,name:FingerId,home:string,x:number,y:number,z:number,w
      for(let i=0;i<rings.length;i++){
        const t=i/(rings.length-1),u=1-t
        const arch=3*t*u*(1.63*u+1.08*t)
-       const path=thumb?t:t*(.46+t*(1.11-.57*t))
+       const path=thumb?t:t*(.35+t*(1.36-.71*t))
        const r=rings[i]
-       r[0]=tip.x+(start.x-tip.x)*path
+       r[0]=tip.x+(start.x-tip.x)*path+(thumb?(start.x>0?-1:1)*.013:0)*4*t*u
        r[1]=tip.y+(start.y-tip.y)*t+curl*arch
        r[2]=tip.z+(start.z-tip.z)*path
      }
@@ -139,7 +140,7 @@ function digit(hand:Group,name:FingerId,home:string,x:number,y:number,z:number,w
 
    },
    tap:(ok:boolean,x:number,z:number)=>{
-     hit.set(thumb?rest.x:x,KEY_TOP_Y+.022,z+.01)
+     hit.set(thumb?rest.x:x,KEY_TOP_Y+.019,z+.014)
      pressed=.104
      force=1
      correct=ok
@@ -159,10 +160,10 @@ function model(parent:Group,side:number){
  const names:FingerId[]=side<0?['l1','l2','l3','l4']:['r4','r3','r2','r1']
  shell(body,skin,[
    [center,.124,.139,0,0],
-   [center,.127,.169,.119,.028],
-   [center,.128,.201,.144,.043],
-   [center,.121,.235,.146,.05],
-   [center,.112,.27,.137,.055],
+   [center,.123,.169,.114,.028],
+   [center,.127,.201,.134,.041],
+   [center,.121,.235,.137,.049],
+   [center,.112,.27,.128,.052],
    [center+side*.009,.106,.317,.113,.052],
    [center+side*.016,.091,.368,.093,.051],
    [center+side*.024,.086,.439,.086,.05]
@@ -173,13 +174,21 @@ function model(parent:Group,side:number){
    [center+side*.022,.086,.402,.128,.072],
    [center+side*.028,.081,.41,.117,.065]
  ])
- shell(body,'#344843',[
+ shell(body,'#9e5b38',[
+   [center+side*.018,.094,.35,.122,.071],
+   [center+side*.019,.093,.356,.123,.072]
+ ])
+ shell(body,'#37372f',[
    [center+side*.025,.08,.39,.115,.061],
    [center+side*.035,.075,.419,.14,.075],
    [center+side*.056,.055,.49,.143,.086],
    [center+side*.15,.015,.79,.169,.105]
  ])
- const digits=parts.map((home,i)=>digit(body,names[i],home,center+(i-1.5)*.067,.132,.203+([.028,.002,0,.014][side<0?i:3-i]),.0265))
+ const digits=parts.map((home,i)=>{
+   const joint=side<0?i:3-i
+   return digit(body,names[i],home,center+(i-1.5)*.064,.13,
+     [.224,.195,.183,.198][joint],[.021,.024,.026,.025][joint])
+ })
  digits.push(digit(body,'th','Space',center-side*.098,.097,.268,.034))
  return {wrist,digits,pivot,side,shadow,inverse:new Quaternion(),target:new Vector3(),velocity:new Vector3()}
 }
@@ -224,18 +233,18 @@ export class Hands3D{
      const goal=assist?this.modifier:this.point
      const next=h.digits.find(d=>d.name===active&&(active!=='th'||h.side<0))
      const pressed=h.digits.find(d=>d.pressing)
-     const digit=next??pressed
-     const aim=next?goal:pressed?.hit
+     const digit=pressed??next
+     const aim=pressed?.hit??(next?goal:undefined)
      const stretch=!!digit&&!!aim&&digit.name!=='th'
-     const reach=stretch?Math.min(.056,(aim.z-digit.rest.z)*.63):0
-     const dx=stretch?(aim.x-digit.rest.x)*.65:0
+     const reach=stretch?Math.min(.061,(aim.z-digit.rest.z)*.74):0
+     const dx=stretch?(aim.x-digit.rest.x)*.74:0
      const press=!!pressed&&this.lastHand===h.side
-     const lift=-Math.min(0,reach)*.205+(press?-.005:0)
+     const lift=-Math.min(0,reach)*.26+(press?-.009:0)
      h.target.copy(h.pivot)
-     h.target.x+=dx
+     h.target.x+=dx+(digit?.name==='th'?-h.side*.012:0)
      h.target.y+=lift
      h.target.z+=reach
-     damp(h.wrist.position,h.velocity,h.target,dt,23)
+     damp(h.wrist.position,h.velocity,h.target,dt,30)
      const ease=1-Math.exp(-dt*15)
      const angles=h.wrist.rotation
      angles.x+=(-reach*.47-angles.x)*ease

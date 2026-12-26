@@ -46,7 +46,7 @@ export function story(index=data.chapter,episode=-1,second=false){
  const restored=data.lesson>index
  let line=second?Math.min(data.extra['underLine'+episode]||0,chapter.lines.length-1):!finale&&index===data.chapter?Math.min(data.storyLine,chapter.lines.length-1):0
  let timer=0,awaiting=false,wide=false
- main.innerHTML=`<div class="sceneTitle"><div><small>${special?seriesName.toUpperCase()+' · '+(episode+1)+' / '+pad(series.length):finale?'07 / 07 · SIGNAL RESTORED':'CHAPTER '+pad(index+1)+' / 07'}</small><h2>${chapter.name}</h2></div>
+ main.innerHTML=`<div class="sceneTitle"><div><small>${special?seriesName.toUpperCase()+' · '+pad(episode+(second?8:15))+' / 20':finale?'07 / 20 · SIGNAL RESTORED':'CHAPTER '+pad(index+1)+' / 20'}</small><h2>${chapter.name}</h2></div>
  <p class="missionBrief">${chapter.objective}</p>
  <button id="map" class="btn">${special?second?'Harbour':'Old town':'Rescue route'} ↗</button></div>
  <div class="monitor"></div>
@@ -56,7 +56,7 @@ export function story(index=data.chapter,episode=-1,second=false){
  <p id="words"></p><div class="actions">
  <button id="rewind" class="btn">← Previous</button><button id="advance" aria-keyshortcuts="Enter ArrowRight" title="Enter or right arrow" class="btn hot"></button><button id="repeat">Replay voice</button><button id="stopVoice" aria-label="Stop narration" title="Stop narration">■</button>
  <button id="shot" aria-pressed="false">Wide shot</button><button id="log">Transcript</button><span class="online">${restored?SYSTEMS[index].name+' online · +5% assist':chapter.place}</span></div></section>
- <dialog class="paper"><form method="dialog"><button class="btn">Close ×</button></form><small>${special?seriesName.toUpperCase():'RADIO LOG'} / ${pad(special?episode+1:index+1)}</small><article></article></dialog>`
+ <dialog class="paper"><form method="dialog"><button class="btn">Close ×</button></form><small>${special?seriesName.toUpperCase():'RADIO LOG'} / ${pad(special?episode+(second?8:15):finale?7:index+1)}</small><article></article></dialog>`
  const display=portrait($('.portrait'))
  const log=$<HTMLDialogElement>('dialog')
  $('#map').onclick=()=>{if(special){location.hash=second?'map/harbour':'map/midnight';return}if(location.hash==='#map')world();else location.hash='map'}

@@ -13,7 +13,12 @@ try{
  await p.evaluate(()=>{const id='typo.radio.1';localStorage[id]=JSON.stringify({...JSON.parse(localStorage[id]),chapter:7,extra:{undertow:7}})})
  await p.reload()
  await p.click('.actTabs a[href="#map/midnight"]')
- await p.click('.townList a')
+ for(const town of ['harbour','midnight']){
+   await p.click('.actTabs a[href="#map/'+town+'"]')
+   const map=await p.locator('.waterfront svg').boundingBox()
+   assert.ok(map.height>300 && Math.abs(map.width/map.height-800/430)<.01)
+ }
+ await p.click('.waterfront a')
  for(const answer of [1,0,2,2,1,0]){
    await p.waitForSelector('#position')
    for(let i=0;i<6;i++)await p.click('#advance')

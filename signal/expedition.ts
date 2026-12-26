@@ -74,7 +74,7 @@ export function expedition(){
  function open(i:number){location.hash='story/'+(i+1)}
  cleanups.add(()=>{disposed=true;model?.dispose();silence()})
  $('#resumeStory').onclick=()=>open(data.chapter)
- $('#missionLabel').textContent='CHAPTER '+pad(chapter+1)+' / 07'
+ $('#missionLabel').textContent='CHAPTER '+pad(chapter+1)+' / 20'
  $('#missionName').textContent=data.chapter===7?'Mira is home':chapters[chapter].name
  $('#missionGoal').textContent=data.chapter===7?'Choose a stop to replay its mission.':chapters[chapter].objective
  $('.board').innerHTML=locations.map((name,i)=>{

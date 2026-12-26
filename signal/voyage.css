@@ -11,7 +11,7 @@ body[data-page=map] .board button:not(.here){background:#292942}
 .actTabs div[aria-disabled]{opacity:.72;background:#181829}
 .town{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,1fr);gap:20px}
 .waterfront{position:relative;align-self:start;border-radius:16px;overflow:hidden;border:1px solid #66577e}
-.waterfront svg{display:block;width:100%}
+.waterfront svg{display:block;width:100%;height:auto;aspect-ratio:800/430}
 .waterfront :is(a,span){display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);font:600 clamp(11px,1.5vw,17px) var(--mono);width:clamp(27px,4vw,50px);aspect-ratio:1;border-radius:50%;background:#25223f;border:2px solid #9adfcc;color:white}
 .waterfront span{border-color:#aaa4b6;color:#d6cfe4}
 .townList{display:grid;gap:7px;padding:18px;background:#212136;border-radius:16px}
@@ -61,3 +61,6 @@ body .nightHub .districtHow{background:#25233b;border-radius:14px;padding:16px 2
  body:not(.immersive) main .cockpit .actions .btn{font-size:14px;padding-inline:3px;gap:4px;min-width:0}
  body:not(.immersive) .cockpit .deskTools{flex-wrap:wrap}
 }
+
+.actTabs small b{white-space:nowrap;font-weight:inherit}
+@media(max-width:630px){.actTabs small b{display:block;margin-top:3px}}

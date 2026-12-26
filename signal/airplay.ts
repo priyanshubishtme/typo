@@ -263,7 +263,7 @@ export function airplay(){
    }
    if(item.genre==='Instrumentals'&&!item.lines){item.lines=practice(item,duration()||300);item.kind='Beat drill'}
    reset();btn('editText').disabled=btn('playMusic').disabled=false
-   note(item.kind==='Timed drill'?'Timed practice phrases · No lyric matching. Add your own text in Lyrics & sync.':item.kind==='Beat drill'?'Instrumental · Type the practice lines in time.':session.graded?'Play starts at the first line. Escape pauses.':item.file?'Transcribe English audio or drop a caption file.':'Drop timed captions or type by ear. Press Enter after each line.')
+   note(item.kind==='Timed drill'?'Timed practice phrases · No lyric matching. Add your own text in Lyrics & sync.':item.kind==='Beat drill'?'Instrumental · Type the practice lines in time.':session.graded?'Play starts at the first line. Escape pauses.':item.file?'Choose a language and Transcribe, or drop a caption file.':'Drop timed captions or type by ear. Press Enter after each line.')
    if(loading&&!session.graded)note('Timing unavailable. Retry the track or drop captions.')
  }
  video.onloadedmetadata=()=>{
@@ -362,12 +362,12 @@ export function airplay(){
    else if(e.inputType==='insertText'&&e.data)for(const c of e.data)submit(c)
  }
  let composing=false
- input.oncompositionstart=()=>{composing=true}
- input.oncompositionend=e=>{
+ input.addEventListener('compositionstart',()=>{composing=true})
+ input.addEventListener('compositionend',e=>{
    composing=false
    for(const ch of e.data||'')submit(ch)
    render()
- }
+ })
  input.oninput=()=>{if(!composing)render()}
  function submit(k:string){
    if(video.paused&&!waiting||done)return

@@ -19,15 +19,19 @@ export function story(index=data.chapter,episode=-1){
  clear()
  const finale=index>=7
  const special=episodes[episode]
- const chapter=special??(finale?{
+ const chapter=special?{...special}:(finale?{
    name:'Welcome home',place:'Night Owl diner',objective:'Mira has landed. At sunrise, the crew meets over coffee.',
    lines:[
      'Norman|I signed the report. I left the training line open. I should have told you as soon as I knew.',
      data.titan>=4?'Mira|I brought the Titan recording. Put it in the report, Norman. No one else gets to fly with that switch.':'Mira|The recording is still on Titan. Seal that switch before another crew takes off.',
      'Norman|I will. I kept your booth by the window. Dot’s been saving your seat.',
-     'Mira|There you are, Dot. Coffee first, Norman. Then we rebuild it together.'
+     'Mira|There you are, Dot. Coffee first, Norman. Then we rebuild it together. Wait, Norman. Why is the till printing tomorrow’s date?'
    ]
  }:chapters[index])
+ if(special&&episode===5&&data.extra.relayVisit){
+   chapter.lines=[...chapter.lines]
+   chapter.lines[1]='Norman|That is the relay you brought online. Its beam is sweeping the windows. We can send the brake order through it.'
+ }
  const restored=data.lesson>index
  let line=!finale&&index===data.chapter?Math.min(data.storyLine,chapter.lines.length-1):0
  let timer=0,awaiting=false,wide=false
@@ -41,13 +45,14 @@ export function story(index=data.chapter,episode=-1){
  <p id="words"></p><div class="actions">
  <button id="rewind" class="btn">← Previous</button><button id="advance" aria-keyshortcuts="Enter ArrowRight" title="Enter or right arrow" class="btn hot"></button><button id="repeat">Replay voice</button><button id="stopVoice" aria-label="Stop narration" title="Stop narration">■</button>
  <button id="shot" aria-pressed="false">Wide shot</button><button id="log">Transcript</button><span class="online">${restored?SYSTEMS[index].name+' online · +5% assist':chapter.place}</span></div></section>
- <dialog class="paper"><form method="dialog"><button class="btn">Close ×</button></form><small>RADIO LOG / ${pad(index+1)}</small><article></article></dialog>`
+ <dialog class="paper"><form method="dialog"><button class="btn">Close ×</button></form><small>${special?'AFTER HOURS':'RADIO LOG'} / ${pad(special?episode+1:index+1)}</small><article></article></dialog>`
  const display=portrait($('.portrait'))
  const log=$<HTMLDialogElement>('dialog')
  $('#map').onclick=()=>{if(special){location.hash='diner';return}if(location.hash==='#map')world();else location.hash='map'}
  function logbook(){
    silence()
    const heard=chapter.lines.slice(0,line+1)
+   if(special&&episode>0)heard.unshift('Last dispatch|'+episodes[episode-1].result)
    $('article').innerHTML=heard.map(s=>`<p><b>${s.split('|')[0]}</b> ${s.split('|')[1]}</p>`).join('')+
    (special||!index?'':'<small>RECOVERED CLUES</small>'+chapters.slice(0,index).map(c=>`<p>${c.clue}</p>`).join(''))
    log.showModal()

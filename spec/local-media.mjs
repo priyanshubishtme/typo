@@ -20,6 +20,22 @@ try{
  await go('music')
  await p.waitForSelector('#movie',{state:'attached'})
  await p.setInputFiles('#tracks',['public/vocals/ball.mp3'])
+ // Isolate the external recognition model. Exercise real decoding, worker input,
+ // editable draft, cancel and apply without downloading a model in CI.
+ await p.route('**/transcribe.mjs',route=>route.fulfill({contentType:'text/javascript',body:`
+   onmessage=({data})=>postMessage({chunks:data.language==='hi'&&data.audio.length?
+     [{timestamp:[0,1],text:'नमस्ते'}]:[]})
+ `}))
+ await p.waitForFunction(()=>document.querySelector('#movie').duration>0)
+ await p.selectOption('#speechLang','hi')
+ await click('#listen')
+ await p.waitForSelector('#editor[open]')
+ assert.match(await p.inputValue('#lines'),/नमस्ते/)
+ await click('#editor [data-close]')
+ await click('#listen')
+ await p.waitForSelector('#editor[open]')
+ await click('#apply')
+ await p.waitForSelector('#editor',{state:'hidden'})
  await click('.keepFile')
  await p.getByRole('button',{name:'Remove',exact:true}).waitFor()
  await click('#editText')

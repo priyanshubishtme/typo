@@ -84,3 +84,9 @@ In the desktop 3D studio, click the window or choose **Fly through window**. Dra
 **Media → Import files** opens local audio or video. For clips up to ten minutes and 180 MiB, select English, Hindi or Detect speech and press Transcribe. The browser downloads Whisper model files on demand. Audio is processed locally. Check timings and spelling in the editor before applying. Closing the editor discards the draft. Recognition may miss speech or singing. You can also import LRC, SRT or VTT captions.
 
 Arcade cabinets track the longest uninterrupted clean run for each game after finishing a round. The live counter shows the next multiple of ten.
+
+During flight, choose Earth, Mars, Saturn or Neptune, then **Approach**. When close enough, choose **Probe**. Drag a science instrument onto the slot or select it by touch or keyboard. Each correct deployment records a mission and updates the planet chart. These are compressed training distances. Dragging or steering cancels automatic approach.
+
+The rescue finale leads into the mystery at Booth 9. Check **Transcript** in After Hours for the preceding dispatch. Restoring the orbital relay changes Norman’s final briefing.
+
+For browser checks set TYPO_URL to the running beta root and run node spec/exterior.mjs, node spec/diner.mjs and node spec/local-media.mjs. The media check substitutes a timed Hindi worker response so it can run offline. It verifies decoding, draft review, playback and persistence, not model quality.

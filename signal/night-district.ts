@@ -10,7 +10,7 @@ export function district(){
  main.innerHTML=`<section class="flightDeck">
  <canvas aria-label="Night district"></canvas>
  <div class="flightBar"><a href="#home">← Studio</a><output></output><a href="#diner">Night Owl</a></div>
- <div class="flightPad"><div class="flightHelp">Walk with WASD · Drag to turn · Read the signs to restore street lighting</div>
+ <div class="flightPad"><div class="flightHelp">WASD to walk · Drag to turn · Connect three signs to light the street</div>
  <div class="flightButtons"><button id="door"></button></div>
  <div class="flightButtons">${['arrowleft','w','s','arrowright'].map((k,i)=>`<button aria-label="${['Turn left','Walk forward','Walk back','Turn right'][i]}" data-dir="${k}">${['↶','↑','↓','↷'][i]}</button>`).join('')}</div></div>
  <dialog><form><small>POWER GRID</small><h2></h2><label>Enter the code under the sign<input autocomplete="off" required maxlength="8"></label><output role="status"></output>
@@ -30,8 +30,24 @@ export function district(){
    batches.get(color)!.push(new T.Matrix4().makeScale(w,h,d).setPosition(x,y,z))
  }
  const rand=(i:number)=>Math.abs(Math.sin(i*412.2)*5621)%1
+ // Painted horizon and soft pools of light, shared across the block.
+ const sky=document.createElement('canvas');sky.width=2;sky.height=512
+ const ctx=sky.getContext('2d')!,dusk=ctx.createLinearGradient(0,0,0,512)
+ dusk.addColorStop(0,'#080d22');dusk.addColorStop(.42,'#322456');dusk.addColorStop(.7,'#db6470');dusk.addColorStop(1,'#23162f')
+ ctx.fillStyle=dusk;ctx.fillRect(0,0,2,512)
+ const horizon=new T.CanvasTexture(sky);horizon.colorSpace=T.SRGBColorSpace;scene.background=horizon
+ const bloom=document.createElement('canvas');bloom.width=bloom.height=128
+ const light=bloom.getContext('2d')!,fade=light.createRadialGradient(64,64,0,64,64,64)
+ fade.addColorStop(0,'white');fade.addColorStop(1,'transparent');light.fillStyle=fade;light.fillRect(0,0,128,128)
+ const halo=new T.CanvasTexture(bloom)
+ function glow(x:number,y:number,z:number,w:number,h:number,color:string,floor=false){
+   const plane=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color,map:halo,transparent:true,opacity:floor?.45:.25,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}))
+   if(floor)plane.rotation.x=-Math.PI/2
+   plane.position.set(x,y,z);scene.add(plane)
+   return plane
+ }
  const moon=new T.Mesh(new T.SphereGeometry(2.7,32,20),new T.MeshBasicMaterial({color:'#ffe3bb',fog:false}))
- moon.position.set(6,12,-42);scene.add(moon)
+ moon.position.set(0,16,-42);scene.add(moon);glow(0,16,-41,14,14,'#ffbb88')
  for(let i=1;i<260;i++)box(rand(i)*70-35,rand(i+400)*22+5,rand(i+680)*65-35,.035,.035,.035,'#fffafa')
  for(let i=0;i<65;i++){
    const a=i*2.4,x=Math.cos(a)*(24+rand(i)*18),z=Math.sin(a)*(24+rand(i)*18)
@@ -54,9 +70,22 @@ export function district(){
    for(let i=-2;i<=2;i++){
      box(s*3.2,1.7,i*6,.08,3.4,.08,'#16142e')
      const lamp=new T.Mesh(cube,lights);lamp.scale.set(.65,.12,.38);lamp.position.set(s*3,3.4,i*6);lamps.add(lamp)
+     lamps.add(glow(s*3,3.33,i*6,2,2,'#ffe294'))
+     lamps.add(glow(s*2.2,-.039,i*6,4,5,'#ffb366',true))
    }
    for(let i=-2;i<=1;i++){
      const z=i*6+3
+     // Raised shopfronts, striped awnings and roof signs.
+     box(s*5.22,2.6,z,.78,.14,5.7,'#171932')
+     for(let a=-5;a<=5;a++)box(s*4.88,2.52,z+a*.5,.1,.25,.49,a%2?'#e86275':'#ffcc95')
+     for(let a=-2;a<=2;a++){
+       box(s*5.39,3.25,z+a,.15,.55,.75,'#13152f')
+       box(s*5.29,3.25,z+a,.08,.09,.54,i%2?'#ffa88e':'#4dbad8')
+       box(s*5.25,.24,z+a,.11,.06,.86,'#fba482')
+     }
+     box(s*5.29,1.23,z,.08,.08,5.8,'#251930')
+     box(s*5.23,1.8,z,.11,2.6,.16,'#1c142e')
+     box(s*6,4.38,z,.86,.72,1.72,'#231737')
      box(s*8,2,z,5,4,5.92,'#30213f')
      box(s*5.48,3.85,z,.4,.09,5.95,'#f37288')
      for(let j=-2;j<=2;j++){
@@ -76,6 +105,8 @@ export function district(){
    }
  }
  for(const d of doors){
+   glow(d.x*.68,-.035,d.z,3,7,d.color,true)
+   glow(d.x,2.47,d.z,6,3,d.color)
    const c=document.createElement('canvas');c.width=512;c.height=224
    const g=c.getContext('2d')!
    g.fillStyle='#15162e';g.fillRect(0,0,512,224)
@@ -83,8 +114,8 @@ export function district(){
    g.textAlign='center';g.font='bold 62px monospace';g.fillText(d.name.toUpperCase(),256,96)
    g.font='bold 44px monospace';g.fillText('• '+d.code+' •',256,171)
    const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace
-   const sign=new T.Mesh(new T.PlaneGeometry(3.3,1.44),new T.MeshBasicMaterial({map,side:T.DoubleSide}))
-   sign.position.set(d.x,2.47,d.z);sign.rotation.y=-Math.sign(d.x)*.68;scene.add(sign)
+   const sign=new T.Mesh(new T.PlaneGeometry(2.84,1.24),new T.MeshBasicMaterial({map,side:T.DoubleSide}))
+   sign.position.set(d.x,2.47,d.z);sign.rotation.y=-Math.sign(d.x)*.78;scene.add(sign)
    box(d.x,.85,d.z,.15,1.7,.15,'#171831')
    box(d.x,.15,d.z,1,.3,1,d.color)
    for(let j=0;j<6;j++)box(d.x*.8,-.04,d.z+j*.28,.16,.01,.1,d.color)
@@ -93,6 +124,7 @@ export function district(){
    const mesh=new T.InstancedMesh(cube,new T.MeshBasicMaterial({color}),matrices.length)
    matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));scene.add(mesh)
  }
+ const hint=$('.flightHelp')
  const scope=new AbortController(),opts={signal:scope.signal},held=new Set<string>()
  let yaw=0,drag=-1,lastX=0,frame=0,prev=0,active=0
  cam.position.set(0,1.58,9)
@@ -152,9 +184,14 @@ export function district(){
    doors.forEach((d,i)=>{const m=Math.hypot(d.x-p.x,d.z-p.z);if(m<dist){dist=m;active=i}})
    const d=doors[active],count=doors.filter((_,i)=>ready(i)).length
    lamps.visible=count===3
-   const msg=(count===3?'Lights restored':count+'/3 online')+' · '+d.name+' '+Math.round(dist)+' m'
+   const angle=Math.atan2(d.x-p.x,p.z-d.z)+yaw
+   const turn=Math.atan2(Math.sin(angle),Math.cos(angle))
+   const way=turn<-.45?'↶ ':turn>.45?'↷ ':'↑ '
+   const prompt=count===3?'Grid restored · Approach a sign to go inside':dist<=3.6&&!ready(active)?'Read the code between the dots, then press Power':'WASD to walk · Drag to turn · Connect three signs to light the street'
+   if(hint.textContent!==prompt)hint.textContent=prompt
+   const msg=(count===3?'Lights restored':count+'/3 online')+' · '+way+d.name+' '+Math.round(dist)+' m'
    if(info.textContent!==msg)info.textContent=msg
-   door.disabled=dist>3.6
+   if(door.disabled!==(dist>3.6))door.disabled=dist>3.6
    const label=door.disabled?'Approach a sign':(ready(active)?'Enter ':'Power ')+d.name
    if(door.textContent!==label)door.textContent=label
    renderer.render(scene,cam)
@@ -163,6 +200,6 @@ export function district(){
  cleanups.add(()=>{
    scope.abort();size.disconnect();cancelAnimationFrame(frame)
    scene.traverse(o=>{if(o instanceof T.Mesh){if(o instanceof T.InstancedMesh)o.dispose();o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}})
-   renderer.dispose()
+   horizon.dispose();halo.dispose();renderer.dispose()
  })
 }

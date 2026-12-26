@@ -21,7 +21,7 @@ const lessons=[
 ]
 export function course(){
  if(location.hash==='#course/basics')return basics()
- if(location.hash==='#course/1')return lesson(0)
+ if(location.hash==='#course/start')return lesson(0)
  const weak=analyze(data.stats).weak.filter(k=>k!==' ').slice(0,6)
  const focus=Number(location.hash.split('/')[1])-1
  const current=Number.isInteger(focus)&&focus>=0&&focus<7?focus:Math.min(6,data.lesson)

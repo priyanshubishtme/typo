@@ -20,3 +20,13 @@ body.immersive .deskPlay:not(.typingNow){visibility:hidden}
 .flightDeck .flightButtons button{color:#fff4e0}
 .flightDeck #door{color:#141324;background:#f8bf77}
 @media(max-width:650px){.flightDeck{height:calc(100dvh - 84px)}.flightPad{bottom:6px}}
+
+#destination{background:#18192d;color:#ffcf89;border:1px solid #7f7288;border-radius:9px;padding:6px}
+#instruments{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#instruments button{background:#31334a;padding:12px;border-radius:8px;color:white;cursor:grab}
+#slot{margin:18px 0;padding:20px;border:2px dashed #7ee2cf;border-radius:12px;color:#7ee2cf;text-align:center}
+.flightButtons button:disabled{opacity:.82}
+.flightDeck [hidden]{display:none}
+.flightDeck .flightButtons{flex-wrap:wrap;justify-content:center}
+.flightDeck .flightHelp{border:1px solid #8381b855}
+.flightDeck .flightBar{box-shadow:0 8px 24px #03041655}

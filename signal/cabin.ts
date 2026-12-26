@@ -1,6 +1,7 @@
 import {totalCases} from './cases'
 import {Group,Mesh,BoxGeometry,CylinderGeometry,SphereGeometry,TorusGeometry,MeshStandardMaterial,MeshBasicMaterial,
  TubeGeometry,CatmullRomCurve3,Vector3,CanvasTexture,PlaneGeometry,SRGBColorSpace,NearestFilter,PointLight,ExtrudeGeometry,Shape,Color} from 'threepipe'
+import {targets} from './flight-plan'
 import {earth} from './earth'
 import {data} from './state'
 import {instrumentDesk} from './interactions'
@@ -89,6 +90,33 @@ export function cabin(scene:StationScene){
    for(let j=0;j<9;j++)box(hull,side*(4+j*.6),1,0,.035,3.1,.1,'#99a7db',0,true)
    for(let j=0;j<5;j++)box(hull,side*6.4,-.5+j*.75,0,4.9,.025,.1,'#858bbb',0,true)
    for(let j=0;j<3;j++)box(hull,side*(1+j*.8),3.18,-2.02,.48,.055,.05,'#ffc36f',0,true)
+ }
+ const planets=group(parent,0,0,0)
+ // Bake each surface once. Only the exterior view draws the survey planets.
+ for(const [i,world] of targets.entries()){
+   if(!i)continue
+   const [x,y,z]=world.at,r=world.r
+   const g=surface(256,128)
+   const tones=[[],['#d97b51','#a84c33','#edb688'],['#f9cc89','#af7452','#ffebb2'],['#3777da','#2c49aa','#6bb1ff']][i]
+   for(let j=0;j<128;j++){
+     g.fillStyle=tones[Math.round(1+Math.sin(j*.26)+.3*Math.sin(j*.7))]
+     g.fillRect(0,j,256,1)
+   }
+   if(i===1){
+     for(let j=0;j<85;j++){
+       g.fillStyle=j%2?'#71312255':'#ffd3a244';g.beginPath()
+       g.ellipse(128+125*Math.sin(j*19),64+60*Math.sin(j*4),4+j%17,3+j%9,.34,0,Math.PI*2);g.fill()
+     }
+   }
+   const tex=new CanvasTexture(g.canvas);tex.colorSpace=SRGBColorSpace
+   const planet=solid(planets,new SphereGeometry(r,40,24),x,y,z,'#ffffff')
+   planet.material.map=tex;planet.material.emissiveMap=tex
+   planet.material.emissive.set('#777777')
+   planet.rotation.z=.32
+   if(i===2)for(let j=0;j<5;j++){
+     const ring=solid(planets,new TorusGeometry(r*1.25+j*.24,.095,6,80),x,y,z,j===3?'#875949':'#e2b684',true)
+     ring.rotation.set(1.2,-.4,.18)
+   }
  }
  const windowPane=group(parent,0,0,0)
  const glass=box(windowPane,0,1.65,-1.8,6,2.3,.01,'#ffffff')
@@ -303,7 +331,7 @@ export function cabin(scene:StationScene){
    if(!show)return
    const deskView=scene.getView()==='operator'
    const outside=document.body.dataset.page==='eva'
-   hull.visible=cosmos.visible=outside
+   planets.visible=hull.visible=cosmos.visible=outside
    sky.visible=!outside
    windowPane.visible=document.body.dataset.page==='home'
    attachScreen(deskView)

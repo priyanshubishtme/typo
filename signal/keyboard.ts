@@ -23,7 +23,7 @@ export function keyboard(el:HTMLElement){
   let previous='',prevShift:string|null=null
   return (key:string,ch:string,correct=true)=>{
     if(key&&station?.viewer.enabled)station.onKey(key,correct)
-    const next=base(ch),shift=shiftSideForChar(ch)
+    const next=ch?base(ch):'',shift=ch?shiftSideForChar(ch):null
     if(previous!==next||prevShift!==shift){
       guideKey(ch||null)
       keys.get(previous)?.classList.remove('lit')

@@ -1,0 +1,7 @@
+export type Point=[number,number,number]
+export const targets:{name:string,at:Point,r:number,task:string,probe:string,chart:number}[]=[
+ {name:'Earth',at:[6.24,4.72,-21.54],r:3.72,task:'Map the moving cloud cover above the oceans.',probe:'Weather camera',chart:2},
+ {name:'Mars',at:[-10,4,-23],r:2.1,task:'Collect a sample of red soil from the surface.',probe:'Rock drill',chart:3},
+ {name:'Saturn',at:[12,1,-9],r:2.3,task:'Measure tiny ice particles passing through the rings.',probe:'Particle counter',chart:5},
+ {name:'Neptune',at:[-11,-4,-6],r:2.25,task:'Measure how quickly the winds travel through the atmosphere.',probe:'Wind gauge',chart:7}
+]

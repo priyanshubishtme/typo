@@ -10,8 +10,12 @@ One Vite build serves the landing page, desk and activities. Hash routes work at
 flowchart TD
     H[Landing page and station] --> R[Hash router in main.ts]
     R --> T[Course, test and arcade]
+    T --> Y[Daily study and guided stage checks]
+    Y --> E
+    K[Physical keyboard and touch keys] --> E
+    I[Mobile input and composition] --> E
     R --> S[Rescue, Undertow and Titan Hunt]
-    R --> F[Flight and Night district]
+    R --> F[Cabin walk, flight and Night district]
     R --> M[Media player]
     R --> L[2D Drone lab]
     F --> L
@@ -33,9 +37,23 @@ flowchart TD
 
 - `signal/main.ts` validates route shapes and switches activities. The Back control exits a live console first. Unknown routes show a recovery page. The old hunt and orbit links return to the current map and station.
 - `signal/station.ts` imports the desk, cast and hardware on demand. The narrow station uses a flat layout. `signal/games.ts` passes the nine stages a common frame, target text and score state, so changing the display keeps the rules consistent.
-- `signal/story.ts` coordinates dialogue, puzzles and transmissions. `drift.ts` contains the seven Undertow chapters. The island and harbour counters are independent. `extra.undertow` records completed harbour chapters, and `underLineN` stores reading position.
+- `signal/story.ts` coordinates dialogue, puzzles and transmissions. `drift.ts` contains the seven Undertow chapters. Act II requires seven island completions or prior harbour progress. The route checks the same condition as the chapter list. `extra.undertow` records completed harbour chapters, and `underLineN` stores reading position.
 - `signal/parcel.ts` accepts only four named directions with integer steps from 1 to 4. It checks the line budget and every intermediate square. `lab.ts` draws the path. `night-district.ts` animates successful journeys in 3D. A failed route earns no delivery. Insights reads the lowest step count stored per `parcelN`.
 - `signal/airplay.ts` follows the media clock. Changes to the player layout keep the active media element. Imported recordings use local browser files. The optional transcription model downloads separately. Live streams and speech capabilities depend on the client and network.
+
+## Learning and input
+
+The guide tracks the furthest topic in `extra.guideStep`. The course uses independent progress for each of these paths.
+
+| Module | State and behaviour |
+| --- | --- |
+| `century.ts` | `extra.studyDays` and `extra.studyDate` track the last pass on the learner’s local calendar. The source is the 100-entry practice library. |
+| `key-path.ts` | The first uncompleted `pathG_S` stage opens next. Previously completed stages remain available. |
+| `lab.ts` | The 2D route and 3D district check the same first missing parcel. A successful delivery records the best step count. |
+| `games.ts` | Each game remembers an unlocked maximum in `extra.arcadeLevelN` separately from the recommended level. |
+| `spacewalk.ts` | Manual flight and steering assist use the same three gate checks. The original four transmissions still control the courier ending. Eight reports complete the full survey. |
+
+`mobile-input.ts` forwards committed text and deletions from the phone keyboard. Keydown events from a connected keyboard use the ordinary round handler. Touch keys send a desk event. Each path uses the same scoring engine. The guide and game unlocks are browser learning rules. A player can change local state or the device clock. Server authorisation must never rely on them.
 
 ## Progress and identity
 
@@ -105,11 +123,17 @@ Run the checks from another shell. Set `BROWSER_EXE` to a Chromium executable if
 
 ```powershell
 $env:TYPO_URL = "http://127.0.0.1:4391/"
-foreach ($check in "landing","profiles","cloud","quick-play","course","expedition","studio","exterior","pilot","display","desk","arcade","night-shift","playlist","local-media","library","tv") {
+foreach ($check in "phone","key-path","audio","cabinet","diner","landing","profiles","cloud","quick-play","course","expedition","studio","exterior","pilot","display","desk","arcade","night-shift","playlist","local-media","library","tv") {
     node "spec/$check.mjs"
     if ($LASTEXITCODE -ne 0) { throw "Failed $check" }
 }
 ```
+
+## Mobile release checks
+
+`spec/phone.mjs` exercises the guide, daily rollover, a repeated day, locked routes, native text insertion, physical key events, Backspace, the mixer, and a maximised Titan window. It checks 18 routes at 320 × 568, 390 × 780, 667 × 375 and 778 × 700 in a touch-enabled Chromium context. The controls and viewport checks are automated. Before publishing, use a real phone to verify the system keyboard opening and closing, an OTG keyboard, orientation changes and audio output.
+
+`spec/cloud.mjs` verifies that a completed study day and a Titan note survive logout and a fresh browser login. Use a disposable database for this test. `spec/profiles.mjs` also checks local encrypted profiles, guest separation and certificate recovery.
 
 ## Deployment boundaries
 

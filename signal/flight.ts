@@ -1,10 +1,15 @@
+import {entriesFor} from './practice'
 import {groups,activity} from './activity'
 import {routine} from './arrival'
 import {keymap} from './keymap'
-import {coach,summary} from './session'
-import {$,main,link,esc,data} from './state'
+import {coach,summary,play} from './session'
+import {$,main,link,esc,data,pad} from './state'
 import {timeCharts,duration} from './trends'
 export function progress(){
+ const bank=Array.from({length:7},(_,i)=>entriesFor(i)).flat()
+ const now=new Date()
+ const pick=(Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000)*37)%bank.length
+ const [title,text]=bank[pick]
  const tests=data.history.filter(h=>h.name.startsWith('Test'))
  const best=Math.max(0,...Object.entries(data.best).filter(([k])=>k.startsWith('Test')).map(([,v])=>v))
  main.innerHTML=`<div class="flight">
@@ -12,8 +17,10 @@ export function progress(){
  <div class="logStrip">
  <div><b>${best?best.toFixed(1):'—'}</b>Best test WPM</div><div><b>${tests[0]?tests[0].accuracy.toFixed(1)+'%':'—'}</b>Last test</div>
  <div><b>${data.lesson}/7</b>Lessons</div><div><b>${data.chapter}/7</b>Chapters</div></div></div>
- <div class="logRow shortcuts"><button class="btn hot" id="dailyPlan">30-day challenge</button><details class="logJump"><summary>Jump to statistics</summary><button class="btn" data-find="keyboardLog">Key map</button><button class="btn" data-find="slowPairs">Slow pairs</button><button class="btn" data-find="fingerStats">Finger speeds</button><button class="btn" data-find="history">Session history</button></details></div>
- <details id="dailyPanel"><summary>Today’s practice</summary><div id="coachSpot"></div><section id="routine"></section></details><div id="timePanels"></div>
+ <section id="routine"></section>
+ <section class="panel todayDrill"><div><small>TODAY’S PRACTICE · ${pad(pick+1)} / ${bank.length}</small><h3>${esc(title)}</h3><p>${esc(text.slice(0,80))}</p></div>
+ <div class="actions"><button class="btn hot" id="tryDrill">Start exercise</button>${link('course/library','All '+bank.length+' exercises ↗')}</div></section>
+ <div id="coachSpot"></div><div id="timePanels"></div>
  <section class="panel" id="keyboardLog"></section>
  <section class="panel" id="history">
  <div class="logRow"><h3>Session history</h3></div>
@@ -25,10 +32,7 @@ export function progress(){
  <span>${h.passed===undefined?'Earlier':h.passed?'Passed':'Failed'} · ${duration(h.ms)} · ${h.wpm.toFixed(1)} WPM · ${h.accuracy.toFixed(1)}%</span></summary><div id="record${i}"></div></details>`).join('')||link('test','Take your first test','btn hot')}</section></div>`
  coach($('#coachSpot'))
  routine()
- const plan=$<HTMLDetailsElement>('#dailyPanel')
- plan.open=true
- $('#dailyPlan').onclick=()=>{plan.open=true;plan.scrollIntoView()}
- main.querySelectorAll<HTMLButtonElement>('[data-find]').forEach(b=>b.onclick=()=>$('#'+b.dataset.find).scrollIntoView({block:'center'}))
+ $('#tryDrill').onclick=()=>play({name:'Practice · '+title,text,strict:true,guide:true,back:'progress',stage:'Follow the highlighted key. Retry missed letters.'})
  timeCharts()
  keymap()
  const filter=document.createElement('select')

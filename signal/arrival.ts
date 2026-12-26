@@ -11,7 +11,7 @@ const icon=(shape:typeof Keyboard)=>createElement(shape).outerHTML
 const districts=[
  ['Course','course','From two keys to full paragraphs','Start with F and J. The hand guide shows which finger to move. Pass each challenge with 95% accuracy to restore another station system.',GraduationCap],
  ['Tests','test','Measure your typing speed','Set a timer or pick one of 150 passages and 100 skill drills. Compare the keys you actually pressed with the text you kept after corrections.',Keyboard],
- ['Arcade','games','Catch the last bus','Race through the city in Night Express or keep a fire alive in Camp Relay. Seven games train different skills in two to five minutes.',Gamepad2],
+ ['Arcade','games','Catch the last bus','Race through the city in Night Express or keep a fire alive in Camp Relay. Nine games train different skills in two to five minutes.',Gamepad2],
  ['Media','music','Type to the beat','Follow a song, film or your own recording. Type the highlighted line as it plays. Turn on Wait for me to hold the next line.',AudioLines],
  ['Titan','titan','Investigate a distress call','Norman denies sending a shutdown order. Search the launch records, tune the receiver and type the command that proves what happened.',Terminal],
  ['Insights','insights','See where you improved','Open an activity to compare speed, accuracy and time. Choose any run for the full report. Flight log goes deeper into individual keys.',ChartSpline]
@@ -32,27 +32,33 @@ const daily=[
  'The morning train arrived early. We crossed the bridge before the first ferry left the shore.','I hear the distant voice, and then the echo.','Keep the fire burning until the ferry comes.','READ 04:12 | EAST | transmit #9','Faster hands come from fewer stops.',
  'tr rt er re th ht an na ing gin','The live pilot will wait three seconds.','Noor unlocked the signal box and found a map beneath the clock. Three dots marked the line home.','Quiet hands, clear eyes, one word at a time.','A steady hand takes the signal home.'
 ]
+function challenge(){
+ const today=day(new Date())
+ const days=Object.keys(data.log).filter(d=>d<=today&&data.log[d].runs>0).sort().slice(0,30)
+ const done=days.includes(today)
+ return {days,done,current:Math.min(29,days.length-Number(done))}
+}
 export function dailyRun(n:number){
+ if(n>challenge().current){location.replace('#routine');return}
  play({name:'Daily · '+pad(n+1)+' · '+weeks[Math.floor(n/5)][n%5+1],text:daily[n],guide:true,strict:n<10,
  stage:'Daily practice · Aim for 95% accuracy',back:'routine',next:()=>{location.hash='routine'},button:'Return to plan'})
 }
 export function routine(){
- const days=Object.keys(data.log).filter(d=>data.log[d].runs>0).sort()
- const today=day(new Date())
- const done=days.includes(today),n=Math.min(days.length,30)
- let pos=Math.max(0,Math.min(29,n-Number(done)))
+ const {days,done,current}=challenge(),n=days.length
+ let pos=current
  const root=$('#routine')
  function show(){
    const set=weeks[Math.floor(pos/5)]
    const routes=['course','course/library','course/library','course/library','test/library','course/library','course/library','course/library','course/library','test','course/library','course/library','test','course/library','course/library','test','games/2','course','test','test/library','test','music','games/2','titan','test','progress','map','test/library','games/0','test']
-   root.innerHTML=`<div><small>30 DAYS OF PRACTICE</small><h2>Make it a daily habit.</h2>
-   <p>Type the daily drill or finish a lesson, test or game to mark a day. Miss a day? Pick up where you left off.</p>
-   <div class="calendar">${Array.from({length:30},(_,i)=>`<button aria-label="Day ${i+1}${i<n?', complete':''}" aria-pressed="${i===pos}" class="${i<n?'cleared':''}">${i<n?'✓':pad(i+1)}</button>`).join('')}</div>
-   <p>${n} of 30 days complete · ${done?'Today counted':'Ready for today'}</p></div>
+   root.innerHTML=`<div><small>${n===30?'CHALLENGE COMPLETE':'CURRENT DAY · '+pad(current+1)}</small><h2>30-day challenge</h2>
+   <p>Finish one drill, lesson, test or game. The next day opens tomorrow. Missed days never reset your progress.</p>
+   <div class="calendar">${Array.from({length:30},(_,i)=>`<button ${i>current?'disabled':i===current?'aria-current="step"':''} title="${days[i]|| (i>current?'Locked':'Today')}" aria-label="Day ${i+1}${i<n?', complete':''}" aria-pressed="${i===pos}" class="${i<n?'cleared':''}">${pad(i+1)}${i<n?' ✓':''}</button>`).join('')}</div>
+   <p>${n} of 30 days complete · ${n===30?'Review any day':done?'Next day opens tomorrow':'Ready for today'}</p></div>
    <section><small>DAY ${pad(pos+1)} &nbsp; / &nbsp; ${set[0].toUpperCase()}</small>
    <h3>${set[pos%5+1]}</h3>
+   ${days[pos]?`<p>Completed ${days[pos]} · ${data.log[days[pos]].runs} finished sessions</p>`:''}
    ${[['Warm up','Review a finger pattern','course/library'],['Explore',set[pos%5+1],routes[pos]],['Check in','See today’s key accuracy','progress']].map(([label,title,url],i)=>`<a href="#${url}"><small>${pad(i+1)}</small><span><b>${label}</b>${title}</span>${icon(ChevronRight)}</a>`).join('')}
-   ${link('daily/'+(pos+1),'Start day '+(pos+1)+' →','btn hot')}</section>`
+   ${link('daily/'+(pos+1),(pos<n?'Replay day ':'Start day ')+(pos+1)+' →','btn hot')}</section>`
    root.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{pos=i;show();root.querySelectorAll('button')[i].focus({preventScroll:true})})
  }
  show()

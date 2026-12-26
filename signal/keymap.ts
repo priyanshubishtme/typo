@@ -57,7 +57,7 @@ export function keymap(){
  <p class="logNote">Pairs show average time and sample count, slowest first. Select one to practise it.</p>
  <div class="fingerReport" id="fingerStats">
  <div><h3>Fastest finger · ${top?.name??'Keep typing'}</h3>
- <p class="logNote">Finger assignments follow US QWERTY. Speed is the average time from the previous correct key. Lower is faster.</p>
+ <p class="logNote">On a US keyboard, rest your left fingers on A S D F and your right fingers on J K L semicolon. Use a thumb for Space. Each bar measures the average delay before that finger’s next correct key. Fewer milliseconds means faster.</p>
  <p class="logNote">Rankings require three clean transitions. Mistakes, corrections and gaps over two seconds break a sequence.</p></div>
  <div>${fingerOrder.map(f=>`<div class="meter" title="${f.count} samples">${f.name}<span style="background:${colors[fingers.indexOf(f.name)]};width:${100*Math.max(1,top.time)/Math.max(1,f.time)}%"></span>${ms(f.time)}</div>`).join('')||'<p class="logNote">Finish a few words to compare fingers.</p>'}</div>
  </div>`

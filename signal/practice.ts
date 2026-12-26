@@ -50,7 +50,7 @@ focus.forEach((row,i)=>{
 })
 practice[6].push(['Dispatch','At 07:15, the south pier opens. Bring two lights, a radio and the key to gate 6.'],
  ['Final report','Three boats returned safely. The fourth, call sign R-29, is still waiting for a pilot. Can you reach the crew?'])
-const entriesFor=(i:number)=>[...drills[i].map(([name,,text])=>[name,text]),...practice[i]]
+export const entriesFor=(i:number)=>[...drills[i].map(([name,,text])=>[name,text]),...practice[i]]
 export function library(lessons:string[][],open:(i:number,j:number)=>void){
  const section=document.createElement('section')
  section.className='library exercises'

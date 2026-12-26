@@ -1,10 +1,9 @@
 import {main,$,data,fresh,repairCases,save,link} from './state'
 import {unlock,user,logout} from './vault'
 export function account(){
- const plan=link('credits','Credits','asGuest')
  const signup=location.hash.endsWith('/signup')
  if(user){
-   main.innerHTML=`<section class="panel signForm">${plan}<small>${user.token?'CLOUD PROFILE':'LOCAL PROFILE'}</small><h2>${user.name}</h2><p>Your results and course progress are encrypted ${user.token?'and synced to the server':'in this browser'}. Kept media files use separate, unencrypted device storage. Reloading signs you out.</p>
+   main.innerHTML=`<section class="panel signForm"><small>${user.token?'CLOUD PROFILE':'LOCAL PROFILE'}</small><h2>${user.name}</h2><p>Your results and course progress are encrypted ${user.token?'and synced to the server':'in this browser'}. Kept media files use separate, unencrypted device storage. Reloading signs you out.</p>
    <div class="actions">${link('insights','Insights')}<button class="btn hot" id="logout">Sign out</button></div></section>`
    $('#logout').onclick=logout
    return
@@ -17,7 +16,8 @@ export function account(){
  ${signup?'<label class="carryProgress"><input id="carry" type="checkbox"> Copy guest results, settings, practice and mission progress. Guest data stays on this device. Media history and files are separate.</label>':''}
  <p role="status"  id="authStatus"></p>
  <div class="actions"><button class="btn hot">${signup?'Create profile':'Sign in'}</button>
- ${link(signup?'account/login':'account/signup',signup?'Sign in':'Sign up')}</div>${link('home','Continue as guest','asGuest')}${plan}</form></dialog>`
+ ${link('home','Continue as guest','btn asGuest')}</div>
+ <div class="accountSwitch">${signup?'Already have an account?':'New to Typo?'} ${link(signup?'account/login':'account/signup',signup?'Sign in':'Create an account','')}</div></form></dialog>`
  const modal=$<HTMLDialogElement>('.access')
  modal.oncancel=e=>{e.preventDefault();$('#goBack').click()}
  $('#dismissAccount').onclick=()=>$('#goBack').click()

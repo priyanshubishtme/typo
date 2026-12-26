@@ -13,9 +13,9 @@ export function settings(){
  ${link('credits','Credits ↗')}</div>
  <div class="panel"><h3>Audio mixer</h3><p>Use the speaker in the header to mute everything.</p>
  ${['Key clicks','Game effects','Music','Narrator'].map((s,i)=>`<label>${s} <input type="range" value="${data.volume[i]}" min="0" max="100"><output>${data.volume[i]||'Off'}</output></label>`).join('')}
- <p>Drag to zero to turn a channel off. Voice availability depends on your browser.</p>
+ <p>Set a channel to zero to turn it off. Voice availability depends on your browser.</p>
  <div class="row"><button class="btn" id="preview">Preview voice</button><button class="btn" id="stop">Stop</button></div>
- <section class="receiverBox"><h3>Radio tuner</h3><label>Station <select id="dial"><option>108.4 · Night shift</option><option>96.2 · Late bus</option><option>88.5 · First light</option></select></label>
+ <section class="receiverBox"><h3>Radio tuner</h3><div class="channels">${['Night shift','Late bus','First light'].map((name,i)=>`<button data-channel="${i}">${name}</button>`).join('')}</div><label>Station <select id="dial"><option>108.4 · Night shift</option><option>96.2 · Late bus</option><option>88.5 · First light</option></select></label>
  <div class="dialSteps"><button class="btn" id="prevStation" aria-label="Previous station">−</button><output id="frequency"></output><button class="btn" id="nextStation" aria-label="Next station">+</button></div><button class="btn hot" id="music"></button></section><small id="voiceState" role="status"></small></div></div>
  <small>${permanent?'':'Storage unavailable. Progress lasts for this session.'}</small>`
  $('#showRate').onchange=()=>{data.liveRating=$<HTMLInputElement>('#showRate').checked;save()}
@@ -44,7 +44,11 @@ export function settings(){
    tune()
    music()
  }
- function readDial(){$('#frequency').textContent=['108.4','96.2','88.5'][data.radio]+' MHz'}
+ const channels=main.querySelectorAll<HTMLButtonElement>('[data-channel]')
+ channels.forEach((b,i)=>b.onclick=()=>{dial.selectedIndex=i;dial.dispatchEvent(new Event('change'))})
+ function readDial(){
+   channels.forEach((b,i)=>b.ariaPressed=String(i===data.radio))
+   $('#frequency').textContent=['108.4','96.2','88.5'][data.radio]+' MHz'}
  readDial()
  dial.onchange=()=>{data.radio=dial.selectedIndex;readDial();change()}
  function step(by:number){dial.selectedIndex=(data.radio+by+3)%3;dial.dispatchEvent(new Event('change'))}

@@ -74,7 +74,7 @@ export function insights(){
  <p>${index===15?'Connect the rails in fewer moves to improve your record.':detail?'Last 24 runs per chart, oldest first.':'Choose an activity to see your progress and session history.'}</p>
  <div class="${detail?'singleJourney':'journeys'}">
  ${card('Typing tests','test',test,new Set(test.map(r=>r.name)).size+' different tests')}
- ${card('Course & practice','course',course,data.lesson+' / 7 systems · '+Object.keys(data.extra).filter(k=>/^path[0-5]_[0-4]$/.test(k)).length+' / 30 guided stages')}
+ ${card('Course & practice','course',course,data.lesson+' / 7 systems · '+Object.keys(data.extra).filter(k=>/^path[0-5]_[0-4]$/.test(k)).length+' / 30 guided stages · '+Array.from({length:7},(_,i)=>data.extra['systemQuiz'+i]).filter(Boolean).length+' / 7 puzzles')}
  ${card('The Last Signal','story',story,data.chapter+' / 7 chapters')}
  ${card('Titan Hunt','titan',titan,data.titan+' / '+totalCases+' cases · '+(data.extra.manifest||0)+'/6 records')}
  ${card('Media','music',recent(),'Songs, video and dictation')}

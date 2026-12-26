@@ -1,3 +1,5 @@
+import {systemQuiz} from './system-quiz'
+import './navigation.css'
 import {totalCases} from './cases'
 import {mediaHistory} from './media-history'
 import {resultPage} from './session'
@@ -53,7 +55,7 @@ const nav=[
 ] as const
 function header(page:string){
  $('header').innerHTML=`${page==='welcome'?'':'<button id="goBack" title="Back" aria-label="Back">←</button>'}<a class="brand" href="#">${planet}typo</a>
- ${page==='welcome'?`<div role="navigation" aria-label="Explore Typo" class="welcomeNav"><button data-jump="modes">Explore</button><button data-jump="crew">Story</button><button data-jump="radar">Try typing</button></div><div class="signActions">${user?link("account",user.name):link("account/login","Sign in","")+link("account/signup","Sign up","btn hot")}</div>`:`<nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,page===(id==='map'?'story':id)?'active':'')).join('')}</nav>
+ ${page==='welcome'?`<div role="navigation" aria-label="Explore Typo" class="welcomeNav"><button data-jump="modes">Explore</button><button data-jump="crew">Story</button><button data-jump="radar">Try typing</button></div><div class="signActions">${user?link("account",user.name):link("account/login","Sign in","")+link("home","Continue as guest","btn hot")}</div>`:`<nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,page===(id==='map'?'story':id)?'active':'')).join('')}</nav>
  <div class="tools"><button aria-label="Toggle sound" aria-pressed="${data.mute}" title="Toggle sound" id="mute">${icon(data.mute?VolumeX:Volume2)}</button>
  <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`}
  <details class="drawer"><summary title="Menu" aria-label="Menu">${icon(Menu)}</summary>
@@ -73,10 +75,11 @@ function missions(){
 function home(){
  main.innerHTML=`<div class="cockpit">
  <section class="introText">
- <small><i></i> ${data.chapter===7?'RESCUE COMPLETE':'STORY MODE'}</small>
- <h1>The Last<br><em>Signal</em></h1>
- <p>${data.chapter===7?'Mira is home. Replay the story or choose another mission.':'Recover the signal. Guide Mira home.'}</p>
- <div class="actions">${link(data.chapter||data.storyLine?'story/'+(data.chapter+1):'map',icon(Play)+(data.chapter===7?'See ending':data.chapter||data.storyLine?'Continue story':'Story map'),'btn hot')}${link('titan',icon(Compass)+'Titan Hunt')}</div>
+ <small><i></i> TOUCH TYPING · ${data.lesson}/7 LESSONS</small>
+ <h1>Learn to<br><em>type.</em></h1>
+ <p>${data.lesson?'Practise your rhythm or take a speed test.':'Start on the home row. Build speed one word at a time.'}</p>
+ <div class="actions">${link(data.lesson||data.extra.basics===8?'course':'course/basics',icon(Play)+(data.lesson?'Resume':'Learn keys'),'btn hot')}${link('test','Typing test')}</div>
+ <div class="storyShortcuts">${link(data.chapter||data.storyLine?'story/'+(data.chapter+1):'map','Rescue route','')}${link('titan',icon(Compass)+'Titan Hunt','')}</div>
  </section>
  <section class="deskPlay"><small>KEYBOARD WARM-UP</small><output id="deskPrompt"></output><span id="warmHint">Type the message or tap a key.</span></section>
  <section class="flatDispatch"><small>NIGHT SHIFT · PUZZLES</small><h3>Guide the night trains</h3>
@@ -117,9 +120,10 @@ function gallery(){
  <small>STATION TOUR · ${pad(i+1)} / 07</small>
  <h2>${s.name}</h2><small style="color:${powered?s.color:'#ffb87d'}">● ${powered?'ONLINE':'OFFLINE'}</small>
  <p>${s.blurb} ${powered?s.onlineLine:'Complete lesson '+(i+1)+' at 95% accuracy to bring this system online.'}</p>
- <div class="actions">${link('course/'+(i+1),powered?'Review lesson':'Go to course','btn hot') }${link('home','Back to desk')}</div>
- <div class="row switches">${SYSTEMS.map((sys,j)=>link('systems/'+(j+1),sys.name,j===i?'selected':'')).join('')}</div>
+ <div class="actions"><button id="quizStart" class="btn hot">${data.extra['systemQuiz'+i]?'Replay puzzle':'Solve puzzle'}</button>${link('home','Back to desk')}</div>
+ <section id="quizBoard" hidden></section><div class="row switches">${SYSTEMS.map((sys,j)=>link('systems/'+(j+1),sys.name,j===i?'selected':'')).join('')}</div>
  </section>`
+ systemQuiz(i)
 }
 function route(){
  try{renderPage()}catch(error){
@@ -148,7 +152,7 @@ function renderPage(){
  if(/^#daily\/([1-9]|[12]\d|30)$/.test(location.hash)){document.title='Typo • Daily drill';document.body.dataset.page='course';header('course');dailyRun(Number(path.split('/')[1])-1);return}
  const name=path.includes('/')&&!/^(after\/[1-6]|story\/[1-8]|course\/(?:[1-7]|basics|start|path(?:\/[1-6](?:\/[1-5])?)?|place|library(?:\/[1-7])?|practice)|map\/inbox|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-8]|insights\/(?:[0-9]|10|11|12|13|14|15|16|17)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
  document.body.dataset.page=name
- document.title='Typo • '+({music:'Type to the beat',insights:'Insights',titan:'Titan Hunt',home:'The Last Signal',course:'Course',test:'Typing test',story:'Story',progress:'Flight log',games:'Arcade',map:'Island map',systems:'Station tour',settings:'Settings',credits:'Credits'}[name]||'The Last Signal')
+ document.title='Typo • '+({music:'Type to the beat',insights:'Insights',titan:'Titan Hunt',home:'Typing studio',course:'Course',test:'Typing test',story:'Story',progress:'Flight log',games:'Arcade',map:'Island map',systems:'Station tour',settings:'Settings',credits:'Credits'}[name]||'The Last Signal')
  document.body.classList.toggle('still',!data.motion)
  pageView()
  header(name==='map'?'story':name==='titan'?'home':name==='systems'?'home':name)

@@ -1,0 +1,23 @@
+body[data-page=account] .access form.signForm .actions{display:grid;grid-template-columns:1fr;gap:10px}
+body .access form.signForm .actions .asGuest{margin:0;display:flex;background:#292942;color:#f7efff}
+.accountSwitch{margin-top:19px;border-top:1px solid #fff2;padding-top:14px;text-align:center;color:#d2cee5;font-size:15px}
+.accountSwitch a{display:inline;color:#ffcd87;text-decoration:underline;text-underline-offset:4px}
+.storyShortcuts,.channels{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}
+.storyShortcuts a{font:600 15px 'Space Grotesk';color:#ffe4c4;gap:5px;text-shadow:0 2px 4px #0a0614}
+.storyShortcuts a:hover{text-decoration:underline}
+.channels{gap:6px}
+.channels button{border:1px solid #70698c;padding:8px 11px;font-size:14px;border-radius:10px;background:#212339}
+.channels button[aria-pressed=true]{background:#ffce89;color:#1c1526}
+#quizStart[hidden]{display:none}
+#quizBoard p{margin:12px 0}
+#quizBoard .actions{flex-wrap:wrap}
+body:is([data-page=progress],[data-page=insights],[data-page=settings],[data-page=account]):before{background:radial-gradient(ellipse at 70% 0,#292641,transparent 65%),#0d0f21}
+body:is([data-page=progress],[data-page=insights],[data-page=settings],[data-page=account]) :is(.panel,.nextPractice,.summaryLink article,.access,.signForm,.fingerReport,.sessionLink,.receiverBox,select){
+ background:#1c1e35;border-color:#474869;color:#f6f3ff
+}
+body:is([data-page=progress],[data-page=insights],[data-page=settings],[data-page=account]) :is(input:not([type=range],[type=checkbox]),select,details summary){background-color:#12152a;color:#f7f3ff;border-color:#555577}
+body[data-page=systems] .inspection{background:#14172df5;border:1px solid #595979}
+.inspection .switches a{background:#272943;color:#edeafc}
+.inspection .switches a.selected{color:#161429;background:#ffcf89}
+@media(max-width:740px){body[data-page=systems] .inspection{width:100%}.storyShortcuts{justify-content:center}}
+@media(max-width:440px){body:has(.horizon) header .signActions .hot{font-size:12px;padding:7px 6px}}

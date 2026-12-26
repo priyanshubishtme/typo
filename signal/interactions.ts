@@ -96,7 +96,7 @@ export function instrumentDesk(scene:StationScene,props:Prop[]){
  panel.innerHTML=`<div class="row"><b>Station radio</b><button aria-label="Close tuner">×</button></div>
  <label>Music <output></output><input aria-label="Music volume" type="range" min="0" max="100"></label>
  ${['108.4 · Night shift','96.2 · Late bus','88.5 · First light'].map((text,i)=>'<button data-preset="'+i+'">'+text+'</button>').join('')}
- <small>Scroll over a station to tune, or over the slider to change volume.</small>`
+ <small>Click a station to tune. Click the volume bar to set the level.</small>`
  document.body.append(panel)
  const slider=panel.querySelector('input')!
  const presets=panel.querySelectorAll<HTMLButtonElement>('[data-preset]')

@@ -5,13 +5,15 @@ self.onmessage=async({data})=>{
    const {pipeline,env}=await import(base+'transformers.min.js')
    env.allowLocalModels=false
    env.backends.onnx.wasm.numThreads=1
-   const asr=await pipeline('automatic-speech-recognition','Xenova/whisper-tiny.en',{
+   const {audio,language}=data
+   const model=language==='en'?'Xenova/whisper-tiny.en':'Xenova/whisper-tiny'
+   const asr=await pipeline('automatic-speech-recognition',model,{
      device:'wasm',dtype:'q8',progress_callback:p=>{
        if(p.status==='progress')postMessage({status:'Loading '+p.file.split('/').pop()+' · '+Math.round(p.progress)+'%'})
      }
    })
    postMessage({status:'Listening locally…'})
-   const result=await asr(data,{return_timestamps:'word',chunk_length_s:30,stride_length_s:5})
+   const result=await asr(audio,{...(language==='hi'?{language:'hindi',task:'transcribe'}:{}),return_timestamps:'word',chunk_length_s:30,stride_length_s:5})
    postMessage({chunks:result.chunks})
  }catch(e){postMessage({error:String(e.message||e).slice(0,140)})}
 }

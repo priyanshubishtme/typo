@@ -1,5 +1,5 @@
 import {lrc,type Cue} from './captions'
-export async function transcribe(file:File,signal:AbortSignal,status:(s:string)=>void){
+export async function transcribe(file:File,signal:AbortSignal,status:(s:string)=>void,language="en"){
  if(file.size>180*1024*1024)throw Error('Use a shorter clip under 180 MiB or add a caption file.')
  status('Decoding the audio track…')
  const ctx=new OfflineAudioContext(1,1,16000)
@@ -36,6 +36,6 @@ export async function transcribe(file:File,signal:AbortSignal,status:(s:string)=
      if(lines.length)resolve(lrc(lines))
      else reject(new Error('No words detected.'))
    }
-   worker.postMessage(mono,[mono.buffer])
+   worker.postMessage({audio:mono,language},[mono.buffer])
  })
 }

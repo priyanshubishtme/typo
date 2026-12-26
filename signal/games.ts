@@ -110,6 +110,7 @@ export function gamesPage(){
    $('.cabinet h3').textContent=title
    $('#rules').textContent=goal
    $('#record').textContent=previous.length||high?'BEST  '+high+' PTS':'FIRST RUN'
+   if(data.extra['combo'+i])$('#record').textContent+=' · '+data.extra['combo'+i]+' CLEAN'
    $('#launch').title='Play '+title
    $('#launch').setAttribute('aria-label','Play '+title)
    $<HTMLAnchorElement>('#myGame').href='#insights/'+(i>=7?i+9:i===6?13:i+6)
@@ -184,14 +185,16 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
  let paintBoard:ReturnType<typeof painter>|undefined
  let hitAt=-1,clearedAt=-1,lastStep=0
  const emergency=alarms[i]
- let streakStart=0,lastMilestone=0
+ let streakStart=0,lastMilestone=0,longest=0
  const animate=(r:Run,t:number)=>{
    if(!r.hits||r.errors>damage){streakStart=r.input.length;lastMilestone=0}
    const chain=Math.max(0,r.input.length-streakStart)
+   if(!r.hits)longest=0
+   longest=Math.max(longest,chain)
    const milestone=Math.floor(chain/10)
    const badge=$('#combo')
    badge.hidden=chain<5
-   if(!badge.hidden)badge.textContent=chain+' clean'
+   if(!badge.hidden)badge.textContent=chain+' / '+(milestone+1)*10+' clean'
    if(milestone>lastMilestone&&data.motion){
      badge.animate([{transform:'scale(1.18)',color:'#fff'},{transform:'scale(1)'}],{duration:320})
    }
@@ -245,10 +248,11 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
  after:(r,ok)=>{
    if(ok)mission?.earn()
    if(!mission){
+     data.extra['combo'+i]=Math.max(data.extra['combo'+i]||0,longest)
      data.arcade[title]={best:Math.max(data.arcade[title]?.best||0,r.correct*10-r.errors*5),
        next:Math.max(1,Math.min(9,lv+(!ok?-1:r.accuracy>=95&&r.wpm>=15?1:0)))}
    }
-   return ok?(mission?.reward||emergency[2]+' · '+Math.max(0,r.correct*10-r.errors*5)+' points'):
+   return ok?(mission?.reward||emergency[2]+' · '+Math.max(0,r.correct*10-r.errors*5)+' points · Best chain '+longest):
  mission?'Mira is still listening. Try a little slower.':r.correct<quota?'You reached '+r.correct+' of '+quota+' keys. Aim for '+pace+' WPM.':r.accuracy<minimum?'Slow down a little. Aim for '+minimum+'% accuracy.':i===1?'You won '+won+' sprints. Win '+Math.ceil(legs/2)+' to advance.':i===2?'Keep the fire lit until sunrise.':i===6?'Delivered '+delivery.total+' of '+required+' packages. Try each city slowly, including Space.':'Finish with at least one shield.'},
  button:mission?'Continue story':lv===9?'Arcade':'Next level',
  next:mission?.complete||(()=>lv===9?gamesPage():game(i,undefined,lv+1,duration))})

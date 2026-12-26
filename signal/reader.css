@@ -126,3 +126,25 @@ body:not(.immersive) #desk>div:nth-child(3){transform:translateX(-3%)}
 body:not(.immersive) #desk>div:nth-child(4){transform:translateX(-1%)}
 @media(max-width:760px){body .console>.row small{font-size:11px}}
 
+
+/* Clear glass and sculpted key caps in the shared practice console. */
+body .console:not(:has(.viewport)) .crt{
+ background:radial-gradient(ellipse at 50% 0,#222945,#101324 85%);
+ border-radius:12px;box-shadow:inset 0 0 0 1px #70789966,inset 0 2px 14px #06061599
+}
+body:not(.immersive) .console:not(:has(.viewport)) .crt{padding-inline:clamp(12px,3vw,48px)}
+body .console:not(:has(.viewport)) .crt #line{color:#bac3dc;font-variant-ligatures:none;letter-spacing:.012em}
+body .console:not(:has(.viewport)) .crt #line span{color:#7aebd6}
+body .console:not(:has(.viewport)) .crt #line strong{color:#15162a;background:#ffcf85;border-radius:3px;box-shadow:0 0 12px #ffcf852b}
+body .console:not(:has(.viewport)) .crt #line mark{color:#ffabb0;background:#64263c}
+body .console .crt progress{height:5px;accent-color:#79e7d3}
+body:not(.immersive) main #desk kbd{
+ background:linear-gradient(#fff9eb,#ddd6cb);color:#201d2b;
+ box-shadow:0 2px 0 #0d0c16,0 4px 6px #09081780,inset 0 0 0 1px #fff7;
+ font-weight:700;position:relative;touch-action:manipulation
+}
+body:not(.immersive) main #desk kbd.dark{background:linear-gradient(#454864,#25283f);color:#faf3e5}
+body:not(.immersive) main #desk kbd.lit{background:#ffcd79;color:#251626;box-shadow:0 0 0 2px #ffd99f,0 0 15px #ffbd5366}
+body:not(.immersive) main #desk kbd:active{transform:translateY(3px);box-shadow:inset 0 2px 5px #17132c55}
+body .console .viewport #combo{color:#85f3df;font-size:.85em}
+@media(max-width:700px){body .console .viewport #combo{display:block;font-size:10px}}

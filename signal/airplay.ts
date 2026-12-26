@@ -241,7 +241,7 @@ export function airplay(){
    $('#artist').textContent=item.artist
    silence();present()
    video.playbackRate=Number(speed.value)
-   $('#listen').hidden=!item.file||item.id==='demo'
+   $('#speechLang').hidden=$('#listen').hidden=!item.file||item.id==='demo'
    $('#credit').hidden=!!item.live||!!item.file&&item.id!=='demo'
    $('#editText').textContent='Lyrics & sync'
    const loading=!!item.source&&!item.cues&&!item.lines
@@ -361,7 +361,14 @@ export function airplay(){
    if(e.inputType==='deleteContentBackward')submit('Backspace')
    else if(e.inputType==='insertText'&&e.data)for(const c of e.data)submit(c)
  }
- input.oninput=()=>render()
+ let composing=false
+ input.oncompositionstart=()=>{composing=true}
+ input.oncompositionend=e=>{
+   composing=false
+   for(const ch of e.data||'')submit(ch)
+   render()
+ }
+ input.oninput=()=>{if(!composing)render()}
  function submit(k:string){
    if(video.paused&&!waiting||done)return
    tick()
@@ -464,9 +471,14 @@ export function airplay(){
    const job=work=new AbortController()
    btn('listen').textContent='Cancel'
    try{
-     const text=await transcribe(file,job.signal,note)
-     if(work===job){apply(text,0,'Auto transcript');note('Check the transcript under Lyrics & sync. Play to practise.')}
-   }catch{if(work===job)note('Could not transcribe. Try a shorter English clip or drop captions.')}
+     const text=await transcribe(file,job.signal,note,$<HTMLSelectElement>('#speechLang').value)
+     if(work===job){
+       $('#editText').click()
+       field.value=text
+       $<HTMLInputElement>('#offset').value='0'
+       $('#editor .warning').textContent='Review the timed lines before applying. Close to keep your existing captions.'
+     }
+   }catch{if(work===job)note('Could not transcribe. Check the model download, try a shorter clip or import captions.')}
    finally{if(work===job)stopWork()}
  }
  $('#past').onclick=()=>{location.hash='music/history'}

@@ -78,3 +78,9 @@ In the desktop 3D studio, click the window or choose **Fly through window**. Dra
 **After Hours** now has six episodes. Continue from the Rescue route header or Booth 9. After the ferry mystery, compare train departures, find a safe hatch and calculate a braking point. Each chapter needs an answer and a typed dispatch. Rescue progress is independent.
 
 **Titan Hunt → Records** has six evidence requests. The second set uses packet times and caller identities to investigate a false brake order. The first three records stay solved on existing profiles.
+
+**Course → Learn A S D F** teaches eight self-paced patterns. Physical keys and the on-screen keyboard both work. Progress is saved after each pattern. A wrong key waits for a correction. Open lesson 1 after the final pattern to start graded lessons.
+
+**Media → Import files** opens local audio or video. For clips up to ten minutes and 180 MiB, select English, Hindi or Detect speech and press Transcribe. The browser downloads Whisper model files on demand. Audio is processed locally. Check timings and spelling in the editor before applying. Closing the editor discards the draft. Recognition may miss speech or singing. You can also import LRC, SRT or VTT captions.
+
+Arcade cabinets track the longest uninterrupted clean run for each game after finishing a round. The live counter shows the next multiple of ten.

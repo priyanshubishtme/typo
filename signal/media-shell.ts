@@ -40,6 +40,7 @@ export function shell(){
  <label><input id="hold" type="checkbox" checked> Wait for me</label></div></div></section>
  <section class="lyricPanel">
  <div class="lyricHead"><span id="source"></span><div>
+ <select id="speechLang" hidden aria-label="Transcription language"><option value="en">English</option><option value="hi">Hindi</option><option value="auto">Detect speech</option></select>
  <button id="listen" hidden>${icon(Mic)} Transcribe</button>
  <button id="readLine" title="Pause and read this line aloud">Hear line</button><button id="editText">${icon(FileText)} Lyrics</button></div></div>
  <div id="typingStage" tabindex="0" role="region" aria-label="Typing area. Left and right skip 15 seconds. Escape exits cinema or pauses.">

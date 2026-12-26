@@ -269,3 +269,8 @@ body .airplay #typingStage:focus-within{border-color:#ffbf80}
  body .airplay .transport button{font-size:13px;padding:6px}
  body .airplay.cinema .maker #rigTip{display:none}
 }
+
+.airplay .lyricHead>div{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.airplay #speechLang{max-width:145px;padding:6px;color:#fff3db;background:#262638;border:1px solid #555369;border-radius:8px}
+.airplay #editor .warning{line-height:1.5}
+

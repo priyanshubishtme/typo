@@ -1,3 +1,4 @@
+import {basics} from './basics'
 import {library} from './practice'
 import {record} from './analytics'
 import {drills,reviewText} from './drills'
@@ -19,6 +20,8 @@ const lessons=[
  ['Speed','light over the bay','The last light over the bay is still on. I can hear your voice from here.','Look one word ahead. Let a steady beat carry you through the spaces.']
 ]
 export function course(){
+ if(location.hash==='#course/basics')return basics()
+ if(location.hash==='#course/1')return lesson(0)
  const weak=analyze(data.stats).weak.filter(k=>k!==' ').slice(0,6)
  const focus=Number(location.hash.split('/')[1])-1
  const current=Number.isInteger(focus)&&focus>=0&&focus<7?focus:Math.min(6,data.lesson)
@@ -35,6 +38,7 @@ export function course(){
  const icon=(i:typeof Check)=>createElement(i).outerHTML
  main.innerHTML=`<div class="repairTitle"><div><small>${data.lesson} / 7 LESSONS COMPLETE</small><h2>Typing course</h2></div><div class="actions practiceLinks"><a class="btn" href="#course/library" id="browse">Practice library ↗</a><a href="#course/place" id="place">Check my level</a></div>
  </div>
+ <a class="foundation" href="#course/basics"><span><small>FIRST TIME AT A KEYBOARD?</small><strong>Learn A S D F with your left hand</strong>Then add the right hand, spaces and your first words.</span><b>${data.extra.basics===8?'Review':data.extra.basics?'Resume':'Start'} · ${data.extra.basics||0}/8 →</b></a>
  <div class="syllabus"><div class="sequence">${lessons.map(([name],i)=>`<button class="tile ${i===current?'focus':''}" data-l="${i}" ${i>data.lesson?'disabled':''}>
  <span class="unit" style="--lamp:${SYSTEMS[i].color}">${pad(i+1)}</span>
  <span class="unitTitle">${name}<small>${SYSTEMS[i].name}</small></span>
@@ -76,7 +80,7 @@ function lesson(i:number){
  const [name,demo,target,tip]=lessons[i]
  main.innerHTML=`<button id="lessonList">← Course</button> <small>LESSON ${pad(i+1)} · ${SYSTEMS[i].name} · STEP 1 / 3 · WATCH</small><h2>${name}</h2><p>${tip} Follow the gold key, then start guided practice. A missed key waits for you to retry.</p>
  <div class="row"><button class="btn hot" id="guide">Guided practice →</button><button id="watch" class="btn">Pause demo</button><button id="nextKey" class="btn">Next key</button><label>Speed <select id="tempo" aria-label="Demo speed"><option value="950">Slow</option><option value="520">Normal</option><option value="270">Fast</option></select></label><code></code></div>
- <div id="reach"></div><div class="demoCopy"><b></b><span>Watch the finger guide or press ${demo[0]} to start</span></div><div class="actions prep"><button id="allDrills">All ${i===6?16:14} exercises →</button>${drills[i].map(([title],j)=>`<button data-practice="${j}">${title} ↗</button>`).join('')}</div><div id="desk"></div>`
+ <div id="reach"></div><div class="demoCopy"><b></b><span>Press Next key to step through, or type ${demo[0]} to start</span></div><div class="actions prep"><button id="allDrills">All ${i===6?16:14} exercises →</button>${drills[i].map(([title],j)=>`<button data-practice="${j}">${title} ↗</button>`).join('')}</div><div id="desk"></div>`
  $('#lessonList').onclick=()=>{
    if(location.hash==='#course')window.dispatchEvent(new Event('hashchange'))
    else location.hash='course'

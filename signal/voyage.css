@@ -1,0 +1,63 @@
+body[data-page=map]:before{background:radial-gradient(ellipse at 15% 25%,#282442,#121322 70%)}
+body[data-page=map] .manifest,body[data-page=map] .mapTools{background:#1d1d32;border-color:#414361}
+body[data-page=map] .board button:not(.here){background:#292942}
+.chapterTitle{display:flex;flex-direction:row-reverse;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.chapterTitle h2{margin:0;font:400 clamp(39px,5vw,60px)/1 'Jersey 10'}
+.actTabs,.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 22px}
+.actTabs>*,.plans a{display:grid;gap:4px;background:#23233c;border:1px solid #514d70;border-radius:12px;padding:14px 18px;font-size:15px;color:#dfdbee;line-height:1.35}
+.actTabs [aria-current],.actTabs a:hover,.plans a:hover{border-color:#ffce90;background:#353049}
+.actTabs strong,.plans strong{font-size:20px;color:#fff3de}
+.actTabs small,.townList small,.plans small{letter-spacing:.05em;color:#ffc381}
+.actTabs div[aria-disabled]{opacity:.72;background:#181829}
+.town{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,1fr);gap:20px}
+.waterfront{position:relative;align-self:start;border-radius:16px;overflow:hidden;border:1px solid #66577e}
+.waterfront svg{display:block;width:100%}
+.waterfront :is(a,span){display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);font:600 clamp(11px,1.5vw,17px) var(--mono);width:clamp(27px,4vw,50px);aspect-ratio:1;border-radius:50%;background:#25223f;border:2px solid #9adfcc;color:white}
+.waterfront span{border-color:#aaa4b6;color:#d6cfe4}
+.townList{display:grid;gap:7px;padding:18px;background:#212136;border-radius:16px}
+.townList h3,.townList p{margin:2px 0}
+.townList p{font-size:16px;margin-bottom:10px}
+.townList :is(a,span){padding:10px;background:#303049;color:#eee7ff;border-radius:8px;font-size:15px}
+.townList span{color:#c0b9d5;background:#19182c}
+.town a.here,.town a:hover{background:#ffcd86;color:#21172d;border-color:#fff2ce}
+.plans{grid-template-columns:1fr 1fr;gap:12px}
+.plans>div{grid-column:1/-1}
+.plans h3{margin:4px 0}
+.plans progress{margin:7px 0;width:100%;height:7px;accent-color:#8ce5ca}
+.plans a:last-child progress{accent-color:#ffc47d}
+.plans b{font:14px var(--mono)}
+@media(max-width:850px){.town{grid-template-columns:1fr}}
+@media(max-width:630px){
+ .actTabs,.plans{gap:6px}
+ .actTabs>*{font-size:12px;padding:9px 7px;align-content:start}
+ .actTabs strong{font-size:15px}
+ .actTabs small{font-size:11px}
+ .plans a{font-size:14px;padding:11px}
+ .plans strong{font-size:17px}
+ .plans{grid-template-columns:1fr}
+ .chapterTitle{flex-direction:column;align-items:start}
+}
+
+body[data-page] :is(.cockpit,.nightHub,.chartHeader,.training,.testing,.welcome,.actTabs,.townList,.plans,.keyPath,.drawer) :is(p,a,button,summary,strong,span):not(.unit,.now,.complete){font-family:'Segoe UI',system-ui,sans-serif}
+body:not(.immersive) .cockpit .introText h1{font:650 clamp(40px,5.6vw,78px)/1.05 'Segoe UI',system-ui,sans-serif;letter-spacing:-.052em}
+body:not(.immersive) .cockpit .introText p{color:#fff8ef;font-weight:500}
+body:not(.immersive) .cockpit .deskTools{align-self:end;padding:8px 0}
+body:not(.immersive) .cockpit .flatDispatch{box-shadow:0 14px 50px #08071988;background:linear-gradient(155deg,#25223eec,#14152bf7);border:1px solid #8984ab7d}
+body .cockpit .actions .btn{font-size:16px;padding-inline:14px}
+body .cockpit .introText .actions{flex-wrap:wrap}
+body .console .crt #line{font-weight:500}
+body[data-page] main .console:not(:has(.viewport)) .crt #line{color:#ede9e7}
+body[data-page] main .console:not(:has(.viewport)) .crt #line strong{background:#ffd584;color:#221725}
+body[data-page] main .console:not(:has(.viewport)) .crt #line mark{background:#69213c;color:#ffdee3}
+body .nightHub .districtHow{background:#25233b;border-radius:14px;padding:16px 20px;margin-bottom:16px}
+.districtHow summary{font-weight:650;color:#ffd394;cursor:pointer}
+.districtHow li{line-height:1.55;margin:12px auto}
+.departure:not([hidden]){display:grid;gap:8px;margin:10px 0}
+.departure input,.departure b{display:block;width:100%;margin-top:8px;font:17px var(--mono)}
+.departure input{background:#13162b;border:1px solid #8bcfcb;color:#fff;padding:9px}
+.departure b{color:#ffcf89}
+@media(max-width:500px){
+ body:not(.immersive) main .cockpit .introText .actions{grid-template-columns:1.2fr 1fr;gap:6px}
+ body:not(.immersive) main .cockpit .actions .btn{font-size:14px;padding-inline:3px;gap:4px;min-width:0}
+ body:not(.immersive) .cockpit .deskTools{flex-wrap:wrap}
+}

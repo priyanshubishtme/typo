@@ -1,6 +1,4 @@
 /* The station uses the same routes with and without WebGL. */
-body header .quickInsights{display:inline-flex;order:1;align-items:center;gap:5px;font-size:14px;color:#ffce90;min-height:40px}
-body header .quickInsights svg{width:19px}
 body header .tools,body header .drawer{order:2}
 body .deskTools a.walkLink{color:#a0ecdb}
 body:not(.immersive) .walkLink{display:none}
@@ -40,7 +38,6 @@ body .cockpit .flatDispatch a:hover,.missionGrid a:hover{background:#383551}
 .nightHub .missionGrid{padding:16px;background:#1a1b31;border-radius:16px;margin:20px 0}
 .cityRoutes{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .cityRoutes a{padding:10px 15px;color:#ffdbad;background:#20213b;border-radius:9px;font-size:16px}
-@media(max-width:1199px){body header .quickInsights span{display:none}}
 @media(max-width:960px){
  body:not(.immersive) main .cockpit{grid-template-columns:1fr;align-content:start;gap:15px;width:min(620px,92%);padding:clamp(110px,22svh,220px) 0 22px}
  body:not(.immersive) main .fallbackVista{height:clamp(265px,47svh,420px);mask-image:linear-gradient(black 0%,#000e 44%,#0006 69%,transparent 100%);object-position:50% 22%}
@@ -59,7 +56,6 @@ body .cockpit .flatDispatch a:hover,.missionGrid a:hover{background:#383551}
 }
 @media(max-width:760px){
  body[data-page]:not([data-page=welcome]) header .mobileMedia{margin-left:auto}
- body header .quickInsights{order:1;justify-content:center;width:36px}
  body .drawer>div .shortcut{min-height:42px}
  body :is(textarea,input,select):focus{font-size:max(16px,1em)}
 }

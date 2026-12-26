@@ -26,11 +26,15 @@ export function nightLine(){
    const {name,time,path,tint,from,message,end}=routes[index]
    const start=path[0],goal=path[path.length-1]
    main.innerHTML=`<section class="railCase" style="--light:${tint}">
-    <div class="railHeader"><a href="#home">← Station</a><a href="#lab/2">Drone lab</a><small>NIGHT LINE · ${time}</small><a href="#sky">Night Sky ↗</a></div>
+    <div class="railHeader"><a href="#home">← Station</a><a href="#missions">Mission guide</a><small>NIGHT LINE · ${time}</small><a href="#sky">Night Sky ↗</a></div>
     <div class="crossing" aria-hidden="true">${Array.from({length:25},(_,j)=>'<i style="height:'+(19+(j*37)%75)+'%"></i>').join('')}<b><span></span><span></span><span></span></b></div>
     <div class="dispatch"><div><small>POWER BEACON ${index+1} &nbsp; / &nbsp; ${index+1} OF 3</small><h2>${name}</h2>
     <b>${from}</b><p>${message}</p>
     <p>Turn the rails to connect the left entrance to the right exit. The lit rails show where the train can travel.</p>
+    <form class="departure" hidden><label>Type the departure order
+   <b>${['open market line','cross the river','lift the floodgate'][index]}</b>
+   <input required autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+   <button class="btn hot">Confirm departure</button></form>
     <div class="actions"><button class="btn hot" id="sendTrain">Send train</button><button class="btn" id="railReset">Reset</button></div>
     <p role="status" id="railStatus"></p></div><div class="railGrid" aria-label="Track switches"></div></div>
     <div class="lineStops">${routes.map((r,j)=>'<button aria-pressed="'+(index===j)+'" '+(j>(data.extra.nightLine||0)?'disabled':'')+'>'+(j+1)+' · '+r.name+'</button>').join('')}</div></section>`
@@ -76,13 +80,34 @@ export function nightLine(){
    paint()
    $('#railReset').onclick=chapter
    main.querySelectorAll<HTMLButtonElement>('.lineStops button').forEach((b,i)=>b.onclick=()=>{index=i;chapter()})
+   const order=$<HTMLFormElement>('.departure')
+   const field=order.querySelector('input')!
+   const phrase=order.querySelector('b')!.textContent!
    send.onclick=()=>{
      const {ok,track}=trace()
      if(!ok){
        status.textContent=track.length?'The line breaks at the last lit tile. Turn it or its neighbour.':'Turn the entrance until one rail faces left.'
        fx('retry');return
      }
-     running=true;send.disabled=true;status.textContent='Train in transit…'
+     running=true
+     send.hidden=true
+     order.hidden=false
+     status.textContent='Rails connected. Type the order and confirm to send the train.'
+     field.focus()
+     order.onsubmit=e=>{
+       e.preventDefault()
+       if(field.value.trim().toLowerCase()!==phrase){
+         status.textContent='Check your order against the line above.'
+         field.focus()
+         return
+       }
+       order.hidden=true
+       send.hidden=false
+       depart(track)
+     }
+   }
+   function depart(track:number[]){
+     send.disabled=true;status.textContent='Train in transit…'
      const train=document.createElement('span')
      train.className='engine';board.append(train)
      const started=performance.now()

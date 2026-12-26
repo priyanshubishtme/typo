@@ -41,10 +41,12 @@ export function course(){
    'Practise a short phrase in even bursts. Read one word ahead. If accuracy falls under 95%, slow down and repeat the missed pair.'
  ]
  const icon=(i:typeof Check)=>createElement(i).outerHTML
- main.innerHTML=`<div class="repairTitle"><div><small>${data.lesson} / 7 LESSONS COMPLETE</small><h2>Typing course</h2></div><div class="actions practiceLinks"><a href="#course/place" id="place">Check my level</a></div>
+ main.innerHTML=`<div class="repairTitle"><div><small>${data.lesson} / 7 LESSONS COMPLETE</small><h2>Typing course</h2></div><div class="actions practiceLinks"><a href="#course/place" id="place">Placement test</a></div>
  </div>
- <a class="foundation" href="#course/basics"><span><small>FIRST TIME AT A KEYBOARD?</small><strong>Learn A S D F with your left hand</strong>Then add the right hand, spaces and your first words.</span><b>${data.extra.basics===8?'Review':data.extra.basics?'Resume':'Start'} · ${data.extra.basics||0}/8 →</b></a>
- <a class="pathOpen" href="#course/path">Guided practice <span>Single keys → Pairs → Words → Paragraphs</span> ↗</a><div class="studyRoutes"><a href="#course/plan">100-day course · ${data.extra.studyDays||0}/100</a><a href="#course/library">All 100 exercises</a><a href="#test">Typing test →</a></div><div class="syllabus"><div class="sequence">${lessons.map(([name],i)=>`<button class="tile ${i===current?'focus':''}" data-l="${i}" ${i>data.lesson?'disabled':''}>
+ <section class="plans"><div><small>CHOOSE YOUR ROUTINE</small><h3>Daily practice</h3></div>
+ ${[['routine','30-day challenge','Build a habit with one drill, game or lesson a day.',Math.min(30,Object.values(data.log).filter(d=>d.runs>0).length),30],['course/plan','100-day course','Pass one new exercise a day at 95% accuracy.',data.extra.studyDays||0,100]].map(([route,title,copy,count,total])=>`<a href="#${route}"><strong>${title} ↗</strong><span>${copy}</span><progress aria-label="${title}" max="${total}" value="${count}"></progress><b>${count} / ${total} days</b></a>`).join('')}</section>
+ <a class="foundation"  href="#course/basics"><span><small>FIRST TIME AT A KEYBOARD?</small><strong>Learn A S D F with your left hand</strong>Then add the right hand, spaces and your first words.</span><b>${data.extra.basics===8?'Review':data.extra.basics?'Resume':'Start'} · ${data.extra.basics||0}/8 →</b></a>
+ <a class="pathOpen" href="#course/path">Guided practice <span>Single keys → Pairs → Words → Paragraphs</span> ↗</a><div class="studyRoutes"><a href="#course/library">All 100 exercises</a><a href="#test">Typing test →</a></div><div class="syllabus"><div class="sequence">${lessons.map(([name],i)=>`<button class="tile ${i===current?'focus':''}" data-l="${i}" ${i>data.lesson?'disabled':''}>
  <span class="unit" style="--lamp:${SYSTEMS[i].color}">${pad(i+1)}</span>
  <span class="unitTitle">${name}<small>${SYSTEMS[i].name}</small></span>
  <span class="milestone">${i<data.lesson?'PASSED':i===data.lesson?'READY':'LOCKED'} ${icon(i<data.lesson?Check:i===data.lesson?Play:LockKeyhole)}</span></button>`).join('')}</div>

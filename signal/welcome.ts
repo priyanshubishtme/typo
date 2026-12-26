@@ -13,7 +13,7 @@ const steps=[
  ['Nine arcade games','Pick any cartridge and time, then Play. Clear the goal to open the next level. Type the gold key. Red means retry. Escape pauses. Select a game below to see its setup.','games'],
  ['Type to the beat','Choose a song, film or file. Press Play and type the highlighted line. Wait for me pauses between lines. My files accepts matching subtitles. Drag the 3D tape to seek.','music'],
  ['Find the difficult keys','Flight log shows your practice time and typing patterns. Pick a key and choose After to see what happens when you type the next letter. Click a pair for a drill.','progress'],
- ['Compare your runs','Choose an activity in Insights. Compare speed and accuracy across sessions and open a report. Visit Daily practice to find tomorrow’s drill.','insights']
+ ['Compare your runs','Open Flight log → Insights. Choose an activity. Compare speed and accuracy across sessions and open a report. Visit Daily practice to find tomorrow’s drill.','insights']
 ]
 export function welcome(){
  const button=$('#firstTour')
@@ -35,7 +35,7 @@ export function welcome(){
    dialog.innerHTML=`<div class="walkRow"><small>${icon([Radio,Keyboard,GraduationCap,Keyboard,Map,Gamepad2,Radio,BookOpen,ChartSpline][step])} GUIDE · 0${step+1} / 09</small><button id="skip">Close ×</button></div>
    <h2>${title}</h2><p>${body}</p>
    ${step===5?'<div class="guideGames">'+games.map(([title,,goal],i)=>'<a href="#games/'+i+'"><b>'+title+' ↗</b>'+goal+'</a>').join('')+'</div>' : ''}
-   ${step===4?'<div class="guideGames"><a href="#map">Rescue route ↗</a><a href="#sky">Night Sky ↗</a><a href="#lab">Drone lab ↗</a><a href="#after/1">After Hours ↗</a><a href="#nightline">Night Line ↗</a></div>':''}
+   ${step===4?'<div class="guideGames"><a href="#map">Rescue route ↗</a><a href="#sky">Night Sky ↗</a><a href="#lab">Drone lab ↗</a><a href="#missions">Night missions ↗</a><a href="#nightline">Night Line ↗</a></div>':''}
    ${step===1?
     '<div id="tourKeys"></div><p id="tourHint" role="status"></p>':
     `<div class="startChoices">${step?link(steps[step][2],'Open '+['','Course','Course','Typing test','Titan Hunt','Arcade','Media','Flight log','Insights'][step]+' ↗'):''}<select id="tourJump" aria-label="Guide topic">${steps.map(([name],i)=>'<option '+(i>seen?'disabled ':'')+(i===step?'selected':'')+'>'+name+'</option>').join('')}</select></div>`}

@@ -48,7 +48,7 @@ export function story(index=data.chapter,episode=-1,second=false){
  let timer=0,awaiting=false,wide=false
  main.innerHTML=`<div class="sceneTitle"><div><small>${special?seriesName.toUpperCase()+' · '+(episode+1)+' / '+pad(series.length):finale?'07 / 07 · SIGNAL RESTORED':'CHAPTER '+pad(index+1)+' / 07'}</small><h2>${chapter.name}</h2></div>
  <p class="missionBrief">${chapter.objective}</p>
- <button id="map" class="btn">${special&&!second&&data.graphics!=='2D'?'Night Owl':'Rescue route'} ↗</button></div>
+ <button id="map" class="btn">${special?second?'Harbour':'Old town':'Rescue route'} ↗</button></div>
  <div class="monitor"></div>
  <section class="dialogue"><div class="portrait"></div><div class="row"><small id="who"></small>
  <span class="soundbars" aria-hidden="true">${Array.from({length:11},(_,i)=>`<i style="--bar:${i}"></i>`).join('')}</span>
@@ -59,7 +59,7 @@ export function story(index=data.chapter,episode=-1,second=false){
  <dialog class="paper"><form method="dialog"><button class="btn">Close ×</button></form><small>${special?seriesName.toUpperCase():'RADIO LOG'} / ${pad(special?episode+1:index+1)}</small><article></article></dialog>`
  const display=portrait($('.portrait'))
  const log=$<HTMLDialogElement>('dialog')
- $('#map').onclick=()=>{if(special&&!second&&data.graphics!=='2D'){location.hash='diner';return}if(location.hash==='#map')world();else location.hash='map'}
+ $('#map').onclick=()=>{if(special){location.hash=second?'map/harbour':'map/midnight';return}if(location.hash==='#map')world();else location.hash='map'}
  function logbook(){
    silence()
    const heard=chapter.lines.slice(0,line+1)
@@ -161,7 +161,7 @@ export function story(index=data.chapter,episode=-1,second=false){
          else data.afterHours=Math.max(episode+1,data.afterHours)
          save()
          return special.result
-       },button:episode===series.length-1?(second||data.graphics==='2D'?'Return to stories':'Return to diner'):'Next chapter',next:()=>{location.hash=episode===series.length-1?(second||data.graphics==='2D'?'map':'diner'):route+(episode+2)}})
+       },button:episode===series.length-1?(second?'Explore old town':'Return to stories'):'Next chapter',next:()=>{location.hash=episode===series.length-1?'map/midnight':route+(episode+2)}})
      return
    }
    const chapter=chapters[index]

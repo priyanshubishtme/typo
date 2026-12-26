@@ -278,7 +278,7 @@ export function cabin(scene:StationScene){
    }
    steam.material.map!.needsUpdate=true
  }
- const books=group(parent,1.16,.62,-.21)
+ const books=group(parent,1.28,.62,-.49)
  const cloth=['#344644','#9e5136','#393844']
  const paper=surface(512,64)
  paper.fillStyle='#f3d9af';paper.fillRect(0,0,512,64)
@@ -359,14 +359,14 @@ export function cabin(scene:StationScene){
        monitor.foot.scale.setScalar(1)
        monitor.foot.position.y=0
        crt.position.set(.07,.626,-.385);crt.rotation.set(0,-.115,0);crt.scale.setScalar(1)
-       radio.position.set(-1.087,.633,-.14);books.position.set(1.21,.63,-.24)
+       radio.position.set(-1.087,.633,-.14);books.position.set(1.28,.63,-.48)
        tv.visible=true;aligned=false;radio.scale.setScalar(1)
      }
      return
    }
    if(!aligned){
 
-     radio.position.set(-.95,.633,.39);radio.scale.setScalar(.64);books.position.set(1.14,.63,-.08)
+     radio.position.set(-.95,.633,.39);radio.scale.setScalar(.64);books.position.set(1.27,.63,-.43)
      tv.visible=false;aligned=true
    }
    const box=panel.getBoundingClientRect(),cam=scene.viewer.scene.mainCamera

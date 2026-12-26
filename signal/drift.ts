@@ -1,4 +1,4 @@
-// The second rescue can be played independently of the seven island locations.
+// The harbour opens after the seven island chapters.
 export const drift=[
  {name:'The bell below',place:'South pier',objective:'Locate a distress call under the harbour.',
  lines:[

@@ -50,12 +50,14 @@ try{
  }
  await go('undertow/1')
  await p.waitForURL('**/#map')
- await p.waitForSelector('.undertow')
- assert.equal(await p.locator('.undertow a').count(),0)
+ await p.waitForSelector('.actTabs')
+ assert.equal(await p.locator('.actTabs [aria-disabled]').count(),2)
  await p.evaluate(()=>{const id='typo.radio.1';localStorage[id]=JSON.stringify({...JSON.parse(localStorage[id]),chapter:7})})
  await p.reload()
- await click('.undertow summary')
- await click('.undertow a')
+ await click('.actTabs a[href="#map/harbour"]')
+ await p.waitForSelector('.townList')
+ assert.equal(await p.locator('.townList a').count(),1)
+ await click('.townList a')
  for(const [index,ch] of drift.entries()){
    await p.waitForURL('**/#undertow/'+(index+1))
    for(const line of ch.lines)await click('#advance')
@@ -65,9 +67,10 @@ try{
    await click('#next')
    console.log('Rescued',ch.name)
  }
- await p.waitForURL('**/#map')
+ await p.waitForURL('**/#map/midnight')
  await p.reload()
- await p.waitForSelector('.undertow')
+ await p.waitForSelector('.townList')
+ assert.equal(await p.locator('.townList a').count(),1)
  assert.equal(await p.evaluate(()=>JSON.parse(localStorage['typo.radio.1']).extra.undertow),7)
  assert.deepEqual(errors,[])
 }finally{await browser.close()}

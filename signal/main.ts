@@ -1,4 +1,4 @@
-import {canDive} from './state'
+import {canDive,canInvestigate} from './state'
 import {systemQuiz} from './system-quiz'
 import {mediaHistory} from './media-history'
 import {resultPage} from './session'
@@ -50,7 +50,7 @@ import {nightLine} from './night-line'
 import {welcome} from './welcome'
 import {warmup} from './warmup'
 import {silence,mix} from './sound'
-import {createElement,Settings,Menu,Compass,User,Info,Volume2,ChartSpline,TrainFront,CloudMoon,CodeXml,Coffee,ChevronRight,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
+import {createElement,Settings,Menu,Compass,User,Info,Volume2,TrainFront,CloudMoon,CodeXml,ChevronRight,VolumeX,Play,Keyboard,Radio,ChartNoAxesColumn,Gamepad2,BookOpen,House,GraduationCap} from 'lucide'
 import {$,main,data,clear,link,save,pad,esc} from './state'
 const icon=(i:typeof Settings)=>createElement(i).outerHTML
 const nav=[
@@ -58,13 +58,13 @@ const nav=[
  ['test','Typing test',Keyboard],['games','Arcade',Gamepad2],['music','Media',Radio],['progress','Flight log',ChartNoAxesColumn]
 ] as const
 function header(page:string){
- $('header').innerHTML=`${page==='welcome'?'':'<button id="goBack" title="Back" aria-label="Back">←</button>'}<a class="brand" aria-label="Typo home" href="${page==='welcome'?'#':'#home'}">${planet}typo</a>
- ${page==='welcome'?`<div role="navigation" aria-label="Explore Typo" class="welcomeNav"><button data-jump="modes">Explore</button><button data-jump="crew">Story</button><button data-jump="radar">Try typing</button></div><div class="signActions">${user?link("account",esc(user.name)):link("account/login","Sign in","")+link("account/signup","Sign up","")+link("home","Continue as guest","btn hot")}</div>`:`<a class="mobileMedia" href="#music">${icon(Radio)}Media</a><a href="#insights" class="quickInsights" aria-label="Insights" title="Insights">${icon(ChartSpline)}<span>Insights</span></a><nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,(page==='insights'?'progress':page)===(id==='map'?'story':id)?'active':'')).join('')}</nav>
+ $('header').innerHTML=`${page==='welcome'||location.hash==='#home'?'':'<button id="goBack" title="Back" aria-label="Back">←</button>'}<a class="brand" aria-label="Typo home" href="${page==='welcome'?'#':'#home'}">${planet}typo</a>
+ ${page==='welcome'?`<div role="navigation" aria-label="Explore Typo" class="welcomeNav"><button data-jump="modes">Explore</button><button data-jump="crew">Story</button><button data-jump="radar">Try typing</button></div><div class="signActions">${user?link("account",esc(user.name)):link("account/login","Sign in","")+link("account/signup","Sign up","")+link("home","Continue as guest","btn hot")}</div>`:`<a class="mobileMedia" href="#music">${icon(Radio)}Media</a><nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,(page==='insights'?'progress':page)===(id==='map'?'story':id)?'active':'')).join('')}</nav>
  <div class="tools"><button aria-label="Toggle sound" aria-pressed="${data.mute}" title="Toggle sound" id="mute">${icon(data.mute?VolumeX:Volume2)}</button>
  <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`}
  <details class="drawer"><summary title="Menu" aria-label="Menu">${icon(Menu)}</summary>
  <div>${nav.map(([id,name,i])=>link(id,icon(i)+name,'shortcut mainLink')).join('')}
- ${link('insights',icon(ChartSpline)+'Insights','shortcut')}
+
  ${link('missions',icon(CloudMoon)+'Night missions','shortcut')}
  ${link('account',icon(User)+esc(user?.name||'Account'),'shortcut')}
  ${link('settings',icon(Settings)+'Settings','shortcut phoneSettings')}
@@ -72,26 +72,31 @@ function header(page:string){
 
  </div></details>`
  if(page==='welcome'){$('header .drawer').remove();return}
- $('#goBack').onclick=()=>{if(main.querySelector('.console .exit')){$('.console .exit').click();return}if(history.state?.typoPrevious)history.back();else location.hash=page==='home'?'':'home'}
+ if($('#goBack'))$('#goBack').onclick=()=>{if(main.querySelector('.console .exit')){$('.console .exit').click();return}if(history.state?.typoPrevious)history.back();else location.hash='home'}
  $('#mute').onclick=()=>{data.mute=!data.mute;silence();mix();save();header(page);if($('#music'))$('#music').textContent=data.mute?'Unmute & play music':!data.volume[2]?'Play music':'Stop music'}
 }
 function nightLinks(){
  const rail=Math.min(3,data.extra.nightLine||0)
  const parcel=Array.from({length:6},(_,i)=>data.extra['parcel'+i]).filter(Boolean).length
  const list=[
-   ['lab','Drone lab','Programming quiz · Write a delivery route',CodeXml,parcel,6],
-   ['nightline','Night Line','Rotate track tiles to send the last train',TrainFront,rail,3],
-   ['sky','Night Sky',rail?'Repeat the stars in the order they light up':'Run a train in Night Line to power a beacon',CloudMoon,data.extra.beacons||0,3],
-   ['after/'+Math.min(6,data.afterHours+1),'Night Owl','Solve six mysteries from the diner inbox',Coffee,data.afterHours,6]
+   ['lab','Drone lab','Answer a quiz, then type a route in code',CodeXml,parcel,6],
+   ['nightline','Night Line','Connect rails and type the departure order',TrainFront,rail,3],
+   ['sky','Night Sky',rail?'Type the flashing star numbers in order':'Run a train in Night Line to power a beacon',CloudMoon,data.extra.beacons||0,3],
+
  ] as const
  return list.map(([route,name,desc,glyph,n,total])=>`<a href="#${route}">${icon(glyph)}<span><strong>${name}</strong>${desc}</span><b>${n}/${total}</b></a>`).join('')
 }
 function missions(){
  document.title='Typo • Night missions'
  main.innerHTML=`<section class="nightHub"><a href="#home">← Station</a><h2>Night missions</h2>
- <p>Start a delivery, solve a diner mystery or guide the night train. Each train journey powers one Night Sky puzzle.</p>
+ <p>Choose a job. In Drone lab, write directions to deliver parcels. To bring the night train home, switch tracks in Night Line, type the dispatch, then repeat the numbered signal in Night Sky. Each train powers one beacon.</p>
  <div class="missionGrid">${nightLinks()}</div>
- ${data.graphics!=='2D'&&innerWidth>760?link('night','Walk the 3D district →','btn hot'):''}</section>`
+ <details class="districtHow" open><summary>Night district · Restore the power</summary>
+ <ol><li>In 3D, select a street sign in <b>Walk to</b> or move with W and S. Drag to turn. Use Power to type the letters on the sign.</li>
+ <li>Light all three signs and send the bus dispatch at 90% accuracy. The six passengers can now get home.</li>
+ <li>Take Cloud walk, read each code backwards and transmit to Mira. Earth, Mars, Saturn and Neptune reports change the ending.</li></ol>
+ <p>In 2D, the three jobs above open directly. Drone lab saves your shortest route in both modes.</p></details>
+ ${data.graphics!=='2D'&&innerWidth>760?link('night','Power the 3D district →','btn hot'):''}</section>`
 }
 function home(){
  main.innerHTML=`<div class="cockpit">
@@ -99,7 +104,7 @@ function home(){
  <small><i></i> TOUCH TYPING · ${data.lesson}/7 LESSONS</small>
  <h1>Learn to <br><em>type.</em></h1>
  <p>${data.lesson?'Practise your rhythm or take a speed test.':'Start on the home row. Build speed one word at a time.'}</p>
- <div class="actions">${link('music',icon(Play)+'Media','btn hot')}${link('games',icon(Gamepad2)+'Arcade')}</div>
+ <div class="actions">${link('music',icon(Play)+'Type to the beat','btn hot')}${link('games',icon(Gamepad2)+'Play arcade')}</div>
  <div class="storyShortcuts">${link('titan',icon(Compass)+'Titan Hunt','')}${link('map',icon(BookOpen)+'Rescue route','')}</div>
  </section>
  <section class="deskPlay"><small>KEYBOARD WARM-UP</small><output id="deskPrompt"></output><span id="warmHint">Type the message or tap a key.</span></section>
@@ -108,7 +113,7 @@ function home(){
  <a href="#missions" class="nightTitle">Night missions ${icon(ChevronRight)}</a>
  <div class="missionGrid">${nightLinks()}</div></section>
  <div class="deskTools"><div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D</button><button id="roomMode">3D</button></div>
- <a class="districtLink" href="#night">Night district ↗</a><a class="flyOut" href="#eva">Fly through window ↗</a><a class="walkLink" href="#walk">Walk inside</a><button id="firstTour">Guide</button><a href="#systems/${nextSystem()+1}">Systems</a></div></div>
+ <a class="districtLink" href="#night">Night district ↗</a><a class="flyOut" href="#eva">Fly through window ↗</a><a class="walkLink" href="#walk">Cabin patrol</a><button id="firstTour">Guide</button><a href="#systems/${nextSystem()+1}">System puzzles</a></div></div>
  `
  welcome()
  warmup()
@@ -182,7 +187,7 @@ function renderPage(){
  const path=location.hash.slice(1)
  if(path==='routine'){document.title='Typo • Daily practice';document.body.dataset.page='welcome';pageView();header('routine');main.innerHTML='<div class="arrival"><section id="routine"></section></div>';routine();return}
  if(/^#daily\/([1-9]|[12]\d|30)$/.test(location.hash)){document.title='Typo • Daily drill';document.body.dataset.page='course';header('course');dailyRun(Number(path.split('/')[1])-1);return}
- const name=path.includes('/')&&!/^(lab\/[1-6]|undertow\/[1-7]|after\/[1-6]|story\/[1-8]|course\/(?:[1-7]|basics|start|plan|path(?:\/[1-6](?:\/[1-5])?)?|place|library(?:\/[1-7])?|practice)|map\/inbox|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-8]|insights\/(?:[0-9]|10|11|12|13|14|15|16|17)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
+ const name=path.includes('/')&&!/^(lab\/[1-6]|undertow\/[1-7]|after\/[1-6]|story\/[1-8]|course\/(?:[1-7]|basics|start|plan|path(?:\/[1-6](?:\/[1-5])?)?|place|library(?:\/[1-7])?|practice)|map\/(?:inbox|harbour|midnight)|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-8]|insights\/(?:[0-9]|10|11|12|13|14|15|16|17)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
  document.body.dataset.page=name==='undertow'?'story':name
  document.title='Typo • '+({music:'Type to the beat',insights:'Insights',titan:'Titan Hunt',home:'Typing studio',course:'Course',test:'Typing test',story:'Story',progress:'Flight log',games:'Arcade',map:'Island map',systems:'Station tour',settings:'Settings',credits:'Credits'}[name]||'The Last Signal')
  document.body.classList.toggle('still',!data.motion)
@@ -194,8 +199,9 @@ function renderPage(){
  if(name==='lab')return labPage()
  if(name==='sky')return nightSky()
  if(name==='nightline')return nightLine()
- if((['night','diner','eva','walk'].includes(name)&&data.graphics==='2D')||(['eva','walk'].includes(name)&&innerWidth<=760)){
-   location.replace(name==='night'?'#lab':name==='diner'?'#after/'+Math.min(6,1+data.afterHours):'#home')
+ if(name==='diner'){location.replace(canInvestigate()?'#map/midnight':canDive()?'#map/harbour':'#map');return}
+ if((['night','eva','walk'].includes(name)&&data.graphics==='2D')||(['eva','walk'].includes(name)&&innerWidth<=760)){
+   location.replace(name==='night'?'#missions':'#home')
    return
  }
  if(name==='eva'||name==='walk')return spacewalk(name==='walk')
@@ -204,16 +210,7 @@ function renderPage(){
    main.innerHTML='<section class="panel">Lighting the district…</section>'
    const loading=main.firstElementChild
    void import('./night-district').then(m=>{if(loading?.isConnected)m.district()}).catch(()=>{
-     if(document.body.dataset.page==='night')main.innerHTML='<a class="btn" href="#diner">Open Night Owl</a>'
-   })
-   return
- }
- if(name==='diner'){
-   document.title='Typo • Night Owl diner'
-   main.innerHTML='<section class="panel" role="status">Opening the Night Owl…</section>'
-   const pending=main.firstElementChild
-   import('./diner').then(m=>{if(main.firstElementChild===pending)m.diner()}).catch(()=>{
-     if(main.firstElementChild===pending)main.innerHTML='<a class="btn" href="#home">Room unavailable · Back to station</a>'
+     if(document.body.dataset.page==='night')main.innerHTML='<a class="btn" href="#missions">Open night missions</a>'
    })
    return
  }
@@ -240,15 +237,19 @@ function renderPage(){
  }
  if(name==='after'){
    const episode=Number(path.split('/')[1])-1
-   if(Number.isInteger(episode)&&episode<=data.afterHours)return story(7,episode)
-   location.replace(data.graphics==='2D'?'#map':'#diner');return
+   if(canInvestigate()&&Number.isInteger(episode)&&episode<=data.afterHours)return story(7,episode)
+   location.replace('#map/midnight');return
  }
  if(name==='story'){
    const chapter=Number(path.split('/')[1])-1
    if(Number.isInteger(chapter)&&chapter<=data.chapter)return story(chapter)
    history.replaceState(null,'','#map');route();return
  }
- if(name==='map')return world()
+ if(name==='map'){
+   if(path==='map/midnight'&&!canInvestigate()){location.replace('#map/harbour');return}
+   if(path==='map/harbour'&&!canDive()){location.replace('#map');return}
+   return world()
+ }
  if(name==='credits')return credits()
  if(name==='settings')return settings()
 

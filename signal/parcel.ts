@@ -1,7 +1,7 @@
 // A small movement language. User input is data, never passed to an interpreter.
 export const vectors={east:[1,0],west:[-1,0],north:[0,-1],south:[0,1]} as const
 export const routes=[
- {name:'Night Owl',goal:'Deliver hot tea to the night cook.',start:20,end:4,blocks:[5,6,7,8,13,18],budget:2,
+ {name:'Drone depot',goal:'Deliver hot tea to the night cook.',start:20,end:4,blocks:[5,6,7,8,13,18],budget:2,
    quiz:'Starting in column 1, where does east(3) put you?',choices:['Column 3','Column 4','Column 5'],answer:1,
    why:'The number counts moves. Your starting square is not a move.'},
  {name:'Night Line',goal:'Route a spare switch around the closed track.',start:0,end:24,blocks:[2,7,12,22,8,13],budget:3,

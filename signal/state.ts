@@ -69,3 +69,5 @@ export function clear(){
 
 // Retain access for players who started Act II before the routes were linked.
 export const canDive=()=>data.chapter>=7||!!(data.extra.undertow||data.extra.underLine0)
+
+export const canInvestigate=()=>!!(data.extra.undertow===7||data.afterHours)

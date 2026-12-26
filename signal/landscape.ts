@@ -114,22 +114,6 @@ export function vista(){
  const suit:Record<string,string>={a:'#0a1022',b:'#ffdfb4',c:'#252237',d:'#fff7cc',e:'#9187a3',f:'#fc4f39'}
  function render(t:number){
    c.drawImage(base.canvas,0,0)
-   // A passing shuttle and lit windows give the flat station a sense of scale.
-   const track=159
-   for(let a=0;a<320;a+=25){
-     rect(a,track,3,55,'#12152a')
-     rect(a,track+2,18,2,'#26223b')
-   }
-   rect(0,track,320,2,'#bc7465')
-   rect(0,track+2,320,3,'#14142a')
-   for(let j=0;j<4;j++){
-     const car=Math.round((t*24+250)%510)-j*34-38
-     rect(car,track-12,33,12,'#34233c')
-     rect(car+1,track-11,31,9,'#bb5d59')
-     rect(car+1,track-12,30,1,'#ffce84')
-     for(let l=0;l<5;l++)rect(car+2+l*6,track-10,4,5,l===3?'#995063':'#ffdf9e')
-     if(!j)rect(car+32,track-6,3,2,'#fff5bc')
-   }
    const y=67+Math.round(Math.sin(t*1.4)*3)
    astronaut.forEach((row,i)=>[...row].forEach((ch,j)=>{
      if(ch!==' ')rect(147+j*2,y+i*2,2,2,suit[ch])

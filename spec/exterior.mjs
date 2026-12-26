@@ -54,7 +54,7 @@ try{
  assert.match(await p.textContent('#line'),/golden kite/)
  await p.keyboard.type(await p.textContent('#line'))
  await click('#next')
- await p.waitForSelector('#diner')
+ await p.waitForSelector('.nightHub')
  await go('night')
  await p.waitForSelector('#door')
  await p.keyboard.down('w')

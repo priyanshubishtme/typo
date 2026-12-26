@@ -4,21 +4,21 @@ import * as T from 'three'
 import {main,$,data,save,cleanups} from './state'
 
 const street=[
- {name:'Night Owl',code:'OWL',path:'diner',x:-4,z:3,color:'#ff9567'},
+ {name:'Drone depot',code:'PORT',path:'lab',x:-4,z:3,color:'#ff9567'},
  {name:'Night Line',code:'RAIL',path:'nightline',x:4,z:-3,color:'#52f6ee'},
  {name:'Night Sky',code:'LUNA',path:'sky',x:0,z:-12,color:'#ffbee8'}
 ]
 const towers=[
  {name:'Weather',code:'rain',path:'sky',x:-3,z:3,color:'#80e3fc',signal:'NIAR'},
  {name:'Dispatch',code:'track',path:'nightline',x:3,z:-3,color:'#fdb676',signal:'KCART'},
- {name:'Fujiyasu',code:'lift',path:'diner',x:0,z:-12,color:'#ffc5eb',signal:'TFIL'}
+ {name:'Fujiyasu',code:'lift',path:'missions',x:0,z:-12,color:'#ffc5eb',signal:'TFIL'}
 ]
 export function district(){
  let upper=false,doors=street,altitude=0
  main.innerHTML=`<section class="flightDeck">
  <canvas aria-label="Night district"></canvas>
- <div class="flightBar"><a href="#home">← Studio</a><output></output><button id="labWalk">Drone lab</button><button id="lift">Cloud walk ↑</button><a href="#diner">Night Owl</a></div>
- <div class="flightPad"><div class="flightHelp">Choose a sign or walk with WASD · Power all three to light the street</div>
+ <div class="flightBar"><a href="#home">← Studio</a><output></output><button id="labWalk">Drone lab</button><button id="lift">Cloud walk ↑</button><a href="#missions">Mission guide</a></div>
+ <div class="flightPad"><div class="flightHelp">Pick a sign in Walk to. Type its code to light the street and call the last bus.</div>
  <div class="flightButtons"><select id="stops" aria-label="Walk to a sign"></select><button hidden id="finalCall">Relay finale</button><button id="door"></button></div>
  <div class="flightButtons">${['arrowleft','w','s','arrowright'].map((k,i)=>`<button aria-label="${['Turn left','Walk forward','Walk back','Turn right'][i]}" data-dir="${k}">${['↶','↑','↓','↷'][i]}</button>`).join('')}</div></div>
  <dialog><form><small>POWER GRID</small><h2></h2><label><span id="instruction">Enter the code under the sign</span><input autocomplete="off" required maxlength="8"></label><output role="status"></output>
@@ -264,19 +264,19 @@ export function district(){
          data.extra.streetEnding=1
          save()
          return 'The driver waits. Six wet umbrellas open outside Booth 9. Someone has left a receipt on the table.'
-       },button:'Investigate at Booth 9',next:()=>{location.hash='after/'+Math.min(6,data.afterHours+1)}})
+       },button:'Route the train',next:()=>{location.hash='nightline'}})
      return
    }
    const all=reports===4
    play({name:'After hours · Fujiyasu · '+(all?'Sky courier':'Cloud relay'),strict:true,guide:true,back:'night',
-     text:all?'Fujiyasu to Mira. All four readings are clear. Follow the golden kite over the clouds. The Night Owl has a seat for you.':
+     text:all?'Fujiyasu to Mira. All four readings are clear. Follow the golden kite over the clouds. The street lights mark your landing site.':
        'Clear the rain from the track. Send the lift to Fujiyasu. We have a message for Mira.',
-     stage:'Transmit to the Night Owl · Reach 90% accuracy',pass:r=>r.accuracy>=90,
+     stage:'Transmit to the district · Reach 90% accuracy',pass:r=>r.accuracy>=90,
      after:(_,ok)=>{
        if(!ok)return 'The message broke up. Retry the dispatch slowly.'
        data.extra.relayEnding=all?2:1;save()
        return all?'The kite carries your four reports to Mira. A receipt prints at Booth 9.':'The lift is running. Send all four planetary reports for the sky courier ending.'
-     },button:'Visit Booth 9',next:()=>{location.hash='diner'}})
+     },button:'Next mission',next:()=>{location.hash='missions'}})
  }
  const ready=(i:number)=>!!(power()&(1<<i))
  function visit(){
@@ -399,12 +399,12 @@ export function district(){
    const angle=Math.atan2(d.x-p.x,p.z-d.z)+yaw
    const turn=Math.atan2(Math.sin(angle),Math.cos(angle))
    const way=turn<-.45?'↶ ':turn>.45?'↷ ':'↑ '
-   const prompt=coding?(drone.visible?'Parcel delivered · '+deliveries()+'/6 · Follow the drone to see your route':'Choose the next unlocked stop · 1–3 street, 4–6 cloud · '+deliveries()+'/6 delivered'):upper?(count===3?'Fujiyasu online · '+reports+'/4 reports · Send the final dispatch':dist<=3.6?'Reverse the signal on the sign, then type the word':'Walk to the three floating crystals · Recover the reversed signals'):count===3?'Grid restored · Call the last bus to pick up six stranded passengers':dist<=3.6&&!ready(active)?'Read the code between the dots, then press Power':'Choose a sign or walk with WASD · Power all three to light the street'
+   const prompt=coding?(drone.visible?'Parcel delivered · '+deliveries()+'/6 · Follow the drone to see your route':'Choose a stop in Walk to · 1–3 street, 4–6 cloud · '+deliveries()+'/6 delivered'):upper?(count===3?'Fujiyasu online · '+reports+'/4 reports · Send the final dispatch':dist<=3.6?'Reverse the signal on the sign, then type the word':'Walk to the three floating crystals · Recover the reversed signals'):count===3?'Grid restored · Call the last bus to pick up six stranded passengers':dist<=3.6&&!ready(active)?'Read the code between the dots, then press Power':'Pick a sign in Walk to. Type its code to light the street and call the last bus.'
    if(hint.textContent!==prompt)hint.textContent=prompt
    const msg=(coding?'Drone lab · '+deliveries()+'/6':count===3?upper?'Cloud link restored':'Lights restored':count+'/3 online')+' · '+way+d.name+' '+Math.round(dist)+' m'
    if(info.textContent!==msg)info.textContent=msg
    if(door.disabled!==!!trip)door.disabled=!!trip
-   const label=trip?'Walking…':coding?(data.extra['parcel'+(active+(upper?3:0))]?'Replay ':'Code ')+d.name:dist>3.6?'Approach '+d.name:upper?(ready(active)?'Enter '+['Night Sky','Night Line','Night Owl'][active]:'Decode '+d.name):(ready(active)?'Enter ':'Power ')+d.name
+   const label=trip?'Walking…':coding?(data.extra['parcel'+(active+(upper?3:0))]?'Replay ':'Code ')+d.name:dist>3.6?'Approach '+d.name:upper?(ready(active)?'Enter '+['Night Sky','Night Line','Mission guide'][active]:'Decode '+d.name):(ready(active)?'Enter ':'Power ')+d.name
    if(door.textContent!==label)door.textContent=label
    renderer.render(scene,cam)
  }

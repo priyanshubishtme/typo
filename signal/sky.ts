@@ -7,6 +7,12 @@ const paths=[[0,1,3],[2,1,3,5,6],[0,2,4,3,1,5,6]]
 const stops=['Market','River bridge','Upper loop']
 export function nightSky(){
  document.title='Typo • Night Sky'
+ function numberKey(e:KeyboardEvent){
+   if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||!/^\d$/.test(e.key))return
+   main.querySelectorAll<HTMLButtonElement>('.starChart button')[Number(e.key)-1]?.click()
+ }
+ window.addEventListener('keydown',numberKey)
+ cleanups.add(()=>window.removeEventListener('keydown',numberKey))
  const power=Math.min(3,Math.floor(data.extra.nightLine||0))
  let lit=Math.min(power,Math.floor(data.extra.beacons||0))
  let timer=0
@@ -16,9 +22,9 @@ export function nightSky(){
    const path=paths[i]
    const available=i<power
    main.innerHTML=`<section class="skyWatch">
-    <div class="row"><a href="#home">← Station</a><a href="#lab/3">Drone lab</a><small>NIGHT SKY · ${lit}/3 LIT</small><a href="#nightline">Night Line ↗</a></div>
+    <div class="row"><a href="#home">← Station</a><a href="#missions">Mission guide</a><small>NIGHT SKY · ${lit}/3 LIT</small><a href="#nightline">Night Line ↗</a></div>
     <h2>${stops[i]}</h2>
-    <p>Noor’s drawing is a signal chart. Each Night Line train powers one beacon. Repeat its flashes to mark the safe route for the next crew.</p>
+    <p>Noor’s drawing is a signal chart. Each Night Line train powers one beacon. Watch the numbered flashes. Type their numbers in order or tap the stars to guide the crew.</p>
     <div class="starChart">
      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#76efe6" stroke-width=".7"/></svg>
      ${stars.map(([x,y],j)=>`<button disabled style="left:${x}%;top:${y}%" aria-label="Star ${j+1}">${j+1}</button>`).join('')}
@@ -36,7 +42,7 @@ export function nightSky(){
    }
    if(!available){
      start.remove()
-     link('No power yet. Connect route '+(i+1)+' on the diner laptop.','nightline','Route train')
+     link('No power yet. Connect route '+(i+1)+' in Night Line.','nightline','Route train')
      return
    }
    note.textContent=i<lit?'Beacon lit. Replay to practise.':'Watch '+path.length+' stars. Then select them in order.'
@@ -48,7 +54,7 @@ export function nightSky(){
      start.textContent='Replay signal'
      function blink(j:number){
        if(j===path.length){
-         lock(false);note.textContent='Your turn · 0 / '+path.length
+         lock(false);note.textContent='Type the numbers · 0 / '+path.length
          return
        }
        const lamp=lamps[path[j]]

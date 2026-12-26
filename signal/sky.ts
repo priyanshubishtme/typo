@@ -16,7 +16,7 @@ export function nightSky(){
    const path=paths[i]
    const available=i<power
    main.innerHTML=`<section class="skyWatch">
-    <div class="row"><a href="#home">← Station</a><small>NIGHT SKY · ${lit}/3 LIT</small><a href="#nightline">Night Line ↗</a></div>
+    <div class="row"><a href="#home">← Station</a><a href="#night">District</a><small>NIGHT SKY · ${lit}/3 LIT</small><a href="#nightline">Night Line ↗</a></div>
     <h2>${stops[i]}</h2>
     <p>Noor’s drawing is a signal chart. Each Night Line train powers one beacon. Repeat its flashes to mark the safe route for the next crew.</p>
     <div class="starChart">

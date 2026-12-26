@@ -1,0 +1,22 @@
+body[data-page=eva] main,body[data-page=night] main{width:100%;max-width:none;padding:0;margin:0}
+body.immersive[data-page=eva]:before{background:none}
+.flightDeck{position:relative;height:calc(100dvh - 68px);overflow:hidden;isolation:isolate;touch-action:none;cursor:grab}
+.flightDeck canvas{width:100%;height:100%;display:block}
+.flightBar,.flightPad{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;color:#fff2db;font:14px/1.45 var(--mono);text-align:center}
+.flightBar{top:14px;display:flex;gap:24px;align-items:center;background:#0b0f21e8;padding:12px 18px;border-radius:14px;border:1px solid #494461}
+.flightBar a{color:#ffca86}
+.flightPad{bottom:18px;pointer-events:none}
+.flightHelp{text-shadow:0 1px 5px black;background:#0d1022d9;padding:6px 12px;border-radius:8px;margin-bottom:8px}
+.flightButtons{display:inline-flex;gap:5px;padding:4px;pointer-events:auto}
+.flightButtons button,.flightButtons a{padding:9px 13px;min-width:40px;min-height:40px;justify-content:center;border:1px solid #706782;border-radius:9px;background:#16172bf0}
+.flightButtons button:active{background:#945433}
+body.immersive .atlasLink,body:not(.immersive) .flyOut{display:none}
+@media(max-width:760px){.flightBar,.flightPad{font-size:12px}.flightBar{gap:10px;padding:9px}.flightButtons button{padding:7px}}
+body.immersive .deskPlay:not(.typingNow){visibility:hidden}
+.flightBar output{min-width:0}
+.flightDeck dialog{width:min(420px,94%);padding:24px;background:#161527;color:#fff5de;border:1px solid #72708b;border-radius:18px}
+.flightDeck dialog::backdrop{background:#050521bb}
+.flightDeck dialog input{width:100%;margin:12px 0}
+.flightDeck .flightButtons button{color:#fff4e0}
+.flightDeck #door{color:#141324;background:#f8bf77}
+@media(max-width:650px){.flightDeck{height:calc(100dvh - 84px)}.flightPad{bottom:6px}}

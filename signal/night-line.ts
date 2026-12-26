@@ -26,7 +26,7 @@ export function nightLine(){
    const {name,time,path,tint,from,message,end}=routes[index]
    const start=path[0],goal=path[path.length-1]
    main.innerHTML=`<section class="railCase" style="--light:${tint}">
-    <div class="railHeader"><a href="#diner">← Night Owl</a><small>NIGHT LINE · ${time}</small><a href="#sky">Night Sky ↗</a></div>
+    <div class="railHeader"><a href="#diner">← Night Owl</a><a href="#night">District</a><small>NIGHT LINE · ${time}</small><a href="#sky">Night Sky ↗</a></div>
     <div class="crossing" aria-hidden="true">${Array.from({length:25},(_,j)=>'<i style="height:'+(19+(j*37)%75)+'%"></i>').join('')}<b><span></span><span></span><span></span></b></div>
     <div class="dispatch"><div><small>POWER BEACON ${index+1} &nbsp; / &nbsp; ${index+1} OF 3</small><h2>${name}</h2>
     <b>${from}</b><p>${message}</p>

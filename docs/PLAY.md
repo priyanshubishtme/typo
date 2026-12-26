@@ -69,3 +69,8 @@ Choose Songs → Studio originals for Blue Meridian, Apricot Line and Paper Moon
 ### Titan Records
 
 Open Titan Hunt → Records. Filter the packet table by relay, caller and feed. File the packet ID that matches each dispatch. A wrong ID gives a hint. The three evidence checks save independently from the eight original cases. The packet table is fictional and contains no account data.
+
+### Beyond the studio
+In the desktop 3D studio, click the window or choose **Fly through window**. Drag to look, use WASD to fly and Q/E to descend or rise. Face Relay and move within two metres for the district downlink. Station turns the camera back towards the studio. Esc docks. The 2D planet chart is still available.
+
+**Night district** is also open directly from the studio. Walk with WASD or the touch arrows. Turn by dragging or pressing left/right. Approach each sign, read the short code between the dots, connect the power, then enter. All three connections light the street. Saved connections survive a return trip. Night Owl leads to Booth 9, Night Line to track switches and Night Sky to beacon alignment.

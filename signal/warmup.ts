@@ -3,6 +3,8 @@ import {cleanups,$,esc} from './state'
 import {fx,keySound} from './sound'
 
 export function warmup(){
+ let timer=0
+ cleanups.add(()=>clearTimeout(timer))
  const phrases=['flash','a sad lad','ask dad','fall','shall']
  let row=0,at=0
  const out=$('#deskPrompt'),hint=$('#warmHint')
@@ -13,6 +15,9 @@ export function warmup(){
  }
  function press(k:string){
    if(!document.body.classList.contains("immersive")||document.querySelector('dialog[open]'))return
+   out.parentElement!.classList.add('typingNow')
+   clearTimeout(timer)
+   timer=window.setTimeout(()=>out.parentElement?.classList.remove('typingNow'),5500)
    const key=k==='Space'?' ':k
    if(key==='Backspace'){at=Math.max(0,at-1);paint();return}
    if(key.length!==1){station?.keyboard.pressKey(k,true);return}

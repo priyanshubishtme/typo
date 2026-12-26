@@ -70,7 +70,29 @@ export function cabin(scene:StationScene){
  const sky=decal(parent,0,2,-5,14,7,nebula())
  sky.material.transparent=false
  sky.material.depthWrite=true
- const orbit=earth(parent)
+ // Keep the window view and the spacewalk in one world.
+ const globe=group(parent,0,-8,0)
+ globe.scale.setScalar(6)
+ const orbit=earth(globe)
+ sky.scale.setScalar(11);sky.position.z=-56
+ const cosmos=new Mesh(new SphereGeometry(95,64,36),sky.material)
+ cosmos.geometry.scale(-1,1,1)
+ parent.add(cosmos)
+ const hull=group(parent,0,0,0)
+ box(hull,0,-.34,0,7,1.6,4,'#39354a')
+ box(hull,0,3.46,0,7,1.2,4,'#726473')
+ box(hull,0,1.6,1.63,7,2.45,.12,'#201a30')
+ for(const side of [-1,1]){
+   box(hull,side*3.24,1.5,0,.45,2.6,4,'#605869')
+   box(hull,side*6,1,0,5.5,.16,.2,'#ce9659')
+   box(hull,side*6.4,1,.1,4.8,3,.14,'#1a2350')
+   for(let j=0;j<9;j++)box(hull,side*(4+j*.6),1,0,.035,3.1,.1,'#99a7db',0,true)
+   for(let j=0;j<5;j++)box(hull,side*6.4,-.5+j*.75,0,4.9,.025,.1,'#858bbb',0,true)
+   for(let j=0;j<3;j++)box(hull,side*(1+j*.8),3.18,-2.02,.48,.055,.05,'#ffc36f',0,true)
+ }
+ const windowPane=group(parent,0,0,0)
+ const glass=box(windowPane,0,1.65,-1.8,6,2.3,.01,'#ffffff')
+ glass.material.transparent=true;glass.material.opacity=0;glass.material.depthWrite=false
  // A service satellite passes the port window. Its beacon follows the receiver clock.
  const surveyor=group(parent,0,0,-3.04)
  box(surveyor,0,0,0,.152,.13,.13,'#f8c97d')
@@ -236,29 +258,8 @@ export function cabin(scene:StationScene){
  const screenLight=new PointLight('#fc764f',.32,1.6,1.4)
  screenLight.position.set(0,1.23,.31);parent.add(screenLight)
  scene.viewer.scene.addObject(parent)
- // The diner occupies the far side of the window. Each pendant is a destination.
- const diner=group(parent,0,0,-2.22)
- box(diner,0,.69,0,8,.1,.85,'#893745',.04)
- box(diner,0,.75,.36,8,.014,.04,'#ff9c76',0,true)
- for(let i=-4;i<=4;i++){
-   cylinder(diner,i*.74,.3,.55,.035,.59,'#888892')
-   cylinder(diner,i*.74,.56,.55,.21,.105,'#c24951')
- }
- const signs=['COURSE','MEDIA','STORY'].map((label,i)=>{
-   const booth=group(diner,1.4*i-1,2.12,0)
-   cylinder(booth,0,.52,0,.009,.92,dark)
-   solid(booth,new CylinderGeometry(.05,.21,.18,20),0,.12,0,'#b94b32')
-   cylinder(booth,0,.03,0,.19,.02,'#ffcc85').material.emissive.set('#ffbb67')
-   decal(booth,0,0,.04,.77,.66,halo.canvas)
-   box(booth,0,-.16,.1,.75,.21,.05,dark,.03)
-   type(booth,0,-.16,.14,.65,.135,label,['#7fffe5','#ffbb77','#ffa6bc'][i])
-   return {page:['course','music','map'][i],label:'Open '+label.toLowerCase(),body:booth}
- })
- const motes=group(diner,0,0,.22)
- const mote=new SphereGeometry(.005,4,3)
- for(let i=0;i<32;i++)solid(motes,mote,Math.sin(i*61)*2,1.45+.7*Math.cos(i*34),Math.sin(i)*.21,'#ffdfa1',true)
  instrumentDesk(scene,[
-   ...signs,
+   {page:'eva',label:'Fly through the window',body:windowPane},
    {page:'sky',label:'Night Sky · relay beacons',body:surveyor},
    {page:'titan',label:'Titan Hunt',body:crt},
    {page:'settings',label:'Radio tuner',body:radio},
@@ -301,14 +302,18 @@ export function cabin(scene:StationScene){
    for(const o of old)o.visible=!show
    if(!show)return
    const deskView=scene.getView()==='operator'
-   diner.visible=!deskView
-   motes.visible=data.motion&&scene.getGraphics()!=='low'
-   if(motes.visible)motes.position.set(Math.sin(t*.32)*.15,Math.cos(t*.6)*.09,.22)
+   const outside=document.body.dataset.page==='eva'
+   hull.visible=cosmos.visible=outside
+   sky.visible=!outside
+   windowPane.visible=document.body.dataset.page==='home'
    attachScreen(deskView)
    surveyor.visible=!deskView
    if(!deskView){
      orbit(t)
-     surveyor.position.set((t*.16+2.52)%8-4,2.12+.24*Math.sin(t*.15),-3.04)
+     if(outside)surveyor.position.set(-4,2,-10)
+     else surveyor.position.set((t*.16+2.52)%8-4,2.12+.24*Math.sin(t*.15),-3.04)
+     surveyor.scale.setScalar(outside?2:1)
+     beacon.material.color.set(data.extra.relayVisit?'#76fbe1':'#ffbb48')
      surveyor.rotation.set(-.25,.18*Math.cos(t*.24),.35*Math.cos(t*.32))
      beacon.material.emissiveIntensity=Math.sin(t*4.1)>.6?3:.12
      sunbeam.material.opacity=.83+.04*Math.cos(t*3)

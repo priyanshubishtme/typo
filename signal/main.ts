@@ -38,6 +38,7 @@ import './palette.css'
 import './arcade/lounge.css'
 import './polish.css'
 import {tourCamera} from './tour-camera'
+import {spacewalk} from './spacewalk'
 import {nightSky} from './sky'
 import {nightLine} from './night-line'
 import {warmup} from './warmup'
@@ -81,7 +82,7 @@ function home(){
  <a href="#nightline"><strong>Night Line ↗</strong>Tracks · ${data.extra.nightLine||0}/3</a>
  <a href="#sky"><strong>Night Sky ↗</strong>Beacons · ${data.extra.beacons||0}/3</a></section>
  <div class="deskTools"><div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D</button><button id="roomMode">3D</button></div>
- <a href="#diner">Night Owl diner ↗</a><a class="observatory" href="#sky">Night Sky · ${data.extra.beacons||0}/3 ↗</a><a href="#orbit">Explore space ↗</a><a href="#systems/1">Systems</a></div></div>
+ <a href="#night">Night district</a><a class="flyOut" href="#eva">Fly through window ↗</a><a class="atlasLink" href="#orbit">Planet chart</a><a href="#systems/1">Systems</a></div></div>
  `
  warmup()
  tourCamera(false)
@@ -152,6 +153,7 @@ function renderPage(){
  header(name==='map'?'story':name==='titan'?'home':name==='systems'?'home':name)
  document.querySelector('nav .active')?.setAttribute('aria-current','page')
  if(name==='results'&&resultPage(Number(path.split('/')[1]))){document.title='Typo • Session report';return}
+ if(name==='eva')return spacewalk()
  if(name==='orbit'){
    main.innerHTML='<div id="orbitLoading" role="status">Opening the airlock…</div>'
    const loading=$('#orbitLoading')
@@ -160,6 +162,15 @@ function renderPage(){
  }
  if(name==='sky')return nightSky()
  if(name==='nightline')return nightLine()
+ if(name==='night'){
+   document.title='Typo • Night district'
+   main.innerHTML='<section class="panel">Lighting the district…</section>'
+   const loading=main.firstElementChild
+   void import('./night-district').then(m=>{if(loading?.isConnected)m.district()}).catch(()=>{
+     if(document.body.dataset.page==='night')main.innerHTML='<a class="btn" href="#diner">Open Night Owl</a>'
+   })
+   return
+ }
  if(name==='diner'){
    document.title='Typo • Night Owl diner'
    main.innerHTML='<section class="panel" role="status">Opening the Night Owl…</section>'

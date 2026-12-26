@@ -1,0 +1,168 @@
+import * as T from 'three'
+import {main,$,data,save,cleanups} from './state'
+
+const doors=[
+ {name:'Night Owl',code:'OWL',path:'diner',x:-4,z:3,color:'#ff9567'},
+ {name:'Night Line',code:'RAIL',path:'nightline',x:4,z:-3,color:'#52f6ee'},
+ {name:'Night Sky',code:'LUNA',path:'sky',x:0,z:-12,color:'#ffbee8'}
+]
+export function district(){
+ main.innerHTML=`<section class="flightDeck">
+ <canvas aria-label="Night district"></canvas>
+ <div class="flightBar"><a href="#home">← Studio</a><output></output><a href="#diner">Night Owl</a></div>
+ <div class="flightPad"><div class="flightHelp">Walk with WASD · Drag to turn · Read the signs to restore street lighting</div>
+ <div class="flightButtons"><button id="door"></button></div>
+ <div class="flightButtons">${['arrowleft','w','s','arrowright'].map((k,i)=>`<button aria-label="${['Turn left','Walk forward','Walk back','Turn right'][i]}" data-dir="${k}">${['↶','↑','↓','↷'][i]}</button>`).join('')}</div></div>
+ <dialog><form><small>POWER GRID</small><h2></h2><label>Enter the code under the sign<input autocomplete="off" required maxlength="8"></label><output role="status"></output>
+ <div class="row"><button class="btn hot">Connect</button><button class="btn" type="button">Back</button></div></form></dialog></section>`
+ const canvas=$<HTMLCanvasElement>('.flightDeck canvas'),info=$('.flightBar output'),door=$<HTMLButtonElement>('#door')
+ const popup=$<HTMLDialogElement>('.flightDeck dialog'),input=$<HTMLInputElement>('.flightDeck input')
+ let renderer:T.WebGLRenderer
+ try{renderer=new T.WebGLRenderer({canvas,antialias:true})}catch{
+   main.innerHTML='<section class="panel"><p>Street view requires WebGL. Choose a destination.</p>'+doors.map(d=>`<a class="btn" href="#${d.path}">${d.name}</a>`).join('')+'<a href="#home">Studio</a></section>';return
+ }
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(68,1,.06,110)
+ scene.background=new T.Color('#20193f')
+ scene.fog=new T.FogExp2('#453566',.027)
+ const cube=new T.BoxGeometry(),batches=new Map<string,T.Matrix4[]>()
+ function box(x:number,y:number,z:number,w:number,h:number,d:number,color:string){
+   if(!batches.has(color))batches.set(color,[])
+   batches.get(color)!.push(new T.Matrix4().makeScale(w,h,d).setPosition(x,y,z))
+ }
+ const rand=(i:number)=>Math.abs(Math.sin(i*412.2)*5621)%1
+ const moon=new T.Mesh(new T.SphereGeometry(2.7,32,20),new T.MeshBasicMaterial({color:'#ffe3bb',fog:false}))
+ moon.position.set(6,12,-42);scene.add(moon)
+ for(let i=1;i<260;i++)box(rand(i)*70-35,rand(i+400)*22+5,rand(i+680)*65-35,.035,.035,.035,'#fffafa')
+ for(let i=0;i<65;i++){
+   const a=i*2.4,x=Math.cos(a)*(24+rand(i)*18),z=Math.sin(a)*(24+rand(i)*18)
+   const n=4+Math.floor(rand(i+41)*14)
+   box(x,n/2-2,z,3,n+4,3,'#16142e')
+   for(let j=0;j<n;j++)for(let k=-1;k<=1;k++)if(rand(i*100+j*3+k)>.48){
+     const tone=j%3?'#ffbc96':'#94bbfb'
+     box(x+k,j-.6,z-Math.sign(z)*1.51,.52,.32,.03,tone)
+     box(x-Math.sign(x)*1.51,j-.6,z+k,.03,.32,.52,tone)
+   }
+ }
+ box(0,-.16,0,22,.2,34,'#211f38')
+ for(let i=-15;i<=15;i++)box(0,-.05,i,.08,.015,.45,'#faad77')
+ for(let i=-6;i<=6;i++)box(i*.47,-.05,0,.26,.01,1.8,'#aca0be')
+ const lamps=new T.Group();scene.add(lamps)
+ const lights=new T.MeshBasicMaterial({color:'#ffecae'})
+ for(const s of [-1,1]){
+   box(s*4.5,-.1,0,3,.21,32,'#504664')
+   box(s*3,.01,0,.08,.04,32,'#e69089')
+   for(let i=-2;i<=2;i++){
+     box(s*3.2,1.7,i*6,.08,3.4,.08,'#16142e')
+     const lamp=new T.Mesh(cube,lights);lamp.scale.set(.65,.12,.38);lamp.position.set(s*3,3.4,i*6);lamps.add(lamp)
+   }
+   for(let i=-2;i<=1;i++){
+     const z=i*6+3
+     box(s*8,2,z,5,4,5.92,'#30213f')
+     box(s*5.48,3.85,z,.4,.09,5.95,'#f37288')
+     for(let j=-2;j<=2;j++){
+       box(s*5.48,1.42,z+j,.06,1.87,.89,(i+s)%2?'#b76473':'#46678a')
+       box(s*5.36,.49,z+j,.25,.12,.95,'#231631')
+     }
+   }
+ }
+ const train=new T.Group();scene.add(train)
+ box(0,3,-16,38,.44,2,'#171831')
+ for(const x of [-6,6])box(x,1.4,-16,.66,3,.8,'#171831')
+ for(let i=0;i<4;i++){
+   const car=new T.Mesh(cube,new T.MeshBasicMaterial({color:'#a13961'}))
+   car.position.set(i*5,4,-16);car.scale.set(4.85,1.44,1.5);train.add(car)
+   for(let j=-2;j<=2;j++){
+     const pane=new T.Mesh(cube,lights);pane.position.set(i*5+j*.9,4.15,-15.23);pane.scale.set(.66,.62,.04);train.add(pane)
+   }
+ }
+ for(const d of doors){
+   const c=document.createElement('canvas');c.width=512;c.height=224
+   const g=c.getContext('2d')!
+   g.fillStyle='#15162e';g.fillRect(0,0,512,224)
+   g.strokeStyle=g.fillStyle=d.color;g.lineWidth=8;g.strokeRect(5,5,502,214)
+   g.textAlign='center';g.font='bold 62px monospace';g.fillText(d.name.toUpperCase(),256,96)
+   g.font='bold 44px monospace';g.fillText('• '+d.code+' •',256,171)
+   const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace
+   const sign=new T.Mesh(new T.PlaneGeometry(3.3,1.44),new T.MeshBasicMaterial({map,side:T.DoubleSide}))
+   sign.position.set(d.x,2.47,d.z);sign.rotation.y=-Math.sign(d.x)*.68;scene.add(sign)
+   box(d.x,.85,d.z,.15,1.7,.15,'#171831')
+   box(d.x,.15,d.z,1,.3,1,d.color)
+   for(let j=0;j<6;j++)box(d.x*.8,-.04,d.z+j*.28,.16,.01,.1,d.color)
+ }
+ for(const [color,matrices] of batches){
+   const mesh=new T.InstancedMesh(cube,new T.MeshBasicMaterial({color}),matrices.length)
+   matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));scene.add(mesh)
+ }
+ const scope=new AbortController(),opts={signal:scope.signal},held=new Set<string>()
+ let yaw=0,drag=-1,lastX=0,frame=0,prev=0,active=0
+ cam.position.set(0,1.58,9)
+ const power=()=>Number(data.extra.streetPower||0)&7
+ const ready=(i:number)=>!!(power()&(1<<i))
+ function visit(){
+   if(door.disabled)return
+   if(ready(active)){location.hash=doors[active].path;return}
+   held.clear();popup.querySelector('h2')!.textContent=doors[active].name
+   popup.querySelector('output')!.textContent='';input.value='';popup.showModal();input.focus()
+ }
+ door.onclick=visit
+ popup.querySelector('button[type=button]')!.addEventListener('click',()=>popup.close())
+ popup.querySelector('form')!.onsubmit=e=>{
+   e.preventDefault()
+   if(input.value.trim().toUpperCase()!==doors[active].code){
+     popup.querySelector('output')!.textContent='Look for the letters between the dots.';return
+   }
+   data.extra.streetPower=power()|(1<<active);save();popup.close()
+ }
+ window.addEventListener('keydown',e=>{
+   if(popup.open||e.altKey||e.ctrlKey||e.metaKey)return
+   if(e.key==='Escape')location.hash='home'
+   if(e.key==='Enter'&&!e.repeat&&!(e.target as Element).closest('button,a'))visit()
+   if(e.key.startsWith('Arrow'))e.preventDefault()
+   held.add(e.key.toLowerCase())
+ },opts)
+ window.addEventListener('keyup',e=>held.delete(e.key.toLowerCase()),opts)
+ window.addEventListener('blur',()=>held.clear(),opts)
+ main.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach(b=>{
+   b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);held.add(b.dataset.dir!)}
+   b.onlostpointercapture=()=>held.delete(b.dataset.dir!)
+ })
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=e.pointerId;lastX=e.clientX}
+ canvas.onpointermove=e=>{if(drag===e.pointerId){yaw-=(e.clientX-lastX)*.006;lastX=e.clientX}}
+ canvas.onlostpointercapture=()=>drag=-1
+ const size=new ResizeObserver(()=>{
+   const w=canvas.clientWidth,h=canvas.clientHeight||1
+   renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(w,h,false)
+   cam.aspect=w/h;cam.updateProjectionMatrix()
+ });size.observe(canvas)
+ function tick(t:number){
+   frame=requestAnimationFrame(tick)
+   const dt=Math.min(.06,(t-prev)/1000);prev=t
+   if(popup.open||document.hidden)return
+   const key=(a:string,b='')=>Number(held.has(a)||held.has(b))
+   yaw+=(key('arrowleft')-key('arrowright'))*dt*2
+   const f=key('w','arrowup')-key('s','arrowdown'),r=key('d')-key('a')
+   const step=dt*4/Math.max(1,Math.hypot(f,r)),p=cam.position
+   const x=p.x+step*(r*Math.cos(yaw)-f*Math.sin(yaw)),z=p.z-step*(r*Math.sin(yaw)+f*Math.cos(yaw))
+   if(!doors.some(d=>Math.hypot(d.x-x,d.z-z)<1.35)){
+     p.x=T.MathUtils.clamp(x,-5,5);p.z=T.MathUtils.clamp(z,-10.5,12)
+   }
+   cam.rotation.y=yaw
+   train.position.x=data.motion?(t*.005)%58-36:-9
+   let dist=Infinity
+   doors.forEach((d,i)=>{const m=Math.hypot(d.x-p.x,d.z-p.z);if(m<dist){dist=m;active=i}})
+   const d=doors[active],count=doors.filter((_,i)=>ready(i)).length
+   lamps.visible=count===3
+   const msg=(count===3?'Lights restored':count+'/3 online')+' · '+d.name+' '+Math.round(dist)+' m'
+   if(info.textContent!==msg)info.textContent=msg
+   door.disabled=dist>3.6
+   const label=door.disabled?'Approach a sign':(ready(active)?'Enter ':'Power ')+d.name
+   if(door.textContent!==label)door.textContent=label
+   renderer.render(scene,cam)
+ }
+ frame=requestAnimationFrame(tick)
+ cleanups.add(()=>{
+   scope.abort();size.disconnect();cancelAnimationFrame(frame)
+   scene.traverse(o=>{if(o instanceof T.Mesh){if(o instanceof T.InstancedMesh)o.dispose();o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}})
+   renderer.dispose()
+ })
+}

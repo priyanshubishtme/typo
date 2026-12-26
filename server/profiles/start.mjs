@@ -5,7 +5,7 @@ import { promisify } from 'node:util'
 import { fileURLToPath } from 'node:url'
 import { dirname, relative, resolve, isAbsolute, sep } from 'node:path'
 import { mkdirSync, realpathSync, existsSync } from 'node:fs'
-import sirv from 'sirv'
+import {assets} from './assets.mjs'
 
 const port=Number(process.env.PORT||4391)
 const origin=process.env.TYPO_ORIGIN||'http://127.0.0.1:'+port
@@ -27,10 +27,22 @@ CREATE TABLE IF NOT EXISTS accounts (
  name TEXT PRIMARY KEY, salt BLOB NOT NULL, verifier BLOB NOT NULL,
  revision INTEGER NOT NULL, envelope TEXT NOT NULL
 ) STRICT`)
-const site=sirv(root,{etag:true})
+const site=assets(root)
 const sessions=new Map(),attempts=new Map()
 const derive=promisify(scrypt)
+// scrypt uses substantial memory. Bound both running jobs and the waiting list.
+const workingLimit=2,waitingLimit=6,waiting=[]
 let busy=0,remaining=40
+async function authenticate(job){
+ if(busy>=workingLimit)await new Promise(resolve=>waiting.push(resolve))
+ else busy++
+ try{return await job()}
+ finally{
+   const next=waiting.shift()
+   if(next)next()
+   else busy--
+ }
+}
 setInterval(()=>{
  remaining=40
  for(const [token,v] of sessions)if(v.until<=Date.now())sessions.delete(token)
@@ -61,6 +73,7 @@ createServer(async(req,res)=>{
  if(path==='/api/ready'&&req.method==='GET')return reply(200,{profiles:true})
  if(req.method!=='POST'||req.headers.origin!==origin||req.headers['content-type']!=='application/json')return reply(403)
  try{
+   if(Number(req.headers['content-length'])>4*1024*1024)return reply(413)
    const chunks=[]
    let size=0
    for await(const chunk of req){
@@ -76,21 +89,26 @@ createServer(async(req,res)=>{
      const signup=path==='/api/signup'
      if(signup&&(!valid(envelope)||envelope.revision!==1))return reply(400)
      const limit=attempts.get(name)||{count:0,until:Date.now()+300000}
-     if(!remaining||limit.count>=8||busy>=2||sessions.size>=1000)return reply(429)
+     if(!remaining||limit.count>=8||waiting.length>=waitingLimit||sessions.size+busy+waiting.length>=1000){
+       const retry=limit.count>=8?Math.ceil((limit.until-Date.now())/1000):remaining?5:60
+       res.setHeader('Retry-After',Math.max(1,retry))
+       return reply(429)
+     }
      remaining--;limit.count++;attempts.set(name,limit)
-     const row=db.prepare('SELECT * FROM accounts WHERE name=?').get(name)
-     const salt=row?.salt||randomBytes(16)
-     busy++
-     let verifier
-     try{verifier=await derive(password,salt,32,{N:131072,r:8,p:1,maxmem:192*1024*1024})}
-     finally{busy--}
-     if(signup){
-       if(!db.prepare('INSERT OR IGNORE INTO accounts VALUES(?,?,?,1,?)').run(name,salt,verifier,JSON.stringify(envelope)).changes)return reply(409)
-     }else if(!row||!timingSafeEqual(verifier,row.verifier))return reply(401)
-     attempts.delete(name)
-     const token=randomBytes(32).toString('hex')
-     sessions.set(token,{name,until:Date.now()+8*3600000})
-     return reply(200,{token,envelope:signup?undefined:JSON.parse(row.envelope)})
+     return await authenticate(async()=>{
+       if(res.destroyed)return
+       const row=db.prepare('SELECT * FROM accounts WHERE name=?').get(name)
+       const salt=row?.salt||randomBytes(16)
+       const verifier=await derive(password,salt,32,{N:131072,r:8,p:1,maxmem:192*1024*1024})
+       if(res.destroyed)return
+       if(signup){
+         if(!db.prepare('INSERT OR IGNORE INTO accounts VALUES(?,?,?,1,?)').run(name,salt,verifier,JSON.stringify(envelope)).changes)return reply(409)
+       }else if(!row||!timingSafeEqual(verifier,row.verifier))return reply(401)
+       attempts.delete(name)
+       const token=randomBytes(32).toString('hex')
+       sessions.set(token,{name,until:Date.now()+8*3600000})
+       return reply(200,{token,envelope:signup?undefined:JSON.parse(row.envelope)})
+     })
    }
    const token=req.headers.authorization?.match(/^Bearer ([a-f0-9]{64})$/)?.[1]
    const session=sessions.get(token)

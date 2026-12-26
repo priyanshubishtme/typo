@@ -1,3 +1,4 @@
+import {phoneInput} from './mobile-input'
 import {createElement,MonitorDot,Award,Pause,Play,RotateCcw,ChartColumn,Keyboard,X,Volume2,VolumeX} from 'lucide'
 import {displayZoom} from './display-zoom'
 import {cabinet} from './cabinet'
@@ -341,7 +342,7 @@ export function play(o:Round){
  $('#pause').onclick=pause
  $('#restart').onclick=()=>play(o)
  function key(e:KeyboardEvent){
-   if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||(e.target as HTMLElement)?.closest?.('#dialPopup'))return
+   if(ended||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||(e.target as HTMLElement)?.closest?.('#dialPopup'))return
    if(e.repeat&&e.key!=='Backspace'){e.preventDefault();return}
    if(e.key==='Escape'){e.preventDefault();return pause()}
    if(e.key===' '&&paused&&(e.target as HTMLElement)?.closest?.('button,a'))return
@@ -380,6 +381,7 @@ export function play(o:Round){
    shift=false
    if(!ended)$('.console').dataset.modifier=caps?'Caps lock':''
  }
+ phoneInput($('#desk'),letter=>key(new KeyboardEvent('keydown',{key:letter})))
  window.addEventListener('deskkey',virtual)
  cleanups.add(()=>window.removeEventListener('deskkey',virtual))
  const blur=()=>{if(run.hits&&!paused&&!o.name.startsWith('Test'))pause()}

@@ -66,3 +66,6 @@ export function clear(){
   main.replaceChildren()
   window.scrollTo(0,0)
 }
+
+// Retain access for players who started Act II before the routes were linked.
+export const canDive=()=>data.chapter>=7||!!(data.extra.undertow||data.extra.underLine0)

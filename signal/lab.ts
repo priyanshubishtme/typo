@@ -3,6 +3,8 @@ import {$,data,main,save,cleanups} from './state'
 import {fx} from './sound'
 import './lab.css'
 
+export const nextParcel=()=>routes.findIndex((_,i)=>!data.extra['parcel'+i])
+export const available=(i:number)=>!!data.extra['parcel'+i]||i===nextParcel()
 export const deliveries=()=>routes.filter((_,i)=>data.extra['parcel'+i]).length
 export function codeLab(place:HTMLElement,id:number,onDone?:(path:number[])=>void){
  const mission=routes[id],key='parcel'+id
@@ -85,9 +87,11 @@ export function codeLab(place:HTMLElement,id:number,onDone?:(path:number[])=>voi
  })
 }
 export function labPage(){
- const index=Number(location.hash.split('/')[1]||1)-1
+ const current=Math.max(0,nextParcel())
+ const index=Number(location.hash.split('/')[1]||current+1)-1
+ if(!available(index)){location.replace('#lab/'+(current+1));return}
  document.title='Typo • Drone lab'
- main.innerHTML=`<section class="labPage"><div class="labTabs">${routes.map((m,i)=>`<a class="${data.extra['parcel'+i]?'solved':''}" href="#lab/${i+1}" ${i===index?'aria-current="page"':''}>${i+1} · ${m.name}</a>`).join('')}</div>
+ main.innerHTML=`<section class="labPage"><h2>Drone lab</h2><p>Answer the programming quiz, then code a safe route. Deliver the parcel to open the next stop.</p><div class="labTabs">${routes.map((m,i)=>!available(i)?`<span>${i+1} · ${m.name} · Locked</span>`:`<a class="${data.extra['parcel'+i]?'solved':''}" href="#lab/${i+1}" ${i===index?'aria-current="page"':''}>${i+1} · ${m.name}</a>`).join('')}</div>
  <section class="labCard panel"></section><a href="#home">← Station</a></section>`
  codeLab($('.labCard'),index)
 }

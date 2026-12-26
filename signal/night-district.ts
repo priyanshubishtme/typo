@@ -1,4 +1,4 @@
-import {codeLab,deliveries} from './lab'
+import {codeLab,deliveries,available,nextParcel} from './lab'
 import {play} from './session'
 import * as T from 'three'
 import {main,$,data,save,cleanups} from './state'
@@ -198,6 +198,17 @@ export function district(){
  function delivery(i:number){
    held.clear()
    const id=i+(upper?3:0)
+   if(!available(id)){
+     const next=nextParcel()
+     $('#consoleLab').innerHTML=`<h3>Delivery locked</h3><p>Complete delivery ${next+1} first. Start at ${(next<3?street:towers)[next%3].name}.</p><button id="nextStop" class="btn hot">Take me there →</button>`
+     $('#nextStop').onclick=()=>{
+       lab.close()
+       if(upper!==(next>=3))lift.click()
+       walk(next%3)
+     }
+     lab.showModal()
+     return
+   }
    codeLab($('#consoleLab'),id,path=>{
      lab.close()
      sent=performance.now()
@@ -222,7 +233,7 @@ export function district(){
    trip=null
    toggle.textContent=coding?'Exit lab':'Drone lab · '+deliveries()+'/6'
    toggle.setAttribute('aria-pressed',String(coding))
-   stops.innerHTML='<option value="">Walk to…</option>'+doors.map((d,i)=>`<option value="${i}">${d.name}${coding&&data.extra['parcel'+(i+(upper?3:0))]?' ✓':''}</option>`).join('')
+   stops.innerHTML='<option value="">Walk to…</option>'+doors.map((d,i)=>`<option value="${i}" ${coding&&!available(i+(upper?3:0))?'disabled':''}>${d.name}${coding&&!available(i+(upper?3:0))?' · Locked':''}${coding&&data.extra['parcel'+(i+(upper?3:0))]?' ✓':''}</option>`).join('')
  }
  list()
  toggle.onclick=()=>{coding=!coding;held.clear();list()}
@@ -388,7 +399,7 @@ export function district(){
    const angle=Math.atan2(d.x-p.x,p.z-d.z)+yaw
    const turn=Math.atan2(Math.sin(angle),Math.cos(angle))
    const way=turn<-.45?'↶ ':turn>.45?'↷ ':'↑ '
-   const prompt=coding?(drone.visible?'Parcel delivered · '+deliveries()+'/6 · Follow the drone to see your route':'Choose a stop to code a delivery · Three jobs on each floor · '+deliveries()+'/6 delivered'):upper?(count===3?'Fujiyasu online · '+reports+'/4 reports · Send the final dispatch':dist<=3.6?'Reverse the signal on the sign, then type the word':'Walk to the three floating crystals · Recover the reversed signals'):count===3?'Grid restored · Call the last bus to pick up six stranded passengers':dist<=3.6&&!ready(active)?'Read the code between the dots, then press Power':'Choose a sign or walk with WASD · Power all three to light the street'
+   const prompt=coding?(drone.visible?'Parcel delivered · '+deliveries()+'/6 · Follow the drone to see your route':'Choose the next unlocked stop · 1–3 street, 4–6 cloud · '+deliveries()+'/6 delivered'):upper?(count===3?'Fujiyasu online · '+reports+'/4 reports · Send the final dispatch':dist<=3.6?'Reverse the signal on the sign, then type the word':'Walk to the three floating crystals · Recover the reversed signals'):count===3?'Grid restored · Call the last bus to pick up six stranded passengers':dist<=3.6&&!ready(active)?'Read the code between the dots, then press Power':'Choose a sign or walk with WASD · Power all three to light the street'
    if(hint.textContent!==prompt)hint.textContent=prompt
    const msg=(coding?'Drone lab · '+deliveries()+'/6':count===3?upper?'Cloud link restored':'Lights restored':count+'/3 online')+' · '+way+d.name+' '+Math.round(dist)+' m'
    if(info.textContent!==msg)info.textContent=msg

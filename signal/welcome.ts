@@ -6,7 +6,7 @@ import {speak,keySound,fx,silence} from './sound'
 const icon=(shape:typeof Map)=>createElement(shape).outerHTML
 const steps=[
  ['Your first five minutes','Start at the station. Match the gold key to send a message, then try a lesson. In Arcade, each word moves the game forward. Finish a round to see your score in Insights.','home'],
- ['Find your home keys','Feel the bumps on F and J. Rest an index finger on each. Type the glowing keys, using either thumb for Space.','course'],
+ ['Find your home keys','Feel the bumps on F and J. Rest an index finger on each. Tap or type the glowing keys, using either thumb for Space.','course'],
  ['Learn one row at a time','Choose Home row in Course. Watch the hand demonstration, follow the highlighted keys, then score 95% in the challenge to advance. Use the 100 exercises to repeat tricky reaches.','course'],
  ['Measure your speed','Choose a time and text style. Your first character starts the clock. Backspace repairs the text. The original miss stays in keypress accuracy. Finish for a printable certificate.','test'],
  ['Rescue or investigate','Story opens the island. Read the clues and send seven messages to bring Mira home. Open Act II to find a diver under the harbour. In Drone Lab, answer a quiz and write one move per line, such as east(3). For Titan Hunt, open the station computer. Read Inbox, check Files or Radio, then type your answer in Terminal.','titan'],
@@ -22,10 +22,11 @@ export function welcome(){
  dialog.ariaLabel='How to play Typo'
  main.append(dialog)
  const target='fj jf'
- let step=0,pos=0
+ let step=0,pos=0,seen=Math.min(steps.length-1,data.extra.guideStep||0)
  function progress(){
-   $('#tourKeys').innerHTML=[...target].map((k,i)=>`<kbd class="${i===pos?'now':i<pos?'complete':''}">${k===' '?'Space':k.toUpperCase()}</kbd>`).join('')
+   $('#tourKeys').innerHTML=[...target].map((k,i)=>`<kbd role="button" data-letter="${k}" class="${i===pos?'now':i<pos?'complete':''}">${k===' '?'Space':k.toUpperCase()}</kbd>`).join('')
    $('#tourHint').textContent=pos===target.length?'Connected! Your first message is through.':target[pos]===' '?'Use a thumb for Space.':target[pos]==='f'?'Left index finger':'Right index finger'
+   $<HTMLButtonElement>('#nextTour').disabled=pos!==target.length
    if(pos===target.length)fx('win')
  }
  dialog.addEventListener('toggle',()=>{if(!dialog.open)dialog.querySelector('video')?.pause()})
@@ -37,10 +38,16 @@ export function welcome(){
    ${step===4?'<div class="guideGames"><a href="#map">Rescue route ↗</a><a href="#sky">Night Sky ↗</a><a href="#lab">Drone lab ↗</a><a href="#after/1">After Hours ↗</a><a href="#nightline">Night Line ↗</a></div>':''}
    ${step===1?
     '<div id="tourKeys"></div><p id="tourHint" role="status"></p>':
-    `<div class="startChoices">${step?link(steps[step][2],'Open '+['','Course','Course','Typing test','Titan Hunt','Arcade','Media','Flight log','Insights'][step]+' ↗'):''}<select id="tourJump" aria-label="Guide topic">${steps.map(([name],i)=>'<option '+(i===step?'selected':'')+'>'+name+'</option>').join('')}</select></div>`}
+    `<div class="startChoices">${step?link(steps[step][2],'Open '+['','Course','Course','Typing test','Titan Hunt','Arcade','Media','Flight log','Insights'][step]+' ↗'):''}<select id="tourJump" aria-label="Guide topic">${steps.map(([name],i)=>'<option '+(i>seen?'disabled ':'')+(i===step?'selected':'')+'>'+name+'</option>').join('')}</select></div>`}
    <div class="walkRow">${step?'<button id="prevTour">← Back</button>':'<button id="voiceTour">Read aloud</button>'}
    <button id="nextTour" class="btn hot">${step===0?'Try the keys':step<steps.length-1?'Next':'Finish'} ${icon(ArrowRight)}</button></div>`
-   if(step===1)progress()
+   if(step===1){
+     $('#tourKeys').onclick=e=>{
+       const letter=(e.target as HTMLElement).dataset.letter
+       if(letter)key(new KeyboardEvent('keydown',{key:letter}))
+     }
+     progress()
+   }
    else $('#tourJump').onchange=()=>{silence();step=$<HTMLSelectElement>('#tourJump').selectedIndex;show()}
    $('#skip').onclick=()=>dialog.close()
    if(step)$('#prevTour').onclick=()=>{silence();step--;show()}
@@ -48,9 +55,12 @@ export function welcome(){
    $('#nextTour').onclick=()=>{
      silence()
      if(step===steps.length-1){dialog.close();return}
-     step++;show()
+     step++
+     if(step>seen){data.extra.guideStep=seen=step;save()}
+     show()
    }
-   $('#nextTour').focus()
+   dialog.scrollTop=0
+   if(step!==1)$('#nextTour').focus({preventScroll:true})
  }
  function key(e:KeyboardEvent){
    if(!dialog.open||step!==1||e.ctrlKey||e.metaKey||e.altKey||e.key.length!==1||pos===target.length)return
@@ -63,7 +73,7 @@ export function welcome(){
  }
  function finish(){
    silence()
-   data.intro=1
+   if(step===steps.length-1)data.intro=1
    save()
    if(document.body.dataset.page==='home')button.textContent='How to play'
  }

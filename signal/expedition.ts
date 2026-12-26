@@ -1,3 +1,4 @@
+import {canDive} from './state'
 import {createElement,RotateCcw,RotateCw,ZoomIn,ZoomOut,Focus,Mail} from 'lucide'
 const glyph=(i:typeof Mail)=>createElement(i).outerHTML
 import {memory,points} from './memories'
@@ -24,9 +25,9 @@ export function expedition(){
    return
  }
  main.innerHTML=`<div class="chartHeader"><div><small>STAR RESCUE · ${data.chapter+saved}/14 CHAPTERS</small><h2>Rescue route</h2></div><a class="btn" href="#after/${Math.min(data.afterHours+1,6)}">After Hours · ${data.afterHours}/6 ↗</a></div>
- <details class="undertow"><summary>Act II · Undertow — ${saved}/7 <span>${saved===7?'Replay':drift[saved].name} ▾</span></summary>
- <p>A diver is ringing a bell under the harbour. Follow the signal through seven new rescue missions. You can start here.</p>
- <div>${drift.map((d,i)=>i<=saved?link('undertow/'+(i+1),pad(i+8)+' · '+d.name+(i<saved?' ✓':' →'),'btn'):'<span>'+pad(i+8)+' · '+d.name+' (locked)</span>').join('')}</div></details>
+ <details class="undertow"><summary>Act II · Undertow — ${saved}/7 <span>${!canDive()?'Locked · Finish Act I':saved===7?'Replay':drift[saved].name} ▾</span></summary>
+ <p>A diver is ringing a bell under the harbour. Follow the signal through seven new rescue missions. ${canDive()?'Pick the highlighted chapter to continue.':'Bring Mira home first.'}</p>
+ <div>${drift.map((d,i)=>canDive()&&i<=saved?link('undertow/'+(i+1),pad(i+8)+' · '+d.name+(i<saved?' ✓':' →'),i===saved?'btn ready':'btn'):'<span>'+pad(i+8)+' · '+d.name+' (locked)</span>').join('')}</div></details>
  <div class="case"><div><div class="island">${locations.map((name,i)=>`<button title="${name}" aria-label="${i+1} · ${name}" data-id="${i}">${i+1}</button>`).join('')}</div>
  <div class="mapTools"><span id="chartType">Island chart</span><button id="leftTurn" aria-label="Rotate left">↶</button><button id="resetView">Reset</button><button id="rightTurn" aria-label="Rotate right">↷</button><button id="zoomMap">Zoom</button><button id="zoomOut" aria-label="Zoom out" title="Zoom out">${glyph(ZoomOut)}</button></div></div>
  <aside class="manifest"><progress aria-label="Rescue chapters completed" max="7" value="${data.chapter}"></progress><small id="missionLabel"></small><h3 id="missionName"></h3><p id="missionGoal" aria-live="polite"></p><details class="briefing"><summary>How to complete this rescue</summary><p>${current.clue}</p><ol><li>Read the conversation. Use Previous to check a clue.</li><li>Choose the answer that fits the evidence.</li><li>Type the transmission to finish the mission.</li></ol></details><div class="board"></div></aside></div>

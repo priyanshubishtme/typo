@@ -1,3 +1,4 @@
+import {canDive} from './state'
 import {systemQuiz} from './system-quiz'
 import {mediaHistory} from './media-history'
 import {resultPage} from './session'
@@ -57,7 +58,7 @@ const nav=[
 ] as const
 function header(page:string){
  $('header').innerHTML=`${page==='welcome'?'':'<button id="goBack" title="Back" aria-label="Back">←</button>'}<a class="brand" aria-label="Typo home" href="${page==='welcome'?'#':'#home'}">${planet}typo</a>
- ${page==='welcome'?`<div role="navigation" aria-label="Explore Typo" class="welcomeNav"><button data-jump="modes">Explore</button><button data-jump="crew">Story</button><button data-jump="radar">Try typing</button></div><div class="signActions">${user?link("account",esc(user.name)):link("account/login","Sign in","")+link("account/signup","Sign up","")+link("home","Continue as guest","btn hot")}</div>`:`<a class="mobileMedia" href="#music">${icon(Radio)}Media</a><nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,(page==='insights'?'progress':page)===(id==='map'?'story':id)?'active':'')).join('')}</nav>
+ ${page==='welcome'?`<div role="navigation" aria-label="Explore Typo" class="welcomeNav"><button data-jump="modes">Explore</button><button data-jump="crew">Story</button><button data-jump="radar">Try typing</button></div><div class="signActions">${user?link("account",esc(user.name)):link("account/login","Sign in","")+link("account/signup","Sign up","")+link("home","Continue as guest","btn hot")}</div>`:`<a class="mobileMedia" href="#music">${icon(Radio)}Media</a><a href="#insights" class="quickInsights" aria-label="Insights" title="Insights">${icon(ChartSpline)}<span>Insights</span></a><nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,(page==='insights'?'progress':page)===(id==='map'?'story':id)?'active':'')).join('')}</nav>
  <div class="tools"><button aria-label="Toggle sound" aria-pressed="${data.mute}" title="Toggle sound" id="mute">${icon(data.mute?VolumeX:Volume2)}</button>
  <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`}
  <details class="drawer"><summary title="Menu" aria-label="Menu">${icon(Menu)}</summary>
@@ -225,7 +226,7 @@ function renderPage(){
  if(name==='games')return gamesPage()
  if(name==='undertow'){
    const episode=Number(path.split('/')[1])-1
-   if(Number.isInteger(episode)&&episode<7&&episode<=(data.extra.undertow||0))return story(7,episode,true)
+   if(Number.isInteger(episode)&&canDive()&&episode<7&&episode<=(data.extra.undertow||0))return story(7,episode,true)
    location.replace('#map');return
  }
  if(name==='after'){

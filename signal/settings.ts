@@ -18,10 +18,10 @@ export function settings(){
  ${link('credits','Credits ↗')}</div>
  <div class="panel"><h3>Audio mixer</h3><p>Use the speaker in the header to mute everything.</p>
  ${['Key clicks','Game effects','Music','Narrator'].map((s,i)=>`<label>${s} <input type="range" value="${data.volume[i]}" min="0" max="100"><output>${data.volume[i]||'Off'}</output></label>`).join('')}
- <p>Set a channel to zero to turn it off. Voice availability depends on your browser.</p>
+ <div class="mixPresets"><button class="btn">Quiet study</button><button class="btn">Arcade mix</button><button class="btn">Spoken lessons</button></div><p>Set a channel to zero to turn it off. Voice availability depends on your browser.</p>
  <div class="row"><button class="btn" id="preview">Preview voice</button><button class="btn" id="stop">Stop</button></div>
  <section class="receiverBox"><h3>Radio tuner</h3><div class="channels">${['Night shift','Late bus','First light'].map((name,i)=>`<button data-channel="${i}">${name}</button>`).join('')}</div><label>Station <select id="dial"><option>108.4 · Night shift</option><option>96.2 · Late bus</option><option>88.5 · First light</option></select></label>
- <div class="dialSteps"><button class="btn" id="prevStation" aria-label="Previous station">−</button><output id="frequency"></output><button class="btn" id="nextStation" aria-label="Next station">+</button></div><button class="btn hot" id="music"></button></section><small id="voiceState" role="status"></small></div></div>
+ <input id="band" type="range" min="0" max="2" step="1" aria-label="Tune station"><div class="dialSteps"><button class="btn" id="prevStation" aria-label="Previous station">−</button><output id="frequency"></output><button class="btn" id="nextStation" aria-label="Next station">+</button></div><button class="btn hot" id="music"></button></section><small id="voiceState" role="status"></small></div></div>
  <small>${permanent?'':'Storage unavailable. Progress lasts for this session.'}</small>`
  $('#showRate').onchange=()=>{data.liveRating=$<HTMLInputElement>('#showRate').checked;save()}
  $('#bigText').onchange=()=>{data.largeText=$<HTMLInputElement>('#bigText').checked;save()}
@@ -29,7 +29,7 @@ export function settings(){
  select.onchange=()=>{data.graphics=select.value;adjust();save()}
  $('#motion').onchange=()=>{data.motion=!$<HTMLInputElement>('#motion').checked;document.body.classList.toggle('still',!data.motion);adjust();save()}
  $('#hands').onchange=()=>{data.hands=$<HTMLInputElement>('#hands').checked;adjust();save()}
- main.querySelectorAll<HTMLInputElement>('input[type=range]').forEach((b,i)=>{
+ main.querySelectorAll<HTMLInputElement>('input[type=range]:not(#band)').forEach((b,i)=>{
    b.oninput=()=>{
      data.volume[i]=+b.value
      b.nextElementSibling!.textContent=+b.value?b.value:'Off'
@@ -43,7 +43,7 @@ export function settings(){
  const music=()=>$('#music').textContent=data.mute?'Unmute & play music':!data.volume[2]?'Play music':'Stop music'
  const change=()=>{
    if(data.mute)$('#mute').click()
-   const slider=main.querySelectorAll<HTMLInputElement>('input[type=range]')[2]
+   const slider=main.querySelectorAll<HTMLInputElement>('input[type=range]:not(#band)')[2]
    slider.value=String(data.volume[2]||30)
    slider.dispatchEvent(new Event('input'))
    tune()
@@ -51,17 +51,37 @@ export function settings(){
  }
  const channels=main.querySelectorAll<HTMLButtonElement>('[data-channel]')
  channels.forEach((b,i)=>b.onclick=()=>{dial.selectedIndex=i;dial.dispatchEvent(new Event('change'))})
+ const band=$<HTMLInputElement>('#band')
+ band.oninput=()=>{dial.selectedIndex=2-Number(band.value);dial.dispatchEvent(new Event('change'))}
+ main.querySelectorAll<HTMLButtonElement>('.mixPresets button').forEach((b,i)=>b.onclick=()=>{
+   const values=[[16,0,0,0],[35,60,24,28],[12,12,0,70]][i]
+   main.querySelectorAll<HTMLInputElement>('input[type=range]:not(#band)').forEach((s,j)=>{
+     s.value=String(values[j])
+     s.dispatchEvent(new Event('input'))
+   })
+   if(data.mute)$('#mute').click()
+   if(data.volume[2])tune()
+   else if(i===2)$('#preview').click()
+   else keySound(true)
+ })
  function readDial(){
+   band.value=String(2-data.radio)
+   band.ariaValueText=dial.selectedOptions[0].text
    channels.forEach((b,i)=>b.ariaPressed=String(i===data.radio))
    $('#frequency').textContent=['108.4','96.2','88.5'][data.radio]+' MHz'}
  readDial()
- dial.onchange=()=>{data.radio=dial.selectedIndex;readDial();change()}
+ dial.onchange=()=>{
+   data.radio=dial.selectedIndex
+   readDial()
+   save()
+   if(!data.mute&&data.volume[2])tune()
+ }
  function step(by:number){dial.selectedIndex=(data.radio+by+3)%3;dial.dispatchEvent(new Event('change'))}
  $('#prevStation').onclick=()=>step(-1)
  $('#nextStation').onclick=()=>step(1)
  let last=-Infinity
  $('.receiverBox').onwheel=e=>{
-   if(e.ctrlKey||!e.deltaY)return
+   if(e.ctrlKey||!e.deltaY||!(e.target as Element).closest('#band,.dialSteps,#dial'))return
    e.preventDefault()
    if(e.timeStamp-last>120){last=e.timeStamp;step(Math.sign(e.deltaY))}
  }
@@ -69,7 +89,7 @@ export function settings(){
  $('#stop').onclick=silence
  $('#music').onclick=()=>{
    if(data.mute||!data.volume[2])return change()
-   const slider=main.querySelectorAll<HTMLInputElement>('input[type=range]')[2]
+   const slider=main.querySelectorAll<HTMLInputElement>('input[type=range]:not(#band)')[2]
    slider.value='0'
    slider.dispatchEvent(new Event('input'))
  }

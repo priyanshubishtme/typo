@@ -7,11 +7,19 @@ export function keyboard(el:HTMLElement){
   for(const row of rows){
     const line=document.createElement('div')
     el.append(line)
-    for(const k of row===rows[3]?['ShiftLeft',...row,'ShiftRight']:row){
+    const bottom=row===' '&&el.closest('.console')
+    for(const k of bottom?['CapsLock',' ','Backspace']:row===rows[3]?['ShiftLeft',...row,'ShiftRight']:row){
       const key=document.createElement('kbd')
       key.textContent=k.startsWith('Shift')?'Shift':k===' '?'Space':k.toUpperCase()
+      key.dataset.code=k
+      key.setAttribute('role','button')
+      key.tabIndex=-1
+      key.ariaLabel=key.textContent
+      if(k==='CapsLock')key.textContent='⇪'
+      if(k==='Backspace')key.textContent='⌫'
+      if(k.startsWith('Shift'))key.textContent='⇧'
       if(k.length===1&&k!==' '&&!/[a-z]/.test(k))key.dataset.shift=shiftKey(k)
-      key.style.borderBottomColor=colors[k==='ShiftLeft'?0:finger(k)]
+      key.style.borderBottomColor=colors[k==='ShiftLeft'||k==='CapsLock'?0:k==='Backspace'?9:finger(k)]
       if(row===rows[0])key.className='dark'
       key.onclick=()=>window.dispatchEvent(new CustomEvent('deskkey',{detail:k}))
       line.append(key)

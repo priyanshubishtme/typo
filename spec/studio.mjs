@@ -20,17 +20,25 @@ try{
 
  await go('night')
  await click('#labWalk')
- for(const [floor,route] of ['east(4) north(4)','east(3) south(2) west(1) south(2) west(2)'].entries()){
-   if(floor)await click('#lift')
-   await p.selectOption('#stops','0')
-   await click('.labCard [data-answer="1"]')
+ assert.equal(await p.locator('#stops option:disabled').count(),2)
+ for(const [i,route] of [
+ 'east(4) north(4)',
+ 'south(3) east(4) south(1)',
+ 'west(1) north(4) west(3)',
+ 'east(3) south(2) west(1) south(2) west(2)',
+ 'south(1) west(1) south(1) west(1) south(1) west(1) south(1) west(1)',
+ 'north(4) east(4) south(2) west(2)'
+].entries()){
+   if(i===3)await click('#lift')
+   await p.selectOption('#stops',String(i%3))
+   await click('.labCard [data-answer="'+[1,0,2,1,0,2][i]+'"]')
    await p.fill('.labCard textarea',route.replaceAll(' ','\n'))
    await click('[data-run]')
    await p.waitForSelector('dialog.labCard',{state:'hidden'})
  }
  await go('insights')
  await p.waitForSelector('.labReport')
- assert.match(await p.innerText('.labReport'),/2\/6/)
+ assert.match(await p.innerText('.labReport'),/6\/6/)
  console.log('Street and cloud delivery progress recorded')
  await go('home')
  await click('#flatMode')
@@ -40,7 +48,12 @@ try{
    assert.equal(await p.locator('.districtLink:visible,.flyOut:visible,.atlasLink:visible').count(),0)
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
  }
- await go('map')
+ await go('undertow/1')
+ await p.waitForURL('**/#map')
+ await p.waitForSelector('.undertow')
+ assert.equal(await p.locator('.undertow a').count(),0)
+ await p.evaluate(()=>{const id='typo.radio.1';localStorage[id]=JSON.stringify({...JSON.parse(localStorage[id]),chapter:7})})
+ await p.reload()
  await click('.undertow summary')
  await click('.undertow a')
  for(const [index,ch] of drift.entries()){

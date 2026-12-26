@@ -58,12 +58,28 @@ export function desktop(){
  const mission=cases[n]
  const solved=n===cases.length
  main.innerHTML=`<section class="terminalOS">
- <div class="osMenu"><b>${glyph(Monitor)} Titan Hunt</b><span>${pad(n)} / ${pad(totalCases)} solved</span>${link('home','Return to station ↗','')}</div>
+ <div class="osMenu"><b>${glyph(Monitor)} Titan Hunt</b><span>${pad(n)} / ${pad(totalCases)} solved</span><button id="zoomTitan" aria-pressed="false">Maximise</button>${link('home','Station ↗','')}</div>
  <div class="workspace">
  <div class="launchpad">${apps.map((a,i)=>`<button data-app="${i}">${glyph(icons[i])}${a}</button>`).join('')}</div></div>
  <div class="taskbar">${apps.map((a,i)=>`<button hidden data-task="${i}">${glyph(icons[i])}${a}</button>`).join('')}<time></time></div>
  </section>`
  const desk=$('.workspace')
+ const zoom=$('#zoomTitan')
+ function fit(){
+   for(const win of windows){
+     if(win.hidden)continue
+     if(win.offsetLeft+win.offsetWidth>desk.clientWidth)win.style.left=Math.max(0,desk.clientWidth-win.offsetWidth)+'px'
+     if(win.offsetTop+win.offsetHeight>desk.clientHeight)win.style.top=Math.max(0,desk.clientHeight-win.offsetHeight)+'px'
+   }
+ }
+ zoom.onclick=()=>{
+   const big=$('.terminalOS').classList.toggle('enlarged')
+   zoom.ariaPressed=String(big)
+   zoom.textContent=big?'Restore':'Maximise'
+   fit()
+ }
+ window.addEventListener('resize',fit)
+ cleanups.add(()=>window.removeEventListener('resize',fit))
  desk.prepend(dusk())
  const time=$('main time')
  function clock(){time.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
@@ -74,7 +90,9 @@ export function desktop(){
  let top=2
  function open(i:number){
    const win=windows[i]
+   if(innerWidth<=980)windows.forEach(w=>w.hidden=true)
    win.hidden=false
+   fit()
    win.style.zIndex=String(++top)
    $('button[data-task="'+i+'"]').hidden=false
    if(i===3&&!solved)$('#command').focus()

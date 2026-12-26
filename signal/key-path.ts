@@ -19,7 +19,16 @@ const names=['Single keys','Build a word','Two-letter pairs','Words','Paragraph'
 const notes=['Tap each highlighted key, including the spaces.','Keep adding one letter to the same start.','Read each pair together before moving.','Look at the next word while finishing this one.','Settle into an even pace. No time limit.']
 export function keyPath(){
  const part=location.hash.split('/')
- const i=Number(part[2]||1)-1,j=Number(part[3]||0)-1
+ let cursor=0
+ const complete=(n:number)=>!!data.extra['path'+Math.floor(n/5)+'_'+n%5]
+ while(cursor<30&&complete(cursor))cursor++
+ const group=cursor===30?1:1+Math.floor(cursor/5)
+ const allowed=(n:number)=>n<=cursor||complete(n)
+ const i=Number(part[2]||group)-1,j=Number(part[3]||0)-1
+ if(!allowed(i*5+Math.max(0,j))){
+   location.replace('#course/path/'+group)
+   return
+ }
  const [title,tip,...texts]=topics[i]
  const address='course/path/'+(i+1)
  const id=(step:number)=>'path'+i+'_'+step
@@ -36,8 +45,8 @@ export function keyPath(){
      next:()=>{location.hash=j<4?address+'/'+(j+2):i<5?'course/path/'+(i+2):'course'}})
  }
  main.innerHTML=`<section class="keyPath"><a href="#course">← Course</a>
- <h2>Guided practice</h2><nav aria-label="Key groups">${topics.map(([name],n)=>`<a href="#course/path/${n+1}" ${n===i?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
+ <h2>Guided practice</h2><nav aria-label="Key groups">${topics.map(([name],n)=>!allowed(n*5)?`<span>${name} · Locked</span>`:`<a href="#course/path/${n+1}" ${n===i?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
  <p>${tip}</p>
- ${names.map((name,n)=>`<a class="pathRow" href="#${address}/${n+1}"><small>0${n+1}</small><strong>${name}</strong><code>${esc(texts[n])}</code><b>${data.extra[id(n)]?'Best '+data.extra[id(n)]/10+'%':'Start'} →</b></a>`).join('')}
- <p>Type at your own pace. A wrong key waits for a retry and still counts towards accuracy.</p></section>`
+ ${names.map((name,n)=>!allowed(i*5+n)?`<div class="pathRow lockedStep"><small>0${n+1}</small><strong>${name}</strong><b>Locked</b></div>`:`<a class="pathRow" href="#${address}/${n+1}"><small>0${n+1}</small><strong>${name}</strong><code>${esc(texts[n])}</code><b>${data.extra[id(n)]?'Best '+data.extra[id(n)]/10+'%':'Start'} →</b></a>`).join('')}
+ <p>Finish each step to unlock the next. A wrong key waits for a retry and still counts towards accuracy.</p></section>`
 }

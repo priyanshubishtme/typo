@@ -1,3 +1,4 @@
+import {phoneInput} from './mobile-input'
 import {main,$,data,save,cleanups,esc} from './state'
 import {keyboard} from './keyboard'
 import {finger,fingers} from './engine'
@@ -54,11 +55,12 @@ export function basics(){
    show()
  }
  const physical=(e:KeyboardEvent)=>{
-   if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||document.querySelector('dialog[open]'))return
+   if(e.isComposing||e.metaKey||e.ctrlKey||e.altKey||e.repeat||document.querySelector('dialog[open]'))return
    if(e.key==='Enter'&&!next.disabled){e.preventDefault();next.click();return}
    if(e.key.length===1){e.preventDefault();press(e.key)}
  }
  const virtual=(e:Event)=>{const k=(e as CustomEvent<string>).detail;press(k==='Space'?' ':k)}
+ phoneInput($('#desk'),press)
  window.addEventListener('keydown',physical);window.addEventListener('deskkey',virtual)
  cleanups.add(()=>{window.removeEventListener('keydown',physical);window.removeEventListener('deskkey',virtual)})
  show()

@@ -1,4 +1,4 @@
-import {deliveries} from './lab'
+import {deliveries,available} from './lab'
 import {routes} from './parcel'
 import {activity} from './activity'
 import {main,data,link,esc} from './state'
@@ -86,5 +86,5 @@ export function insights(){
  ${card('After Hours','diner',data.history.filter(h=>h.name.startsWith('After hours ·')),data.afterHours+' / 6 mysteries · '+[0,1,2,3,4,5,6,7].filter(i=>data.extra['report'+i]).length+' / 8 planet reports · '+(data.extra.pilotGates||0)+' / 3 flight rings · '+['streetPower','cloudDeck'].reduce((sum,k)=>sum+[1,2,4].filter(b=>Number(data.extra[k])&b).length,0)+' / 6 signs')}
  ${railReport}${gameCard(7)}${gameCard(8)}
  ${detail?'':`<article class="labReport"><h3>Drone lab · ${deliveries()}/6</h3><progress class="routeProgress" max="6" value="${deliveries()}" aria-label="Deliveries complete"></progress>
- ${routes.map((r,i)=>link('lab/'+(i+1),r.name+' · '+(data.extra['parcel'+i]?data.extra['parcel'+i]+' steps':'Start')+' ↗','sessionLink')).join('')}</article>`}</div></section>`
+ ${routes.map((r,i)=>!available(i)?`<span class="sessionLink">${r.name} · Locked</span>`:link('lab/'+(i+1),r.name+' · '+(data.extra['parcel'+i]?data.extra['parcel'+i]+' steps':'Start')+' ↗','sessionLink')).join('')}</article>`}</div></section>`
 }

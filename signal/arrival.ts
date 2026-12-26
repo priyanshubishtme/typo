@@ -69,8 +69,8 @@ export function arrival(){
  <div class="lineup">${['Mira','Kabir','Norman'].map(n=>`<figure><div></div><figcaption>${n}</figcaption></figure>`).join('')}</div></section>
  <section id="directory"><small>INSIDE THE STATION</small><h2>More to discover</h2>
  <div class="directoryLinks">${([
-  [MonitorDot,'home','Interactive desk','Turn the radio dial, try the 3D keyboard or switch to a quiet 2D view.'],
-  [Compass,'nightline','Night Line','Rotate tracks on the diner laptop. Each train powers a new Night Sky puzzle.'],
+  [MonitorDot,'home','Interactive desk','Fly through the studio window. Choose a planet, approach it and deploy a scientific probe.'],
+  [Compass,'night','Night district','Walk the neon streets, reconnect three signs and ride the lift above the clouds.'],
   [Coffee,'diner','Night Owl diner','Walk to Booth 9. A receipt from tomorrow starts six After Hours mysteries.'],
   [MapPinned,'titan','Titan Hunt','Search a desktop for evidence and solve eight cases with typed commands.'],
  ] as const).map(([shape,url,name,desc])=>`<a href="#${url}">${icon(shape)}<span><b>${name}</b>${desc}</span>${icon(ChevronRight)}</a>`).join('')}</div></section>

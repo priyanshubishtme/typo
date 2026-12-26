@@ -37,6 +37,7 @@ import './finish.css'
 import './palette.css'
 import './arcade/lounge.css'
 import './polish.css'
+import './signal-room.css'
 import {tourCamera} from './tour-camera'
 import {spacewalk} from './spacewalk'
 import {nightSky} from './sky'
@@ -74,7 +75,7 @@ function home(){
  <section class="introText">
  <small><i></i> ${data.chapter===7?'RESCUE COMPLETE':'STORY MODE'}</small>
  <h1>The Last<br><em>Signal</em></h1>
- <p>${data.chapter===7?'Mira is home. Replay the story or choose another mission.':'Type the messages that guide Mira home.'}</p>
+ <p>${data.chapter===7?'Mira is home. Replay the story or choose another mission.':'Recover the signal. Guide Mira home.'}</p>
  <div class="actions">${link(data.chapter||data.storyLine?'story/'+(data.chapter+1):'map',icon(Play)+(data.chapter===7?'See ending':data.chapter||data.storyLine?'Continue story':'Story map'),'btn hot')}${link('titan',icon(Compass)+'Titan Hunt')}</div>
  </section>
  <section class="deskPlay"><small>KEYBOARD WARM-UP</small><output id="deskPrompt"></output><span id="warmHint">Type the message or tap a key.</span></section>
@@ -82,7 +83,7 @@ function home(){
  <a href="#nightline"><strong>Night Line ↗</strong>Tracks · ${data.extra.nightLine||0}/3</a>
  <a href="#sky"><strong>Night Sky ↗</strong>Beacons · ${data.extra.beacons||0}/3</a></section>
  <div class="deskTools"><div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D</button><button id="roomMode">3D</button></div>
- <a href="#night">Night district</a><a class="flyOut" href="#eva">Fly through window ↗</a><a class="atlasLink" href="#orbit">Planet chart</a><a href="#systems/1">Systems</a></div></div>
+ <a class="districtLink" href="#night">Night district ↗</a><a class="flyOut" href="#eva">Fly through window ↗</a><a class="atlasLink" href="#orbit">Planet chart</a><a href="#systems/1">Systems</a></div></div>
  `
  warmup()
  tourCamera(false)
@@ -145,7 +146,7 @@ function renderPage(){
  const path=location.hash.slice(1)
  if(path==='routine'){document.title='Typo • Daily practice';document.body.dataset.page='welcome';pageView();header('routine');main.innerHTML='<div class="arrival"><section id="routine"></section></div>';routine();return}
  if(/^#daily\/([1-9]|[12]\d|30)$/.test(location.hash)){document.title='Typo • Daily drill';document.body.dataset.page='course';header('course');dailyRun(Number(path.split('/')[1])-1);return}
- const name=path.includes('/')&&!/^(after\/[1-6]|story\/[1-8]|course\/(?:[1-7]|basics|start|place|library(?:\/[1-7])?|practice)|map\/inbox|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-8]|insights\/(?:[0-9]|10|11|12|13|14|15|16|17)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
+ const name=path.includes('/')&&!/^(after\/[1-6]|story\/[1-8]|course\/(?:[1-7]|basics|start|path(?:\/[1-6](?:\/[1-5])?)?|place|library(?:\/[1-7])?|practice)|map\/inbox|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-8]|insights\/(?:[0-9]|10|11|12|13|14|15|16|17)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
  document.body.dataset.page=name
  document.title='Typo • '+({music:'Type to the beat',insights:'Insights',titan:'Titan Hunt',home:'The Last Signal',course:'Course',test:'Typing test',story:'Story',progress:'Flight log',games:'Arcade',map:'Island map',systems:'Station tour',settings:'Settings',credits:'Credits'}[name]||'The Last Signal')
  document.body.classList.toggle('still',!data.motion)

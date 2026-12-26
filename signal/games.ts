@@ -62,6 +62,7 @@ export function gamesPage(){
  <div class="inset"><canvas></canvas></div>
  <div class="row"><h3></h3><code id="record"></code></div><p id="rules"></p>
  <div id="roundTargets" aria-live="polite"></div>
+ <div class="chainGoal"><span>Clean streak</span><b id="chainAim"></b></div>
  <div class="row gameOptions"><button class="btn hot" id="launch">${createElement(Play).outerHTML} Play</button>
  <label>Round <select id="length"><option value="120">2 min</option><option value="180">3 min</option><option value="300">5 min</option></select></label>
  <label>Level <select id="level">${Array.from({length:9},(_,i)=>`<option value="${i+1}">${pad(i+1)}</option>`).join('')}</select></label></div>
@@ -105,6 +106,8 @@ export function gamesPage(){
    const [title,,goal]=games[i]
    const previous=data.history.filter(h=>h.name.startsWith(title))
    const high=Math.max(data.arcade[title]?.best||0,...previous.map(h=>h.score))
+   const bestChain=data.extra['combo'+i]||0
+   $('#chainAim').textContent=bestChain>=50?'★ ★ ★   ·   All stars earned':'Type '+(bestChain>=25?50:bestChain>=10?25:10)+' keys without a miss for '+(bestChain>=25?'★★★':bestChain>=10?'★★':'★')
    $('.machine').style.setProperty('--accent',colors[i])
    $('.screenTitle').textContent='0'+(i+1)+'  /  '+alarms[i][0].toUpperCase()
    $('.cabinet h3').textContent=title
@@ -191,10 +194,22 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
    const chain=Math.max(0,r.input.length-streakStart)
    if(!r.hits)longest=0
    longest=Math.max(longest,chain)
-   const milestone=Math.floor(chain/10)
+   const milestone=chain>=50?3:chain>=25?2:chain>=10?1:0
+   const stars=$('#chainStars')
+   if(!mission){
+     if(stars.dataset.rank!==String(milestone)){
+       stars.dataset.rank=String(milestone)
+       stars.textContent='★'.repeat(milestone)+'☆'.repeat(3-milestone)
+       if(milestone>lastMilestone&&data.motion){
+         stars.animate([{transform:'scale(1.32)',filter:'brightness(2)'},{transform:'none'}],{duration:400})
+         $('.field').animate([{boxShadow:'inset 0 0 32px #fc6'},{boxShadow:'none'}],{duration:500})
+       }
+     }
+     stars.style.setProperty('--charge',Math.min(100,chain*2)+'%')
+   }
    const badge=$('#combo')
    badge.hidden=chain<5
-   if(!badge.hidden)badge.textContent=chain+' / '+(milestone+1)*10+' clean'
+   if(!badge.hidden)badge.textContent=chain+(milestone===3?' clean':' / '+[10,25,50][milestone])
    if(milestone>lastMilestone&&data.motion){
      badge.animate([{transform:'scale(1.18)',color:'#fff'},{transform:'scale(1)'}],{duration:320})
    }
@@ -237,7 +252,7 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
  const target=mission?mission.objective:goal
  play({name:mission?.title||title+' · Lv '+pad(lv)+' · '+seconds/60+' min',text,strict:true,seconds,guide:true,
  visual:`<div class="viewport game${i} ${mission?'storyTask':''}" style="--accent:${colors[i]}">
- <div class="instruments"><span><span id="score"></span> <b id="combo" hidden></b></span><span id="goal"></span><time id="gameTime"></time></div>
+ <div class="instruments"><span><span id="score"></span> <b id="combo" hidden></b></span>${mission?'':'<span id="chainStars" title="Stars at 10, 25 and 50 consecutive correct keys"></span>'}<span id="goal"></span><time id="gameTime"></time></div>
  <div class="field"><canvas id="playfield" width="480" height="108"></canvas><div id="target"></div>
  <div class="freeze">Paused</div></div>
  <div class="directive"><span id="instruction">${target}</span><span id="keyCue"></span></div></div>`,
@@ -252,7 +267,7 @@ export function game(i:number,mission?:Mission,level?:number,duration=120){
      data.arcade[title]={best:Math.max(data.arcade[title]?.best||0,r.correct*10-r.errors*5),
        next:Math.max(1,Math.min(9,lv+(!ok?-1:r.accuracy>=95&&r.wpm>=15?1:0)))}
    }
-   return ok?(mission?.reward||emergency[2]+' · '+Math.max(0,r.correct*10-r.errors*5)+' points · Best chain '+longest):
+   return ok?(mission?.reward||emergency[2]+' · '+Math.max(0,r.correct*10-r.errors*5)+' points · Best chain '+longest+' · '+[10,25,50].filter(n=>longest>=n).length+'/3 stars'):
  mission?'Mira is still listening. Try a little slower.':r.correct<quota?'You reached '+r.correct+' of '+quota+' keys. Aim for '+pace+' WPM.':r.accuracy<minimum?'Slow down a little. Aim for '+minimum+'% accuracy.':i===1?'You won '+won+' sprints. Win '+Math.ceil(legs/2)+' to advance.':i===2?'Keep the fire lit until sunrise.':i===6?'Delivered '+delivery.total+' of '+required+' packages. Try each city slowly, including Space.':'Finish with at least one shield.'},
  button:mission?'Continue story':lv===9?'Arcade':'Next level',
  next:mission?.complete||(()=>lv===9?gamesPage():game(i,undefined,lv+1,duration))})

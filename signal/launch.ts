@@ -60,9 +60,10 @@ export function launch(){
  main.innerHTML=`<section class="horizon">
  <canvas aria-label="Mira and Dot overlooking the mountain lake beneath a ringed planet" role="img"></canvas>
  <div class="skyCopy">
- <h1>Level up your<br><em>typing skills.</em><span aria-hidden="true"></span></h1>
- <p>Learn the keys, race your best pace or type along to a song. Explore the station to help Mira find her way home.</p>
+ <h1>Learn to type.<br><em>Take flight.</em><span aria-hidden="true"></span></h1>
+ <p>Start with four keys. Build up to paragraphs, then use your skills to pilot a rescue, light a city or beat an arcade record.</p>
  <div class="actions">${link('home',icon(Play)+(user?'Enter station':'Explore station'),'btn hot')}<button class="btn" id="firstTour">${icon(CircleHelp)}How to play</button></div>
+ <a href="#course/basics" class="firstKeys"><span>${['A','S','D','F'].map(k=>'<b>'+k+'</b>').join('')}</span> Try your first keys →</a>
  </div>
  <button id="skyMotion"></button></section>
  <section id="modes"><div class="modeHeading"><h2>Choose your mode</h2>

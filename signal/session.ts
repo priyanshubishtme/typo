@@ -105,7 +105,7 @@ export function play(o:Round){
  const run=new Run(o.text)
  const limit=(o.seconds||0)*1000
  main.innerHTML=`<section class="console ${data.largeText?'bigPrompt':''}"><div class="row">
- <small>${esc(o.name)}</small>${o.visual?'<button id="cabinetMode"></button><button id="expandGame"></button>':''}<button id="displayZoom"></button><button id="guideHands" aria-label="Show or hide hands" title="Show or hide hands">Hands</button><button id="soundRound"></button><button id="pause"></button><button id="restart"></button>
+ <small>${esc(o.name)}</small>${o.visual?'<button id="cabinetMode"></button><button id="expandGame"></button><button id="theatre" aria-pressed="false" title="Focus on the playfield">Focus</button>':''}<button id="displayZoom"></button><button id="guideHands" aria-label="Show or hide hands" title="Show or hide hands">Hands</button><button id="soundRound"></button><button id="pause"></button><button id="restart"></button>
  ${o.visual?'':'<button id="hideKeys" aria-pressed="false"></button><button id="details" aria-pressed="false"></button>'}
  ${link(o.back||location.hash.slice(1),'','exit')}</div>
  ${o.visual||''}
@@ -133,6 +133,11 @@ export function play(o:Round){
    else location.hash=target
  }
  const guide=keyboard($('#desk'))
+ if(o.visual)$('#theatre').onclick=()=>{
+   const on=$('.console').classList.toggle('theatre')
+   $('#theatre').ariaPressed=String(on)
+   $('#theatre').textContent=on?'Desk':'Focus'
+ }
  displayZoom()
  $('#guideHands').ariaPressed=String(data.hands)
  $('#guideHands').onclick=()=>{

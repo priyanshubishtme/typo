@@ -52,3 +52,15 @@ body[data-page=course][data-view=operator] p{margin:5px 0 10px}
 .primer #desk{padding-top:18px}
 .primer .actions{flex-wrap:wrap}
 @media(max-height:730px){.primer .btn{padding:6px 12px;min-height:34px}.primer p{font-size:14px}.primer output{margin:6px 0}}
+
+.keyPath{max-width:1040px;margin:0 auto}
+.keyPath nav{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0}
+.keyPath nav a,.pathOpen{padding:10px 14px;border-radius:10px;border:1px solid #615571;color:#efe4dc}
+.keyPath nav a[aria-current],.keyPath nav a:hover{color:#151322;background:#ffd08a}
+.pathOpen{display:flex;gap:16px;align-items:center;margin:0 0 20px;background:#1d2037;color:#ffcf89}
+.pathOpen span{margin-left:auto;font-size:15px;color:#dfdcf6}
+.pathRow{display:grid;grid-template-columns:36px 165px 1fr 108px;align-items:center;gap:14px;padding:19px 12px;border-top:1px solid #54506c}
+.pathRow:hover,.pathOpen:hover{background:#33304b}
+.pathRow code{font:16px/1.55 var(--mono);color:#c4c8df}
+.pathRow b{text-align:right;color:#86e4cf;font-size:14px}
+@media(max-width:710px){.pathRow{grid-template-columns:auto 1fr auto;gap:8px}.pathRow code{grid-column:2/-1;grid-row:2}.pathOpen span{font-size:12px}.keyPath nav a{font-size:14px}}

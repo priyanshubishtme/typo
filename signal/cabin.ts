@@ -1,7 +1,7 @@
 import {totalCases} from './cases'
 import {Group,Mesh,BoxGeometry,CylinderGeometry,SphereGeometry,TorusGeometry,MeshStandardMaterial,MeshBasicMaterial,
  TubeGeometry,CatmullRomCurve3,Vector3,CanvasTexture,PlaneGeometry,SRGBColorSpace,NearestFilter,PointLight,ExtrudeGeometry,Shape,Color} from 'threepipe'
-import {targets} from './flight-plan'
+import {targets,flight,gates} from './flight-plan'
 import {earth} from './earth'
 import {data} from './state'
 import {instrumentDesk} from './interactions'
@@ -119,6 +119,19 @@ export function cabin(scene:StationScene){
    }
  }
  // A survey kite follows a rolling path beyond the port. Transmissions light its spine.
+ const plane=group(parent,0,0,0)
+ const fuselage=solid(plane,new SphereGeometry(1,16,10),0,0,0,'#ecdeca',true)
+ fuselage.scale.set(.082,.066,.34)
+ const canopy=solid(plane,new SphereGeometry(1,12,8),0,.042,-.07,'#244062',true)
+ canopy.scale.set(.061,.056,.14)
+ const jets=[-1,1].map(s=>{
+   box(plane,s*.24,0,.036,.44,.024,.135,'#cf704e',0,true).rotation.y=-s*.44
+   box(plane,s*.37,.01,.096,.13,.025,.14,'#ffe1aa',0,true).rotation.y=-s*.44
+   box(plane,s*.09,.064,.226,.027,.15,.135,'#e76945',0,true).rotation.z=-s*.36
+   box(plane,s*.127,0,.095,.089,.082,.3,'#303453',0,true)
+   return box(plane,s*.127,0,.255,.062,.054,.05,'#72faff',0,true)
+ })
+ const hoops=gates.map(([x,y,z])=>solid(parent,new TorusGeometry(1.36,.055,6,48),x,y,z,'#ffcc76',true))
  const kite=group(parent,0,0,0)
  const spine=Array.from({length:16},(_,i)=>{
    const size=.15*(1-i*.043)
@@ -350,6 +363,15 @@ export function cabin(scene:StationScene){
    if(!show)return
    const deskView=scene.getView()==='operator'
    const outside=document.body.dataset.page==='eva'
+   plane.visible=outside&&flight.active
+   hoops.forEach((h,i)=>h.visible=plane.visible&&i===flight.gate)
+   if(plane.visible){
+     const cam=scene.viewer.scene.mainCamera
+     plane.position.set(0,-.39,-1.55).applyQuaternion(cam.quaternion).add(cam.position)
+     plane.quaternion.copy(cam.quaternion)
+     plane.rotateZ(flight.bank)
+     jets.forEach(j=>j.scale.z=flight.thrust?3:1)
+   }
    kite.visible=planets.visible=hull.visible=cosmos.visible=outside
    if(outside){
      const phase=data.motion?t*.36:1

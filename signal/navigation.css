@@ -21,3 +21,7 @@ body[data-page=systems] .inspection{background:#14172df5;border:1px solid #59597
 .inspection .switches a.selected{color:#161429;background:#ffcf89}
 @media(max-width:740px){body[data-page=systems] .inspection{width:100%}.storyShortcuts{justify-content:center}}
 @media(max-width:440px){body:has(.horizon) header .signActions .hot{font-size:12px;padding:7px 6px}}
+
+.flightDeck .flightButtons select{max-width:150px;background:#191c35;color:#fff;border:1px solid #7678a1;border-radius:9px;padding:6px}
+.flightDeck .flightButtons [hidden]{display:none}
+.flightDeck #door,.flightDeck #pilot{background:#ffcf89;color:#19172a;font-weight:700}

@@ -2,14 +2,14 @@ import {main,$,data,save,cleanups} from './state'
 import {station} from './station'
 import './travel.css'
 
-import {targets,type Point} from './flight-plan'
+import {flight,gates,targets,type Point} from './flight-plan'
 export function spacewalk(){
  document.title='Typo • Outside the studio'
  main.innerHTML=`<section class="flightDeck" aria-label="Spacewalk">
  <div class="flightBar"><a href="#home">← Studio</a><output id="navPoint">Leaving the studio…</output><a href="#orbit">Planet chart</a><a href="#night" id="downlink" hidden>Visit district ↗</a></div>
  <div class="flightPad"><div class="flightHelp">WASD to fly · Drag to look · Q / E altitude · Esc to dock</div>
  <div class="flightButtons"><select aria-label="Destination" id="destination">${targets.map((d,i)=>`<option value="${i}">${d.name}</option>`).join('')}</select>
- <button id="approach">Approach</button><button id="probe">Probe</button><button data-face="relay">Relay</button><button data-face="home">Station</button></div>
+ <button id="pilot">Fly plane</button><button hidden id="aim">Face ring</button><button id="approach">Approach</button><button id="probe">Probe</button><button data-face="relay">Relay</button><button data-face="home">Station</button></div>
  <div class="flightButtons">${['a','w','s','d','q','e'].map((key,i)=>`<button data-move="${key}" aria-label="${['Left','Forward','Reverse','Right','Down','Up'][i]}">${['←','↑','↓','→','−','+'][i]}</button>`).join('')}</div></div>
  <dialog id="payload"><small>ORBITAL LAB</small><h2></h2><p></p>
  <div id="instruments"></div><div id="slot" role="status">Drop an instrument here or tap one above</div>
@@ -28,6 +28,18 @@ export function spacewalk(){
  const select=$<HTMLSelectElement>('#destination'),lab=$<HTMLDialogElement>('#payload')
  let index=0,approach=false
  $<HTMLButtonElement>('#probe').disabled=true
+ const pilot=$('#pilot'),aim=$('#aim'),help=$('.flightHelp'),normal=help.textContent
+ const calls=['Mira needs a route home.','Beacon one online. Climb right.','Final turn. Descend left.']
+ const align=()=>{approach=false;face(gates[flight.gate])}
+ aim.onclick=align
+ pilot.onclick=()=>{
+   flight.active=!flight.active
+   pilot.textContent=flight.active?'Leave plane':'Fly plane'
+   aim.hidden=!flight.active
+   if(flight.active){
+     Object.assign(eye,[0,2.27,-5]);flight.gate=0;align()
+   }else help.textContent=normal
+ }
  const choose=()=>{index=Number(select.value);approach=false;face(targets[index].at)}
  select.onchange=choose
  $('#approach').onclick=()=>{choose();approach=true}
@@ -119,6 +131,11 @@ export function spacewalk(){
    }
    const axis=(a:string,b:string)=>Number(held.has(a))-Number(held.has(b))
    const distance=(a:Point,b:Point)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])
+   if(flight.active){
+     yaw+=axis('arrowright','arrowleft')*dt*1.4
+     pitch=clamp(pitch+axis('arrowup','arrowdown')*dt,-1.35,1.35)
+     flight.bank+=(data.motion ? .34*axis('a','d')-flight.bank:-flight.bank)*Math.min(1,dt*6)
+   }
    const target=targets[index],gap=distance(eye,target.at)-target.r
    if(held.size||gap<target.r*1.55)approach=false
    if(approach)face(target.at)
@@ -133,14 +150,27 @@ export function spacewalk(){
    const label=probe.disabled?Math.ceil(gap)+' m':data.extra['probe'+index]?'✓ Probe':'Probe'
    if(probe.textContent!==label)probe.textContent=label
    station.lookFrom(eye,[eye[0]+dx*p,eye[1]+Math.sin(pitch),eye[2]+dz*p],63)
+   flight.thrust=f>0
+   if(flight.active&&flight.gate<gates.length){
+     if(distance(eye,gates[flight.gate])<1.25){
+       flight.gate++
+       data.extra.pilotGates=Math.max(Number(data.extra.pilotGates)||0,flight.gate)
+       save()
+       if(flight.gate<gates.length)align()
+       else aim.hidden=true
+     }
+     const hint=flight.gate===gates.length?'Route lit! Mira can reach the Night Owl. Visit district or keep flying.':
+       calls[flight.gate]+' Hold W or the forward button · Drag to steer · Ring '+(flight.gate+1)+'/3'
+     if(help.textContent!==hint)help.textContent=hint
+   }
    const range=distance(eye,relay)
    if(range<2&&!data.extra.relayVisit){data.extra.relayVisit=1;save()}
-   const message=approach?'Approaching '+target.name:!probe.disabled?target.name+' · Choose Probe':data.extra.relayVisit?'Relay online · Night Owl signal received':'Find the gold relay · '+range.toFixed(1)+' m'
+   const message=flight.active&&!approach&&flight.gate<gates.length?'Ring '+(flight.gate+1)+' · '+distance(eye,gates[flight.gate]).toFixed(1)+' m':approach?'Approaching '+target.name:!probe.disabled?target.name+' · Choose Probe':data.extra.relayVisit?'Relay online · Night Owl signal received':'Find the gold relay · '+range.toFixed(1)+' m'
    if(note.textContent!==message){
      note.textContent=message
-     $('#downlink').hidden=!data.extra.relayVisit&&!targets.every((_,i)=>data.extra['report'+i])
+     $('#downlink').hidden=data.extra.pilotGates!==3&&!data.extra.relayVisit&&!targets.every((_,i)=>data.extra['report'+i])
    }
  }
  frame=requestAnimationFrame(tick)
- cleanups.add(()=>{scope.abort();cancelAnimationFrame(frame);station?.clearLookFrom()})
+ cleanups.add(()=>{flight.active=false;flight.bank=0;scope.abort();cancelAnimationFrame(frame);station?.clearLookFrom()})
 }

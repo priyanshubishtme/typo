@@ -81,6 +81,6 @@ export function insights(){
  ${games.slice(0,6).map((_,i)=>gameCard(i)).join('')}
  ${card('Daily practice','routine',daily,Math.min(30,Object.values(data.log).filter(d=>d.runs>0).length)+' / 30 active days · Daily drill reports')}
  ${gameCard(6)}
- ${card('After Hours','diner',data.history.filter(h=>h.name.startsWith('After hours ·')),data.afterHours+' / 6 mysteries · '+[0,1,2,3].filter(i=>data.extra['report'+i]).length+' / 4 planet reports')}
+ ${card('After Hours','diner',data.history.filter(h=>h.name.startsWith('After hours ·')),data.afterHours+' / 6 mysteries · '+[0,1,2,3].filter(i=>data.extra['report'+i]).length+' / 4 planet reports · '+(data.extra.pilotGates||0)+' / 3 flight rings · '+['streetPower','cloudDeck'].reduce((sum,k)=>sum+[1,2,4].filter(b=>Number(data.extra[k])&b).length,0)+' / 6 signs')}
  ${railReport}${gameCard(7)}${gameCard(8)}</div></section>`
 }

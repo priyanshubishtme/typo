@@ -17,8 +17,8 @@ export function district(){
  main.innerHTML=`<section class="flightDeck">
  <canvas aria-label="Night district"></canvas>
  <div class="flightBar"><a href="#home">← Studio</a><output></output><button id="lift">Cloud walk ↑</button><a href="#diner">Night Owl</a></div>
- <div class="flightPad"><div class="flightHelp">WASD to walk · Drag to turn · Connect three signs to light the street</div>
- <div class="flightButtons"><button hidden id="finalCall">Relay finale</button><button id="door"></button></div>
+ <div class="flightPad"><div class="flightHelp">Choose a sign or walk with WASD · Power all three to light the street</div>
+ <div class="flightButtons"><select id="stops" aria-label="Walk to a sign"></select><button hidden id="finalCall">Relay finale</button><button id="door"></button></div>
  <div class="flightButtons">${['arrowleft','w','s','arrowright'].map((k,i)=>`<button aria-label="${['Turn left','Walk forward','Walk back','Turn right'][i]}" data-dir="${k}">${['↶','↑','↓','↷'][i]}</button>`).join('')}</div></div>
  <dialog><form><small>POWER GRID</small><h2></h2><label><span id="instruction">Enter the code under the sign</span><input autocomplete="off" required maxlength="8"></label><output role="status"></output>
  <div class="row"><button class="btn hot">Connect</button><button class="btn" type="button">Back</button></div></form></dialog></section>`
@@ -111,6 +111,7 @@ export function district(){
      const pane=new T.Mesh(cube,lights);pane.position.set(i*5+j*.9,4.15,-15.23);pane.scale.set(.66,.62,.04);train.add(pane)
    }
  }
+ const signs:T.Mesh[]=[]
  for(const d of doors){
    glow(d.x*.68,-.035,d.z,3,7,d.color,true)
    glow(d.x,2.47,d.z,6,3,d.color)
@@ -122,7 +123,7 @@ export function district(){
    g.font='bold 44px monospace';g.fillText('• '+d.code+' •',256,171)
    const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace
    const sign=new T.Mesh(new T.PlaneGeometry(2.84,1.24),new T.MeshBasicMaterial({map,side:T.DoubleSide}))
-   sign.position.set(d.x,2.47,d.z);sign.rotation.y=-Math.sign(d.x)*.78;scene.add(sign)
+   sign.position.set(d.x,2.47,d.z);sign.rotation.y=-Math.sign(d.x)*.78;scene.add(sign);signs.push(sign)
    box(d.x,.85,d.z,.15,1.7,.15,'#171831')
    box(d.x,.15,d.z,1,.3,1,d.color)
    for(let j=0;j<6;j++)box(d.x*.8,-.04,d.z+j*.28,.16,.01,.1,d.color)
@@ -176,9 +177,21 @@ export function district(){
  cam.position.set(0,1.58,9)
  const keyName=()=>upper?'cloudDeck':'streetPower'
  const power=()=>Number(data.extra[keyName()]||0)&7
+ const stops=$<HTMLSelectElement>('#stops')
+ let trip:null|{i:number,start:T.Vector3,t:number}=null
+ function list(){
+   trip=null
+   stops.innerHTML='<option value="">Walk to…</option>'+doors.map((d,i)=>`<option value="${i}">${d.name}</option>`).join('')
+ }
+ list()
+ function walk(i:number){
+   held.clear()
+   trip={i,start:cam.position.clone(),t:data.motion?0:1}
+ }
+ stops.onchange=()=>{if(stops.value)walk(Number(stops.value));stops.value=''}
  const lift=$<HTMLButtonElement>('#lift')
  lift.onclick=()=>{
-   upper=!upper;doors=upper?towers:street
+   upper=!upper;doors=upper?towers:street;list()
    held.clear();yaw=0;cam.position.set(0,altitude+1.58,9)
    lift.textContent=upper?'Street ↓':'Cloud walk ↑'
    $('#instruction').textContent=upper?'Reverse the signal to recover the word':'Enter the code under the sign'
@@ -188,6 +201,18 @@ export function district(){
  const finale=$('#finalCall')
  const reports=[0,1,2,3].filter(i=>data.extra['report'+i]).length
  finale.onclick=()=>{
+   if(!upper){
+     play({name:'After hours · Last bus',strict:true,guide:true,back:'night',
+       text:'Rafi, hold the last bus. The lights are back on. Noor is bringing six passengers down from the roof.',
+       stage:'Send the last bus a message with at least 90% accuracy',pass:r=>r.accuracy>=90,
+       after:(_,ok)=>{
+         if(!ok)return 'The driver missed the call. Send the message again.'
+         data.extra.streetEnding=1
+         save()
+         return 'The driver waits. Six wet umbrellas open outside Booth 9. Someone has left a receipt on the table.'
+       },button:'Investigate at Booth 9',next:()=>{location.hash='after/'+Math.min(6,data.afterHours+1)}})
+     return
+   }
    const all=reports===4
    play({name:'After hours · Fujiyasu · '+(all?'Sky courier':'Cloud relay'),strict:true,guide:true,back:'night',
      text:all?'Fujiyasu to Mira. All four readings are clear. Follow the golden kite over the clouds. The Night Owl has a seat for you.':
@@ -201,7 +226,10 @@ export function district(){
  }
  const ready=(i:number)=>!!(power()&(1<<i))
  function visit(){
-   if(door.disabled)return
+   if(door.disabled||popup.open)return
+   const d=doors[active]
+   if(Math.hypot(cam.position.x-d.x,cam.position.z-d.z)>3.6){walk(active);return}
+   $('#instruction').textContent=upper?'Read '+towers[active].signal+' backwards to reconnect '+d.name+'.':'Type '+d.code+' to restore power to '+d.name+'.'
    if(ready(active)){location.hash=doors[active].path;return}
    held.clear();popup.querySelector('h2')!.textContent=doors[active].name
    popup.querySelector('output')!.textContent='';input.value='';popup.showModal();input.focus()
@@ -231,7 +259,17 @@ export function district(){
    b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);held.add(b.dataset.dir!)}
    b.onlostpointercapture=()=>held.delete(b.dataset.dir!)
  })
- canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=e.pointerId;lastX=e.clientX}
+ const ray=new T.Raycaster()
+ let downX=0,downY=0
+ canvas.onpointerup=e=>{
+   if(Math.hypot(e.clientX-downX,e.clientY-downY)>6)return
+   const rect=canvas.getBoundingClientRect()
+   ray.setFromCamera(new T.Vector2((e.clientX-rect.left)*2/rect.width-1,1-(e.clientY-rect.top)*2/rect.height),cam)
+   const meshes=upper?crystals.flatMap(c=>[c.board,c.crystal]):signs
+   const hit=ray.intersectObjects(meshes,false)[0]
+   if(hit)walk(Math.floor(meshes.indexOf(hit.object as T.Mesh)/(upper?2:1)))
+ }
+ canvas.onpointerdown=e=>{trip=null;downX=e.clientX;downY=e.clientY;canvas.setPointerCapture(e.pointerId);drag=e.pointerId;lastX=e.clientX}
  canvas.onpointermove=e=>{if(drag===e.pointerId){yaw-=(e.clientX-lastX)*.006;lastX=e.clientX}}
  canvas.onlostpointercapture=()=>drag=-1
  const size=new ResizeObserver(()=>{
@@ -243,6 +281,19 @@ export function district(){
    frame=requestAnimationFrame(tick)
    const dt=Math.min(.06,(t-prev)/1000);prev=t
    if(popup.open||document.hidden)return
+   if(held.size)trip=null
+   if(trip){
+     const d=doors[trip.i],p=cam.position
+     const t=trip.t=Math.min(1,trip.t+dt*1.2)
+     const u=t*t*(3-2*t)
+     p.x=trip.start.x*(1-u)+d.x*.55*u
+     p.z=trip.start.z*(1-u)+(d.z+2.3)*u
+     yaw=Math.atan2(p.x-d.x,p.z-d.z)
+     if(t===1){
+       active=trip.i;trip=null;door.disabled=false
+       if(!ready(active))visit()
+     }
+   }
    const key=(a:string,b='')=>Number(held.has(a)||held.has(b))
    yaw+=(key('arrowleft')-key('arrowright'))*dt*2
    const f=key('w','arrowup')-key('s','arrowdown'),r=key('d')-key('a')
@@ -266,18 +317,20 @@ export function district(){
    let dist=Infinity
    doors.forEach((d,i)=>{const m=Math.hypot(d.x-p.x,d.z-p.z);if(m<dist){dist=m;active=i}})
    const d=doors[active],count=doors.filter((_,i)=>ready(i)).length
-   const unlocked=upper&&count===3
+   const unlocked=count===3
+   const call=upper?'Relay finale':data.extra.streetEnding?'Replay last bus':'Call the last bus'
+   if(finale.textContent!==call)finale.textContent=call
    if(finale.hidden===unlocked)finale.hidden=!unlocked
    lamps.visible=data.extra.streetPower===7
    const angle=Math.atan2(d.x-p.x,p.z-d.z)+yaw
    const turn=Math.atan2(Math.sin(angle),Math.cos(angle))
    const way=turn<-.45?'↶ ':turn>.45?'↷ ':'↑ '
-   const prompt=upper?(count===3?'Fujiyasu online · '+reports+'/4 reports · Send the final dispatch':dist<=3.6?'Reverse the signal on the sign, then type the word':'Walk to the three floating crystals · Recover the reversed signals'):count===3?'Grid restored · Approach a sign to go inside':dist<=3.6&&!ready(active)?'Read the code between the dots, then press Power':'WASD to walk · Drag to turn · Connect three signs to light the street'
+   const prompt=upper?(count===3?'Fujiyasu online · '+reports+'/4 reports · Send the final dispatch':dist<=3.6?'Reverse the signal on the sign, then type the word':'Walk to the three floating crystals · Recover the reversed signals'):count===3?'Grid restored · Call the last bus to pick up six stranded passengers':dist<=3.6&&!ready(active)?'Read the code between the dots, then press Power':'Choose a sign or walk with WASD · Power all three to light the street'
    if(hint.textContent!==prompt)hint.textContent=prompt
    const msg=(count===3?upper?'Cloud link restored':'Lights restored':count+'/3 online')+' · '+way+d.name+' '+Math.round(dist)+' m'
    if(info.textContent!==msg)info.textContent=msg
-   if(door.disabled!==(dist>3.6))door.disabled=dist>3.6
-   const label=door.disabled?'Approach a sign':upper?(ready(active)?'Enter '+['Night Sky','Night Line','Night Owl'][active]:'Decode '+d.name):(ready(active)?'Enter ':'Power ')+d.name
+   if(door.disabled!==!!trip)door.disabled=!!trip
+   const label=trip?'Walking…':dist>3.6?'Approach '+d.name:upper?(ready(active)?'Enter '+['Night Sky','Night Line','Night Owl'][active]:'Decode '+d.name):(ready(active)?'Enter ':'Power ')+d.name
    if(door.textContent!==label)door.textContent=label
    renderer.render(scene,cam)
  }

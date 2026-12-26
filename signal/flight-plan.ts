@@ -5,3 +5,6 @@ export const targets:{name:string,at:Point,r:number,task:string,probe:string,cha
  {name:'Saturn',at:[12,1,-9],r:2.3,task:'Measure tiny ice particles passing through the rings.',probe:'Particle counter',chart:5},
  {name:'Neptune',at:[-11,-4,-6],r:2.25,task:'Measure how quickly the winds travel through the atmosphere.',probe:'Wind gauge',chart:7}
 ]
+
+export const gates:Point[]=[[0,2.27,-10],[2,2.9,-14],[1,2,-18]]
+export const flight={active:false,gate:0,bank:0,thrust:false}

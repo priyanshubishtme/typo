@@ -14,7 +14,7 @@ try{
  await p.waitForSelector('#visit:enabled')
  await p.screenshot({path:'.tmp/restaurant.png'})
  await p.keyboard.down('w')
- await p.waitForFunction(()=>document.querySelector('#visit').disabled)
+ await p.waitForFunction(()=>document.querySelector('#visit').textContent==='Choose destination')
  await p.keyboard.up('w')
  await p.click('.dinerBar>a')
  for(const answer of [1,0,2,2,1,0]){

@@ -33,8 +33,8 @@ For Comet courier, a corrected spelling can advance the plane while the missed p
 ## Stories and media
 
 - **Stories** opens the seven rescue chapters on the island.
-- **Titan Hunt** opens a desktop with eight investigations. Read Inbox and Files, listen to the radio and submit answers in Terminal.
-- **Night Owl diner** has three After Hours mysteries. Use WASD and drag to look around. At Booth 9 press Enter. You can also click a sign or open **Destinations**. On a touch screen hold the direction arrows to walk or turn.
+- **Titan Hunt** opens a desktop with 64 cases across eight investigations. Read Inbox and Files, listen to the radio and submit answers in Terminal.
+- **Night Owl diner** has six After Hours mysteries. Use WASD and drag to look around. At Booth 9 press Enter. You can also click a sign or open **Destinations**. On a touch screen hold the direction arrows to walk or turn.
 - **Night Line** is a separate three-chapter puzzle. Select Rafi or Noor’s name in the diner to hear their side of the story. Click the laptop on the counter, or open Night Line from the 2D station. Turn each track clockwise until the illuminated line connects both arrows, then select **Send train**. A failed dispatch gives a clue. Completed routes unlock the next chapter. Insights keeps your fewest turns for each trip.
 - **Type to the beat** follows a song or film. Choose a synced collection, press Play and follow the highlighted words. For a recording of your own, see [Tap to sync](../MEDIA.md#time-lyrics-by-ear).
 
@@ -105,3 +105,13 @@ Speech transcription now raises quiet audio before recognition and checks for si
 
 ### Quick Play
 On the landing page, choose **Try typing**. The passage menu offers four warm-ups and 15 paragraphs from the test library, grouped by difficulty. Choose Glow, Pop or Off to change keystroke feedback without restarting. Reduced motion suppresses the bounce. Replay clears the current run and Next cycles through the passages. Corrections move the train forward but earlier mistakes still count against accuracy. Quick Play does not write to your session history.
+
+## From the studio
+
+Choose **Continue as guest** to practise on this device. To create a profile, choose **Sign in → Sign up**. Choose **Learn keys** for home-row practice or **Typing test** for a timed run.
+
+- **Systems** opens seven short puzzles. Read the scenario, choose an answer and type the instruction. Insights counts solved puzzles separately from lessons. Only a passing lesson powers its system.
+- **3D → Fly through window → Fly plane** starts a three-ring rescue flight. Hold W or the on-screen forward arrow to fly. Drag to steer or use the arrow keys to turn and pitch. Use **Face ring** to realign. Each ring points the plane at the next one. Insights remembers your best ring count. A new flight starts at ring one.
+- **Night district** lets you walk with WASD, click a sign or choose a destination from **Walk to**. Enter the displayed code to power the sign, then choose **Enter**. Connect all three signs to unlock **Call the last bus**. Deliver the dispatch at 90% accuracy to meet the passengers at Booth 9.
+- **Cloud walk** has three reversed codes. Decode them to open the relay finale. Survey all four planets for the sky courier ending.
+- **Night Owl** opens the diner. Choose **Start After hours** or **Continue After hours** for the next mystery. Use **Destinations** to visit the laptop and other stops without walking.

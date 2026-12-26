@@ -13,7 +13,12 @@ self.onmessage=async({data})=>{
      }
    })
    postMessage({status:'Listening locally…'})
-   const result=await asr(audio,{...(language==='hi'?{language:'hindi',task:'transcribe'}:{}),return_timestamps:'word',chunk_length_s:30,stride_length_s:5})
+   const options={...(language==='hi'?{language:'hindi',task:'transcribe'}:{}),chunk_length_s:30,stride_length_s:5}
+   // Segment timing keeps Devanagari combining marks with their syllables.
+   let result=await asr(audio,{...options,return_timestamps:language==='en'?'word':true})
+   if(!result.chunks?.some(c=>Number.isFinite(c.timestamp?.[0]))&&result.text?.trim()){
+     result=await asr(audio,{...options,return_timestamps:true})
+   }
    postMessage({chunks:result.chunks})
  }catch(e){postMessage({error:String(e.message||e).slice(0,140)})}
 }

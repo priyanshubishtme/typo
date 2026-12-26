@@ -209,6 +209,7 @@ export function airplay(){
  }
  function stopWork(){
    work?.abort();work=undefined
+   $<HTMLSelectElement>('#speechLang').disabled=false
    btn('listen').textContent='Transcribe'
  }
  async function connect(src:string,id:number){
@@ -468,17 +469,25 @@ export function airplay(){
    const file=song.file
    if(!file||!duration()||duration()>600)return note('Use a clip up to 10 minutes or drop a caption file.')
    video.pause()
+   const select=$<HTMLSelectElement>('#speechLang')
+   select.disabled=true
    const job=work=new AbortController()
    btn('listen').textContent='Cancel'
    try{
      const text=await transcribe(file,job.signal,note,$<HTMLSelectElement>('#speechLang').value)
      if(work===job){
+       note('Transcript ready. Review the lines and apply to start.')
        $('#editText').click()
        field.value=text
        $<HTMLInputElement>('#offset').value='0'
        $('#editor .warning').textContent='Review the timed lines before applying. Close to keep your existing captions.'
      }
-   }catch{if(work===job)note('Could not transcribe. Check the model download, try a shorter clip or import captions.')}
+   }catch(err){
+     if(work===job){
+       const reason=err instanceof Error?err.message:''
+       note(/^(No |Use )/.test(reason)?reason:'Transcription unavailable. Check your connection for the speech model, or import timed captions.')
+     }
+   }
    finally{if(work===job)stopWork()}
  }
  $('#past').onclick=()=>{location.hash='music/history'}

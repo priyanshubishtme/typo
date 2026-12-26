@@ -16,7 +16,7 @@ The 1920 × 1080 preview shows the beta landing page. Try **Catch the last train
 
 ## Playing the arcade
 
-Click a cartridge or select a title from the preview menu. Choose a level and a two-, three- or five-minute round. Press **Play** to launch. Use **Exit** to get back to the cartridge selector. The target panel gives the equivalent pace, required keys and minimum accuracy. A missed character must be retried. Escape pauses and resumes.
+Click a cartridge or focus a game and use the arrow keys to move through the list. Small screens show all nine cartridges in a grid. Choose a level and a two-, three- or five-minute round. Press **Play** to launch. Use **Exit** to get back to the cartridge selector. The target panel gives the equivalent pace, required keys and minimum accuracy. A missed character must be retried. Escape pauses and resumes.
 
 | Game | Task | What to watch |
 | --- | --- | --- |
@@ -27,12 +27,15 @@ Click a cartridge or select a title from the preview menu. Choose a level and a 
 | Orbit lock | Type coordinates to dock | Finish a coordinate to recover a shield. |
 | Sky mail | Deliver the highlighted symbol | Use the opposite Shift key. |
 | Comet courier | Send each city name with Space | Three clean deliveries activate the boost. A miss anywhere in a city or its final space costs that package. |
+| Reef pilot | Type repeated letters to steer the sub | Six lights mark the way to the last beacon. |
+| Moon garden | Type words with shared endings | Fill all twelve beds and keep your accuracy above the target. |
 
 For Comet courier, a corrected spelling can advance the plane while the missed package stays uncredited. Backspace reverses a delivery if you erase its space. Higher levels introduce longer destinations and numbered codes. Use **My runs** to reopen the report for that cartridge.
 
 ## Stories and media
 
-- **Stories** opens the seven rescue chapters on the island.
+- **Stories** opens Rescue Route. Act I follows Mira through seven island missions. Read the conversation, solve each clue and transmit the highlighted message. Completing a lesson gives a five-point accuracy allowance for its matching mission.
+- **Act II · Undertow** is available from the landing page or the expandable row above the map. You can start it independently. Read the voices in the transcript, choose the answer that fits the clue and type the dispatch at 95% accuracy. Each success opens the next chapter, through chapter 14. Read the prior dispatch in the transcript if you return later.
 - **Titan Hunt** opens a desktop with 64 cases across eight investigations. Read Inbox and Files, listen to the radio and submit answers in Terminal.
 - **Night Owl diner** has six After Hours mysteries. Use WASD and drag to look around. At Booth 9 press Enter. You can also click a sign or open **Destinations**. On a touch screen hold the direction arrows to walk or turn.
 - **Night Line** is a separate three-chapter puzzle. Select Rafi or Noor’s name in the diner to hear their side of the story. Click the laptop on the counter, or open Night Line from the 2D station. Turn each track clockwise until the illuminated line connects both arrows, then select **Send train**. A failed dispatch gives a clue. Completed routes unlock the next chapter. Insights keeps your fewest turns for each trip.
@@ -68,10 +71,10 @@ Choose Songs → Studio originals for Blue Meridian, Apricot Line and Paper Moon
 
 ### Titan Records
 
-Open Titan Hunt → Records. Filter the packet table by relay, caller and feed. File the packet ID that matches each dispatch. A wrong ID gives a hint. The three evidence checks save independently from the eight original cases. The packet table is fictional and contains no account data.
+Open Titan Hunt → Records. Filter the packet table by relay, caller and feed. File the packet ID that matches each dispatch. A wrong ID gives a hint. The evidence checks save independently from the 64 cases. The packet table is fictional and contains no account data.
 
 ### Beyond the studio
-In the desktop 3D studio, click the window or choose **Fly through window**. Drag to look, use WASD to fly and Q/E to descend or rise. Face Relay and move within two metres for the district downlink. Station turns the camera back towards the studio. Esc docks. The 2D planet chart is still available.
+In the desktop 3D studio, click the window or choose **Fly through window**. Drag to look, use WASD to fly and Q/E to descend or rise. Face Relay and move within two metres for the district downlink. Station turns the camera back towards the studio. Esc docks. In 2D, use the station shortcuts for Night Line, Night Sky or Drone lab instead.
 
 **Night district** is also open directly from the studio. Walk with WASD or the touch arrows. Turn by dragging or pressing left/right. Approach each sign, read the short code between the dots, connect the power, then enter. All three connections light the street. Saved connections survive a return trip. Night Owl leads to Booth 9, Night Line to track switches and Night Sky to beacon alignment.
 
@@ -85,7 +88,7 @@ In the desktop 3D studio, click the window or choose **Fly through window**. Dra
 
 Arcade cabinets track the longest uninterrupted clean run for each game after finishing a round. The live counter shows the next multiple of ten.
 
-During flight, choose Earth, Mars, Saturn or Neptune, then **Approach**. When close enough, choose **Probe**. Drag a science instrument onto the slot or select it by touch or keyboard. Each correct deployment records a mission and updates the planet chart. These are compressed training distances. Dragging or steering cancels automatic approach.
+During flight, choose Earth, Mars, Saturn or Neptune, then **Approach**. When close enough, choose **Probe**. Drag a science instrument onto the slot or select it by touch or keyboard. Each correct deployment records a mission in the After Hours summary in Insights. These are compressed training distances. Dragging or steering cancels automatic approach.
 
 The rescue finale leads into the mystery at Booth 9. Check **Transcript** in After Hours for the preceding dispatch. Restoring the orbital relay changes Norman’s final briefing.
 
@@ -135,3 +138,18 @@ The rescue inbox shows the current mission before you receive any messages. Comp
 In the station, click the screen for Titan Hunt. The amber button freezes or resumes the preview. During typing and arcade sessions it pauses and resumes play. The dark button toggles sound. The same housing appears around the media TV with playback controls in the lower rail.
 
 The shared model lives in `signal/display.ts`. The station and media renderers supply the geometry and textures for their respective scenes. Run `node spec/display.mjs` with `TYPO_URL` set to the preview URL to check the physical controls.
+
+## Drone lab
+
+In 2D select **Drone lab** on the station desk. In 3D go to **Night district → Drone lab** and walk up to a sign or pick a stop in **Walk to**. Use **Cloud walk** to reach the three rooftop missions. Choose **Exit lab** to resume the power grid story.
+
+1. Predict the result of a move. A wrong choice reveals a hint.
+2. Read the five-by-five grid from the diamond to the star. North is up. Crosses block movement.
+3. Enter one command per line, for example `east(2)` followed by `north(1)`. The buttons insert editable commands. Each move takes one to four steps and every tile on the path must be clear.
+4. Choose **Run route** or press Ctrl or Command with Enter. If blocked, edit the indicated line. A valid delivery saves your shortest route length. Reopen a delivery from **Flight log → Insights**.
+
+## Your saved practice
+
+Sign in and select **Account → 30-day challenge** to open the same calendar as Flight log. A completed session marks a practice date. Finishing more sessions that day does not unlock tomorrow. Missed dates do not erase your work.
+
+Use **Credits** in the menu or footer for a list of artists, source links and rights by collection. The player shows timing and adaptation notes for the selected item.

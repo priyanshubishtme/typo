@@ -1,6 +1,6 @@
 # Credits and Asset Licences
 
-All artwork, UI copy, lessons, games and sounds in Kestrel Station are original and made for this project, unless listed below. The Last Signal plot and character source were supplied by the project owner.
+Typo was created by Priyanshu Bisht. The station, cast, landscapes, arcade art, movement puzzles and sound effects use procedural graphics and audio. For third-party recordings and films, see [Media](../MEDIA.md), the in-app Credits page and the selected recording’s credit panel. The Last Signal plot and character source were supplied by the project owner.
 
 ## Runtime libraries
 

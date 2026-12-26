@@ -54,7 +54,7 @@ Choose Videos, pick a film and press Play. The text area follows the media clock
 
 ## Night Line additions
 
-The standard build has 34 audio choices and six videos. Choose Songs → Hindi + folk · synced for six transcribed performances. Binbataye is available as audio and as a music video. Both use the same timing file. Kirtana and Honge Kaamyab remain timed drills. Files are transcoded to MP3 or H.264/AAC for local playback.
+The standard build has 37 audio choices and eight videos. These include three original Typo Studio backing tracks and two matching short films. Their on-screen lines are beat exercises. Choose the synced lyrics filter for vocal transcriptions. Choose Songs → Hindi + folk · synced for six transcribed performances. Binbataye is available as audio and as a music video. Both use the same timing file. Kirtana and Honge Kaamyab remain timed drills. Files are transcoded to MP3 or H.264/AAC for local playback.
 
 - [Binbataye](https://commons.wikimedia.org/wiki/File:Binbataye_Hindi_pop.oga) by Gadadharadas, recording and transcode [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - [Honge Kaamyab](https://commons.wikimedia.org/wiki/File:Honge_Kaamyab_Hindi_-_Aao_Milkar_Gaayein.opus) by NCERT Official, Aao Milkar Gaayein. The Commons listing indicates [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) and marks the external source review as pending.

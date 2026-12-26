@@ -7,23 +7,25 @@ Use Node 24 or newer. From the beta repository root run the following in order.
 ```sh
 npm ci
 npm ci --prefix server/profiles
-npm run build:songbook
+npm run build
 node server/profiles/start.mjs
 ```
 
-Visit [the local station](http://127.0.0.1:4391/). The [songbook](noncommercial/README.md) includes noncommercial and share-alike licences. Use npm run build instead for the standard catalogue. Restart the server after each build to refresh the asset list. For public hosting see [the service guide](server/profiles/README.md).
+Visit [the local station](http://127.0.0.1:4391/). The [songbook](noncommercial/README.md) includes noncommercial and share-alike licences. The instructions above build the standard catalogue. For permitted noncommercial use, substitute `npm run build:songbook`. Restart the server after each build to refresh the asset list. For public hosting see [the service guide](server/profiles/README.md).
 
 [Design and arcade guide](docs/PLAY.md) · [Full HD landscape preview](docs/Typo-HD.png)
 
 ## First visit
 
 1. Open the landing page, try the guide, then enter as a guest. Choose 2D for a reading surface or 3D for the station.
-2. Take Course → Placement. Watch the finger movement and follow the highlighted keys. The course library has 100 exercises in seven groups.
+2. Take Course → Check my level. Watch the finger movement and follow the highlighted keys. The course library has 100 exercises in seven groups.
 3. Use Test → Library for 150 reading choices and 100 skill drills. The reading choices include shorter and longer variations of 15 original scenes. A corrected character turns yellow. An uncorrected one stays red. Editing never erases a missed keystroke from first-pass accuracy.
 4. Open the test result, add a name and print or save a PDF. Reopen saved sessions through Insights. Flight Log tracks individual keys and transitions.
 5. Choose Story for the island or Titan Hunt for the desktop. Notes are per case. Cinema plays Big Buck Bunny, credited in Media. Arcade rewards clean streaks from five keys onward.
-6. Open Account → Daily practice to follow the 30-day calendar. When creating a profile you may copy guest settings, notes and practice progress. The guest original remains available.
+6. Open Account → 30-day challenge to follow the 30-day calendar. When creating a profile you may copy guest settings, notes and practice progress. The guest original remains available.
 7. Open Media → Songs. Choose Hindi + folk · synced or English · synced to type with the vocalist. Use [the timing guide](MEDIA.md) for local songs.
+
+See [System architecture](docs/ARCHITECTURE.md) for the route map, save flow, schema and release checks.
 
 ## Data flow
 

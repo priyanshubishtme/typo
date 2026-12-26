@@ -1,5 +1,9 @@
 # System architecture and release notes
 
+## Current Typo beta
+
+Use the [release and architecture guide](docs/ARCHITECTURE.md) and [player guide](docs/PLAY.md) for this branch. The notes below are historical.
+
 ## Browser beta 19
 
 - Typo runs from a static Vite build. [Music practice](MEDIA.md) uses the HTML media clock, local file URLs and an optional speech worker. It does not send scores to Flight Log. HLS playback loads a separate chunk. Model downloads are independent of the game and occur only on request.

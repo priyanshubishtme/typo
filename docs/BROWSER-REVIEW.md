@@ -2,6 +2,21 @@
 
 Use the beta build for this checklist. The [play guide](PLAY.md) covers the controls and the [media guide](../MEDIA.md) explains available tracks, credits and local storage. The numbers below match the original browser pins.
 
+## Release review
+
+The following checks ran against a local production build with Edge. The original annotation checklist below records the earlier design. Use [the current play guide](PLAY.md) and [the release commands](ARCHITECTURE.md#release-checks) for the current behavior.
+
+| Area | Evidence |
+| --- | --- |
+| Navigation | Checked document and header width at 320, 390, 778, 971, 1024 and 1366 pixels across Station, Test, Arcade, Course, Stories, Media, Drone lab, Credits, Flight log, Insights and Settings. Opened credits at each width. |
+| Stories | Ran all seven Undertow puzzles and transmissions, returned to the map and checked persisted progress after reload. Checked island locks and old map bookmarks. |
+| Drone lab | Unit checks cover all six solutions, bounds, invalid moves, barriers and command limits. Browser checks deliver one street parcel and one rooftop parcel and confirm the Insights count. |
+| Studio | Ran the flight and probe checks, Night Owl navigation, desk controls, all seven course systems, all nine arcade rounds and Ghost pace feedback. |
+| Accounts | Tested local profiles, wrong passwords, guest carry-over, the daily shortcut and saved certificates. Used disposable SQLite accounts for cross-browser notes and rejected unauthenticated writes. |
+| Media | The standard library check opens all 37 audio and eight video choices, validates cue times and starts playback. Separate checks cover imported captions, saved playlists, expanded 3D TV and Escape. |
+
+These checks used simulated viewports and graphics. They do not establish real phone performance, external streaming availability or lyric accuracy. The production build reports large 3D chunks and upstream Threepipe decoder warnings.
+
 ## First visit
 
 | Pin | Where to look | What to try |

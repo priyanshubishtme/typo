@@ -1,27 +1,25 @@
 # Typo • The Last Signal
 
-[Browser review and test checklist](docs/BROWSER-REVIEW.md) · [Beta setup](BETA-JOURNEY.md) · [Play guide](docs/PLAY.md) · [HD preview](docs/Typo-HD.png) · [Music licences](MEDIA.md)
+Learn touch typing in a space station. Start with four keys, work up to a paragraph, then use those skills to guide a rescue or type along with a song.
 
-[Type to the beat](https://priyanshubishtme.github.io/typo/nightshift/#music) · [Song and video guide](MEDIA.md) · [Veyra courses](COURSES.md) · [Managed desktop](server/desktop/README.md) · [Linux VM](server/lab/README.md)
+[Play guide](docs/PLAY.md) · [Beta setup](BETA-JOURNEY.md) · [System architecture and data flow](docs/ARCHITECTURE.md) · [Credits](docs/CREDITS.md) · [Media and licences](MEDIA.md)
 
-[Veyra beta and invitation guide](SYSTEM.md) · [Windows installer](https://priyanshubishtme.github.io/typo/nightshift/VeyraSetup.exe) · [Architecture, privacy and deployment](RELEASE.md)
+![Typo landing page](docs/Typo-HD.png)
 
-[Titan Hunt](https://priyanshubishtme.github.io/typo/nightshift/#titan) · [Rescue route](https://priyanshubishtme.github.io/typo/nightshift/#map) · [Play Night Shift](https://priyanshubishtme.github.io/typo/nightshift/) · [Training](https://priyanshubishtme.github.io/typo/nightshift/#course) · [Arcade](https://priyanshubishtme.github.io/typo/nightshift/#games)
-
-You’re Kabir on the night desk aboard the station. Mira’s capsule is drifting. Repair the station, follow memories from Earth and decide which signal will bring her home.
-
-[Typo video guide](https://priyanshubishtme.github.io/typo/nightshift/first-flight.webm) · [Veyra video guide](https://priyanshubishtme.github.io/typo/nightshift/studio/first-build.webm) · [Server-side Linux setup](server/README.md)
+This is the **beta** source. A Git push updates the source branch. A static deployment serves the compiled browser app. Cloud profiles require the [account service](server/profiles/README.md) with persistent storage. The separate desktop project is documented in [SYSTEM.md](SYSTEM.md).
 
 ## Getting started
 
-Use a desktop browser with a physical US QWERTY keyboard. The home screen doubles as a menu. The CRT opens Titan Hunt, the keyboard accepts practice input and the receiver opens the tuner. The mug and books are draggable props. Choose Systems for a station tour or Explore space for the planetary survey. All destinations also have keyboard-accessible links.
+Use a desktop browser with a physical US QWERTY keyboard. The home screen doubles as a menu. The CRT opens Titan Hunt, the keyboard accepts practice input and the receiver opens the tuner. The mug and books are draggable props. Select Systems for puzzles or Fly through window for a planetary survey. The 2D station links directly to the train, sky and coding puzzles.
 
 - **How to play** introduces the rescue, finger placement and the first transmission in a guided tour. Select 2D Focus or 3D Station at the desk.
-- **Titan Hunt** turns the monitor into a workstation. Use Inbox, Files and Radio to investigate Norman’s shutdown order. Submit your answer in Terminal, then type the recovery command at 95% accuracy. The eight cases save separately and change the ending text. Drag the title bars, minimise to the taskbar or reopen an app from its icon.
+- **Titan Hunt** turns the monitor into a workstation. Use Inbox, Files and Radio to investigate Norman’s shutdown order. Submit your answer in Terminal, then type the recovery command at 95% accuracy. The 64 cases span eight investigations. Solving the first investigation changes the ending dialogue. Drag the title bars, minimise to the taskbar or reopen an app from its icon.
 - **Course** offers placement, 100 practice exercises, adjustable demos and seven graded challenges. A 95% challenge restores a system. That repair lowers the corresponding story transmission threshold from 90% to 85%. The course threshold stays at 95%.
-- **Typing test** starts on the first character. Choose from seven timers and text presets including a fixed two-minute benchmark, tricky spelling and blind practice. Toggle punctuation, numbers and capitals in generated drills. Use the chart button to inspect detailed stats. In 2D you can hide the keyboard. Custom passages use printable ASCII and combine whitespace. A transmission with ten correct characters unlocks a letter on the island chart.
-- **Arcade** offers nine games with nine levels each. Choose two, three or five minutes. Meet the correct key count and accuracy targets. Night express also needs half the sprints, Camp relay needs a live fire at the finish and Orbit lock needs a remaining shield. Choose a game with Up or Down and select Play. Each game suggests a level based on your last result.
-- **Story** saves the current line and successful transmissions. Reopen a chapter from the island chart. Replay voice or open the transcript to check a clue.
+- **Typing test** starts on the first character. Choose from seven timers and text presets including a fixed two-minute benchmark, tricky spelling and blind practice. Toggle punctuation, numbers and capitals in generated drills. Enable Race a ghost for a pace comparison. Open the result for the performance chart. In 2D you can hide the keyboard. Custom passages use printable ASCII and combine whitespace. A transmission with ten correct characters unlocks a letter on the island chart.
+- **Arcade** offers nine games with nine levels each. Choose two, three or five minutes. Meet the correct key count and accuracy targets. Night express also needs half the sprints, Camp relay needs a live fire at the finish and Orbit lock needs a remaining shield. Choose a game with the arrow keys and select Play. Each game suggests a level based on your last result.
+- **Story** saves the current line and successful transmissions. Reopen a chapter from the island chart or start Undertow to rescue a diver. Each act has seven chapters. Replay voice or open the transcript to check a clue.
+- **Drone lab** offers six coding puzzles. Predict the outcome and type a short movement program. Start from the 2D station or select Drone lab while walking the 3D Night district.
+- **Media** plays songs and films, imports local files and follows timed captions. Use Expand TV for a larger player with the typing field underneath.
 - **Night Line** powers the three Night Sky beacons. Connect tracks on the diner laptop, then repeat each sequence of stars at the station.
 - **Flight log** keeps the 100 most recent finished sessions, personal bests, lifetime key statistics and a separate daily log. Toggle practice time, WPM, accuracy and key coverage on the chart. Hover or focus a date for exact values, then use the arrow keys to move between dates.
 - **Keyboard insights** shows finger assignments, speed, accuracy and usage. Select a physical key to see the Shift binding and its incoming and outgoing pairs. Click any pair to practise it. Rankings need three clean arrivals and exclude gaps over two seconds. Finger speed is estimated from US QWERTY assignments. Typo uses no camera or finger tracking.
@@ -29,7 +27,7 @@ Use a desktop browser with a physical US QWERTY keyboard. The home screen double
 
 Use Escape to pause or resume and Backspace to correct. A correction preserves the original error for accuracy. A guided exercise waits for the requested key. The four audio channels have independent volume controls and zero switches a channel off. Narration uses browser speech synthesis, which depends on available voices. Headphones are optional.
 
-No login is needed. Saves stay in the browser under the deployment path. Clearing site data clears them. The hosted Night Shift profile is separate from the original preview. For reduced GPU use, select Low or 2D in Settings. Narrow screens and browsers without WebGL2 use 2D automatically.
+Guest saves stay in the browser under the deployment path. Clearing site data clears them. Account offers device profiles and, when the server is available, cloud sync. For reduced GPU use, select Medium or 2D in Settings. Narrow screens and browsers without WebGL2 use 2D automatically.
 
 ## Run locally
 
@@ -62,4 +60,4 @@ Open [the release server](http://127.0.0.1:4297/). Vite emits relative asset URL
 - `spec` contains engine, playthrough, layout, timing and accessibility checks. See [verification](VERIFY.md) for commands and [progress](PROGRESS.md) for the design references.
 - [Third-party notices](public/licenses.txt) cover the pinned libraries, icons and fonts. The story, scene geometry, pixel drawings and synthesized effects were created for Typo.
 
-The source branch is `codex/nightshift`. [Handover](HANDOVER.md) records the isolated preview location and outstanding work.
+The [release checklist](docs/ARCHITECTURE.md#release-checks) covers the current beta. Older release and handover notes document earlier builds.

@@ -14,7 +14,7 @@ function timeline(title:string,_route:string,list:Sample[],note:string,id:number
  const first=scored[0],last=scored.at(-1)
  const delta=last&&first?last.wpm!-first.wpm!:0
  const dailyCount=Object.values(data.log).filter(d=>d.runs>0).length
- const completion=({1:[data.lesson,7],2:[data.chapter,7],3:[data.titan,totalCases],14:[data.afterHours,6],12:[Math.min(30,dailyCount),30]} as Record<number,number[]>)[id]
+ const completion=({1:[data.lesson,7],2:[data.chapter+(data.extra.undertow||0),14],3:[data.titan,totalCases],14:[data.afterHours,6],12:[Math.min(30,dailyCount),30]} as Record<number,number[]>)[id]
  const track=completion?`<progress class="routeProgress" value="${completion[0]}" max="${completion[1]}" aria-label="${title} completion"></progress>`:''
  const best=Math.max(0,...runs.map(r=>r.score??0))
  if(!detail)return `<a class="summaryLink" href="#insights/${id}"><article><div class="logRow"><h3>${title}</h3>↗</div><p>${note}</p>${track}
@@ -75,7 +75,7 @@ export function insights(){
  <div class="${detail?'singleJourney':'journeys'}">
  ${card('Typing tests','test',test,new Set(test.map(r=>r.name)).size+' different tests')}
  ${card('Course & practice','course',course,data.lesson+' / 7 systems · '+Object.keys(data.extra).filter(k=>/^path[0-5]_[0-4]$/.test(k)).length+' / 30 guided stages · '+Array.from({length:7},(_,i)=>data.extra['systemQuiz'+i]).filter(Boolean).length+' / 7 puzzles')}
- ${card('The Last Signal','story',story,data.chapter+' / 7 chapters')}
+ ${card('The Last Signal','story',story,(data.chapter+(data.extra.undertow||0))+' / 14 chapters')}
  ${card('Titan Hunt','titan',titan,data.titan+' / '+totalCases+' cases · '+(data.extra.manifest||0)+'/6 records')}
  ${card('Media','music',recent(),'Songs, video and dictation')}
  ${games.slice(0,6).map((_,i)=>gameCard(i)).join('')}

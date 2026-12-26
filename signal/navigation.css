@@ -186,3 +186,149 @@ body[data-page] main .console:not(:has(.viewport)) .crt{border-radius:0 0 9px 9p
  body.immersive .lessonScreen{padding-block:1.1vh;gap:5px}
 }
 @media(max-width:440px){body[data-page] header .brand,body:has(.horizon) header .brand{font-size:14px}}
+
+
+/* Keep the six core destinations within reach on narrow screens. */
+body header .mobileMedia{display:none}
+body[data-page] header #goBack{background:transparent;border:0;flex-basis:30px;min-width:30px;color:#dfdbe9}
+body[data-page] header #goBack:hover{background:#353143}
+body[data-page] header nav{overflow:visible}
+body[data-page] .reportTabs{display:inline-flex;border-radius:12px;padding:4px;background:#191825;border:1px solid #403c50;gap:4px;margin-bottom:16px}
+.reportTabs a{padding:9px 16px;border-radius:9px;color:#dfdbea}
+.reportTabs a.selected{color:#241a16;background:#ffca87}
+body:not(.immersive) .deskTools :is(.districtLink,.flyOut,#resetRoom),body .deskTools [hidden]{display:none}
+body .storyShortcuts a{display:inline-flex;align-items:center;gap:6px;padding:9px 0}
+body .testing .ghostChoice{padding:12px 14px;border:1px solid #555164;background:#252332;border-radius:12px;cursor:pointer;min-height:46px;gap:10px}
+body .testing .ghostChoice:has(:checked){background:#392f2c;border-color:#ffc583}
+body .testing .ghostChoice input{appearance:auto;display:block;position:static;opacity:1;cursor:pointer;flex:0 0 20px;margin:0}
+body .testing .ghostChoice #best{color:#f3e8d9;margin-left:auto}
+body .console.tubes .field:after,body .inset.tubes:after{background:repeating-linear-gradient(transparent 0 3px,#08061424 3px 4px);box-shadow:inset 0 0 18px #100b203d}
+@media(max-width:970px){
+ body[data-page] header nav{gap:10px}
+ body[data-page] header nav a{font-size:13px}
+ body[data-page] header{padding-inline:10px;gap:8px}
+}
+@media(max-width:760px){
+ body[data-page] header .mobileMedia{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-size:14px;color:#ffcc90}
+ header .mobileMedia svg{width:17px}
+ body[data-page] header .tools{margin-left:0}
+ body[data-page] header .brand img{width:24px}
+ body[data-page] header:has(.signActions) .welcomeNav{display:none}
+}
+@media(max-width:480px){
+ body[data-page] header:has(.signActions){padding:6px;gap:6px}
+ body[data-page] header:has(.signActions) .brand img,body[data-page] header .mobileMedia svg{display:none}
+ body[data-page] header .signActions{gap:8px;font-size:12px;white-space:nowrap}
+ body[data-page] header .signActions .hot{padding:8px 5px;font-size:12px}
+}
+
+
+
+/* Keep the actual video and typing input mounted across both viewing sizes. */
+body[data-page=music]:has(.cinema){overflow:hidden}
+body[data-page=music] main .airplay.cinema{
+ position:fixed;inset:0;z-index:90;overflow:auto;width:100%;height:100dvh;max-width:none;
+ background:radial-gradient(ellipse at top,#353246,#10101a 70%);padding:12px clamp(10px,3vw,52px);margin:0
+}
+body main .airplay.cinema .airDeck{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-width:1220px;margin:auto}
+body main .airplay.cinema .receiver,body main .airplay.cinema .lyricPanel{grid-area:auto;min-width:0;width:100%;border-radius:16px;box-shadow:0 12px 32px #0003}
+body main .airplay.cinema .maker{padding-right:145px;min-height:36px}
+body main .airplay.cinema #wideTV{display:none}
+body main .airplay.cinema #leaveTV:not([hidden]){position:absolute;top:14px;right:max(4vw,calc(50% - 590px))}
+body .airplay.cinema #airNote:empty,body .airplay.cinema #airResult:empty{display:none}
+body main .airplay.cinema #typingStage{order:0;padding:10px 16px}
+body main .airplay.cinema #typingStage #nowLine{font-size:clamp(21px,2vw,30px);line-height:1.35}
+@media(min-width:900px) and (max-height:850px){
+ body main .airplay.watching.cinema .airTV :is(#stereo,video){height:clamp(190px,calc(100dvh - 405px),445px)}
+ body main .airplay.cinema .airMetrics{margin-top:4px}
+ body main .airplay.cinema .airMetrics span{display:flex;justify-content:center;gap:6px;align-items:center}
+ body main .airplay.cinema .lyricHead{margin-bottom:6px}
+}
+@media(max-width:899px){
+ body main .airplay.watching.cinema .airTV :is(#stereo,video){height:clamp(145px,min(52vw,100dvh - 410px),470px)}
+ body main .airplay.cinema .maker{padding-right:130px}
+ body main .airplay.cinema #leaveTV:not([hidden]){font-size:12px;padding:10px}
+}
+@media(max-width:600px){
+ body main .airplay.watching:not(.cinema) .airTV :is(#stereo,video){height:clamp(120px,40vw,202px)}
+ body main .airplay .transport{flex-wrap:wrap;gap:5px}
+ body main .airplay .transport :is(select,button){padding:6px 8px}
+ body main .airplay .airMetrics span{font-size:10px}
+ body main .airplay .lyricPanel{padding:10px}
+ body main .airplay .lyricHead{flex-wrap:wrap;gap:6px}
+}
+
+
+
+.undertow{padding:14px 18px;margin:0 0 16px;border:1px solid #4e526e;border-radius:14px;background:linear-gradient(112deg,#25233b,#192f39)}
+.undertow summary{display:flex;justify-content:space-between;flex-wrap:wrap;cursor:pointer;gap:6px;color:#ffcb88}
+.undertow summary span{color:#8beada}
+.undertow>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.undertow>div span{padding:12px;color:#c6c1d4}
+
+
+
+/* Reserve the lower part of the player for the cue, feedback and transport. */
+body[data-page=music] main:has(.airplay){padding-bottom:6px}
+body main .airplay.watching .airDeck{gap:8px}
+body main .airplay.watching .lyricPanel{padding:9px 14px}
+body main .airplay.watching .lyricHead{margin:0 0 6px}
+body main .airplay.watching #typingStage{padding:9px 14px}
+body main .airplay.watching #typingStage #nowLine{min-height:1.4em;max-height:2.8em;line-height:1.38;font-size:clamp(21px,1.9vw,30px)}
+body main .airplay.watching #upNext{margin-block:4px;line-height:1.35}
+body main .airplay.watching #pace{margin:3px 0}
+body main .airplay.watching .airMetrics{margin-top:6px}
+body main .airplay.watching #airNote:empty,body main .airplay.watching #airResult:empty,body main .airplay.cinema #onAir{display:none}
+body main .airplay.watching #airNote{font-size:12px;line-height:1.4;margin:5px 0 0}
+@media(min-width:620px){
+ body main .airplay.watching .airMetrics span{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px;font-size:12px;padding:4px}
+ body main .airplay.watching .airMetrics span b{font-size:17px}
+ body main .airplay.watching:not(.cinema) .airTV :is(#stereo,video){height:clamp(158px,calc(100dvh - 563px),490px)}
+ body main .airplay.watching.cinema .airTV :is(#stereo,video){height:clamp(190px,calc(100dvh - 440px),65dvh)}
+ body main .airplay.watching .transport :is(select,button){padding:6px 8px}
+}
+@media(max-width:880px){
+ body main .airplay.watching .airHead{gap:8px;margin-bottom:7px}
+ body main .airplay.watching .faceplate{padding:7px;gap:5px}
+ body main .airplay.watching .transport{gap:5px;flex-wrap:wrap}
+ body main .airplay.watching .airMetrics span{font-size:11px}
+ body main .airplay.watching #upNext{font-size:12px}
+ body .testing .setup,body .testing .previewBox{padding:15px;border-radius:16px}
+ body .testing .quickTests{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0}
+ body .testing .quickTests strong{grid-column:1/-1}
+ body .testing .quickTests button{padding:10px 2px;font-size:13px}
+ body .testing .setup label{margin-block:4px;min-height:40px}
+ body .testing .testGrid{gap:12px}
+ body .testing .previewBox p{font-size:14px;margin-block:8px}
+ body .testing .previewBox #sample{font-size:16px;line-height:1.5;max-height:none}
+ body .testing .setup #begin{margin:8px 0}
+ body .testing .setup .ghostChoice{padding:9px;gap:6px;font-size:14px}
+ body:not(.immersive) main:has(.sceneTitle) .monitor{max-height:38dvh;aspect-ratio:auto;height:min(52vw,38dvh)}
+ body:not(.immersive) main:has(.sceneTitle) .dialogue{padding:14px;margin:6px 0}
+}
+
+
+
+body .console .paceTrack progress{display:block;height:100%}
+body .console .paceTrack{margin:10px 0;overflow:visible;height:5px;position:relative}
+body .console .paceTrack:before,body .console .paceTrack:after{content:'';position:absolute;top:50%;left:50%;width:3px;height:13px;background:#ddd8f7;transform:translate(-50%,-50%)}
+body .console .paceTrack:after{left:var(--you);height:10px;width:10px;background:#ffca79;border:1px solid #502f24;box-shadow:0 0 6px #ffbc6d99;border-radius:50%}
+@media(min-width:710px) and (max-width:880px){
+ body .testing .testGrid{grid-template-columns:1.05fr 1fr}
+ body .testing .setup #mix{flex-wrap:wrap;gap:3px 7px}
+ body .testing .setup #mix label{font-size:13px;gap:4px}
+ body .testing .previewBox #sample{margin:10px 0}
+}
+body main .airplay.watching .lyricPanel{padding-block:7px}
+body main .airplay.watching .airMetrics span{padding-block:3px}
+body main .airplay.watching #airNote{margin-top:2px}
+body main .airplay.watching .faceplate{gap:4px}
+body main .airplay.watching #typingStage #nowLine{overflow-wrap:anywhere}
+body main .airplay.watching #typingStage .caret{border-bottom:2px solid #fac986;color:#211723;background:#ffd492;box-shadow:none}
+body main .airplay.watching #typingStage .hit{color:#83ecd9}
+body[data-page=music] main:has(.watching){padding-block:6px}
+body main .airplay.watching .airHead{margin-block:0 5px}
+body main .airplay.watching .airHead h2{margin-block:0}
+body main .airplay.watching .airGrid{min-height:0}
+body main .airplay.watching.cinema .maker{min-height:34px}
+@media(max-width:600px){body main .airplay.watching .airHead{gap:5px}}

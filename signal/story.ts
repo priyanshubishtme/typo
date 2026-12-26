@@ -6,6 +6,7 @@ import {main,$,data,pad,save,clear,cleanups} from './state'
 import {speak,fx,silence} from './sound'
 import {game} from './games'
 import {chapters} from './transcript'
+import {drift} from './drift'
 import {episodes} from './after'
 import {play} from './session'
 import './story.css'
@@ -15,10 +16,13 @@ export function world(){
  silence()
  expedition()
 }
-export function story(index=data.chapter,episode=-1){
+export function story(index=data.chapter,episode=-1,second=false){
  clear()
  const finale=index>=7
- const special=episodes[episode]
+ const series=second?drift:episodes
+ const seriesName=second?'Undertow':'After hours'
+ const route=second?'undertow/':'after/'
+ const special=series[episode]
  const chapter=special?{...special}:(finale?{
    name:'Welcome home',place:'Night Owl diner',objective:'Mira has landed. At sunrise, the crew meets over coffee.',
    lines:[
@@ -28,22 +32,22 @@ export function story(index=data.chapter,episode=-1){
      'Mira|There you are, Dot. Coffee first, Norman. Then we rebuild it together. Wait, Norman. Why is the till printing tomorrow’s date?'
    ]
  }:chapters[index])
- if(special&&episode===5&&data.extra.relayVisit){
+ if(!second&&special&&episode===5&&data.extra.relayVisit){
    chapter.lines=[...chapter.lines]
    chapter.lines[1]='Norman|That is the relay you brought online. Its beam is sweeping the windows. We can send the brake order through it.'
  }
- if(special&&episode===0&&data.extra.relayEnding){
+ if(!second&&special&&episode===0&&data.extra.relayEnding){
    chapter.lines=[...chapter.lines]
    chapter.lines[0]=data.extra.relayEnding===2?
      'Mira|I followed the golden kite here. The till printed four reports and a bill for a hundred and six coffees. I ordered one.':
      'Mira|I took the cloud lift down for one coffee. The till just charged me for a hundred and six.'
  }
  const restored=data.lesson>index
- let line=!finale&&index===data.chapter?Math.min(data.storyLine,chapter.lines.length-1):0
+ let line=second?Math.min(data.extra['underLine'+episode]||0,chapter.lines.length-1):!finale&&index===data.chapter?Math.min(data.storyLine,chapter.lines.length-1):0
  let timer=0,awaiting=false,wide=false
- main.innerHTML=`<div class="sceneTitle"><div><small>${special?'AFTER HOURS · '+(episode+1)+' / '+pad(episodes.length):finale?'07 / 07 · SIGNAL RESTORED':'CHAPTER '+pad(index+1)+' / 07'}</small><h2>${chapter.name}</h2></div>
+ main.innerHTML=`<div class="sceneTitle"><div><small>${special?seriesName.toUpperCase()+' · '+(episode+1)+' / '+pad(series.length):finale?'07 / 07 · SIGNAL RESTORED':'CHAPTER '+pad(index+1)+' / 07'}</small><h2>${chapter.name}</h2></div>
  <p class="missionBrief">${chapter.objective}</p>
- <button id="map" class="btn">${special?'Night Owl':'Rescue route'} ↗</button></div>
+ <button id="map" class="btn">${special&&!second?'Night Owl':'Rescue route'} ↗</button></div>
  <div class="monitor"></div>
  <section class="dialogue"><div class="portrait"></div><div class="row"><small id="who"></small>
  <span class="soundbars" aria-hidden="true">${Array.from({length:11},(_,i)=>`<i style="--bar:${i}"></i>`).join('')}</span>
@@ -51,14 +55,14 @@ export function story(index=data.chapter,episode=-1){
  <p id="words"></p><div class="actions">
  <button id="rewind" class="btn">← Previous</button><button id="advance" aria-keyshortcuts="Enter ArrowRight" title="Enter or right arrow" class="btn hot"></button><button id="repeat">Replay voice</button><button id="stopVoice" aria-label="Stop narration" title="Stop narration">■</button>
  <button id="shot" aria-pressed="false">Wide shot</button><button id="log">Transcript</button><span class="online">${restored?SYSTEMS[index].name+' online · +5% assist':chapter.place}</span></div></section>
- <dialog class="paper"><form method="dialog"><button class="btn">Close ×</button></form><small>${special?'AFTER HOURS':'RADIO LOG'} / ${pad(special?episode+1:index+1)}</small><article></article></dialog>`
+ <dialog class="paper"><form method="dialog"><button class="btn">Close ×</button></form><small>${special?seriesName.toUpperCase():'RADIO LOG'} / ${pad(special?episode+1:index+1)}</small><article></article></dialog>`
  const display=portrait($('.portrait'))
  const log=$<HTMLDialogElement>('dialog')
- $('#map').onclick=()=>{if(special){location.hash='diner';return}if(location.hash==='#map')world();else location.hash='map'}
+ $('#map').onclick=()=>{if(special&&!second){location.hash='diner';return}if(location.hash==='#map')world();else location.hash='map'}
  function logbook(){
    silence()
    const heard=chapter.lines.slice(0,line+1)
-   if(special&&episode>0)heard.unshift('Last dispatch|'+episodes[episode-1].result)
+   if(special&&episode>0)heard.unshift('Last dispatch|'+series[episode-1].result)
    $('article').innerHTML=heard.map(s=>`<p><b>${s.split('|')[0]}</b> ${s.split('|')[1]}</p>`).join('')+
    (special||!index?'':'<small>RECOVERED CLUES</small>'+chapters.slice(0,index).map(c=>`<p>${c.clue}</p>`).join(''))
    log.showModal()
@@ -81,9 +85,10 @@ export function story(index=data.chapter,episode=-1){
    silence()
    sceneChapter(-1)
  })
- memory($('.monitor'),index)
+ memory($('.monitor'),second?8+episode:index)
  sceneChapter(index)
  function show(){
+   if(second){data.extra['underLine'+episode]=line;save()}
    if(!finale&&index===data.chapter){data.storyLine=line;save()}
    const [who,text]=chapter.lines[line].split('|')
    $<HTMLButtonElement>('#rewind').disabled=!line
@@ -117,8 +122,8 @@ export function story(index=data.chapter,episode=-1){
    $('#repeat').onclick=()=>{repeatPerformance();speak(who,text)}
    if(special&&line===chapter.lines.length-1){$('#advance').textContent='Solve clue →';$('#advance').onclick=puzzle;return}
    if(finale&&line===chapter.lines.length-1){
-     $('#advance').textContent='Visit Night Owl →'
-     $('#advance').onclick=()=>{location.hash='diner'}
+     $('#advance').textContent='Continue to Undertow →'
+     $('#advance').onclick=()=>{location.hash='undertow/'+Math.min(7,1+(data.extra.undertow||0))}
      return
    }
    $('#advance').textContent=line+1<chapter.lines.length?'Next ↵':chapters[index].puzzle?'Solve clue →':'Transmit →'
@@ -147,13 +152,15 @@ export function story(index=data.chapter,episode=-1){
  }
  function transmit(){
    if(special){
-     play({name:'After hours · '+special.name,text:special.text,guide:true,strict:true,back:'after/'+(episode+1),
+     play({name:(second?'Chapter '+(episode+8)+' · Undertow':'After hours')+' · '+special.name,text:special.text,guide:true,strict:true,back:route+(episode+1),
        stage:'Type the dispatch with 95% accuracy.',pass:r=>r.accuracy>=95,
        after:(_,ok)=>{
          if(!ok)return 'The line is still open. Try the message again at a steady pace.'
-         data.afterHours=Math.max(episode+1,data.afterHours);save()
+         if(second){data.extra.undertow=Math.max(episode+1,data.extra.undertow||0);data.extra['underLine'+episode]=0}
+         else data.afterHours=Math.max(episode+1,data.afterHours)
+         save()
          return special.result
-       },button:episode===episodes.length-1?'Return to diner':'Next chapter',next:()=>{location.hash=episode===episodes.length-1?'diner':'after/'+(episode+2)}})
+       },button:episode===series.length-1?(second?'Return to stories':'Return to diner'):'Next chapter',next:()=>{location.hash=episode===series.length-1?(second?'map':'diner'):route+(episode+2)}})
      return
    }
    const chapter=chapters[index]

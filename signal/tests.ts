@@ -2,7 +2,7 @@ import {library} from './assessments'
 import {passages,vocabulary,snippets} from './passages'
 import {programming} from './programming'
 import {play} from './session'
-import {$,main,data} from './state'
+import {$,main,data,save} from './state'
 const words='light deep blue moon star sky wave coast desk map home type signal quiet lake after spring rain train ocean bird radio cloud glass paper green red car yellow little call under sea keep walk look night summer fast still story near the last open read far dream water word from here land down wind turn new coast west hand sound door carry chair day only one way line hill first sun warm when go'.split(' ')
 const sentences=[
  'The first radio on the island belonged to a cook.',
@@ -76,11 +76,14 @@ export function tests(){
  <div id="mix">${['Punctuation','Numbers','Capitals'].map((m,i)=>`<label><input type="checkbox" id="mix${i}">${m}</label>`).join('')}</div>
  <textarea hidden maxlength="12000" aria-label="Custom text" placeholder="Type or paste a passage"></textarea>
  <button class="btn hot" id="begin">Start test →</button>
- <label class="ghostChoice"><input type="checkbox" id="race"> Race a ghost <small id="best"></small></label></div>
+ <label class="ghostChoice"><input type="checkbox" id="race"> <b>Race a ghost</b> <small id="best"></small></label></div>
  <div class="previewBox"><div class="row"><small>TEXT PREVIEW</small><button id="shuffle">↻ New sample</button></div><p id="sample"></p>
- <p>Start typing to run the clock. Esc pauses. Race a ghost compares your live WPM with your best for these settings, or 25 WPM on your first run.</p><a class="choosePassage" href="#test/library"><b>Choose a fixed text ↗</b><span>Repeat one of 150 passages or 100 drills to compare runs.</span></a>
+ <p>Start typing to run the clock. Esc pauses. In a ghost race, the centre mark is your best pace for these settings (25 WPM to start). Move the gold dot to the right by typing faster.</p><a class="choosePassage" href="#test/library"><b>Choose a fixed text ↗</b><span>Repeat one of 150 passages or 100 drills to compare runs.</span></a>
  </div>
  </div></section>`
+ const race=$<HTMLInputElement>('#race')
+ race.checked=!!data.extra.raceGhost
+ race.onchange=()=>{data.extra.raceGhost=Number(race.checked);save()}
  const area=$<HTMLTextAreaElement>('textarea')
  const type=$<HTMLSelectElement>('#mode'),timer=$<HTMLSelectElement>('#duration')
  const flags=Array.from(main.querySelectorAll<HTMLInputElement>('#mix input'))

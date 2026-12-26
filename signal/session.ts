@@ -307,8 +307,14 @@ export function play(o:Round){
    }
    const pace=run.live(ms)
    if(o.ghost){
-     const delta=Math.round(pace.wpm-o.ghost)
-     const message='Ghost '+o.ghost.toFixed(1)+' WPM · '+(ms<1000?'Start typing':!delta?'Level':Math.abs(delta)+' WPM '+(delta>0?'ahead':'behind'))+' · Esc to pause'
+     const delta=Math.round((pace.wpm-o.ghost)*ms/12000)
+     if(!bar.parentElement?.classList.contains('paceTrack')){
+       const track=document.createElement('div')
+       track.className='paceTrack'
+       bar.replaceWith(track);track.append(bar)
+     }
+     bar.parentElement!.style.setProperty('--you',Math.max(2,Math.min(98,50+delta*2))+'%')
+     const message='Ghost '+o.ghost.toFixed(1)+' WPM · '+(ms<1000?'Start typing':!delta?'Level':Math.abs(delta)+(Math.abs(delta)===1?' character ':' characters ')+(delta>0?'ahead':'behind'))+' · Esc to pause'
      if($('#cue').textContent!==message)$('#cue').textContent=message
    }
    live.textContent=clock(limit?Math.ceil((limit-ms)/1000):Math.floor(ms/1000))

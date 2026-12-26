@@ -16,7 +16,7 @@ export function progress(){
  <div class="logRow logHead"><div><h2>Flight log</h2></div>
  <div class="logStrip">
  <div><b>${best?best.toFixed(1):'—'}</b>Best test WPM</div><div><b>${tests[0]?tests[0].accuracy.toFixed(1)+'%':'—'}</b>Last test</div>
- <div><b>${data.lesson}/7</b>Lessons</div><div><b>${data.chapter}/7</b>Chapters</div></div></div>
+ <div><b>${data.lesson}/7</b>Lessons</div><div><b>${data.chapter+(data.extra.undertow||0)}/14</b>Chapters</div></div></div>
  <section id="routine"></section>
  <section class="panel todayDrill"><div><small>TODAY’S PRACTICE · ${pad(pick+1)} / ${bank.length}</small><h3>${esc(title)}</h3><p>${esc(text.slice(0,80))}</p></div>
  <div class="actions"><button class="btn hot" id="tryDrill">Start exercise</button>${link('course/library','All '+bank.length+' exercises ↗')}</div></section>

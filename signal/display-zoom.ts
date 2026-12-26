@@ -26,7 +26,7 @@ export function displayZoom(){
    if(e.defaultPrevented||e.ctrlKey||e.metaKey||!e.deltaY||!document.body.classList.contains('immersive'))return
    if((e.target as Element).closest('#dialPopup,dialog,header,select,input'))return
    e.preventDefault()
-   if(e.timeStamp-changed<120)return
+   if(e.timeStamp-changed<65)return
    changed=e.timeStamp
    change(step-Math.sign(e.deltaY))
  }

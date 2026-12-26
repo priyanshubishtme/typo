@@ -34,6 +34,7 @@ try{
  data.arcade=Object.fromEntries(Object.entries(data.arcade).filter(([,a])=>a&&Number.isFinite(a.best)&&Number.isInteger(a.next)&&a.next>=1&&a.next<=9))
  if(!prior.log)data.log=migrate(data.history)
  else data.log=Object.fromEntries(Object.entries(data.log).filter(([date,d])=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&d&&typeof d.keys==='string'&&[d.passed,d.incomplete,d.failed,d.learning,d.earlier,d.weighted,d.hits,d.errors,d.runs].every(Number.isFinite)))
+ data.extra.undertow=Math.min(7,Math.floor(data.extra.undertow||0))
  if(data.graphics==='Low')data.graphics='Medium'
  if(!['High','Medium','2D'].includes(data.graphics))data.graphics=defaults.graphics
  for(const k of ['lesson','chapter','treasure'] as const)if(!Number.isInteger(data[k])||data[k]<0||data[k]>7)data[k]=0

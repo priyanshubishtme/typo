@@ -1140,7 +1140,7 @@ export class StationScene {
       desiredPos.y += Math.sin(time * 0.07) * 0.025 * amp
       desiredTarget.x += Math.sin(time * 0.08 + 1) * 0.012 * amp
     }
-    const k = this.reducedMotion ? 1 : 1 - Math.exp(-step * (this.debugCam ? 4.2 : 3.5))
+    const k = this.reducedMotion ? 1 : 1 - Math.exp(-step * (this.debugCam ? (this.currentView==='home'||this.currentView==='operator'?12:4.2) : 3.5))
     this.camPos.lerp(desiredPos, k)
     this.camTarget.lerp(desiredTarget, k)
     this.camFov += (desiredFov - this.camFov) * k

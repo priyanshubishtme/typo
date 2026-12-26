@@ -104,9 +104,13 @@ export function airplay(){
  function setCinema(wide:boolean){
    $('.airplay').classList.toggle('cinema',wide)
    $('#leaveTV').hidden=!wide
+   $('.airplay').setAttribute('aria-label',wide?'Expanded video and typing practice':'Media player')
+   if(wide) $('.airplay').scrollTop=0
+   document.querySelector('header')!.inert=wide
    $('#wideTV').textContent=wide?'Exit cinema':'Expand TV'
    $('#wideTV').setAttribute('aria-pressed',String(wide))
  }
+ cleanups.add(()=>{document.querySelector('header')!.inert=false})
  $('#leaveTV').onclick=()=>{setCinema(false);$('#wideTV').focus()}
  $('#watchFilm').onclick=()=>{jump(0);void play(false)}
  video.onclick=()=>btn('playMusic').click()
@@ -157,8 +161,12 @@ export function airplay(){
        })
        return '<span class="phrase">'+chars.join('')+'</span>'
      }).join('')
-     if(line.scrollHeight>line.clientHeight)line.scrollTop=(line.querySelector<HTMLElement>('.caret')?.offsetTop||0)-22
-     else line.scrollTop=0
+     const caret=line.querySelector<HTMLElement>('.caret')
+     if(caret&&line.scrollHeight>line.clientHeight){
+       const box=line.getBoundingClientRect(),cursor=caret.getBoundingClientRect()
+       if(cursor.bottom>box.bottom||cursor.top<box.top)
+         line.scrollTop+=cursor.top-box.top-(line.clientHeight-cursor.height)/2
+     }else line.scrollTop=0
    }
    $('#upNext').textContent=done?'':preview?'Type here to start · Backspace corrects':waiting?'Waiting · Finish this line to resume':!session.graded?'Enter saves a timed line · No reference score':next?'Next  /  '+next.text:''
    btn('repeatLine').disabled=!cue||!!song.live
@@ -352,7 +360,7 @@ export function airplay(){
  function key(e:KeyboardEvent){
    if($('.airplay').hidden)return
    if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||main.querySelector('dialog[open]'))return
-   if(e.key==='Escape'&&$('.airplay').classList.contains('cinema')){setCinema(false);return}
+   if(e.key==='Escape'&&$('.airplay').classList.contains('cinema')){btn('leaveTV').click();return}
    if((e.target===stage||e.target===input)&&['ArrowLeft','ArrowRight'].includes(e.key)){
      e.preventDefault();skip(e.key==='ArrowLeft'?-15:15);return
    }
@@ -511,7 +519,7 @@ export function airplay(){
    finally{if(work===job)stopWork()}
  }
  $('#past').onclick=()=>{location.hash='music/history'}
- const pauseForReport=()=>{video.pause();session.pause();save();silence()}
+ const pauseForReport=()=>{setCinema(false);video.pause();session.pause();save();silence()}
  const eraseCurrent=()=>{erased=run}
  window.addEventListener('mediapause',pauseForReport)
  window.addEventListener('mediaclear',eraseCurrent)

@@ -6,7 +6,7 @@ import {flight,gates,targets,type Point} from './flight-plan'
 export function spacewalk(){
  document.title='Typo • Outside the studio'
  main.innerHTML=`<section class="flightDeck" aria-label="Spacewalk">
- <div class="flightBar"><a href="#home">← Studio</a><output id="navPoint">Leaving the studio…</output><a href="#orbit">Planet chart</a><a href="#night" id="downlink" hidden>Visit district ↗</a></div>
+ <div class="flightBar"><a href="#home">← Studio</a><output id="navPoint">Leaving the studio…</output><a href="#night" id="downlink" hidden>Visit district ↗</a></div>
  <div class="flightPad"><div class="flightHelp">WASD to fly · Drag to look · Q / E altitude · Esc to dock</div>
  <div class="flightButtons"><select aria-label="Destination" id="destination">${targets.map((d,i)=>`<option value="${i}">${d.name}</option>`).join('')}</select>
  <button id="pilot">Fly plane</button><button hidden id="aim">Face ring</button><button id="approach">Approach</button><button id="probe">Probe</button><button data-face="relay">Relay</button><button data-face="home">Station</button></div>
@@ -116,7 +116,7 @@ export function spacewalk(){
    if(lab.open)return
    if(!station||!document.body.classList.contains('immersive')){
      if(!controls.hidden)controls.hidden=true
-     note.textContent='3D needed · Switch to 3D at the studio or open Planet chart'
+     note.textContent='3D needed · Switch to 3D at the studio'
      return
    }
    if(!start)start=time
@@ -125,8 +125,9 @@ export function spacewalk(){
    const t=data.motion?(time-start)/1000:4
    if(t<2.6){
      note.textContent='Airlock · crossing the window'
-     const u=clamp((t-.75)/1.85,0,1),z=3.5-8.5*u*u*(3-2*u)
-     station.lookFrom([0,2.27,z],[0,2.27,z-2],60)
+     const u=clamp(t/2.6,0,1),ease=u*u*(3-2*u),lift=Math.sin(Math.PI*ease)
+     const z=3.5-8.5*ease,x=.25*lift,y=1.62+.65*Math.min(1,ease*2)
+     station.lookFrom([x,y,z],[x*.6,2.27,z-2],60+9*lift)
      return
    }
    const axis=(a:string,b:string)=>Number(held.has(a))-Number(held.has(b))

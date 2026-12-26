@@ -11,7 +11,7 @@ header .drawer>div{position:absolute;right:0;top:46px;width:220px;padding:10px;b
 .signActions{display:flex;gap:20px;margin-left:auto}
 .signActions .btn{padding:9px 15px}
 @media(max-width:1220px){body[data-page] header nav svg{display:none}body[data-page] header{padding-inline:2.5vw;gap:9px}}
-@media(max-width:970px){body[data-page] header nav a:nth-last-child(-n+2){display:none}}
+@media(max-width:970px){body[data-page] header nav a:last-child{display:none}}
 @media(max-width:760px){body[data-page] header nav{display:none}body[data-page] header{height:58px;padding-inline:4vw}.signActions{font-size:14px;gap:12px}.signActions .btn{padding:7px;font-size:13px}}
 body[data-page=home] main,body[data-page=welcome] main{display:block;width:100%;margin:0;padding:0;min-height:0}
 body.immersive:is([data-page=home],[data-page=welcome]):before{background:linear-gradient(90deg,#100e1bec 0%,#140e1cd6 23%,transparent 55%),linear-gradient(transparent 69%,#0e0b17d9)}

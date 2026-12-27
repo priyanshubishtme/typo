@@ -1,6 +1,12 @@
-# Checking Night Shift
+# Verifying Typo beta
 
-The browser scripts use Playwright Core and a disposable Edge profile. They do not open the player’s profile. The default executable is the standard Windows Edge installation. Set `BROWSER_EXE` to choose another compatible Chromium executable. The screenshots and run logs go to `.tmp`.
+For the current release, use the [standard build instructions](BETA-JOURNEY.md), then the [24 browser checks](docs/ARCHITECTURE.md#release-checks). The cloud test registers an account, so use the disposable database in the checklist.
+
+Run `npm run test:capacity -- --steady` from the repository root after building. The script starts its own loopback server and checks media ranges, caching, concurrent requests, conflicting saves and recovery from a SQLite snapshot. See [measured capacity and rollout limits](docs/CAPACITY.md).
+
+## Earlier Night Shift and optional edition checks
+
+The sections below preserve older test commands and preview URLs for reference. Some selectors, media counts and routes are specific to those builds. The optional songbook has [separate licence terms](noncommercial/README.md).
 
 ## Browser annotation checks
 

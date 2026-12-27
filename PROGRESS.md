@@ -1,4 +1,7 @@
 # Typo • Night shift
+
+> This is a historical development log. For current branch instructions, use the [beta setup](BETA-JOURNEY.md) and [release checklist](docs/ARCHITECTURE.md#release-checks).
+
 Isolated redesign from 7f0f323. Work began 19:49 UTC, 21 December. Changes belong only to codex/nightshift and its preview directory. The previous branch and the Desktop checkout belong to other work.
 
 ## 0 — design and routes

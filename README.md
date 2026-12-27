@@ -35,27 +35,19 @@ Guest saves stay in the browser under the deployment path. Clearing site data cl
 
 ## Run locally
 
-Use Node.js 24 or later in this checkout. The separate ports avoid collisions with other builds.
+Use Node.js 24 or newer. From a clean checkout, install both dependency sets and run the standard production build.
 
 ```powershell
 npm.cmd ci
-npm.cmd run dev -- --port 5297 --strictPort
-```
-
-Open [the development server](http://127.0.0.1:5297/). To run the release build, use the following commands in a second shell.
-
-```powershell
+npm.cmd ci --prefix server/profiles
 npm.cmd test
-# With the local server on port 5297, or set TYPO_URL to its URL
-node spec/flight.mjs
-node spec/guide.mjs
-node spec/arcade.mjs --levels
-node spec/expedition.mjs
 npm.cmd run build
-npm.cmd run preview -- --port 4297 --strictPort
+node server/profiles/start.mjs
 ```
 
-Open [the release server](http://127.0.0.1:4297/). Vite emits relative asset URLs. A portable copy can also be served with Node by copying `scripts/serve.mjs` beside the built `index.html` and running `node serve.mjs` from that directory.
+Open [the local station](http://127.0.0.1:4391/) when the server is ready. This is the default port. If you set `PORT`, open that port instead. Restart the service after rebuilding.
+
+For front-end development, run `npm.cmd run dev` and open [Vite](http://127.0.0.1:5173/). For release testing, follow the [browser checklist](docs/ARCHITECTURE.md#release-checks) with an isolated database. Run `npm.cmd run test:capacity -- --steady` after building for the [local load and restore checks](docs/CAPACITY.md).
 
 ## Code and checks
 

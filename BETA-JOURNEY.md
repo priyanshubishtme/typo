@@ -17,34 +17,38 @@ Visit [the local station](http://127.0.0.1:4391/). The [songbook](noncommercial/
 
 ## First visit
 
-1. Open the landing page, try the guide, then enter as a guest. Choose 2D for a reading surface or 3D for the station.
-2. Take Course → Check my level. Watch the finger movement and follow the highlighted keys. The course library has 100 exercises in seven groups.
-3. Use Test → Library for 150 reading choices and 100 skill drills. The reading choices include shorter and longer variations of 15 original scenes. A corrected character turns yellow. An uncorrected one stays red. Editing never erases a missed keystroke from first-pass accuracy.
-4. Open the test result, add a name and print or save a PDF. Reopen saved sessions through Insights. Flight Log tracks individual keys and transitions.
-5. Choose Story for the island or Titan Hunt for the desktop. Notes are per case. Cinema plays Big Buck Bunny, credited in Media. Arcade rewards clean streaks from five keys onward.
-6. Open Account → 30-day challenge to follow the 30-day calendar. When creating a profile you may copy guest settings, notes and practice progress. The guest original remains available.
-7. Open Media → Songs. Choose Hindi + folk · synced or English · synced to type with the vocalist. Use [the timing guide](MEDIA.md) for local songs.
+1. Choose **Continue as guest** to explore immediately. Open **Guide** at the station for a walkthrough. Narrow screens use 2D. On desktop, the 3D station also offers Cabin patrol and Fly through window.
+2. Open **Course → Placement test** for a starting point. Choose **Guided practice** for 30 stages from individual keys to paragraphs, or **All 100 exercises** to repeat a skill freely.
+3. Pick a routine in **Course → Daily practice**. The **30-day challenge** counts active days across lessons, tests and games. The **100-day course** requires a 95% pass and opens the next exercise on the next local date.
+4. Choose **Typing test**. The library offers 150 passage choices and 100 skill drills. Backspace repairs the final text. Keypress accuracy still counts the original mistake. To earn a printable certificate, complete a test lasting at least one second with at least five character attempts. Add a name and select **Print or save PDF**.
+5. Use **Flight log** for typing history and key transitions. Choose **Insights** within Flight log to compare activities and reopen results.
+6. Choose **Type to the beat** for songs, videos and local files. The standard build has 37 songs and eight videos. Select a synced track to practise timed lines. See [media and timing](MEDIA.md) for file imports and captions.
 
-See [System architecture](docs/ARCHITECTURE.md) for the route map, save flow, schema and release checks.
+## Find a game or story
 
-## Data flow
+| Destination | What to do |
+| --- | --- |
+| Stories → Island | Solve clues and type transmissions to complete Star Rescue, chapters 1–7. |
+| Stories → Harbour | Complete the island to begin Undertow, chapters 8–14. |
+| Stories → Old town | Complete Undertow to open After Hours, chapters 15–20. The six mysteries are here now. Older diner links redirect to an accessible map. |
+| Station → Titan Hunt | Inspect files and radio clues, then submit answers in Terminal. There are 64 cases in eight investigations. |
+| Arcade | Select one of nine games, choose the round length and press Play. Each game tracks nine levels independently. |
+| Station → Night missions | Solve a programming quiz and type a route in Drone lab. In Night Line, connect the tracks and type a departure order. Each train powers a Night Sky beacon. |
 
-    Physical or onscreen key → Run → live feedback
-                                ↓
-                       completed session
-                                ↓
-          scores, corrections, per-key statistics, daily totals
-                                ↓
-        guest → localStorage     profile → encrypted IndexedDB
-                                ↓
-                  Flight Log / Insights / certificate
+For the cabin, eight planet surveys, ring race and Night district, see [the player guide](docs/PLAY.md#beyond-the-studio).
 
-    File + text → media cues → scored lines → media history
-        ↓ optional Keep
-    separate browser IndexedDB for unencrypted local files
+## Where progress goes
 
-The default Pages preview runs from static files. For synced profiles see [the Node account server](server/profiles/README.md). Local profile names are browser-specific. Sign-out and reload discard the active key. The static preview has no cloud login, recovery or cross-device sync. Daily totals survive the 100-session detail limit. The typed certificate name is for printing. No database credentials are shipped. The optional Node deployment uses a separate SQLite database with session-bound, revision-checked profile saves.
+| Entry option | Storage and recovery |
+| --- | --- |
+| Guest | The current browser stores progress in local storage for this deployment path. Clearing site data removes it. |
+| Device profile | The browser stores an encrypted profile in IndexedDB. Sign in again in the same browser to reopen it. |
+| Cloud profile | The Node account service stores an encrypted profile in a private SQLite database. Sign in again after a reload or server restart. Concurrent edits can conflict. |
 
-## Follow-up
+You can copy guest progress when creating a profile. The guest save remains separate. Files saved with **Keep** stay in a separate, unencrypted browser database on the original device. The certificate name is for printing. Daily totals outlast the 100 most recent detailed sessions.
 
-Some interactions still run inside a page. Open Station → Night Owl for the walkable restaurant and three After Hours chapters in addition to the seven rescue chapters. Move with WASD, drag to look and approach Booth 9. Use Enter to interact or click its sign. Escape returns to Station. Eight Titan cases and seven arcade games are available. Cinema and Notes are optional tools. The media library has no commercial streaming embeds. Verify narrator quality with physical speakers. The production build warns about large Threepipe chunks and the dependency's Draco loader using eval.
+Static hosting supports guest and device profiles. Cloud sign-in requires the [account service](server/profiles/README.md) on the same origin. The [architecture guide](docs/ARCHITECTURE.md) explains how scores, media history and profile revisions move through the app.
+
+## Before inviting players
+
+Run the [release checklist](docs/ARCHITECTURE.md#release-checks) with a disposable database. The [capacity report](docs/CAPACITY.md) covers the local workload, authentication limits and remaining checks for a public launch. Pushing the beta branch alone does not publish a deployment.

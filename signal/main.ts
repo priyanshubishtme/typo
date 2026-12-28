@@ -43,6 +43,7 @@ import './signal-room.css'
 import './navigation.css'
 import './studio.css'
 import './pocket.css'
+import './focus.css'
 import {tourCamera} from './tour-camera'
 import {spacewalk} from './spacewalk'
 import {nightSky} from './sky'
@@ -54,18 +55,18 @@ import {createElement,Settings,Menu,Compass,User,Info,Volume2,TrainFront,CloudMo
 import {$,main,data,clear,link,save,pad,esc} from './state'
 const icon=(i:typeof Settings)=>createElement(i).outerHTML
 const nav=[
- ['home','Station',House],['map','Stories',BookOpen],['course','Course',GraduationCap],
- ['test','Typing test',Keyboard],['games','Arcade',Gamepad2],['music','Media',Radio],['progress','Flight log',ChartNoAxesColumn]
+ ['home','Station',House],['course','Course',GraduationCap],
+ ['test','Typing test',Keyboard],['music','Media',Radio],['games','Arcade',Gamepad2],['map','Stories',BookOpen],['progress','Flight log',ChartNoAxesColumn]
 ] as const
 function header(page:string){
  $('header').innerHTML=`${page==='welcome'||location.hash==='#home'?'':'<button id="goBack" title="Back" aria-label="Back">←</button>'}<a class="brand" aria-label="Typo home" href="${page==='welcome'?'#':'#home'}">${planet}typo</a>
  ${page==='welcome'?`<div role="navigation" aria-label="Explore Typo" class="welcomeNav"><button data-jump="modes">Explore</button><button data-jump="crew">Story</button><button data-jump="radar">Try typing</button></div><div class="signActions">${user?link("account",esc(user.name)):link("account/login","Sign in","")+link("account/signup","Sign up","")+link("home","Continue as guest","btn hot")}</div>`:`<a class="mobileMedia" href="#music">${icon(Radio)}Media</a><nav>${nav.map(([id,name,i])=>link(id,icon(i)+name,(page==='insights'?'progress':page)===(id==='map'?'story':id)?'active':'')).join('')}</nav>
- <div class="tools"><button aria-label="Toggle sound" aria-pressed="${data.mute}" title="Toggle sound" id="mute">${icon(data.mute?VolumeX:Volume2)}</button>
+ <div class="tools"><button aria-label="Sound" aria-pressed="${!data.mute}" title="${data.mute?'Turn sound on':'Mute sound'}" id="mute">${icon(data.mute?VolumeX:Volume2)}</button>
  <a href="#settings" aria-label="Settings">${icon(Settings)}</a></div>`}
  <details class="drawer"><summary title="Menu" aria-label="Menu">${icon(Menu)}</summary>
  <div>${nav.map(([id,name,i])=>link(id,icon(i)+name,'shortcut mainLink')).join('')}
 
- ${link('missions',icon(CloudMoon)+'Night missions','shortcut')}
+ ${data.experimental?link('missions',icon(CloudMoon)+'Experimental','shortcut'):''}
  ${link('account',icon(User)+esc(user?.name||'Account'),'shortcut')}
  ${link('settings',icon(Settings)+'Settings','shortcut phoneSettings')}
  ${link('credits',icon(Info)+'Credits','shortcut')}
@@ -73,8 +74,19 @@ function header(page:string){
  </div></details>`
  if(page==='welcome'){$('header .drawer').remove();return}
  if($('#goBack'))$('#goBack').onclick=()=>{if(main.querySelector('.console .exit')){$('.console .exit').click();return}if(history.state?.typoPrevious)history.back();else location.hash='home'}
- $('#mute').onclick=()=>{data.mute=!data.mute;silence();mix();save();header(page);if($('#music'))$('#music').textContent=data.mute?'Unmute & play music':!data.volume[2]?'Play music':'Stop music'}
+ const mute=$('#mute')
+ mute.onclick=()=>{
+   data.mute=!data.mute
+   silence();mix();save()
+   mute.ariaPressed=String(!data.mute)
+   mute.title=data.mute?'Turn sound on':'Mute sound'
+   mute.innerHTML=icon(data.mute?VolumeX:Volume2)
+   window.dispatchEvent(new Event('typoaudio'))
+   if($('#music'))$('#music').textContent=data.mute?'Unmute & play music':!data.volume[2]?'Play music':'Stop music'
+ }
 }
+// Keep experiments behind the same opt-in on reload, hash navigation and Back.
+const experiments=new Set(['titan','missions','systems','lab','nightline','sky','night','eva','walk'])
 function nightLinks(){
  const rail=Math.min(3,data.extra.nightLine||0)
  const parcel=Array.from({length:6},(_,i)=>data.extra['parcel'+i]).filter(Boolean).length
@@ -87,8 +99,13 @@ function nightLinks(){
  return list.map(([route,name,desc,glyph,n,total])=>`<a href="#${route}">${icon(glyph)}<span><strong>${name}</strong>${desc}</span><b>${n}/${total}</b></a>`).join('')
 }
 function missions(){
- document.title='Typo • Night missions'
- main.innerHTML=`<section class="nightHub"><a href="#home">← Station</a><h2>Night missions</h2>
+ document.title='Typo • Experimental'
+ main.innerHTML=`<section class="nightHub"><a href="#home">← Station</a><h2>Experimental</h2>
+ <div class="missionGrid">
+ ${link('titan',icon(Compass)+'<span><strong>Titan Hunt</strong>Search the desktop for clues. Solve cases in the terminal.</span>','')}
+ ${link('systems/'+(nextSystem()+1),icon(Settings)+'<span><strong>System puzzles</strong>Use logic to repair the station.</span>','')}
+ </div>
+ <h3>Night missions</h3>
  <p>Choose a job. In Drone lab, write directions to deliver parcels. To bring the night train home, switch tracks in Night Line, type the dispatch, then repeat the numbered signal in Night Sky. Each train powers one beacon.</p>
  <div class="missionGrid">${nightLinks()}</div>
  ${data.graphics!=='2D'&&innerWidth>760?`<details class="districtHow" open><summary>Night district · Restore the power</summary>
@@ -96,7 +113,7 @@ function missions(){
  <li>Light all three signs and send the bus dispatch at 90% accuracy. The six passengers can now get home.</li>
  <li>Take Cloud walk, read each code backwards and transmit to Mira. Earth, Mars, Saturn and Neptune reports change the ending.</li></ol>
  </details>
- ${link('night','Power the 3D district →','btn hot')}`:`<details class="districtHow" open><summary>First route</summary>
+ <div class="actions">${link('night','Night district','btn hot')}${link('walk','Cabin patrol')}${link('eva','Fly through window')}</div>`:`<details class="districtHow" open><summary>First route</summary>
  <ol><li>Choose Drone lab. Answer the quiz, then use the grid to plan your delivery.</li>
  <li>Type one direction per line. For example, <b>east(2)</b> moves two squares to the right. Use Run route to check your path.</li>
  <li>For a different challenge, connect the tracks in Night Line. Type the order to start the train, then use the number keys or tap the stars in Night Sky.</li></ol></details>`}</section>`
@@ -107,16 +124,19 @@ function home(){
  <small><i></i> TOUCH TYPING · ${data.lesson}/7 LESSONS</small>
  <h1>Learn to <br><em>type.</em></h1>
  <p>${data.lesson?'Practise your rhythm or take a speed test.':'Start on the home row. Build speed one word at a time.'}</p>
- <div class="actions">${link('music',icon(Play)+'Type to the beat','btn hot')}${link('games',icon(Gamepad2)+'Play arcade')}</div>
- <div class="storyShortcuts">${link('titan',icon(Compass)+'Titan Hunt','')}${link('map',icon(BookOpen)+'Rescue route','')}</div>
+ <div class="actions">${link('music',icon(Play)+'Media','btn hot')}${link('games',icon(Gamepad2)+'Arcade')}</div>
+ <div class="storyShortcuts">${link('map',icon(BookOpen)+'Stories','')}${data.experimental?link('titan',icon(Compass)+'Titan Hunt',''):''}</div>
  </section>
  <section class="deskPlay"><small>KEYBOARD WARM-UP</small><output id="deskPrompt"></output><span id="warmHint">Type the message or tap a key.</span></section>
  <section class="flatDispatch">
- <div class="stationPractice">${link(data.lesson||data.extra.basics===8?'course':'course/basics',icon(GraduationCap)+(data.lesson?'Resume course':'Learn keys'),'')}${link('test',icon(Keyboard)+'Typing test','')}</div>
- <a href="#missions" class="nightTitle">Night missions ${icon(ChevronRight)}</a>
- <div class="missionGrid">${nightLinks()}</div></section>
+ <small>PRACTICE</small>
+ <div class="stationPractice">
+ ${link('course',icon(GraduationCap)+'<span><strong>Course</strong>Follow a lesson at your own pace</span>'+icon(ChevronRight),'')}
+ ${link('test',icon(Keyboard)+'<span><strong>Typing test</strong>Measure speed and accuracy</span>'+icon(ChevronRight),'')}
+ ${link('map',icon(BookOpen)+'<span><strong>Stories</strong>Guide Mira home, one clue at a time</span>'+icon(ChevronRight),'')}
+ </div></section>
  <div class="deskTools"><div class="viewChoice" role="group" aria-label="Display mode"><button id="flatMode">2D</button><button id="roomMode">3D</button></div>
- <a class="districtLink" href="#night">Night district ↗</a><a class="flyOut" href="#eva">Fly through window ↗</a><a class="walkLink" href="#walk">Cabin patrol</a><button id="firstTour">Guide</button><a href="#systems/${nextSystem()+1}">System puzzles</a></div></div>
+ <button id="firstTour">Guide</button>${data.experimental?'<a href="#missions">Experimental ↗</a>':''}</div></div>
  `
  welcome()
  warmup()
@@ -191,7 +211,19 @@ function renderPage(){
  if(path==='routine'){document.title='Typo • Daily practice';document.body.dataset.page='welcome';pageView();header('routine');main.innerHTML='<div class="arrival"><section id="routine"></section></div>';routine();return}
  if(/^#daily\/([1-9]|[12]\d|30)$/.test(location.hash)){document.title='Typo • Daily drill';document.body.dataset.page='course';header('course');dailyRun(Number(path.split('/')[1])-1);return}
  const name=path.includes('/')&&!/^(lab\/[1-6]|undertow\/[1-7]|after\/[1-6]|story\/[1-8]|course\/(?:[1-7]|basics|start|plan|path(?:\/[1-6](?:\/[1-5])?)?|place|library(?:\/[1-7])?|practice)|map\/(?:inbox|harbour|midnight)|systems\/[1-7]|test\/library|music\/history(?:\/\d+)?|games\/[0-8]|insights\/(?:[0-9]|10|11|12|13|14|15|16|17)|results\/\d+|account\/(?:login|signup))$/.test(path)?'missing':page||'welcome'
+ if(!data.experimental&&(experiments.has(name)||path==='insights/3'||path==='insights/15')){
+   document.body.dataset.page='missions'
+   mix()
+   document.title='Typo • Experimental features'
+   pageView()
+   header('missions')
+   main.innerHTML=`<section class="panel lockedExperiment"><small>EXPERIMENTAL</small>
+     <h2>This activity is off</h2><p>Turn on Experimental in Settings to explore extra activities. Your progress stays saved while they’re off.</p>
+     <div class="actions">${link('settings','Open Settings','btn hot')}${link('home','Back to station')}</div></section>`
+   return
+ }
  document.body.dataset.page=name==='undertow'?'story':name
+ mix()
  document.title='Typo • '+({music:'Type to the beat',insights:'Insights',titan:'Titan Hunt',home:'Typing studio',course:'Course',test:'Typing test',story:'Story',progress:'Flight log',games:'Arcade',map:'Island map',systems:'Station tour',settings:'Settings',credits:'Credits'}[name]||'The Last Signal')
  document.body.classList.toggle('still',!data.motion)
  pageView()
@@ -254,7 +286,7 @@ function renderPage(){
    return world()
  }
  if(name==='credits')return credits()
- if(name==='settings')return settings()
+ if(name==='settings')return settings(()=>header('settings'))
 
  if(name!=='home'){
    document.title='Typo • Page not found'
@@ -263,7 +295,14 @@ function renderPage(){
  }
  home()
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.drawer')?.removeAttribute('open')})
+document.addEventListener('keydown',e=>{
+ const drawer=document.querySelector<HTMLDetailsElement>('header .drawer[open]')
+ if(e.key==='Escape'&&drawer){
+   e.stopPropagation()
+   drawer.open=false
+   drawer.querySelector('summary')?.focus()
+ }
+},true)
 document.addEventListener('click',e=>{
  const menu=$<HTMLDetailsElement>('.drawer')
  if(menu&&!(e.target as Element).closest('summary'))menu.open=false

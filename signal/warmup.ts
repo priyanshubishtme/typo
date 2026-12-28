@@ -14,7 +14,7 @@ export function warmup(){
    guideKey(text[at])
  }
  function press(k:string){
-   if(!document.body.classList.contains("immersive")||document.querySelector('dialog[open]'))return
+   if(!document.body.classList.contains("immersive")||document.querySelector('dialog[open],header .drawer[open]'))return
    out.parentElement!.classList.add('typingNow')
    clearTimeout(timer)
    timer=window.setTimeout(()=>out.parentElement?.classList.remove('typingNow'),5500)
@@ -34,7 +34,7 @@ export function warmup(){
  }
  const virtual=(e:Event)=>press((e as CustomEvent<string>).detail)
  const physical=(e:KeyboardEvent)=>{
-   if(!document.body.classList.contains("immersive")||e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.defaultPrevented||e.target instanceof HTMLInputElement||document.querySelector('dialog[open]'))return
+   if(!document.body.classList.contains("immersive")||e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.defaultPrevented||e.target instanceof HTMLInputElement||document.querySelector('dialog[open],header .drawer[open]'))return
    if(e.key===' '&&(e.target as Element)?.closest?.('a,button,summary'))return
    if(e.key===' '||e.key==='Backspace')e.preventDefault()
    if(e.key.length===1||e.key==='Backspace')press(e.key)

@@ -20,7 +20,7 @@ function actor(name:string,active:boolean){
 const channels:GainNode[]=[]
 export function mix(){
  if(!ctx)return
- channels.forEach((gain,i)=>gain.gain.setTargetAtTime(data.mute?0:data.volume[i]/100*(speaking&&i===2?.18:1),ctx!.currentTime,.02))
+ channels.forEach((gain,i)=>gain.gain.setTargetAtTime(data.mute||i===2&&document.body.dataset.page==='music'?0:data.volume[i]/100*(speaking&&i===2?.18:1),ctx!.currentTime,.02))
 }
 let speech=0
 function note(hz:number,duration:number,channel:number,at=0,wave:OscillatorType='sine',end=hz){

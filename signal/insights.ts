@@ -70,21 +70,22 @@ export function insights(){
  function card(t:string,r:string,s:Sample[],note:string){
    if(n===4||n===15)n++ // Retired activity ID. Keep existing report links stable.
    const id=n++
+   if(id===3&&!data.experimental)return ''
    return !detail||id===index?timeline(t,r,s,note,id,detail):''
  }
  main.innerHTML=`<section class="flight"><div class="logRow"><h2>Insights</h2>${detail?link('insights','← All activities'):''}</div>
  <p>${index===15?'Connect the rails in fewer moves to improve your record.':detail?'Last 24 runs per chart, oldest first.':'Choose an activity to see your progress and session history.'}</p>
  <div class="${detail?'singleJourney':'journeys'}">
  ${card('Typing tests','test',test,new Set(test.map(r=>r.name)).size+' different tests')}
- ${card('Course & practice','course',course,(data.extra.studyDays||0)+' / 100 study days · '+data.lesson+' / 7 systems · '+Object.keys(data.extra).filter(k=>/^path[0-5]_[0-4]$/.test(k)).length+' / 30 guided stages · '+Array.from({length:7},(_,i)=>data.extra['systemQuiz'+i]).filter(Boolean).length+' / 7 puzzles')}
+ ${card('Course & practice','course',course,(data.extra.studyDays||0)+' / 100 study days · '+data.lesson+' / 7 systems · '+Object.keys(data.extra).filter(k=>/^path[0-5]_[0-4]$/.test(k)).length+' / 30 guided stages'+(data.experimental?' · '+Array.from({length:7},(_,i)=>data.extra['systemQuiz'+i]).filter(Boolean).length+' / 7 puzzles':''))}
  ${card('The Last Signal','story',story,(data.chapter+(data.extra.undertow||0))+' / 14 chapters')}
  ${card('Titan Hunt','titan',titan,data.titan+' / '+totalCases+' cases · '+(data.extra.manifest||0)+'/6 records')}
  ${card('Media','music',recent(),'Songs, video and dictation')}
  ${games.slice(0,6).map((_,i)=>gameCard(i)).join('')}
  ${card('Daily practice','routine',daily,Math.min(30,Object.values(data.log).filter(d=>d.runs>0).length)+' / 30 active days · Daily drill reports')}
  ${gameCard(6)}
- ${card('After Hours','map/midnight',data.history.filter(h=>h.name.startsWith('After hours ·')),data.afterHours+' / 6 mysteries · '+[0,1,2,3,4,5,6,7].filter(i=>data.extra['report'+i]).length+' / 8 planet reports · '+(data.extra.pilotGates||0)+' / 3 flight rings · '+['streetPower','cloudDeck'].reduce((sum,k)=>sum+[1,2,4].filter(b=>Number(data.extra[k])&b).length,0)+' / 6 signs')}
- ${railReport}${gameCard(7)}${gameCard(8)}
- ${detail?'':`<article class="labReport"><h3>Drone lab · ${deliveries()}/6</h3><progress class="routeProgress" max="6" value="${deliveries()}" aria-label="Deliveries complete"></progress>
+ ${card('After Hours','map/midnight',data.history.filter(h=>h.name.startsWith('After hours ·')),data.afterHours+' / 6 mysteries'+(data.experimental?' · '+[0,1,2,3,4,5,6,7].filter(i=>data.extra['report'+i]).length+' / 8 planet reports · '+(data.extra.pilotGates||0)+' / 3 flight rings · '+['streetPower','cloudDeck'].reduce((sum,k)=>sum+[1,2,4].filter(b=>Number(data.extra[k])&b).length,0)+' / 6 signs':''))}
+ ${data.experimental?railReport:''}${gameCard(7)}${gameCard(8)}
+ ${detail||!data.experimental?'':`<article class="labReport"><h3>Drone lab · ${deliveries()}/6</h3><progress class="routeProgress" max="6" value="${deliveries()}" aria-label="Deliveries complete"></progress>
  ${routes.map((r,i)=>!available(i)?`<span class="sessionLink">${r.name} · Locked</span>`:link('lab/'+(i+1),r.name+' · '+(data.extra['parcel'+i]?data.extra['parcel'+i]+' steps':'Start')+' ↗','sessionLink')).join('')}</article>`}</div></section>`
 }

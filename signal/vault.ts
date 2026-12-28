@@ -55,7 +55,7 @@ async function write(u:User,json:string,password?:string){
  }else await exchange(u.name,{iv,cipher,salt:u.salt,revision})
  u.revision=revision
 }
-export async function unlock(name:string,password:string,signup:boolean,initial:object,cloud=false){
+export async function unlock(name:string,password:string,signup:boolean,initial:object,cloud=false,active=()=>true){
  if(!/^[a-z0-9_-]{3,24}$/.test(name)||password.length<12||password.length>128)throw Error('Use a valid name and a password of 12–128 characters.')
  const remote=cloud&&!signup?await request('login',{name,password}):null
  const old=cloud?(remote?unpack(remote.envelope):undefined):await exchange(name)
@@ -73,6 +73,11 @@ export async function unlock(name:string,password:string,signup:boolean,initial:
      const record=JSON.parse(new TextDecoder().decode(bytes))
      profile=record.profile;u.extras=record.extras
    }catch{throw Error('Check your name and password, and use the browser where you signed up.')}
+ }
+ // Switching to guest or leaving the form cancels a slow sign-in.
+ if(!active()){
+   if(u.token)void request('logout',{},u.token).catch(()=>{})
+   throw Error('Sign-in cancelled.')
  }
  user=u
  return profile

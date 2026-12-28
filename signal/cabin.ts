@@ -358,9 +358,9 @@ export function cabin(scene:StationScene){
  scene.viewer.scene.addObject(parent)
  let frozen=false
  instrumentDesk(scene,[
-   {page:'eva',label:'Fly through the window',body:windowPane},
-   {page:'sky',label:'Night Sky · relay beacons',body:surveyor},
-   {page:'titan',label:'Titan Hunt',body:crt},
+   {get page(){return data.experimental?'eva':'map'},get label(){return data.experimental?'Fly through the window':'Stories'},body:windowPane},
+   {get page(){return data.experimental?'sky':'music'},get label(){return data.experimental?'Night Sky · relay beacons':'Media'},body:surveyor},
+   {get page(){return data.experimental?'titan':'test'},get label(){return data.experimental?'Titan Hunt':'Typing test'},body:crt},
    {page:'settings',label:'Radio tuner',body:radio},
    {page:'test',label:'Typing test',body:scene.keyboard.group},
    {page:'games',label:'Drag to lift the cup',body:mug},
@@ -461,7 +461,7 @@ export function cabin(scene:StationScene){
        screen.fillRect(255+i*16,12,11,5)
      }
      screen.fillStyle='#ffda96'
-     screen.fillText(frozen?'Ⅱ PAUSED  /  RESUME':'> TITAN HUNT  /  '+data.titan+' OF '+totalCases,79,186)
+     screen.fillText(frozen?'Ⅱ PAUSED  /  RESUME':!data.experimental?'> START TYPING TEST':'> TITAN HUNT  /  '+data.titan+' OF '+totalCases,79,186)
    }
    const area=document.body.dataset.page
    const transmit=area==='test'

@@ -6,8 +6,13 @@ import {esc} from './state'
 import {adjust} from './station'
 import {$,main,data,save,link,permanent} from './state'
 import {tune,speak,silence,mix,keySound,fx} from './sound'
-export function settings(){
+export function settings(refreshMenu:()=>void){
  main.innerHTML=`<small>STATION CONTROL</small><h2>Settings</h2>
+ <section class="experimentSwitch panel">
+ <label><input id="experimental" type="checkbox" role="switch" aria-describedby="experimentHint" ${data.experimental?'checked':''}> Experimental</label>
+ <p id="experimentHint">Try Titan Hunt, Night Sky, Drone lab, system puzzles and 3D exploration. Turning this off keeps your progress.</p>
+ <a id="openExperiments" class="btn" href="#missions" ${data.experimental?'':'hidden'}>Browse experiments →</a>
+ </section>
  <div class="grid"><div class="panel"><h3>Display &amp; typing</h3>
  <label>Graphics <select id="graphics">${['High','Medium','2D'].map(g=>`<option ${g===data.graphics?'selected':''}>${g}</option>`).join('')}</select></label>
  <label>Reduce motion <input type="checkbox" id="motion" ${data.motion?'':'checked'}></label>
@@ -23,6 +28,13 @@ export function settings(){
  <section class="receiverBox"><h3>Radio tuner</h3><div class="channels">${['Night shift','Late bus','First light'].map((name,i)=>`<button data-channel="${i}">${name}</button>`).join('')}</div><label>Station <select id="dial"><option>108.4 · Night shift</option><option>96.2 · Late bus</option><option>88.5 · First light</option></select></label>
  <input id="band" type="range" min="0" max="2" step="1" aria-label="Tune station"><div class="dialSteps"><button class="btn" id="prevStation" aria-label="Previous station">−</button><output id="frequency"></output><button class="btn" id="nextStation" aria-label="Next station">+</button></div><button class="btn hot" id="music"></button></section><small id="voiceState" role="status"></small></div></div>
  <small>${permanent?'':'Storage unavailable. Progress lasts for this session.'}</small>`
+ const experiments=$<HTMLInputElement>('#experimental')
+ experiments.onchange=()=>{
+   data.experimental=experiments.checked
+   save()
+   $('#openExperiments').hidden=!data.experimental
+   refreshMenu()
+ }
  $('#showRate').onchange=()=>{data.liveRating=$<HTMLInputElement>('#showRate').checked;save()}
  $('#bigText').onchange=()=>{data.largeText=$<HTMLInputElement>('#bigText').checked;save()}
  const select=$<HTMLSelectElement>('select')

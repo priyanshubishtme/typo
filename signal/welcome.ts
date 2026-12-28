@@ -9,7 +9,7 @@ const steps=[
  ['Find your home keys','Feel the bumps on F and J. Rest an index finger on each. Tap or type the glowing keys, using either thumb for Space.','course'],
  ['Learn one row at a time','Choose Home row in Course. Watch the hand demonstration, follow the highlighted keys, then score 95% in the challenge to advance. Choose the 30-day challenge to build a habit or the 100-day course for graded drills.','course'],
  ['Measure your speed','Choose a time and text style. Your first character starts the clock. Backspace repairs the text. The original miss stays in keypress accuracy. Finish for a printable certificate.','test'],
- ['Rescue or investigate','In Stories, solve a clue and send a message to unlock each chapter. Rescue Mira on the island, then explore the harbour and Old town. For Titan Hunt, read the Inbox, check Files or Radio and type your answer in Terminal.','titan'],
+ ['Play a story','In Stories, start with Rescue route. Read the crew’s messages, solve the clue and type your reply to unlock the next stop. Finish the island to reach the harbour.','map'],
  ['Nine arcade games','Pick any cartridge and time, then Play. Clear the goal to open the next level. Type the gold key. Red means retry. Escape pauses. Select a game below to see its setup.','games'],
  ['Type to the beat','Choose a song, film or file. Press Play and type the highlighted line. Wait for me pauses between lines. My files accepts matching subtitles. Drag the 3D tape to seek.','music'],
  ['Find the difficult keys','Flight log shows your practice time and typing patterns. Pick a key and choose After to see what happens when you type the next letter. Click a pair for a drill.','progress'],
@@ -35,10 +35,9 @@ export function welcome(){
    dialog.innerHTML=`<div class="walkRow"><small>${icon([Radio,Keyboard,GraduationCap,Keyboard,Map,Gamepad2,Radio,BookOpen,ChartSpline][step])} GUIDE · 0${step+1} / 09</small><button id="skip">Close ×</button></div>
    <h2>${title}</h2><p>${body}</p>
    ${step===5?'<div class="guideGames">'+games.map(([title,,goal],i)=>'<a href="#games/'+i+'"><b>'+title+' ↗</b>'+goal+'</a>').join('')+'</div>' : ''}
-   ${step===4?'<div class="guideGames"><a href="#map">Rescue route ↗</a><a href="#sky">Night Sky ↗</a><a href="#lab">Drone lab ↗</a><a href="#missions">Night missions ↗</a><a href="#nightline">Night Line ↗</a></div>':''}
    ${step===1?
     '<div id="tourKeys"></div><p id="tourHint" role="status"></p>':
-    `<div class="startChoices">${step?link(steps[step][2],'Open '+['','Course','Course','Typing test','Titan Hunt','Arcade','Media','Flight log','Insights'][step]+' ↗'):''}<select id="tourJump" aria-label="Guide topic">${steps.map(([name],i)=>'<option '+(i>seen?'disabled ':'')+(i===step?'selected':'')+'>'+name+'</option>').join('')}</select></div>`}
+    `<div class="startChoices">${step?link(steps[step][2],'Open '+['','Course','Course','Typing test','Stories','Arcade','Media','Flight log','Insights'][step]+' ↗'):''}<select id="tourJump" aria-label="Guide topic">${steps.map(([name],i)=>'<option '+(i>seen?'disabled ':'')+(i===step?'selected':'')+'>'+name+'</option>').join('')}</select></div>`}
    <div class="walkRow">${step?'<button id="prevTour">← Back</button>':'<button id="voiceTour">Read aloud</button>'}
    <button id="nextTour" class="btn hot">${step===0?'Try the keys':step<steps.length-1?'Next':'Finish'} ${icon(ArrowRight)}</button></div>`
    if(step===1){

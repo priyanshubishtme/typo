@@ -1,7 +1,6 @@
 import {canDive} from './state'
-import {totalCases} from './cases'
 import {radar} from './radar'
-import {createElement,AudioLines,Gamepad2,ChartSpline,Terminal,GraduationCap,Keyboard,MonitorDot,ChevronRight,Coffee,MapPinned,Compass} from 'lucide'
+import {createElement,AudioLines,Gamepad2,ChartSpline,BookOpen,GraduationCap,Keyboard,ChevronRight,CalendarDays,BookMarked,Timer} from 'lucide'
 import {data,$,main,link,pad,esc} from './state'
 import {play} from './session'
 import {day} from './analytics'
@@ -15,7 +14,7 @@ const districts=[
  ['Tests','test','Measure your typing speed','Set a timer or pick one of 150 passages and 100 skill drills. Compare the keys you actually pressed with the text you kept after corrections.',Keyboard],
  ['Arcade','games','Catch the last bus','Race through the city in Night Express or keep a fire alive in Camp Relay. Nine games train different skills in two to five minutes.',Gamepad2],
  ['Media','music','Type to the beat','Follow a song, film or your own recording. Type the highlighted line as it plays. Turn on Wait for me to hold the next line.',AudioLines],
- ['Titan','titan','Investigate a distress call','Norman denies sending a shutdown order. Search the launch records, tune the receiver and type the command that proves what happened.',Terminal],
+ ['Stories','map','Help Mira get home','Read a transmission, solve the clue and type your reply. Each chapter opens the next stop on the rescue route.',BookOpen],
  ['Insights','insights','See where you improved','Open an activity to compare speed, accuracy and time. Choose any run for the full report. Flight log goes deeper into individual keys.',ChartSpline]
 ] as const
 const weeks=[
@@ -52,7 +51,7 @@ export function routine(){
  function show(){
    const set=weeks[Math.floor(pos/5)]
    const sessions=days[pos]?data.history.filter(h=>day(new Date(h.date))===days[pos]):[]
-   const routes=['course','course/library','course/library','course/library','test/library','course/library','course/library','course/library','course/library','test','course/library','course/library','test','course/library','course/library','test','games/2','course','test','test/library','test','music','games/2','titan','test','progress','map','test/library','games/0','test']
+   const routes=['course','course/library','course/library','course/library','test/library','course/library','course/library','course/library','course/library','test','course/library','course/library','test','course/library','course/library','test','games/2','course','test','test/library','test','music','games/2',data.experimental?'titan':'map','test','progress','map','test/library','games/0','test']
    root.innerHTML=`<div><small>${n===30?'CHALLENGE COMPLETE':'CURRENT DAY · '+pad(current+1)}</small><h2>30-day challenge</h2>
    <p>Finish one drill, lesson, test or game. The next day opens tomorrow. Missed days never reset your progress.</p>
    <div class="calendar">${Array.from({length:30},(_,i)=>`<button ${i>current?'disabled':i===current?'aria-current="step"':''} title="${days[i]|| (i>current?'Locked':'Today')}" aria-label="Day ${i+1}${i<n?', complete':''}" aria-pressed="${i===pos}" class="${i<n?'cleared':''}">${pad(i+1)}${i<n?' ✓':''}</button>`).join('')}</div>
@@ -70,14 +69,12 @@ export function routine(){
  show()
 }
 export function arrival(){
- const flat=data.graphics==='2D'||innerWidth<=760
  const saved=Math.min(7,data.extra.undertow||0)
- const cases=Math.min(data.titan,totalCases)
  const destinations:readonly (readonly [typeof Keyboard,string,string,string])[]=[
-   [MapPinned,'titan','Titan Hunt',`Investigate a shutdown order in a desktop full of evidence. ${cases} of ${totalCases} cases solved.`],
-   [MonitorDot,'lab','Drone lab · Coding quiz','Predict the next move and write a route through six city grids.'],
-   [Coffee,'systems/1','System puzzles','Solve seven logic puzzles and type the commands that operate the station.'],
-   flat?[Compass,'nightline','Night Line','Connect the tracks and type three orders to guide the last train home.']:[Compass,'night','Night district','Walk the neon streets, reconnect three signs and ride the lift above the clouds.']
+   [BookMarked,'course/path','Guided practice','Learn a key, try pairs and build up to whole paragraphs.'],
+   [Timer,'test/library','Test library','Choose a short drill or return to a familiar passage to measure your speed.'],
+   [CalendarDays,'routine','30-day challenge','Build a habit with one small task each day.'],
+   [GraduationCap,'course/plan','100-day course','Work through a longer plan with daily exercises.']
  ] as const
  main.insertAdjacentHTML('beforeend',`<div class="cityGuide">
  <section id="explore"><small>EXPLORE TYPO</small><h2>Catch the night train.</h2><p>Choose a stop to move Dot. Use the arrow keys to explore and Enter to jump in.</p>
@@ -93,7 +90,7 @@ export function arrival(){
  <div class="lineup">${['Mira','Kabir','Norman'].map(n=>`<figure><div></div><figcaption>${n}</figcaption></figure>`).join('')}</div></section>
  <section id="directory"><small>INSIDE THE STATION</small><h2>More to discover</h2>
  <div class="directoryLinks">${destinations.map(([shape,url,name,desc])=>`<a href="#${url}">${icon(shape)}<span><b>${name}</b>${desc}</span>${icon(ChevronRight)}</a>`).join('')}</div>
- <div class="cityRoutes">${flat?'':'<a href="#walk">Cabin patrol →</a><a href="#eva">Survey eight planets →</a>'}<a href="#missions">Night missions →</a><a href="#course/path">Guided practice →</a><a href="#course/plan">100-day course →</a><a href="#routine">30-day challenge →</a><a href="#progress">Flight log →</a></div></section>
+ </section>
  <footer><div><a href="#home" class="brand"><img src="./beacon.svg" alt="" width="42">typo</a><p>Touch typing through play.</p></div>
  <div><small>PRACTISE</small>${link('course','Course','')}${link('test','Typing test','')}${link('games','Arcade','')}${link('music','Media','')}</div>
  <div><small>YOUR SPACE</small>${link('progress','Flight log','')}${link('insights','Insights','')}${link('account','Account','')}${link('settings','Settings','')}</div>

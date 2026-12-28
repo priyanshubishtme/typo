@@ -37,13 +37,15 @@ export function progress(){
  keymap()
  const filter=document.createElement('select')
  filter.ariaLabel='Filter results'
- for(const label of groups)filter.add(new Option(label))
+ groups.forEach((label,i)=>{
+   if(i!==5||data.experimental)filter.add(new Option(label,String(i)))
+ })
  if(data.history.length)$('#history .logRow').append(filter)
  filter.onchange=()=>{
   main.querySelectorAll<HTMLDetailsElement>('#history details').forEach((d,i)=>{
    const n=data.history[i].name
    const group=activity(n)
-   d.hidden=!!filter.selectedIndex&&filter.selectedIndex!==group
+   d.hidden=!!filter.selectedIndex&&Number(filter.value)!==group
   })
   $('#noResults').hidden=!!main.querySelector('#history details:not([hidden])')
  }

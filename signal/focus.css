@@ -1,0 +1,42 @@
+/* Primary activities stay a single tap away at the station. */
+body:not(.immersive) .cockpit .storyShortcuts{display:none}
+body:not(.immersive) .cockpit .flatDispatch{padding:clamp(14px,2vw,22px)}
+body .cockpit .flatDispatch small{display:block;margin:0 4px 12px;color:#ffca88;letter-spacing:2px}
+body .cockpit .flatDispatch .stationPractice{display:flex;flex-direction:column}
+body .cockpit .flatDispatch .stationPractice a{display:flex;justify-content:start;text-align:left;padding:14px;gap:14px;background:#23233f;color:#ffcd88;transition:background .15s}
+body .cockpit .flatDispatch .stationPractice a:is(:hover,:focus-visible){background:#373455}
+body .stationPractice a span{display:grid;gap:3px;color:#cdcee4;font:500 14px/1.4 'Space Grotesk',sans-serif}
+body .stationPractice a strong{color:#fffbf5;font-size:18px}
+body .stationPractice a svg{display:block;flex-shrink:0}
+body .stationPractice a svg:last-child{margin-left:auto;width:18px;color:#bcb8da}
+body .experimentSwitch.panel{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;margin:0 0 20px;padding:16px 22px}
+body .experimentSwitch.panel label{display:flex;align-items:center;gap:10px;font-size:18px;margin:0;cursor:pointer}
+body .experimentSwitch input{cursor:pointer;accent-color:#ffbe78;width:22px;height:22px}
+body .experimentSwitch.panel p{flex:1 1 310px;margin:0;font-size:15px;color:#d1cde3;line-height:1.5}
+body #openExperiments[hidden]{display:none}
+body .lockedExperiment{max-width:570px;margin:10vh auto}
+body .nightHub h3{margin-top:28px}
+body .nightHub .missionGrid{margin:16px auto}
+@media(max-width:480px){
+ body .cockpit .flatDispatch .stationPractice a{padding:11px;gap:10px}
+ body .stationPractice a span{font-size:13px}
+ body .stationPractice a strong{font-size:16px}
+ body:not(.immersive) .cockpit .deskTools{gap:12px;flex-wrap:wrap}
+}
+
+body .access .signForm .accountSwitch{border:0;margin:0 0 16px;padding:0;text-align:left;font-size:15px}
+body .access .signForm .accountSwitch a{color:#ffce90;text-decoration:underline;text-underline-offset:3px}
+body .access .signForm .secretField{position:relative}
+body .access .signForm .secretField #pass{padding-right:74px}
+body .access .signForm #showPass{position:absolute;inset:1px 3px 1px auto;padding:0 12px;font:600 15px 'Space Grotesk';color:#ffd098}
+body .access .signForm #authStatus:empty{display:none}
+body .access .signForm #authStatus{color:#ffb1a9}
+body .access .signForm #privacy{color:#c4c4db}
+body .access .signForm .actions a.asGuest{margin:0}
+body .access .signForm .actions{margin:12px 0 0}
+body .access .signForm input::placeholder{color:#aaa9c5}
+body .access .signForm label[for=pass]:not([hidden]):not(.carryProgress){margin-bottom:5px}
+@media(max-width:820px){
+ body:not(.immersive) .cockpit .flatDispatch .stationPractice a{padding-block:9px}
+ body:not(.immersive) main .cockpit{row-gap:12px}
+}

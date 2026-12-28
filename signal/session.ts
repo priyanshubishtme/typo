@@ -119,6 +119,8 @@ export function play(o:Round){
  if(o.visual)cabinet()
  const soundIcon=()=>control('#soundRound',data.mute?'Unmute':'Mute',data.mute?VolumeX:Volume2)
  soundIcon()
+ window.addEventListener('typoaudio',soundIcon)
+ cleanups.add(()=>window.removeEventListener('typoaudio',soundIcon))
  control('#pause','Pause (Esc)',Pause)
  control('#restart','Restart',RotateCcw)
  control('.exit','Exit',X)
@@ -339,13 +341,11 @@ export function play(o:Round){
    live.textContent=paused?'Paused':''
    if(!paused)tick()
  }
- $('#soundRound').onclick=()=>{
-   $('#mute').click()
-   soundIcon()
- }
+ $('#soundRound').onclick=()=>$('#mute').click()
  $('#pause').onclick=pause
  $('#restart').onclick=()=>play(o)
  function key(e:KeyboardEvent){
+   if(document.querySelector('header .drawer[open]'))return
    if(ended||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||(e.target as HTMLElement)?.closest?.('#dialPopup'))return
    if(e.repeat&&e.key!=='Backspace'){e.preventDefault();return}
    if(e.key==='Escape'){e.preventDefault();return pause()}

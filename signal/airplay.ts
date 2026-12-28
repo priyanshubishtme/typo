@@ -534,11 +534,11 @@ export function airplay(){
    window.removeEventListener('mediaclear',eraseCurrent)
  })
  const mute=()=>{video.muted=data.mute}
- mute();$('header').addEventListener('click',mute)
+ mute();window.addEventListener('typoaudio',mute)
  window.addEventListener('pagehide',save)
  cleanups.add(()=>{
    disposed=true;rig?.dispose();silence();++tuning;save();stopWork();hls?.destroy();cancelAnimationFrame(frame)
-   window.removeEventListener('pagehide',save);$('header').removeEventListener('click',mute)
+   window.removeEventListener('pagehide',save);window.removeEventListener('typoaudio',mute)
    window.removeEventListener('dragover',drag);window.removeEventListener('drop',drag);window.removeEventListener('dragleave',leave)
    document.removeEventListener('keydown',key)
    video.onplaying=video.onpause=video.onwaiting=video.onended=video.onseeked=video.onloadedmetadata=video.onerror=null

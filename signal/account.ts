@@ -14,35 +14,68 @@ export function account(){
    $('#logout').onclick=logout
    return
  }
- main.innerHTML=`<dialog class="access"><button id="dismissAccount" aria-label="Close">×</button><form class="panel signForm"><small>ACCOUNT</small><h2>${signup?'Sign up':'Sign in'}</h2>
- <label hidden id="cloudChoice">Save to<select id="location"><option value="device">This device</option><option value="cloud">Cloud account</option></select></label>
- <p id="privacy">${signup?'Create a profile on this device.':'Return to your private practice history.'} Saved only in this browser. Reloading signs you out. Clearing site data removes profiles. There is no password reset.</p>
- <label>Username<input id="handle" autocomplete="username" required pattern="[a-zA-Z0-9_\\-]{3,24}" maxlength="24" placeholder="3–24 characters" title="Use letters, numbers, _ or -"></label>
- <label>Password<input type="password" id="pass" required autocomplete="${signup?'new':'current'}-password" minlength="12" maxlength="128" placeholder="12+ characters"></label>
- ${signup?'<label class="carryProgress"><input id="carry" type="checkbox"> Copy guest results, settings, practice and mission progress. Guest data stays on this device. Media history and files are separate.</label>':''}
- <p role="status"  id="authStatus"></p>
- <div class="actions"><button class="btn hot">${signup?'Create profile':'Sign in'}</button>
+ main.innerHTML=`<dialog class="access" aria-labelledby="accountTitle"><button id="dismissAccount" aria-label="Close">×</button><form class="panel signForm">
+ <h2 id="accountTitle">${signup?'Sign up':'Sign in'}</h2>
+ <div class="accountSwitch">${signup?'Already have an account?':'New to Typo?'} ${link(signup?'account/login':'account/signup',signup?'Sign in':'Create an account','')}</div>
+ <label hidden id="cloudChoice">${signup?'Save progress':'Profile'}<select id="location"><option value="device">This browser</option><option value="cloud">Cloud · across devices</option></select></label>
+ <label>Username<input id="handle" autocomplete="username" autocapitalize="none" spellcheck="false" required pattern="[a-zA-Z0-9_\\-]{3,24}" maxlength="24" placeholder="3–24 characters" title="Use letters, numbers, _ or -"></label>
+ <label for="pass">Password</label>
+ <div class="secretField"><input id="pass" type="password" required autocomplete="${signup?'new':'current'}-password" minlength="12" maxlength="128" placeholder="12+ characters"><button type="button" id="showPass" aria-controls="pass">Show</button></div>
+ ${signup?'<label class="carryProgress"><input id="carry" type="checkbox"> Copy guest progress and settings. Media stays separate.</label>':''}
+ <p id="privacy"></p>
+ <p role="status" id="authStatus"></p>
+ <div class="actions"><button type="submit" class="btn hot">${signup?'Create profile':'Sign in'}</button>
  ${link('home','Continue as guest','btn asGuest')}</div>
- <div class="accountSwitch">${signup?'Already have an account?':'New to Typo?'} ${link(signup?'account/login':'account/signup',signup?'Sign in':'Create an account','')}</div></form></dialog>`
+ </form></dialog>`
  const modal=$<HTMLDialogElement>('.access')
- modal.oncancel=e=>{e.preventDefault();$('#goBack').click()}
- $('#dismissAccount').onclick=()=>$('#goBack').click()
+ const close=()=>$('#goBack').click()
+ const switchMode=$<HTMLAnchorElement>('.accountSwitch a')
+ switchMode.onclick=e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+   e.preventDefault()
+   history.replaceState(history.state,'',switchMode.hash)
+   modal.close()
+   account()
+ }
+ modal.oncancel=e=>{e.preventDefault();close()}
+ $('#dismissAccount').onclick=close
  modal.showModal()
  const form=$<HTMLFormElement>('.signForm'),status=$('#authStatus')
- const place=$<HTMLSelectElement>('#location'),info=$('#privacy'),local=info.textContent
+ const pass=$<HTMLInputElement>('#pass'),show=$('#showPass')
+ show.onclick=()=>{
+   pass.type=pass.type==='password'?'text':'password'
+   show.textContent=pass.type==='password'?'Show':'Hide'
+   pass.focus()
+ }
+ const place=$<HTMLSelectElement>('#location'),info=$('#privacy')
+ const preference='typo.profile.location.'+location.pathname
+ const describe=()=>{
+   const storage=place.value==='cloud'?'Progress syncs across devices.':'Clearing this browser’s data removes local profiles.'
+   info.textContent=storage+' Reloading signs you out.'+(signup?' No password reset.':'')
+ }
+ describe()
+ place.onchange=()=>{describe();status.textContent=''}
  if(location.pathname==='/')void fetch('/api/ready').then(r=>r.ok?r.json():null).then(r=>{
-   if(r?.profiles&&form.isConnected)$('#cloudChoice').hidden=false
+   if(!r?.profiles||!form.isConnected||form.ariaBusy==='true')return
+   $('#cloudChoice').hidden=false
+   // Never switch where credentials go once the user has started typing.
+   if(!pass.value&&!$<HTMLInputElement>('#handle').value&&!form.matches(':focus-within')){
+     try{if(localStorage.getItem(preference)==='cloud')place.value='cloud'}catch{}
+   }
+   describe()
  }).catch(()=>{})
- place.onchange=()=>{info.textContent=place.value==='cloud'?'Sign in on another device to resume. Progress syncs to this server. Kept recordings stay on this device. Reloading signs you out. No password reset.':local}
  form.onsubmit=async e=>{
    e.preventDefault()
-   const button=form.querySelector('button')!
+   const button=$<HTMLButtonElement>('.signForm [type=submit]')
    if(button.disabled)return
-   button.disabled=true;status.textContent='Opening profile…'
+   form.ariaBusy='true'
+   button.disabled=place.disabled=true
+   status.textContent=signup?'Creating profile…':'Signing in…'
    try{
-     const profile=await unlock($<HTMLInputElement>('#handle').value.toLowerCase(),$<HTMLInputElement>('#pass').value,signup,signup&&$<HTMLInputElement>('#carry').checked?structuredClone(data):fresh(),place.value==='cloud')
+     const profile=await unlock($<HTMLInputElement>('#handle').value.toLowerCase(),$<HTMLInputElement>('#pass').value,signup,signup&&$<HTMLInputElement>('#carry').checked?structuredClone(data):fresh(),place.value==='cloud',()=>form.isConnected)
+     try{localStorage.setItem(preference,place.value)}catch{}
      Object.assign(data,fresh(),profile);repairCases();save()
-     location.hash='home'
-   }catch(err){status.textContent=err instanceof Error?err.message:'Storage unavailable.';button.disabled=false}
+     location.replace('#home')
+   }catch(err){status.textContent=err instanceof Error?err.message:'Storage unavailable.';form.ariaBusy='false';button.disabled=place.disabled=false}
  }
 }

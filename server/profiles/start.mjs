@@ -1,32 +1,22 @@
 import { createServer } from 'node:http'
-import { DatabaseSync } from 'node:sqlite'
+import { sqliteProfiles, postgresProfiles } from './storage.mjs'
 import { scrypt, randomBytes, timingSafeEqual } from 'node:crypto'
 import { promisify } from 'node:util'
 import { fileURLToPath } from 'node:url'
-import { dirname, relative, resolve, isAbsolute, sep } from 'node:path'
-import { mkdirSync, realpathSync, existsSync } from 'node:fs'
+import { realpathSync } from 'node:fs'
 import {assets} from './assets.mjs'
 
 const port=Number(process.env.PORT||4391)
-const origin=process.env.TYPO_ORIGIN||'http://127.0.0.1:'+port
-const local=origin==='http://127.0.0.1:'+port
-if(!local&&(!origin.startsWith('https://')||new URL(origin).origin!==origin||!process.env.TYPO_DB))
- throw Error('Set TYPO_ORIGIN to your HTTPS origin and TYPO_DB to a persistent file outside dist.')
+const hosted=process.env.RENDER==='true'
+const origin=process.env.TYPO_ORIGIN||process.env.RENDER_EXTERNAL_URL||'http://127.0.0.1:'+port
+const local=!hosted&&origin==='http://127.0.0.1:'+port
+if(hosted&&!process.env.DATABASE_URL)throw Error('Render requires a persistent DATABASE_URL.')
+if(!local&&(!origin.startsWith('https://')||new URL(origin).origin!==origin||!(process.env.DATABASE_URL||process.env.TYPO_DB)))
+ throw Error('Set an HTTPS origin and a persistent profile database.')
 const root=realpathSync(fileURLToPath(new URL('../../dist/',import.meta.url)))
-const file=resolve(process.env.TYPO_DB||'.tmp/profiles.sqlite')
-if(local&&!process.env.TYPO_DB)mkdirSync(dirname(file),{recursive:true,mode:0o700})
-// Refuse to create the database under the public assets, including linked folders.
-const parent=realpathSync(dirname(file))
-for(const candidate of existsSync(file)?[parent,realpathSync(file)]:[parent]){
- const rel=relative(root,candidate)
- if(!isAbsolute(rel)&&rel!=='..'&&!rel.startsWith('..'+sep))throw Error('Keep TYPO_DB outside dist.')
-}
-const db=new DatabaseSync(file)
-db.exec(`PRAGMA journal_mode=WAL;
-CREATE TABLE IF NOT EXISTS accounts (
- name TEXT PRIMARY KEY, salt BLOB NOT NULL, verifier BLOB NOT NULL,
- revision INTEGER NOT NULL, envelope TEXT NOT NULL
-) STRICT`)
+const profiles=process.env.DATABASE_URL
+ ?await postgresProfiles(process.env.DATABASE_URL)
+ :sqliteProfiles(root,local)
 const site=assets(root)
 const sessions=new Map(),attempts=new Map()
 const derive=promisify(scrypt)
@@ -97,12 +87,12 @@ createServer(async(req,res)=>{
      remaining--;limit.count++;attempts.set(name,limit)
      return await authenticate(async()=>{
        if(res.destroyed)return
-       const row=db.prepare('SELECT * FROM accounts WHERE name=?').get(name)
+       const row=await profiles.get(name)
        const salt=row?.salt||randomBytes(16)
        const verifier=await derive(password,salt,32,{N:131072,r:8,p:1,maxmem:192*1024*1024})
        if(res.destroyed)return
        if(signup){
-         if(!db.prepare('INSERT OR IGNORE INTO accounts VALUES(?,?,?,1,?)').run(name,salt,verifier,JSON.stringify(envelope)).changes)return reply(409)
+         if(!await profiles.create(name,salt,verifier,JSON.stringify(envelope)))return reply(409)
        }else if(!row||!timingSafeEqual(verifier,row.verifier))return reply(401)
        attempts.delete(name)
        const token=randomBytes(32).toString('hex')
@@ -116,8 +106,7 @@ createServer(async(req,res)=>{
    if(path==='/api/logout'){sessions.delete(token);return reply(200)}
    if(path!=='/api/save')return reply(404)
    if(!valid(envelope))return reply(400)
-   const changed=db.prepare('UPDATE accounts SET revision=?,envelope=? WHERE name=? AND revision=?')
-    .run(envelope.revision,JSON.stringify(envelope),session.name,envelope.revision-1)
-   return reply(changed.changes?200:409)
+   const changed=await profiles.update(session.name,envelope.revision,JSON.stringify(envelope))
+   return reply(changed?200:409)
  }catch(err){return reply(err instanceof SyntaxError?400:500)}
 }).listen(port,local?'127.0.0.1':'0.0.0.0',()=>console.log('Typo accounts ready on',port))

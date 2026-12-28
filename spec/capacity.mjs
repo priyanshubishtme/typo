@@ -23,7 +23,7 @@ const database=join(directory,'test.sqlite')
 let server
 async function start(db=database){
  server=fork(join(root,'server/profiles/start.mjs'),[],{
-   cwd:root,env:{...process.env,PORT:String(port),TYPO_DB:db,TYPO_ORIGIN:origin},silent:true
+   cwd:root,env:{...process.env,DATABASE_URL:'',RENDER:'false',PORT:String(port),TYPO_DB:db,TYPO_ORIGIN:origin},silent:true
  })
  server.stderr.pipe(process.stderr)
  await new Promise((resolve,reject)=>{

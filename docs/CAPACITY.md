@@ -2,6 +2,8 @@
 
 **Decision — suitable for a controlled beta.** The standard production bundle passed the local checks. The shared account service remains the main limit for a public launch. A burst of twelve simultaneous logins admitted eight and returned HTTP 429 to four. Keep guest entry available and stagger invitations.
 
+The [hosted beta](DEPLOYMENT.md) uses Render with Neon. These benchmark figures describe the earlier local SQLite configuration only.
+
 ## What was exercised
 
 The test environment ran Windows, Node 26.15.0 and a local Edge browser. The client and Node service shared one machine. The standard build excluded the optional noncommercial songbook.
@@ -48,6 +50,6 @@ The capacity script starts a private loopback process, generates test accounts, 
 ## Before opening public registration
 
 1. Stage the same artifact on the intended host with HTTPS, private persistent storage and a backup schedule. Check media seeking and cache behavior through the actual proxy or CDN.
-2. Measure a sustained session at the expected arrival rate and video mix. Track sign-in throttles, save conflicts, CPU, memory, network traffic and disk growth. A busy launch requires additional account capacity. The current single-file SQLite store and process-local tokens cannot simply be split across replicas.
+2. Measure a sustained session at the expected arrival rate and video mix. Track sign-in throttles, save conflicts, CPU, memory, network traffic and disk growth. A busy launch requires additional account capacity. The hosted service uses shared Postgres storage. Tokens, rate limits and the sign-in queue are still local to one process.
 3. Verify mobile typing, OTG, audio and 3D frame rate on physical devices. The build still warns about large on-demand bundles and direct eval in the Threepipe dependency. Verify the deployment content security policy with the 3D room.
 4. Rehearse restoring an actual host backup and rolling back the app. Check the account support and deletion process. Keep test accounts separate from live profiles.

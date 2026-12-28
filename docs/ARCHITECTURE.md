@@ -76,7 +76,7 @@ sequenceDiagram
     participant App as Typo in browser
     participant Local as Browser storage
     participant API as Node account service
-    participant DB as Private SQLite file
+    participant DB as Neon Postgres or local SQLite
     Player->>App: Finish a session or solve a puzzle
     App->>App: Calculate outcome and update profile
     alt Guest
@@ -111,7 +111,7 @@ erDiagram
     }
 ```
 
-The diagram shows the logical relationship. Only `accounts` is a SQLite table. Sessions live in process memory and expire on restart. A profile envelope holds encrypted state and extras. The server receives the password during registration and login. The database stores a salted verifier. A device profile and a cloud profile with the same name are separate. Sign-out or reload discards the active decryption key. Conflicting saves do not merge.
+The diagram shows the logical relationship. The service uses `typo.accounts` in Neon Postgres on Render and `accounts` in local SQLite. Both adapters use a conditional revision update. Sessions live in process memory and expire on restart. A profile envelope holds encrypted state and extras. The server receives the password during registration and login. The database stores a salted verifier. A device profile and a cloud profile with the same name are separate. Sign-out or reload discards the active decryption key. Conflicting saves do not merge.
 
 The browser keeps up to 100 completed typing sessions, aggregate daily totals and up to 30 media results. Guest progress is editable locally. The challenge calendar is a learning aid and should never authorize paid services or server resources. The app has no password recovery or self-service account deletion.
 
@@ -157,7 +157,7 @@ The profile server indexes the production build on startup. It keeps uncompresse
 ## Deployment boundaries
 
 1. Build the `beta` commit with `npm ci` and `npm run build`. Publish only `dist` for static hosting. Never put private data in `public` or `dist`. The optional songbook has separate use restrictions.
-2. For cloud accounts, install `server/profiles` dependencies too. Use a single Node service with `TYPO_ORIGIN` set to the exact public HTTPS origin and `TYPO_DB` set to an absolute path on a private persistent volume. Restart after a build. See [the service guide](../server/profiles/README.md) for quotas, backups and account support.
+2. For cloud accounts, install `server/profiles` dependencies too. The [Render deployment](DEPLOYMENT.md) uses a single Node service with `RENDER_EXTERNAL_URL` for the origin and `DATABASE_URL` for Neon. Other HTTPS hosts must set `TYPO_ORIGIN` and either a Postgres URL or `TYPO_DB` on persistent storage. Restart after a build. See [the service guide](../server/profiles/README.md) for quotas, backups and account support.
 3. Serve hashed assets with long caching and revalidate the HTML entry point. Verify byte-range seeking with the chosen host. Check account sync from two devices and restore a backup before opening registration.
 4. The build reports large on-demand Three.js and Threepipe chunks and direct eval inside the bundled Threepipe encoder and decoder. Verify the production content security policy against the 3D desk. Check frame rate on target hardware and use Medium or 2D on slower devices. Browser emulation cannot establish physical phone performance.
 5. For rollback, redeploy a previously verified beta artifact and retain a private snapshot of the database. A branch push alone gives no evidence of a live deployment.

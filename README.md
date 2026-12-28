@@ -1,5 +1,7 @@
 # Typo • The Last Signal
 
+[Open Typo beta](https://typo-station-beta.onrender.com/) · [Deployment guide](docs/DEPLOYMENT.md)
+
 Learn touch typing in a space station. Start with four keys, work up to a paragraph, then use those skills to guide a rescue or type along with a song.
 
 [Play guide](docs/PLAY.md) · [Beta setup](BETA-JOURNEY.md) · [Release checks and capacity](docs/CAPACITY.md) · [System architecture and data flow](docs/ARCHITECTURE.md) · [Credits](docs/CREDITS.md) · [Media and licences](MEDIA.md)

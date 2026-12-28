@@ -1,5 +1,7 @@
 # Typo beta · release guide
 
+[Open the hosted beta](https://typo-station-beta.onrender.com/) or review [how Render and Neon are configured](docs/DEPLOYMENT.md).
+
 ## Run the combined beta locally
 
 Use Node 24 or newer. From the beta repository root run the following in order.
@@ -43,7 +45,7 @@ For the cabin, eight planet surveys, ring race and Night district, see [the play
 | --- | --- |
 | Guest | The current browser stores progress in local storage for this deployment path. Clearing site data removes it. |
 | Device profile | The browser stores an encrypted profile in IndexedDB. Sign in again in the same browser to reopen it. |
-| Cloud profile | The Node account service stores an encrypted profile in a private SQLite database. Sign in again after a reload or server restart. Concurrent edits can conflict. |
+| Cloud profile | The Node account service stores an encrypted profile in Neon Postgres on Render. A local server without `DATABASE_URL` uses SQLite. Sign in again after a reload or server restart. Concurrent edits can conflict. |
 
 You can copy guest progress when creating a profile. The guest save remains separate. Files saved with **Keep** stay in a separate, unencrypted browser database on the original device. The certificate name is for printing. Daily totals outlast the 100 most recent detailed sessions.
 

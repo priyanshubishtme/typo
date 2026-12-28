@@ -13,7 +13,7 @@ try{
    await p.selectOption('#location','cloud')
    await p.fill('#handle',handle)
    await p.fill('#pass',pass)
-   await p.click('form.signForm button')
+   await p.click('form.signForm [type=submit]')
    return p
  }
  const a=await login('signup')
@@ -23,6 +23,8 @@ try{
  await a.keyboard.type(await a.textContent('#line'))
  await a.click('#back')
  await a.waitForSelector('.century')
+ await a.goto(base+'#settings')
+ await a.check('#experimental')
  await a.goto(base+'#titan')
  await a.click('[data-app="4"]')
  await a.fill('.workspace textarea','synced clue')
@@ -30,6 +32,32 @@ try{
  await a.goto(base+'#account')
  await a.click('#logout')
  await a.waitForSelector('.welcomeNav')
+ // Do not let a late response override the choice to continue as a guest.
+ const delayed=await b.newPage()
+ delayed.setDefaultTimeout(12000)
+ let release
+ const delay=new Promise(resolve=>release=resolve)
+ await delayed.route('**/api/login',async route=>{
+   const response=await route.fetch()
+   await delay
+   await route.fulfill({response})
+ })
+ await delayed.goto(base+'#account/login')
+ await delayed.selectOption('#location','cloud')
+ await delayed.fill('#handle',handle)
+ await delayed.fill('#pass',password)
+ const pending=delayed.waitForRequest('**/api/login')
+ await delayed.click('.signForm [type=submit]')
+ await pending
+ await delayed.click('.asGuest')
+ await delayed.waitForSelector('#flatMode')
+ const cancelled=delayed.waitForResponse('**/api/logout')
+ release()
+ await cancelled
+ await delayed.goto(base+'#account')
+ await delayed.waitForSelector('#handle')
+ assert.equal(await delayed.locator('#logout').count(),0)
+ await delayed.close()
  const wrong=await login('login',crypto.randomUUID())
  await wrong.getByText(/Check your credentials/).waitFor()
  const second=await login('login')

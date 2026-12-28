@@ -15,7 +15,7 @@ try{
  const tap=s=>p.locator(s).first().tap()
 
 
- await p.addInitScript(()=>localStorage['typo.radio.1']??=JSON.stringify({graphics:'2D',mute:true,motion:false}))
+ await p.addInitScript(()=>localStorage['typo.radio.1']??=JSON.stringify({experimental:true,graphics:'2D',mute:true,motion:false}))
  p.on('pageerror',e=>console.log('error',e.message))
 
 

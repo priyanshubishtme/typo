@@ -14,7 +14,7 @@ try{
  const submit=async(password)=>{
    await p.fill('#handle','river')
    await p.fill('#pass',password)
-   await click('.signForm button')
+   await click('.signForm [type=submit]')
  }
  await submit('only-for-this-test')
  await click('#flatMode')
@@ -55,7 +55,7 @@ try{
  await p.check('#carry')
  await p.fill('#handle','forest')
  await p.fill('#pass','only-for-this-test')
- await click('.signForm button')
+ await click('.signForm [type=submit]')
  await p.waitForSelector('#flatMode[aria-pressed=true]')
  await go('account')
  assert.match(await p.innerText('.accountPlan'),/0 of 30 days complete/)

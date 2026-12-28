@@ -15,10 +15,11 @@ try{
  const click=s=>p.locator(s).first().click()
 
  p.on('pageerror',e=>console.log(e.message))
- await p.addInitScript(()=>localStorage['typo.radio.1']??=JSON.stringify({graphics:'High',mute:true,motion:false}))
+ await p.addInitScript(()=>localStorage['typo.radio.1']??=JSON.stringify({experimental:true,graphics:'High',mute:true,motion:false}))
 
  await go('home')
- await click('.flyOut')
+ await click('.deskTools [href="#missions"]')
+ await click('.nightHub [href="#eva"]')
  await p.waitForSelector('.flightBar')
  for(const [i,tool] of ['Weather camera','Rock drill','Particle counter','Wind gauge','Thermometer','Barometer','Radio antenna','Magnetometer'].entries()){
    await p.selectOption('#destination',String(i))

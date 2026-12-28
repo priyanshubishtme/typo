@@ -80,6 +80,8 @@ try{
  await click('#history details summary')
  await click('#history a[href^="#results/"]')
  await p.waitForSelector('.award')
+ await go('settings')
+ await p.check('#experimental')
  await go('nightline')
  const paths=[[10,11,6,7,8,13,14],[5,6,11,16,17,18,13,8,9],[15,16,11,6,1,2,3,8,7,12,13,14]]
  for(const [chapter,path] of paths.entries()){
@@ -114,7 +116,8 @@ try{
  await p.waitForSelector('.flatDispatch')
  assert.equal(await p.isVisible('.deskPlay'),false)
  assert.equal(await p.isVisible('#resetRoom'),false)
- await click('.flatDispatch a[href="#sky"]')
+ await click('.deskTools [href="#missions"]')
+ await click('.nightHub [href="#sky"]')
  await p.waitForSelector('#pulse')
  for(const [i,path] of [[1,2,4],[3,2,4,6,7],[1,3,5,4,2,6,7]].entries()){
    await p.locator('.skyWatch .actions:last-child button').nth(i).click()

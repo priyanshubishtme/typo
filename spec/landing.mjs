@@ -42,8 +42,9 @@ try{
  await p.goto(process.env.TYPO_URL||'http://127.0.0.1:4391/')
  await p.click('[data-jump="crew"]')
  assert.equal(await p.locator('.directoryLinks a').count(),4)
- await p.click('.directoryLinks a[href="#titan"]')
- await p.waitForURL('**/#titan')
+ assert.equal(await p.locator('a[href="#titan"]').count(),0)
+ await p.click('.directoryLinks a[href="#course/path"]')
+ await p.waitForURL('**/#course/path')
  assert.deepEqual(errors,[])
  console.log('Responsive widths, motion, guide, mode previews, scoring demo, calendar and navigation passed')
 }finally{await browser.close()}

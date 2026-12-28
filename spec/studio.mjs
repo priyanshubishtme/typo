@@ -16,7 +16,7 @@ try{
  const click=s=>p.locator(s).first().click()
 
 
- await p.addInitScript(()=>localStorage['typo.radio.1']??=JSON.stringify({graphics:'High',mute:true,motion:false}))
+ await p.addInitScript(()=>localStorage['typo.radio.1']??=JSON.stringify({experimental:true,graphics:'High',mute:true,motion:false}))
 
  await go('night')
  await click('#labWalk')

@@ -28,14 +28,16 @@ Visit [the local station](http://127.0.0.1:4391/). The [songbook](noncommercial/
 
 ## Find a game or story
 
+Choose **Settings → Experimental → Browse experiments** for side activities. On subsequent visits, open **Experimental** at the station. Turn the switch off in Settings to return to core activities. This preserves your scores.
+
 | Destination | What to do |
 | --- | --- |
 | Stories → Island | Solve clues and type transmissions to complete Star Rescue, chapters 1–7. |
 | Stories → Harbour | Complete the island to begin Undertow, chapters 8–14. |
 | Stories → Old town | Complete Undertow to open After Hours, chapters 15–20. The six mysteries are here now. Older diner links redirect to an accessible map. |
-| Station → Titan Hunt | Inspect files and radio clues, then submit answers in Terminal. There are 64 cases in eight investigations. |
+| Experimental → Titan Hunt | Inspect files and radio clues, then submit answers in Terminal. There are 64 cases in eight investigations. |
 | Arcade | Select one of nine games, choose the round length and press Play. Each game tracks nine levels independently. |
-| Station → Night missions | Solve a programming quiz and type a route in Drone lab. In Night Line, connect the tracks and type a departure order. Each train powers a Night Sky beacon. |
+| Experimental → Night missions | Solve a programming quiz and type a route in Drone lab. In Night Line, connect the tracks and type a departure order. Each train powers a Night Sky beacon. |
 
 For the cabin, eight planet surveys, ring race and Night district, see [the player guide](docs/PLAY.md#beyond-the-studio).
 

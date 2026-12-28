@@ -8,7 +8,7 @@ One Vite build serves the landing page, desk and activities. Hash routes work at
 
 ```mermaid
 flowchart TD
-    H[Landing page and station] --> R[Hash router in main.ts]
+    Start[Landing page and station] --> R[Hash router in main.ts]
     R --> T[Course, test and arcade]
     T --> Y[Daily study and guided stage checks]
     Y --> E
@@ -19,15 +19,20 @@ flowchart TD
     H --> O[Old town]
     H --> E
     O --> E
-    R --> TT[Titan Hunt]
+    R --> X{Experimental enabled?}
+    X -- No --> Lock[Open Settings or return to station]
+    X -- Yes --> Hub[Experimental activities]
+    Hub --> Q[System puzzles]
+    Q --> E
+    Hub --> TT[Titan Hunt]
     TT --> E
-    R --> F[Cabin walk, flight and Night district]
+    Hub --> F[Cabin walk, flight and Night district]
     R --> M[Media player]
-    R --> L[2D Drone lab]
+    Hub --> L[2D Drone lab]
     F --> L
     F --> CP[Panel checks and planet readings]
     CP --> D
-    R --> NL[Night Line track and typed dispatch]
+    Hub --> NL[Night Line track and typed dispatch]
     NL --> NS[Night Sky sequence]
     NS --> D
     NL --> D
@@ -47,6 +52,7 @@ flowchart TD
     V --> B[On-demand WebGL studio]
 ```
 
+- `experimental` is a boolean in the current guest or encrypted profile. Missing values default to false. This is a UI preference, not an authorization boundary. The router checks it before mounting an optional feature, including nested missions and Insights reports 3 and 15. The report IDs remain stable. Disabling the preference preserves saved progress.
 - `signal/main.ts` validates route shapes and switches activities. The Back control exits a live console first. Unknown routes show a recovery page. The old hunt and orbit links return to the current map and station.
 - `signal/station.ts` imports the desk, cast and hardware on demand. The narrow station uses a flat layout. `signal/games.ts` passes the nine stages a common frame, target text and score state, so changing the display keeps the rules consistent.
 - `signal/story.ts` coordinates dialogue, puzzles and transmissions. `drift.ts` contains the seven Undertow chapters. Act II requires seven island completions or prior harbour progress. The route checks the same condition as the chapter list. `extra.undertow` records completed harbour chapters, and `underLineN` stores reading position. `town.ts` renders the Harbour and Old town routes. `canInvestigate` checks for seven Undertow completions or saved After Hours progress. The legacy `#diner` route redirects to an accessible map.
@@ -136,13 +142,15 @@ Run the checks from another shell. Set `BROWSER_EXE` to a Chromium executable if
 
 ```powershell
 $env:TYPO_URL = "http://127.0.0.1:4391/"
-foreach ($check in "phone","visitors","missions","key-path","audio","cabinet","diner","landing","profiles","cloud","quick-play","course","expedition","studio","exterior","pilot","display","desk","arcade","night-shift","playlist","local-media","library","tv") {
+foreach ($check in "experimental","phone","visitors","missions","key-path","audio","cabinet","diner","landing","profiles","cloud","quick-play","course","expedition","studio","exterior","pilot","display","desk","arcade","night-shift","playlist","local-media","library","tv") {
     node "spec/$check.mjs"
     if ($LASTEXITCODE -ne 0) { throw "Failed $check" }
 }
 ```
 
 ## Mobile release checks
+
+`spec/experimental.mjs` checks the default station, direct URLs, opt-in, reload and Back after opting out, as well as password visibility and sound controls. Optional activity tests explicitly opt in.
 
 `spec/phone.mjs` exercises the guide, daily rollover, a repeated day, locked routes, native text insertion, physical key events, Backspace, the mixer, and a maximised Titan window. It checks 18 routes at 320 × 568, 390 × 780, 667 × 375 and 778 × 700 in a touch-enabled Chromium context. The controls and viewport checks are automated. Before publishing, use a real phone to verify the system keyboard opening and closing, an OTG keyboard, orientation changes and audio output.
 

@@ -15,7 +15,7 @@ try{
  const click=s=>p.locator(s).first().click()
 
  p.on('pageerror',e=>console.log(e.message))
- await p.addInitScript(()=>localStorage['typo.radio.1']??=JSON.stringify({graphics:'High',mute:true,motion:false}))
+ await p.addInitScript(()=>localStorage['typo.radio.1']??=JSON.stringify({experimental:true,graphics:'High',mute:true,motion:false}))
 
  await go('account/signup')
  assert.equal(await p.locator('.signForm [href="#credits"]').count(),0)
@@ -35,7 +35,8 @@ try{
  await p.waitForSelector('#quizStart')
  assert.match(await p.innerText('#quizStart'),/Replay/)
  await go('home')
- await click('.walkLink')
+ await click('.deskTools [href="#missions"]')
+ await click('.nightHub [href="#walk"]')
  await p.waitForSelector('#navPoint')
  assert.equal(await p.innerText('#navPoint'),'Cabin walk')
  await p.keyboard.down('w')
@@ -60,7 +61,8 @@ try{
  await p.waitForFunction(()=>document.querySelector('#flightTrack progress').value===3)
  await click('#pilot')
  await go('home')
- await click('.flyOut')
+ await click('.deskTools [href="#missions"]')
+ await click('.nightHub [href="#eva"]')
  await click('#pilot')
  await p.waitForSelector('#aim:visible')
  await p.waitForFunction(()=>document.querySelector('#navPoint').textContent.includes('Ring'))

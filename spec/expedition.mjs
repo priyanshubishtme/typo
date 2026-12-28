@@ -8,7 +8,7 @@ try{
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
  p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
- await p.addInitScript(()=>localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]??=JSON.stringify({graphics:'Medium',motion:false,mute:true}))
+ await p.addInitScript(()=>localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]??=JSON.stringify({experimental:true,graphics:'Medium',motion:false,mute:true}))
  const url=process.env.TYPO_URL||'http://127.0.0.1:5297/'
  await p.goto(url+'#map')
  await p.waitForSelector('.mode3')

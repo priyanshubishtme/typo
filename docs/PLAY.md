@@ -8,11 +8,17 @@ The 1920 × 1080 preview shows the beta landing page. Try **Catch the last train
 
 ## First session
 
-1. Select **How to play** to try the F and J keys. **Explore station** opens the desk. Click individual keys in the 3D room to type **flash**. The 2D station offers Night Line and Night Sky instead. At 760 pixels wide or less the station uses 2D.
+1. Select **How to play** to try the F and J keys. **Explore station** opens the desk. Click individual keys in the 3D room to type **flash**. In 2D, use the station cards to open Course, Typing test or Stories. Media and Arcade sit above the cards. At 760 pixels wide or less the station uses 2D.
 2. Open **Typing course** for placement and guided practice. Choose a lesson, then watch the highlighted keys or use **Next key** to step through each reach. Tap the first key or choose **Guided practice**. The Practice library lets you repeat a drill. Pass each challenge at 95% accuracy to unlock the next lesson.
 3. Select **Speed test** for a baseline. Corrected mistakes count toward keypress accuracy. Your final text shows what you fixed. Print a named certificate from the result page.
 4. Open **Flight log** and choose **30-day challenge** for a personal drill and calendar. A completed lesson, test or game counts toward your active days. The sample on the landing page stays out of your history.
 5. In **Flight log**, choose a key and inspect the transitions after it. In **Insights**, choose a game or activity to compare saved sessions.
+
+## Optional activities
+
+Open **Settings**, turn on **Experimental** and choose **Browse experiments**. The menu and station now have an **Experimental** link. Titan Hunt, system puzzles, Drone lab, Night Line and Night Sky are here. For Cabin patrol, Fly through window and Night district, use 3D on a desktop. Existing level and mission prerequisites still apply.
+
+Switching Experimental off hides these activities and their Insights cards. Bookmarks and Back show a Settings link instead of launching them. Your progress returns when you turn it back on.
 
 ## Phone, tablet and keyboard controls
 
@@ -67,7 +73,7 @@ The landing illustration is drawn at 768 × 324 with a cached skyline and an ani
 
 The arcade uses a shared 480 × 108 pixel stage with HTML prompts. Game targets and setup information use the same calculations in signal/arcade/rounds.ts. The delivery counter tracks each position so Backspace cannot duplicate a package. Existing daily reports retain their previous address.
 
-**Night Sky** opens from the station or after a Night Line dispatch. Dispatch a train to power its beacon. Play the signal and type the numbers or tap the numbered stars in the same order. Replay after a miss. Light all three to guide the morning crew across the river. Insights shows the count under Night Line.
+**Night Sky** opens from Experimental or after a Night Line dispatch. Dispatch a train to power its beacon. Play the signal and type the numbers or tap the numbered stars in the same order. Replay after a miss. Light all three to guide the morning crew across the river. Insights shows the count under Night Line.
 
 ### Pace and playlists
 
@@ -94,9 +100,9 @@ Choose Songs → Studio originals for Blue Meridian, Apricot Line and Paper Moon
 Open Titan Hunt → Records. Filter the packet table by relay, caller and feed. File the packet ID that matches each dispatch. A wrong ID gives a hint. The evidence checks save independently from the 64 cases. The packet table is fictional and contains no account data.
 
 ### Beyond the studio
-In the desktop 3D studio, select **Cabin patrol**. Check the air filter, battery bank and airlock in order. Drag to look and use WASD to walk, or choose **Face panel** and **Walk to panel**. When near, choose **Read panel**, type its message and submit. Three saved checks complete the patrol. Choose **Use desk** to return or **Fly through window** for a separate flight.
+In 3D, select **Experimental → Cabin patrol**. Check the air filter, battery bank and airlock in order. Drag to look and use WASD to walk, or choose **Face panel** and **Walk to panel**. When near, choose **Read panel**, type its message and submit. Three saved checks complete the patrol. Choose **Use desk** to return or **Fly through window** for a separate flight.
 
-**Night district** opens from the 3D station. Choose a destination in **Walk to** or steer with WASD and drag. Approach a sign, choose Power and type the letters between the dots. The Drone depot opens coding puzzles, Night Line opens track switches and Night Sky opens the beacons. All three connections light the street. They stay lit when you return.
+**Night district** opens from Experimental in 3D. Choose a destination in **Walk to** or steer with WASD and drag. Approach a sign, choose Power and type the letters between the dots. The Drone depot opens coding puzzles, Night Line opens track switches and Night Sky opens the beacons. All three connections light the street. They stay lit when you return.
 
 The Night Owl diner still appears in the story. The separate walkable room has retired. Open **Stories → Old town** to follow the receipt mystery.
 
@@ -131,9 +137,9 @@ On the landing page, choose **Try typing**. The passage menu offers four warm-up
 
 ## From the studio
 
-Choose **Continue as guest** to practise on this device. To create a profile, choose **Sign in → Sign up**. Choose **Learn keys** for home-row practice or **Typing test** for a timed run.
+Choose **Continue as guest** to practise on this device. To create a profile, choose **Sign up**. Choose **Course** for home-row practice or **Typing test** for a timed run.
 
-- **Systems** opens seven short puzzles. Read the scenario, choose an answer and type the instruction. Insights counts solved puzzles separately from lessons. Only a passing lesson powers its system.
+- **System puzzles** opens seven short puzzles. Read the scenario, choose an answer and type the instruction. Insights counts solved puzzles separately from lessons. Only a passing lesson powers its system.
 - **3D → Fly through window → Ring race** starts a three-ring rescue flight. Hold W or the on-screen forward arrow to fly. Drag to steer or use the arrow keys to turn and pitch. Use **Face ring** to realign or **Fly to ring** to steer automatically through the remaining gates. The counter and direction hints track your approach. Manual steering cancels assist. Each ring points the plane at the next one. Insights remembers your best ring count. A new flight starts at ring one.
 - **Night district** lets you walk with WASD, click a sign or choose a destination from **Walk to**. Enter the displayed code to power the sign, then choose **Enter**. Connect all three signs to unlock **Call the last bus**. Deliver the dispatch at 90% accuracy to meet the passengers at Booth 9.
 - **Cloud walk** has three reversed codes. Decode them to open the relay finale. Transmit reports from Earth, Mars, Saturn and Neptune for the sky courier ending. The complete survey covers eight planets.
@@ -155,13 +161,13 @@ The rescue inbox shows the current mission before you receive any messages. Comp
 
 ### The 3D desk
 
-In the station, click the screen for Titan Hunt. The amber button freezes or resumes the preview. During typing and arcade sessions it pauses and resumes play. The dark button toggles sound. The same housing appears around the media TV with playback controls in the lower rail.
+The station monitor opens Typing test by default and Titan Hunt when Experimental is on. The amber button freezes or resumes the preview. During typing and arcade sessions it pauses and resumes play. The dark button toggles sound. The same housing appears around the media TV with playback controls in the lower rail.
 
 The shared model lives in `signal/display.ts`. The station and media renderers supply the geometry and textures for their respective scenes. Run `node spec/display.mjs` with `TYPO_URL` set to the preview URL to check the physical controls.
 
 ## Drone lab
 
-In 2D select **Drone lab** on the station desk. In 3D go to **Night district → Drone lab** and walk up to a sign or pick a stop in **Walk to**. Deliver the three street parcels in order. Use **Cloud walk** to reach the three rooftop missions. The same six deliveries count in both views. Choose **Exit lab** to resume the power grid story.
+In 2D select **Experimental → Drone lab**. In 3D go to **Night district → Drone lab** and walk up to a sign or pick a stop in **Walk to**. Deliver the three street parcels in order. Use **Cloud walk** to reach the three rooftop missions. The same six deliveries count in both views. Choose **Exit lab** to resume the power grid story.
 
 1. Predict the result of a move. A wrong choice reveals a hint.
 2. Read the five-by-five grid from the diamond to the star. North is up. Crosses block movement.

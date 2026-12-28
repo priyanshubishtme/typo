@@ -9,9 +9,10 @@ try{
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
  p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
- await p.addInitScript(()=>localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]??=JSON.stringify({graphics:'2D',motion:false,mute:true,titan:4}))
+ await p.addInitScript(()=>localStorage['typo.radio.1'+new URL('.',location.href).pathname.slice(1)]??=JSON.stringify({experimental:true,graphics:'2D',motion:false,mute:true,titan:4}))
  await p.goto(base+'#home')
- await p.click('.introText a[href="#titan"]')
+ await p.click('.deskTools [href="#missions"]')
+ await p.click('.nightHub [href="#titan"]')
  await p.waitForSelector('#reply')
  assert.match(await p.innerText('.osMenu'),/00 \/ 64/)
  await p.click('#reply')

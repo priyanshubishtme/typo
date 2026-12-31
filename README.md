@@ -1,5 +1,9 @@
 # Typo • The Last Signal
 
+**Where to start**
+
+Begin with a short typing lesson and repeat it once. Compare error patterns before increasing speed. Try an unfamiliar passage to check whether the improvement carries over.
+
 [Open Typo beta](https://typo-station-beta.onrender.com/) · [Deployment guide](docs/DEPLOYMENT.md)
 
 Learn touch typing in a space station. Start with four keys, work up to a paragraph, then use those skills to guide a rescue or type along with a song.
@@ -59,3 +63,7 @@ For front-end development, run `npm.cmd run dev` and open [Vite](http://127.0.0.
 - [Third-party notices](public/licenses.txt) cover the pinned libraries, icons and fonts. The story, scene geometry, pixel drawings and synthesized effects were created for Typo.
 
 The [release checklist](docs/ARCHITECTURE.md#release-checks) covers the current beta. Older release and handover notes document earlier builds.
+
+## Code reuse
+
+The [MIT license](LICENSE) applies to original source code contributed by Priyanshu Bisht and participating collaborators who authorized this license. This grant excludes third-party code, artwork, media, fonts, model weights, datasets, personal documents and branding. Existing notices and attribution requirements remain in effect.
